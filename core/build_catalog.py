@@ -1406,6 +1406,91 @@ def harvest_streamtest_and_enrich_catalog() -> None:
             print(f"[FNL TV] Enrich warning: {exc}")
 
 
+
+
+def harvest_sports_schedule_j8() -> None:
+    """Récupère tous les jours/6h à l'avance (J+8) les matchs LDC, Europa, Conference, Top 6 Championnats & NHL."""
+    from datetime import timedelta
+    now = datetime.now(timezone.utc)
+    end = now + timedelta(days=8)
+    drange = f"{now.strftime('%Y%m%d')}-{end.strftime('%Y%m%d')}"
+    leagues = [
+        ("UCL", "Ligue des Champions", "FOOT", f"https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates={drange}",
+         ["Canal+ Foot", "RTS 2", "RTL Club", "ZDF", "Sport TV 1"], ["foot_canal_yt", "foot_rts2_ch", "foot_rtl_club_be", "foot_zdf_rtl_de", "sport_sporttv_pt"]),
+        ("UEL", "Europa League", "FOOT", f"https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa/scoreboard?dates={drange}",
+         ["Canal+ Sport", "RTBF Tipik", "SIC / TVI", "RTS 2", "M6 / W9"], ["foot_canal_yt", "foot_rtbf_tipik_be", "foot_sic_uel_pt", "foot_rts2_ch", "m6_fr"]),
+        ("UECL", "Conference League", "FOOT", f"https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/scoreboard?dates={drange}",
+         ["Canal+ Sport", "RTBF Tipik", "Sport TV 2"], ["foot_canal_yt", "foot_rtbf_tipik_be", "sport_sporttv_2_pt"]),
+        ("L1", "Ligue 1", "FOOT", f"https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates={drange}",
+         ["DAZN 1", "beIN SPORTS 1", "Sport TV 2"], ["sport_dazn_1_fr", "sport_beinsports_fr", "sport_sporttv_2_pt"]),
+        ("LIGA", "LaLiga", "FOOT", f"https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates={drange}",
+         ["beIN SPORTS 1", "beIN SPORTS 2", "Gol Play"], ["sport_beinsports_fr", "sport_beinsports_2_fr", "foot_gol_play_es"]),
+        ("PL", "Premier League", "FOOT", f"https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates={drange}",
+         ["Canal+ Foot", "DAZN 1", "Sport TV 1"], ["foot_canal_yt", "sport_dazn_1_fr", "sport_sporttv_pt"]),
+        ("SERIEA", "Serie A", "FOOT", f"https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard?dates={drange}",
+         ["beIN SPORTS 2", "DAZN 1", "TV8 Italia"], ["sport_beinsports_2_fr", "sport_dazn_1_fr", "foot_tv8_it"]),
+        ("BUNDES", "Bundesliga", "FOOT", f"https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/scoreboard?dates={drange}",
+         ["beIN SPORTS 2", "ZDF / ARD", "DAZN 1"], ["sport_beinsports_2_fr", "foot_zdf_rtl_de", "ard_de"]),
+        ("LIGAPT", "Liga Portugal", "FOOT", f"https://site.api.espn.com/apis/site/v2/sports/soccer/por.1/scoreboard?dates={drange}",
+         ["Sport TV 1", "Sport TV 2", "Canal 11"], ["sport_sporttv_pt", "sport_sporttv_2_pt", "foot_canal11_pt"]),
+        ("NHL", "NHL Hockey", "NHL", f"https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates={drange}",
+         ["beIN SPORTS 1", "DAZN NHL", "TVA Sports", "RDS"], ["sport_beinsports_fr", "nhl_dazn_free", "nhl_tva_sports_fr", "nhl_rds_fr"]),
+    ]
+    matches = []
+    for lcode, lname, sport, url, bnames, rids in leagues:
+        try:
+            r = requests.get(url, headers=HEADERS, timeout=14)
+            if r.status_code != 200:
+                continue
+            data = r.json()
+            for ev in data.get("events", []):
+                comps = ev.get("competitions") or []
+                if not comps:
+                    continue
+                comp = comps[0]
+                teams = comp.get("competitors") or []
+                if len(teams) < 2:
+                    continue
+                home = next((t for t in teams if t.get("homeAway") == "home"), teams[0])
+                away = next((t for t in teams if t.get("homeAway") == "away"), teams[1])
+                dt_str = (ev.get("date") or "").replace("Z", "+00:00")
+                try:
+                    start_ms = int(datetime.fromisoformat(dt_str).timestamp() * 1000)
+                except Exception:
+                    continue
+                st_type = (comp.get("status") or {}).get("type") or {}
+                matches.append({
+                    "id": f"{lcode}_{ev.get('id', '')}",
+                    "league_code": lcode,
+                    "league_name": lname,
+                    "sport": sport,
+                    "home_team": (home.get("team") or {}).get("shortDisplayName") or (home.get("team") or {}).get("displayName", ""),
+                    "away_team": (away.get("team") or {}).get("shortDisplayName") or (away.get("team") or {}).get("displayName", ""),
+                    "home_logo": (home.get("team") or {}).get("logo", ""),
+                    "away_logo": (away.get("team") or {}).get("logo", ""),
+                    "home_score": str(home.get("score", "")) if st_type.get("state") in ("in", "post") else "",
+                    "away_score": str(away.get("score", "")) if st_type.get("state") in ("in", "post") else "",
+                    "start_millis": start_ms,
+                    "status_text": st_type.get("shortDetail", ""),
+                    "is_live": st_type.get("state") == "in",
+                    "is_finished": st_type.get("state") == "post",
+                    "broadcast_names": bnames,
+                    "recommended_channel_ids": rids,
+                })
+        except Exception as exc:
+            print(f"[FNL TV] Sports schedule skip ({lcode}): {exc}")
+
+    matches.sort(key=lambda x: (not x["is_live"], x["start_millis"]))
+    out_file = DATA_DIR / "sports_schedule.json"
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    out_file.write_text(json.dumps({
+        "updated_at": datetime.now(timezone.utc).isoformat(),
+        "matches": matches,
+    }, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"[FNL TV] sports_schedule.json generated: {len(matches)} matches (J+8)")
+
+
 if __name__ == "__main__":
     build()
     harvest_streamtest_and_enrich_catalog()
+    harvest_sports_schedule_j8()

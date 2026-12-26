@@ -519,6 +519,8 @@ function renderChips() {
   const chips = [
     ["ALL", "Tout"],
     ["SPORT", "Sports"],
+    ["MATCHES", "Matchs J+8"],
+    ["CINE", "Ciné & Séries"],
     ["FAST", "FAST TV"],
     ["FR", "🇫🇷 France"],
     ["PT", "🇵🇹 Portugal"],
@@ -536,7 +538,7 @@ function renderChips() {
       const act = currentFilter === code ? " active" : "";
       const click = removable
         ? `onExtraChipClick('${code}')`
-        : (code === "SPORT" ? "openSports()" : (code === "FAST" ? "openFast()" : `setFilter('${code}')`));
+        : (code === "SPORT" ? "openSports()" : (code === "FAST" ? "openFast()" : (code === "MATCHES" ? "openMatchesIos()" : (code === "CINE" ? "openCineIos()" : `setFilter('${code}')`))));
       return `<button class="chip${act}" onclick="${click}">${lbl}</button>`;
     }).join("") +
     (extras.length ? `<button class="chip danger" onclick="clearExtraCountries()">🗑️ Retirer pays</button>` : "");
@@ -801,6 +803,125 @@ function setFilter(code) {
   if (code === "SPORT") document.getElementById("navSport").classList.add("active");
   if (code === "FAV") document.getElementById("navFav").classList.add("active");
   renderAll();
+}
+
+
+let iosMatchesCache = [];
+let iosCineCache = [];
+
+async function openMatchesIos() {
+  currentFilter = "MATCHES";
+  renderChips();
+  const grid = document.getElementById("grid");
+  grid.innerHTML = `<div class="empty">Chargement des matchs Foot & NHL (J+8)...</div>`;
+  try {
+    const r = await fetch(`./data/sports_schedule.json?t=${Date.now()}`);
+    if (r.ok) iosMatchesCache = (await r.json()).matches || [];
+  } catch {}
+  if (!iosMatchesCache.length) {
+    try {
+      const r2 = await fetch("https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard");
+      if (r2.ok) {
+        const d2 = await r2.json();
+        iosMatchesCache = (d2.events || []).map(ev => {
+          const c = (ev.competitions || [])[0] || {};
+          const t = c.competitors || [];
+          return {
+            league_name: "Ligue des Champions",
+            home_team: t[0]?.team?.shortDisplayName || "",
+            away_team: t[1]?.team?.shortDisplayName || "",
+            start_millis: Date.parse(ev.date || "") || Date.now(),
+            broadcast_names: ["Canal+ Foot", "RTS 2", "ZDF", "Sport TV 1"],
+            is_live: c.status?.type?.state === "in"
+          };
+        });
+      }
+    } catch {}
+  }
+  if (!iosMatchesCache.length) {
+    grid.innerHTML = `<div class="empty">Aucun match chargé. Relance Actualiser ou vérifie ta connexion.</div>`;
+    return;
+  }
+  grid.innerHTML = iosMatchesCache.slice(0, 60).map(m => {
+    const dt = new Date(m.start_millis).toLocaleString("fr-FR", { weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+    const bList = (m.broadcast_names || []).slice(0, 4).map(b =>
+      `<button class="pbtn green" style="padding:4px 8px;font-size:0.7rem" onclick="jumpToChannelName('${b.replace(/'/g,"\\'")}')">▶ ${b}</button>`
+    ).join("");
+    return `<div class="card" style="cursor:default">
+      <div style="display:flex;justify-content:space-between;font-size:0.68rem;font-weight:800">
+        <span style="color:var(--green)">${m.league_name}</span>
+        <span style="color:${m.is_live ? "var(--red)" : "var(--amber)"}">${m.is_live ? "EN DIRECT" : dt}</span>
+      </div>
+      <div style="font-weight:900;font-size:0.9rem">${m.home_team} <span style="color:var(--muted)">vs</span> ${m.away_team}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:5px">${bList}</div>
+    </div>`;
+  }).join("");
+}
+
+function jumpToChannelName(bName) {
+  const q = bName.split("/")[0].trim().toLowerCase();
+  const list = allChannels();
+  const found = list.find(c => c.name.toLowerCase().includes(q) && (c.streams || []).length > 0) || list.find(c => c.name.toLowerCase().includes(q));
+  if (found) {
+    currentFilter = "ALL";
+    renderedList = list;
+    playChannelByIdx(list.indexOf(found));
+  } else {
+    document.getElementById("searchInput").value = q;
+    onSearch();
+    setFilter("ALL");
+    toast(`Recherche « ${bName} »`);
+  }
+}
+
+async function openCineIos() {
+  currentFilter = "CINE";
+  renderChips();
+  const grid = document.getElementById("grid");
+  grid.innerHTML = `<div class="empty">Chargement Ciné & Séries FR...</div>`;
+  if (!iosCineCache.length) {
+    try {
+      const r = await fetch("https://archive.org/advancedsearch.php?q=collection:(feature_films)+AND+(language:French+OR+title:film)&fl[]=identifier&fl[]=title&fl[]=year&sort[]=downloads+desc&rows=24&page=1&output=json");
+      if (r.ok) {
+        const docs = (await r.json()).response?.docs || [];
+        iosCineCache = docs.map(d => ({
+          id: d.identifier, title: d.title, year: d.year || "",
+          poster: `https://archive.org/services/img/${d.identifier}`
+        }));
+      }
+    } catch {}
+  }
+  grid.innerHTML = `<div class="card" style="grid-column:1/-1;cursor:default">
+    <div style="font-weight:900;font-size:0.92rem">Ciné &amp; Séries FR (iPhone &amp; iPad)</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
+      <a class="pbtn red" href="https://www.arte.tv/fr/videos/cinema/" target="_blank" rel="noopener">Arte Cinéma FR</a>
+      <a class="pbtn blue" href="https://www.france.tv/films/" target="_blank" rel="noopener">France.tv Films</a>
+      <a class="pbtn green" href="https://www.tv5mondeplus.com/fr/cinema" target="_blank" rel="noopener">TV5MONDEplus</a>
+    </div>
+  </div>` + iosCineCache.map(m => `
+    <div class="card" onclick="playArchiveIos('${m.id}','${(m.title||"").replace(/'/g,"\\'")}')">
+      <img src="${m.poster}" style="width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:10px;background:#1a1a28" loading="lazy" />
+      <div class="ch-name">${m.title}</div>
+      <div class="ch-meta">${m.year || "Classique"} · MP4 Direct</div>
+    </div>`).join("");
+}
+
+async function playArchiveIos(id, title) {
+  toast(`Recherche MP4 direct pour ${title}...`);
+  try {
+    const r = await fetch(`https://archive.org/metadata/${id}/files`);
+    if (!r.ok) return;
+    const files = (await r.json()).result || [];
+    const mp4 = files.find(f => /\.mp4$/i.test(f.name || ""));
+    if (!mp4) { toast("Aucun MP4 direct trouvé"); return; }
+    const url = `https://archive.org/download/${id}/${encodeURIComponent(mp4.name)}`;
+    activeChannel = { id: "arch_" + id, name: title, region: "Ciné Archive FR", streams: [{ url, format: "hls", source: "MP4" }] };
+    activeSources = [{ url, format: "hls", source: "MP4 Direct" }];
+    activeSourceIdx = 0;
+    document.getElementById("playerSection").style.display = "block";
+    loadActiveSource();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } catch { toast("Erreur chargement MP4"); }
 }
 
 async function openSports() {

@@ -2,7 +2,7 @@
   <img src="docs/icon.svg" width="112" alt="Logo FNL TV" />
 </p>
 
-<h1 align="center">FNL TV v1.3 — World IPTV · Films & Séries VOD · Enregistrement Direct (DVR) · Sports · IA</h1>
+<h1 align="center">FNL TV v1.4 — World IPTV · Films & Séries VOD · Enregistrement Direct (DVR) · Sports · IA</h1>
 
 <p align="center">
   <strong>Android TV (Sony · Hisense · Mi Box · Google TV) · Smartphone Android · 🍎 iPhone &amp; iPad (Safari PWA · AirPlay · PiP) · Tesla 15" · M3U8 &amp; Xtream</strong><br/>
@@ -69,7 +69,24 @@ Les deux éditions partagent la **même signature dédiée (`debug_keystore.zip`
 - **Sources web communautaires intégrées en arrière-plan** : les flux publics issus des agrégateurs web (dont les logs communautaires actualisés toutes les 6h) sont classés automatiquement dans leurs bonnes catégories (Sports, Monde ou Coffre 18+) sans encombrer l'accueil, et pilotables directement depuis **Réglages → Sources Web Auto** (activation ON/OFF + bouton *Actualiser maintenant*).
 - **Cascade de Logos HD** : `tvg-logo` → favicon HD du diffuseur → monogramme OLED / Rouge Racing.
 
-## 2. Films & Séries IPTV (VOD) + Téléchargement Hors Ligne
+## 2. Onglet Ciné & Séries (style vStream / Kodi / Stremio) + Plugins + Hors Ligne
+
+- Nouvel onglet principal **Ciné** directement dans la barre du haut (Android, Android TV, iPhone & iPad) :
+  - **Films récents, Tendances, Séries & Classiques FR** : jaquettes HD, notes, recherche web globale, films classiques en MP4 direct (`Archive.org FR`), portails FR gratuits (`Arte Cinéma`, `France.tv`, `TV5MONDEplus`) + tous tes **Films & Séries VOD IPTV** (M3U / Xtream Codes).
+  - **Gestionnaire de Plugins / Addons intégré** : ajoute n'importe quel **Addon compatible Stremio (`manifest.json`)** ou **portail Web FR** (avec sniffer MP4/M3U8 automatique) pour multiplier tes sources en français.
+  - **Lecture directe + Téléchargement hors ligne** : chaque flux direct (`.mp4`, `.mkv`, `.m3u8`) se lit dans ExoPlayer (avec Traduction IA, PiP, Chromecast) ou se télécharge hors ligne (exportable vers `Download/FNL-TV`).
+
+### Calendrier Matchs Sports (J+8) dans Guide TV
+
+- Dans **Guide → Matchs Sports**, retrouve tous les matchs à venir **8 jours à l'avance** mis à jour automatiquement chaque jour : **Ligue des Champions, Europa League, Conference League, Ligue 1, LaLiga, Premier League, Serie A, Bundesliga, Liga Portugal et NHL**.
+- Chaque affiche indique les diffuseurs et propose des **boutons de lancement direct 1-clic** vers tes chaînes fonctionnelles ainsi qu'un bouton **Rappel Auto-Zap**.
+
+### Regroupement Universel & Lien Fonctionnel en #1
+
+- Toutes les chaînes portant le même nom (`TF1`, `M6`, `France 2`, `Sport TV 1`, `beIN SPORTS 1`, `RMC Sport 1`...) sont automatiquement **regroupées en une seule carte propre** (avec le nombre de liens fusionnés).
+- Le moteur de santé `StreamHealthManager` mémorise les liens qui fonctionnent et rétrograde automatiquement les liens HS : le **flux fonctionnel passe toujours en #1**.
+
+## 2 bis. Téléchargement VOD & Gestionnaire Hors Ligne
 
 - Ouvre **`🎬 VOD / REC`** depuis l'accueil (ou la **touche 🟡 JAUNE** en mode Sports) :
   - **🎬 Films IPTV** : récupération automatique des films de tes serveurs **Xtream Codes** (`get_vod_streams`) et des playlists **M3U/M3U8** contenant des liens VOD (`.mp4`, `.mkv`, `.avi`, `.mov`, groupes *Films/Movies/VOD*).
@@ -136,7 +153,7 @@ FNL TV fonctionne nativement sur **tous les iPhone et iPad (sans compte Apple De
 
 ## 11. Passer le dépôt en 100 % PRIVÉ (Android + iPhone/iPad + Web)
 
-FNL TV v1.3 est **100 % compatible avec un dépôt GitHub privé** :
+FNL TV v1.4 est **100 % compatible avec un dépôt GitHub privé** :
 
 1. **Android & Android TV (Catalogue + Mises à jour OTA + Sync + Dumps)** :
    - Crée un **Personal Access Token (PAT)** GitHub avec droits `Contents: Read & Write` (ou scope `repo`).

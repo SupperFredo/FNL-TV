@@ -1,8 +1,29 @@
 {
   "source": "https://streamtest.in/logs",
-  "updated_at": "2026-12-26T13:54:02.907035+00:00",
-  "count": 35,
+  "updated_at": "2026-12-26T14:23:43.817215+00:00",
+  "count": 31,
   "channels": [
+    {
+      "name": "DOCUBOX HD (dtv)",
+      "url": "http://dtv.vol.net.ua/DOCUBOX-HD/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=dtv.vol.net.ua"
+    },
+    {
+      "name": "ATV HD tr (exchange)",
+      "url": "http://exchange.cdnrdn.com:9090/TR-N/ATV_HD-tr/index.m3u8?token=filbox_oztnvqmFk83KS",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=exchange.cdnrdn.com:9090"
+    },
+    {
+      "name": "qxa (test02)",
+      "url": "https://test02.mdn.ors.at/orf/orf2/qxa/manifest.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=test02.mdn.ors.at"
+    },
     {
       "name": "a02d (38)",
       "url": "http://38.107.110.140:61400/play/a02d/index.m3u8",
@@ -181,55 +202,6 @@
     {
       "name": "10 (178)",
       "url": "http://178.79.22.137:8888/stream/10/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "8 (178)",
-      "url": "http://178.79.22.137:8888/stream/8/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "12 (178)",
-      "url": "http://178.79.22.137:8888/stream/12/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "11 (178)",
-      "url": "http://178.79.22.137:8888/stream/11/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "6 (178)",
-      "url": "http://178.79.22.137:8888/stream/6/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "2 (178)",
-      "url": "http://178.79.22.137:8888/stream/2/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "3 (178)",
-      "url": "http://178.79.22.137:8888/stream/3/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "7 (178)",
-      "url": "http://178.79.22.137:8888/stream/7/index.m3u8",
       "resolution": "",
       "category": "INT",
       "logo": ""

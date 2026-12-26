@@ -1,4 +1,4 @@
-## FNL TV v{{VERSION}} — Design Next-Gen · Sports Sans VPN en Priorité · Raccourcis iOS/Android · Web PiP · Mode Dépôt Privé
+## FNL TV v{{VERSION}} — Onglet Ciné & Séries (vStream/Plugins) · Guide Matchs Sports J+8 · Regroupement Universel
 
 ### 📦 Quelle édition choisir ?
 
@@ -6,19 +6,14 @@
 | :--- | :---: | :---: |
 | **Poids de l'APK** | **~{{FULL_MB}} Mo** *(ARM32+ARM64 compressé)* | **~{{LIGHT_MB}} Mo** *(ultra-léger)* |
 | **Appareils conseillés** | Smartphones & TV Sony / Google TV | **TV Hisense / Mi Box** & mobiles légers |
-| **Design Next-Gen (Logo géométrique + icônes vectorielles épurées partout)** | ✅ | ✅ |
-| **Sports Sans VPN en priorité + Séparation stricte PT / FR / CH / BE / DE / RU** | ✅ | ✅ |
-| **Raccourcis écran d'accueil Android + iPhone/iPad (`.mobileconfig` & PWA) + Web PiP** | ✅ | ✅ |
-| **100 % compatible dépôt GitHub PRIVÉ (OTA + Catalogue + Sync via PAT)** | ✅ | ✅ |
+| **Regroupement universel des doublons (TF1, M6, Sport TV...) + Lien fonctionnel en #1** | ✅ | ✅ |
+| **Guide → Matchs Sports (J+8) : LDC, Europa, Top 6 Championnats, NHL + Renvoi direct** | ✅ | ✅ |
+| **Onglet Ciné & Séries (style vStream/Kodi/Stremio) + Plugins + Lecture & Téléchargement** | ✅ | ✅ |
+| **iPhone & iPad (`ios.html` : Matchs J+8 + Ciné + Raccourci + AirPlay + PiP) & Dépôt Privé** | ✅ | ✅ |
 | **Packs IA hors ligne (ML Kit + Piper/Kokoro + ASR Whisper)** | ✅ | ❌ *(exclus pour alléger l'APK)* |
 
 ### ✨ Nouveautés v{{VERSION}}
-- **Design Nouvelle Génération** : refonte complète du logo **FNL TV** (OLED obsidienne + chevron play rouge racing) et remplacement des anciens emojis (flammes, etc.) par des **icônes vectorielles Material Rounded / SVG** épurées sur Android, Android TV, iPhone, iPad et Web.
-- **Sports Sans VPN en priorité & séparation stricte des langues** :
-  - Séparation automatique des flux russes (`RU` / cyrillique) et arabes (`AR`) : fini les chaînes russes mélangées dans **Sport TV Portugal** ou **beIN / RMC Sport FR** !
-  - Lineup complet dédié : **Sport TV 1–6 & + (PT)**, **beIN SPORTS 1–3 & MAX 4–7 (FR)**, **RMC Sport 1–5 (FR)**, **DAZN 1–2**, **Eurosport 1–2**, **RTS 1 & 2 (Suisse)**, **RTBF La Une / Tipik / RTL Club (Belgique)** et **ZDF / ARD (Allemagne)** avec résolveurs directs Sans VPN prioritaires.
-  - Mise à jour automatique des liens toutes les **6h sur GitHub Actions** + **24h dans l'app** + nouveau bouton manuel **`MAJ Liens`** dans la barre Sports et les Réglages.
-- **Raccourcis écran d'accueil (Android + iPhone/iPad) & Web PiP** :
-  - Android : épinglage natif `Raccourci FNL TV` & `Raccourci Sports` depuis Réglages (`ShortcutManagerCompat`).
-  - iPhone / iPad : générateur intégré de profil **`FNL-TV-iPhone-iPad.mobileconfig`** + guide Safari plein écran + bouton **PiP** natif sur les interfaces Web (`index.html` et `ios.html`).
-- **Compatibilité Dépôt Privé GitHub** : téléchargement OTA privé via Asset API (`application/octet-stream`), lecture du catalogue via GitHub Contents API avec PAT, et prise en charge PAT dans l'interface Web/iOS.
+- **Regroupement universel des chaînes + Priorisation du lien fonctionnel (`StreamHealthManager`)** : toutes les chaînes identiques (`TF1`, `M6`, `Sport TV 1`, `beIN 1`, `RMC Sport 1`...) sont désormais fusionnées sur **une seule carte** affichant le compteur de liens (`X liens`), avec tri automatique permanent plaçant le flux fonctionnel en #1 et rétrogradant tout lien HS.
+- **Guide TV → Matchs Sports (J+8)** : calendrier automatique quotidien **8 jours à l'avance** pour **Ligue des Champions, Europa League, Conference League, Ligue 1, LaLiga, Premier League, Serie A, Bundesliga, Liga Portugal et NHL**, avec renvoi direct 1-clic vers les chaînes fonctionnelles + **Rappel Auto-Zap**.
+- **Nouvel onglet dédié « Ciné & Séries » (style vStream / Kodi / Stremio)** : films récents, séries, classiques FR en MP4 direct (`Archive.org FR`), portails FR (`Arte`, `France.tv`, `TV5MONDEplus`), intégration de tes VOD IPTV, **Gestionnaire de Plugins (Addons Stremio JSON + Portails Web FR avec sniffer)**, lecture directe native et téléchargement hors ligne.
+- **iPhone & iPad (`docs/ios.html`) enrichi** : ajout des vues **Matchs J+8** et **Ciné & Séries** en plus des raccourcis écran d'accueil, AirPlay, PiP et Multi-Vue iPad.
