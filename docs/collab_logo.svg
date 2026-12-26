@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 56" width="264" height="56">
+  <defs>
+    <linearGradient id="cbBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#171726"/>
+      <stop offset="100%" stop-color="#0B0B12"/>
+    </linearGradient>
+    <linearGradient id="cbRed" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FF2A3B"/>
+      <stop offset="100%" stop-color="#E50914"/>
+    </linearGradient>
+  </defs>
+  <!-- Mini FNL Geometric Emblem -->
+  <rect x="2" y="4" width="48" height="48" rx="13" fill="url(#cbBg)" stroke="#2E2E46" stroke-width="2"/>
+  <rect x="11" y="13" width="4.5" height="30" rx="2.2" fill="url(#cbRed)"/>
+  <text x="19" y="29" fill="#F8F8FF" font-family="-apple-system, BlinkMacSystemFont, Inter, Arial, sans-serif" font-weight="900" font-size="14" letter-spacing="0.4">FNL</text>
+  <polygon points="20,34 20,42 27,38" fill="url(#cbRed)"/>
+  <text x="30" y="41.5" fill="#C4C4DC" font-family="-apple-system, BlinkMacSystemFont, Inter, Arial, sans-serif" font-weight="800" font-size="9.5" letter-spacing="0.6">TV</text>
+
+  <!-- FNL-TV x BURRA TV Modern Collab Wordmark -->
+  <text x="60" y="27" fill="#F8F8FF" font-family="-apple-system, BlinkMacSystemFont, Inter, Arial, sans-serif" font-weight="900" font-size="17" letter-spacing="0.5">FNL<tspan fill="#E50914">-TV</tspan></text>
+  <text x="131" y="26.5" fill="#E50914" font-family="-apple-system, BlinkMacSystemFont, Inter, Arial, sans-serif" font-weight="900" font-size="14">×</text>
+  <text x="147" y="27" fill="#F8F8FF" font-family="-apple-system, BlinkMacSystemFont, Inter, Arial, sans-serif" font-weight="900" font-size="16" letter-spacing="0.4">BURRA<tspan fill="#E50914">TV</tspan></text>
+
+  <!-- Subtle Next-Gen Pill Subtitle -->
+  <rect x="60" y="33" width="166" height="16" rx="8" fill="#161624" stroke="#2B2B42" stroke-width="1"/>
+  <circle cx="71" cy="41" r="3" fill="#10E882"/>
+  <text x="79" y="44.5" fill="#A6A6C2" font-family="-apple-system, BlinkMacSystemFont, Inter, Arial, sans-serif" font-weight="700" font-size="8.5" letter-spacing="1.1">NEXT-GEN STREAMING</text>
+</svg>

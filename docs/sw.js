@@ -1,16 +1,28 @@
-const CACHE = "fnltv-pwa-v12";
+const CACHE = "fnltv-pwa-v153";
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll([
     "./", "./ios.html", "./index.html", "./tesla.html", "./fnl_sync.js",
-    "./manifest.json", "./icon.svg", "./apple-touch-icon.png"
+    "./manifest.json", "./icon.svg", "./collab_logo.svg", "./apple-touch-icon.png"
   ])));
   self.skipWaiting();
 });
-self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
+self.addEventListener("activate", (e) => {
+  e.waitUntil(
+    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+// Network-first so every GitHub Pages deploy updates immediately on mobile & Tesla!
 self.addEventListener("fetch", (e) => {
-  if (e.request.url.includes("fnltv_catalog.json") || e.request.url.includes("streamtest_live.json") || e.request.url.includes("user_sync.json") || e.request.url.includes(".m3u")) {
-    e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
-    return;
-  }
-  e.respondWith(caches.match(e.request).then((r) => r || fetch(e.request)));
+  e.respondWith(
+    fetch(e.request)
+      .then((res) => {
+        if (res && res.status === 200 && e.request.method === "GET") {
+          const copy = res.clone();
+          caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {});
+        }
+        return res;
+      })
+      .catch(() => caches.match(e.request))
+  );
 });

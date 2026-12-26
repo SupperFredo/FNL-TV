@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="FNL TV" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
-  <title>FNL TV v1.3 — Direct ES · PT · FR · Foot EU · NHL · Sync &amp; Replay</title>
+  <title>FNL-TV × Burra TV — Direct ES · PT · FR · Foot EU · NHL · Sync &amp; Replay</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
@@ -66,21 +66,52 @@
 </head>
 <body>
   <header>
-    <div class="brand"><img src="./icon.svg" alt="FNL TV" />BURRA<span>TV</span></div>
+    <a class="brand" href="./index.html" style="text-decoration:none;color:inherit;">
+      <img src="./collab_logo.svg" alt="FNL-TV × Burra TV" style="width:auto;height:40px;border-radius:0;" />
+    </a>
     <div class="controls">
-      <a class="btn primary" href="./ios.html">iPhone · iPad</a>
-      <button id="webPipBtn" class="btn" onclick="triggerWebPiP()" title="Picture-in-Picture">PiP</button>
-      <button id="installPwaBtn" class="btn" onclick="triggerInstallShortcut()" title="Créer raccourci écran d'accueil">Raccourci</button>
-      <input id="searchInput" type="search" style="width:210px;" />
-      <button id="voiceBtn" class="btn" title="Commande vocale">🎙️</button>
-      <button id="addChBtn" class="btn primary">➕</button>
-      <button id="franceToggle" class="btn active">🇫🇷 FR OK</button>
-      <a href="https://www.youtube.com/" target="_blank" class="btn primary">▶️ YouTube</a>
-      <a href="./tesla.html" class="btn">🚗 Tesla 15"</a>
-      <button id="syncModalBtn" class="btn">☁️ Sync</button>
-      <a href="./fnltv.m3u" download class="btn">⬇️ M3U</a>
+      <a class="btn primary" href="./ios.html">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+        iPhone · iPad
+      </a>
+      <button id="webPipBtn" class="btn" onclick="triggerWebPiP()" title="Picture-in-Picture">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><rect x="12" y="11" width="8" height="6" rx="1" fill="currentColor"/></svg>
+        PiP
+      </button>
+      <button id="installPwaBtn" class="btn" onclick="triggerInstallShortcut()" title="Créer raccourci écran d'accueil">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        Raccourci
+      </button>
+      <input id="searchInput" type="search" style="width:205px;" />
+      <button id="voiceBtn" class="btn" title="Commande vocale">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+      </button>
+      <button id="addChBtn" class="btn primary">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Chaîne
+      </button>
+      <button id="franceToggle" class="btn active">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Sans VPN
+      </button>
+      <a href="https://www.youtube.com/" target="_blank" class="btn primary">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+        YouTube
+      </a>
+      <a href="./tesla.html" class="btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="12" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        Tesla 15"
+      </a>
+      <button id="syncModalBtn" class="btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+        Sync
+      </button>
+      <a href="./fnltv.m3u" download class="btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        M3U
+      </a>
       <button class="cast-btn" title="Chromecast"><google-cast-launcher style="width:22px;height:22px;--connected-color:#E50914;--disconnected-color:#FFFFFF;"></google-cast-launcher></button>
-      <button id="langBtn" class="btn" title="Langue / Idioma">🇫🇷</button>
+      <button id="langBtn" class="btn" title="Langue / Idioma">FR</button>
     </div>
   </header>
 
@@ -90,12 +121,12 @@
       <div class="player-stage">
         <video id="hlsVideo" controls playsinline autoplay></video>
         <iframe id="ytFrame" style="display:none;" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
-        <div class="status-pill" id="statusPill">FNL TV v1.3</div>
+        <div class="status-pill" id="statusPill">FNL-TV × Burra TV</div>
       </div>
       <div class="player-bar">
         <div>
-          <div class="now-title" id="nowTitle">FNL TV v1.3</div>
-          <div class="now-sub" id="nowSub">🇪🇸 ES · 🇵🇹 PT · 🇫🇷 FR · ⚽ Foot EU · 🏒 NHL</div>
+          <div class="now-title" id="nowTitle">FNL-TV × Burra TV</div>
+          <div class="now-sub" id="nowSub">Direct HD · Sports Sans VPN · Ciné · Replay</div>
         </div>
         <div class="sources-row" id="sourcesRow"></div>
       </div>
@@ -130,7 +161,7 @@
   <!-- Modal Sync GitHub -->
   <div class="modal-bg" id="syncModal">
     <div class="modal">
-      <h3>☁️ Sync GitHub (TV ↔ Mobile ↔ Web ↔ Tesla)</h3>
+      <h3>Sync GitHub (TV ↔ Mobile ↔ Web ↔ Tesla)</h3>
       <p style="font-size:0.8rem;color:var(--muted);">Les chaînes ajoutées ou modifiées sont enregistrées dans <code>docs/data/user_sync.json</code> sur ton dépôt et partagées sur tous tes appareils.</p>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
         <div><label>Owner</label><input id="syOwner" /></div>
@@ -254,18 +285,24 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    const TAB_SVGS = {
+      ALL: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>',
+      SPORT: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polygon points="12 7 16 10 14.5 15 9.5 15 8 10"/></svg>',
+      CUSTOM: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg>',
+      REPLAY: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>'
+    };
     function renderTabs() {
       const tr = BurraStore.t();
       const TABS = [
-        { id: "ALL", label: tr.all }, { id: "ES", label: tr.es }, { id: "PT", label: tr.pt },
-        { id: "FR", label: tr.fr }, { id: "SPORT", label: tr.sport || "⚽ Sport" },
+        { id: "ALL", label: tr.all }, { id: "FR", label: tr.fr }, { id: "PT", label: tr.pt },
+        { id: "ES", label: tr.es }, { id: "SPORT", label: tr.sport || tr.foot || "Sports" },
         { id: "CUSTOM", label: tr.custom }, { id: "REPLAY", label: tr.replay }
       ];
       tabsEl.innerHTML = "";
       TABS.forEach(t => {
         const b = document.createElement("button");
         b.className = "btn" + (activeTab === t.id ? " active" : "");
-        b.textContent = t.label;
+        b.innerHTML = (TAB_SVGS[t.id] || "") + `<span>${t.label}</span>`;
         b.onclick = () => { activeTab = t.id; renderTabs(); renderGrid(); };
         tabsEl.appendChild(b);
       });

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#08080C" />
-  <title>FNL TV v13.12 — Mode Tesla 15" (Multi-Vue · Sync · Voix)</title>
+  <title>FNL-TV × Burra TV — Tesla 15" (Multi-Vue · Sync · Voix)</title>
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
   <script src="./fnl_sync.js"></script>
@@ -66,19 +66,27 @@
 <body>
   <div class="app" id="appRoot">
     <aside class="sidebar">
-      <div class="side-head">
-        <div class="brand"><img src="./icon.svg" alt="FNL TV" />BURRA<span>TV</span></div>
-        <div style="display:flex;gap:4px;">
-          <a class="btn red" href="https://www.youtube.com/tv" target="_blank" style="padding:7px 9px;font-size:0.78rem;">▶️ YT</a>
-          <button class="btn" id="voiceBtn" style="padding:7px 9px;">🎙️</button>
-          <button class="btn" id="syncBtn" style="padding:7px 9px;">☁️</button>
-          <button class="btn" id="frBtn" style="padding:7px 9px;font-size:0.78rem;">🇫🇷 FR</button>
-          <button class="btn" id="langBtn" style="padding:7px 9px;">🇫🇷</button>
+      <div class="side-head" style="flex-wrap:wrap;row-gap:8px;">
+        <div class="brand"><img src="./collab_logo.svg" alt="FNL-TV × Burra TV" style="width:auto;height:36px;border-radius:0;" /></div>
+        <div style="display:flex;gap:5px;align-items:center;">
+          <a class="btn red" href="https://www.youtube.com/tv" target="_blank" style="padding:7px 9px;font-size:0.76rem;display:inline-flex;align-items:center;gap:4px;">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>YT
+          </a>
+          <button class="btn" id="voiceBtn" title="Voix" style="padding:7px 9px;display:inline-flex;align-items:center;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+          </button>
+          <button class="btn" id="syncBtn" title="Sync GitHub" style="padding:7px 9px;display:inline-flex;align-items:center;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+          </button>
+          <button class="btn" id="frBtn" style="padding:7px 9px;font-size:0.76rem;">Sans VPN</button>
+          <button class="btn" id="langBtn" style="padding:7px 9px;font-size:0.76rem;">FR</button>
         </div>
       </div>
       <div class="search-box">
         <input id="searchEl" type="search" />
-        <button class="btn red" id="addBtn" style="padding:8px 11px;">➕</button>
+        <button class="btn red" id="addBtn" title="Ajouter" style="padding:8px 11px;display:inline-flex;align-items:center;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
       </div>
       <div class="pills" id="pillsEl"></div>
       <div class="list" id="listEl"></div>
@@ -86,7 +94,7 @@
 
     <section class="stage-col">
       <div class="video-wrap" id="videoWrap">
-        <button class="float-toggle" id="theaterBtn">⛶ Plein écran</button>
+        <button class="float-toggle" id="theaterBtn">Plein écran</button>
         <div class="clock-pill" id="clockPill">--:--</div>
 
         <div class="slot audio-on" id="slotA" onclick="focusSlot(0)">
@@ -106,7 +114,7 @@
 
       <div class="topbar">
         <div>
-          <div class="now-title" id="nowTitle">FNL TV v13.12 — Tesla 15"</div>
+          <div class="now-title" id="nowTitle">FNL-TV × Burra TV — Tesla 15"</div>
           <div class="now-sub" id="nowSub">Sync GitHub · Mode Multi-Vue 2 chaînes</div>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;" id="srcBtns"></div>

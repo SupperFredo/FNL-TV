@@ -220,10 +220,8 @@
 <body>
   <header>
     <div class="top-row">
-      <div class="brand">
-        <img src="./icon.svg" alt="FNL TV" />
-        <span>FNL <span style="color:var(--red)">TV</span></span>
-        <span class="pill-ios">iPhone &amp; iPad</span>
+      <div class="brand" style="gap:6px;">
+        <img src="./collab_logo.svg" alt="FNL-TV × Burra TV" style="width:auto;height:36px;border-radius:0;" />
       </div>
       <div class="top-actions">
         <button class="icon-btn" title="Créer un raccourci iPhone / iPad / Android" onclick="openModal('shortcutModal')">
@@ -317,7 +315,7 @@
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="pbtn green" onclick="loadSportsM3u();closeModal('countriesModal')">⚽ Charger Mega-Sports</button>
         <button class="pbtn blue" onclick="loadFastM3u();closeModal('countriesModal')">🎬 Charger FAST TV</button>
-        <button class="pbtn red" onclick="clearExtraCountries()">🗑️ Retirer pays ajoutés</button>
+        <button class="pbtn red" onclick="clearExtraCountries()">Retirer pays ajoutés</button>
       </div>
       <input id="countrySearch" class="m-input" placeholder="Chercher un pays (ex: France, Portugal, Italie, Japon, Brésil...)" oninput="renderCountriesModal()" />
       <div id="countryGrid" class="country-grid"></div>
@@ -522,16 +520,16 @@ function renderChips() {
     ["MATCHES", "Matchs J+8"],
     ["CINE", "Ciné & Séries"],
     ["FAST", "FAST TV"],
-    ["FR", "🇫🇷 France"],
-    ["PT", "🇵🇹 Portugal"],
-    ["ES", "🇪🇸 Espagne"],
+    ["FR", "France"],
+    ["PT", "Portugal"],
+    ["ES", "Espagne"],
     ...extras.map(cc => {
       const info = COUNTRIES.find(x => x[0] === cc);
       return [cc, `${info ? info[2] : "🌍"} ${info ? info[1] : cc} ✕`, true];
     }),
     ["FAV", "Favoris"]
   ];
-  if (adultUnlocked) chips.push(["ADULT", "🔞 18+"]);
+  if (adultUnlocked) chips.push(["ADULT", "18+"]);
 
   bar.innerHTML = `<button class="chip blue" onclick="openModal('countriesModal')">160+ Pays</button>` +
     chips.map(([code, lbl, removable]) => {
@@ -541,7 +539,7 @@ function renderChips() {
         : (code === "SPORT" ? "openSports()" : (code === "FAST" ? "openFast()" : (code === "MATCHES" ? "openMatchesIos()" : (code === "CINE" ? "openCineIos()" : `setFilter('${code}')`))));
       return `<button class="chip${act}" onclick="${click}">${lbl}</button>`;
     }).join("") +
-    (extras.length ? `<button class="chip danger" onclick="clearExtraCountries()">🗑️ Retirer pays</button>` : "");
+    (extras.length ? `<button class="chip danger" onclick="clearExtraCountries()">Retirer pays</button>` : "");
 }
 
 function onExtraChipClick(code) {
@@ -619,8 +617,8 @@ function renderGrid() {
             <span class="tag-b${hasHls ? "" : " web"}">${hasHls ? "HLS" : "WEB"}</span>
           </div>
           <div class="card-act" onclick="event.stopPropagation()">
-            <button class="mini-ic" title="Ouvrir en 2e écran iPad" onclick="playOnDeckB(${idx})">📺</button>
-            <button class="mini-ic${isFav ? " fav" : ""}" onclick="toggleFav('${ch.id}')">${isFav ? "❤️" : "♡"}</button>
+            <button class="mini-ic" title="Ouvrir en 2e écran iPad" onclick="playOnDeckB(${idx})"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/></svg></button>
+            <button class="mini-ic${isFav ? " fav" : ""}" onclick="toggleFav('${ch.id}')">${isFav ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="#FF2A3B" stroke="#FF2A3B" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>' : '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>'}</button>
           </div>
         </div>
       </div>`;

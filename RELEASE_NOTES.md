@@ -1,4 +1,4 @@
-## FNL TV v{{VERSION}} — Correctif Bytecode JVM (`Method too large`) · Compilation CI 100 % Verte
+## FNL TV v{{VERSION}} — Compilation 100 % Corrigée + Web & Tesla Modernisés (`FNL-TV × Burra TV`)
 
 ### 📦 Quelle édition choisir ?
 
@@ -6,12 +6,17 @@
 | :--- | :---: | :---: |
 | **Poids de l'APK** | **~{{FULL_MB}} Mo** *(ARM32+ARM64 compressé)* | **~{{LIGHT_MB}} Mo** *(ultra-léger)* |
 | **Appareils conseillés** | Smartphones & TV Sony / Google TV | **TV Hisense / Mi Box** & mobiles légers |
-| **Découpage modulaire de `BurraApp` (sous la limite JVM 64 Ko)** | ✅ | ✅ |
-| **13 Plateformes Cinéma/Séries gratuites + JustWatch FR + Store Addons 1-clic** | ✅ | ✅ |
-| **Guide → Matchs Sports (J+8), Regroupement Universel, Sniffer `▶ Natif` & DVR Live** | ✅ | ✅ |
-| **iPhone & iPad (`ios.html`), Web PiP, Raccourcis écran d'accueil & Dépôt Privé PAT** | ✅ | ✅ |
+| **Correctifs Kotlin (`@Composable` + `imageLoader`) & Architecture modulaire sous 64 Ko** | ✅ | ✅ |
+| **Interface Web (`index.html`, `ios.html`) & Tesla 15" (`tesla.html`) modernisées + logo `FNL-TV × Burra TV`** | ✅ | ✅ |
+| **13 Plateformes Cinéma/Séries gratuites + JustWatch FR + Store Addons 1-clic + Sniffer `▶ Natif`** | ✅ | ✅ |
+| **Guide → Matchs Sports (J+8), Regroupement Universel, DVR Live & Dépôt Privé PAT** | ✅ | ✅ |
 | **Packs IA hors ligne (ML Kit + Piper/Kokoro + ASR Whisper)** | ✅ | ❌ *(exclus pour alléger l'APK)* |
 
-### ✨ Correctif v{{VERSION}}
-- **🔧 Fix définitif `Method too large: BurraAppKt.BurraApp`** : découpage propre de `BurraApp()` (1 192 lignes → **499 lignes**) en 4 sous-composables dédiés (`BurraAppPlayerLayer`, `BurraAppCoreDialogs`, `BurraAppFnlDialogs`, `BurraAppSystemDialogs`) partageant un état léger `BurraDialogsState`. Chaque méthode compilée reste largement sous la limite JVM de 64 Ko.
-- **🎬 Inclut 100 % des nouveautés v1.5** : 13 plateformes Cinéma/Séries gratuites France + bouton `Où voir gratuit` (JustWatch FR), Store Addons 1-clic, Saisons/Épisodes, Ma Liste, Bandes-Annonces VF, bouton `▶ Natif` dans le Sniffer Web, Guide Matchs Sports J+8, Regroupement Universel et `ios.html` iPhone/iPad.
+### ✨ Correctifs & Nouveautés v{{VERSION}}
+- **🔧 Fix définitif de compilation Kotlin (`BurraApp.kt`)** :
+  - Replacement de `@Composable` directement sur `fun BurraApp(...)` (au lieu de `private class BurraDialogsState`).
+  - Passage de `imageLoader` à `BurraAppSystemDialogs` (résout les 2 références manquantes dans `BroadcasterAccountsDialog` et `BurraAiAssistantDialog`).
+- **🎨 Refonte Web & Tesla 15" (`docs/index.html`, `docs/ios.html`, `docs/tesla.html`)** :
+  - Nouveau logo exclusif Web & Tesla en haut à gauche : **`FNL-TV × Burra TV`** (`docs/collab_logo.svg`), tout en gardant l'application Android purement **FNL TV**.
+  - Remplacement de tous les anciens emojis (flammes, ballons, micros, nuages…) par des **icônes SVG vectorielles modernes** identiques à l'application.
+  - Service Worker passé en **Network-First (`fnltv-pwa-v153`)** pour vider automatiquement l'ancien cache navigateur sur mobile et Tesla.
