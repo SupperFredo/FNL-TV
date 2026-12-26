@@ -1,0 +1,200 @@
+name: FNL TV — Autonomous Build, Catalog & Dual Release
+
+on:
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'latest.zip'
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      build_apk:
+        description: 'Recompiler les 2 APK (Ultime + Light)'
+        required: false
+        default: 'true'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fnltv-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build_and_release:
+    if: |
+      !startsWith(github.event.head_commit.message, 'sync:') &&
+      !startsWith(github.event.head_commit.message, 'chore: init per-app debug_keystore') &&
+      !startsWith(github.event.head_commit.message, 'chore: auto-publish')
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Extract latest.zip safely (preserving user_sync.json & last_dump.txt)
+        id: extract
+        run: |
+          set -euo pipefail
+          mkdir -p _backup _build
+          [ -f docs/data/user_sync.json ] && cp docs/data/user_sync.json _backup/user_sync.json || true
+          [ -f docs/data/last_dump.txt ] && cp docs/data/last_dump.txt _backup/last_dump.txt || true
+
+          if [ -f latest.zip ]; then
+            unzip -qo latest.zip -d _build
+            [ -f _build/README.md ] && cp _build/README.md README.md
+            [ -f _build/RELEASE_NOTES.md ] && cp _build/RELEASE_NOTES.md RELEASE_NOTES.md
+            if [ -d _build/core ]; then
+              rm -rf core
+              cp -r _build/core core
+            fi
+            if [ -d _build/docs ]; then
+              mkdir -p docs
+              cp -r _build/docs/. docs/
+            fi
+          fi
+
+          mkdir -p docs/data
+          [ -f _backup/user_sync.json ] && cp _backup/user_sync.json docs/data/user_sync.json || true
+          [ -f _backup/last_dump.txt ] && cp _backup/last_dump.txt docs/data/last_dump.txt || true
+
+          VER=$(python3 - <<'PY'
+          import re
+          from pathlib import Path
+          p = Path("_build/android/app/build.gradle.kts")
+          if not p.exists():
+              p = Path("android/app/build.gradle.kts")
+          txt = p.read_text(encoding="utf-8") if p.exists() else ""
+          m = re.search(r'\?: "([0-9]+\.[0-9]+\.[0-9]+)"', txt)
+          print(m.group(1) if m else "1.0.0")
+          PY
+          )
+          echo "version=$VER" >> "$GITHUB_OUTPUT"
+          echo "Detected FNL TV version: $VER"
+
+      - name: Setup Python & Refresh World Catalog + StreamTest.in/logs
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run catalog & streamtest.in/logs harvester
+        run: |
+          set -euo pipefail
+          pip install --quiet requests
+          if [ -f core/build_catalog.py ]; then
+            python3 core/build_catalog.py || echo "Catalog refresh warning (non-fatal)"
+          fi
+          if [ -f docs/data/fnltv_catalog.json ] && [ -d _build/android/app/src/main/assets ]; then
+            cp docs/data/fnltv_catalog.json _build/android/app/src/main/assets/fnltv_fallback.json
+          fi
+
+      - name: Commit updated README, docs & catalog back to repo
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md RELEASE_NOTES.md docs/ core/ 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: auto-publish FNL TV v${{ steps.extract.outputs.version }} docs & catalog"
+            git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" || true
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+
+      - name: Setup JDK 17
+        if: github.event_name != 'schedule' || github.event.inputs.build_apk == 'true'
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Gradle
+        if: github.event_name != 'schedule' || github.event.inputs.build_apk == 'true'
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Prepare or Auto-Initialize Per-App Persistent debug.keystore
+        if: github.event_name != 'schedule' || github.event.inputs.build_apk == 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p _build/android/keystore
+          if [ -f debug.keystore ]; then
+            cp debug.keystore _build/android/keystore/debug.keystore
+          elif [ -f debug_keystore.zip ]; then
+            unzip -qo debug_keystore.zip -d _ks_tmp
+            KS_FOUND=$(find _ks_tmp -name "*.keystore" -o -name "*.jks" | head -n 1)
+            cp "$KS_FOUND" _build/android/keystore/debug.keystore
+          else
+            echo "Generating brand-new dedicated debug.keystore for FNL TV..."
+            keytool -genkeypair -v \
+              -keystore _build/android/keystore/debug.keystore \
+              -storetype PKCS12 \
+              -storepass android \
+              -keypass android \
+              -alias androiddebugkey \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -dname "CN=FNL TV Debug,O=SupperFredo,C=FR"
+            (cd _build/android/keystore && zip -q ../../../debug_keystore.zip debug.keystore)
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add debug_keystore.zip
+            git commit -m "chore: init per-app debug_keystore.zip"
+            git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" || true
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+
+      - name: Build Dual APKs (Ultime Full + Ultra-Light)
+        if: github.event_name != 'schedule' || github.event.inputs.build_apk == 'true'
+        run: |
+          set -euo pipefail
+          VER="${{ steps.extract.outputs.version }}"
+          cd _build/android
+          gradle assembleFullDebug assembleLightDebug \
+            -PAPP_VERSION_NAME="$VER" \
+            --no-daemon --stacktrace
+
+      - name: Publish Dual APKs to GitHub Release (latest)
+        if: github.event_name != 'schedule' || github.event.inputs.build_apk == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          VER="${{ steps.extract.outputs.version }}"
+          mkdir -p _dist
+          FULL_SRC="_build/android/app/build/outputs/apk/full/debug/app-full-debug.apk"
+          LIGHT_SRC="_build/android/app/build/outputs/apk/light/debug/app-light-debug.apk"
+
+          cp "$FULL_SRC" "_dist/FNLTV-latest.apk"
+          cp "$FULL_SRC" "_dist/FNLTV-v${VER}.apk"
+          cp "$LIGHT_SRC" "_dist/FNLTV-light-latest.apk"
+          cp "$LIGHT_SRC" "_dist/FNLTV-light-v${VER}.apk"
+
+          FULL_MB=$(python3 -c "import os; print(f'{os.path.getsize(\"_dist/FNLTV-latest.apk\")/1048576:.1f}')")
+          LIGHT_MB=$(python3 -c "import os; print(f'{os.path.getsize(\"_dist/FNLTV-light-latest.apk\")/1048576:.1f}')")
+
+          python3 - <<'PY' "$VER" "$FULL_MB" "$LIGHT_MB"
+          import sys
+          from pathlib import Path
+          ver, full_mb, light_mb = sys.argv[1], sys.argv[2], sys.argv[3]
+          src = Path("_build/RELEASE_NOTES.md")
+          txt = src.read_text(encoding="utf-8") if src.exists() else f"## FNL TV v{ver}\n"
+          txt = txt.replace("{{VERSION}}", ver).replace("{{FULL_MB}}", full_mb).replace("{{LIGHT_MB}}", light_mb)
+          Path("_dist/release_notes.md").write_text(txt, encoding="utf-8")
+          PY
+
+          gh release delete latest --yes 2>/dev/null || true
+          git push origin :refs/tags/latest 2>/dev/null || true
+
+          gh release create latest \
+            "_dist/FNLTV-latest.apk" \
+            "_dist/FNLTV-v${VER}.apk" \
+            "_dist/FNLTV-light-latest.apk" \
+            "_dist/FNLTV-light-v${VER}.apk" \
+            --title "FNL TV v${VER} (Ultime + Light)" \
+            --notes-file "_dist/release_notes.md" \
+            --latest
