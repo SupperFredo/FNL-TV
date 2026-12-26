@@ -188,10 +188,20 @@ jobs:
           set -euo pipefail
           VER="${{ steps.extract.outputs.version }}"
           ANDROID_DIR="${{ steps.extract.outputs.android_dir }}"
+          export GRADLE_OPTS="-Dkotlin.compiler.execution.strategy=in-process -Xmx4096m -XX:MaxMetaspaceSize=1024m"
           cd "$ANDROID_DIR"
-          gradle assembleFullDebug assembleLightDebug \
+          echo "=== [1/2] Compilation FNL TV Ultime (Full) ==="
+          gradle assembleFullDebug \
             -PAPP_VERSION_NAME="$VER" \
-            --no-daemon --stacktrace
+            -Dkotlin.compiler.execution.strategy=in-process \
+            -Pkotlin.incremental=false \
+            --max-workers=1 --no-daemon --stacktrace
+          echo "=== [2/2] Compilation FNL TV Light ==="
+          gradle assembleLightDebug \
+            -PAPP_VERSION_NAME="$VER" \
+            -Dkotlin.compiler.execution.strategy=in-process \
+            -Pkotlin.incremental=false \
+            --max-workers=1 --no-daemon --stacktrace
 
       - name: Publish Dual APKs to GitHub Release (latest)
         if: github.event_name != 'schedule' || github.event.inputs.build_apk == 'true'
