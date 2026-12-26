@@ -1,8 +1,57 @@
 {
   "source": "https://streamtest.in/logs",
-  "updated_at": "2026-12-26T19:29:34.203017+00:00",
+  "updated_at": "2026-12-26T19:53:14.242753+00:00",
   "count": 32,
   "channels": [
+    {
+      "name": "a04v (207)",
+      "url": "http://207.191.165.237:8000/play/a04v/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "a01v (207)",
+      "url": "http://207.191.165.237:8000/play/a01v/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "a0nw (190)",
+      "url": "http://190.7.19.206:8098/play/a0nw/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "a0oz (190)",
+      "url": "http://190.7.19.206:8098/play/a0oz/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "a0p1 (190)",
+      "url": "http://190.7.19.206:8098/play/a0p1/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "a0nx (190)",
+      "url": "http://190.7.19.206:8098/play/a0nx/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "a0mo (190)",
+      "url": "http://190.7.19.206:8098/play/a0mo/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
     {
       "name": "tv2 comedy (88)",
       "url": "http://88.212.7.14/live/tv2_comedy/index.m3u8",
@@ -160,55 +209,6 @@
     {
       "name": "2162 (sewv654wfcsdwfi87fwvgbngh)",
       "url": "http://sewv654wfcsdwfi87fwvgbngh.siauliairsavlt.pw/iptv/NX4R48ZBQKCMCF/2162/manifest.m3u8?Billybob.saw.what.SANTA.does.to.the.reindeer!",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=sewv654wfcsdwfi87fwvgbngh.siauliairsavlt.pw"
-    },
-    {
-      "name": "6215 (sewv654wfcsdwfi87fwvgbngh)",
-      "url": "http://sewv654wfcsdwfi87fwvgbngh.siauliairsavlt.pw/iptv/NX4R48ZBQKCMCF/6215/manifest.m3u8?Billybob.saw.what.SANTA.does.to.the.reindeer!",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=sewv654wfcsdwfi87fwvgbngh.siauliairsavlt.pw"
-    },
-    {
-      "name": "9346 (sewv654wfcsdwfi87fwvgbngh)",
-      "url": "http://sewv654wfcsdwfi87fwvgbngh.siauliairsavlt.pw/iptv/NX4R48ZBQKCMCF/9346/manifest.m3u8?Billybob.saw.what.SANTA.does.to.the.reindeer!",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=sewv654wfcsdwfi87fwvgbngh.siauliairsavlt.pw"
-    },
-    {
-      "name": "910 (sewv654wfcsdwfi87fwvgbngh)",
-      "url": "http://sewv654wfcsdwfi87fwvgbngh.siauliairsavlt.pw/iptv/NX4R48ZBQKCMCF/910/manifest.m3u8?Billybob.saw.what.SANTA.does.to.the.reindeer!",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=sewv654wfcsdwfi87fwvgbngh.siauliairsavlt.pw"
-    },
-    {
-      "name": "5015 (sewv654wfcsdwfi87fwvgbngh)",
-      "url": "http://sewv654wfcsdwfi87fwvgbngh.siauliairsavlt.pw/iptv/NX4R48ZBQKCMCF/5015/manifest.m3u8?Billybob.saw.what.SANTA.does.to.the.reindeer!",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=sewv654wfcsdwfi87fwvgbngh.siauliairsavlt.pw"
-    },
-    {
-      "name": "6259 (sewv654wfcsdwfi87fwvgbngh)",
-      "url": "http://sewv654wfcsdwfi87fwvgbngh.siauliairsavlt.pw/iptv/NX4R48ZBQKCMCF/6259/manifest.m3u8?Billybob.saw.what.SANTA.does.to.the.reindeer!",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=sewv654wfcsdwfi87fwvgbngh.siauliairsavlt.pw"
-    },
-    {
-      "name": "243 (sewv654wfcsdwfi87fwvgbngh)",
-      "url": "http://sewv654wfcsdwfi87fwvgbngh.siauliairsavlt.pw/iptv/NX4R48ZBQKCMCF/243/manifest.m3u8?Billybob.saw.what.SANTA.does.to.the.reindeer!",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=sewv654wfcsdwfi87fwvgbngh.siauliairsavlt.pw"
-    },
-    {
-      "name": "244 (sewv654wfcsdwfi87fwvgbngh)",
-      "url": "http://sewv654wfcsdwfi87fwvgbngh.siauliairsavlt.pw/iptv/NX4R48ZBQKCMCF/244/manifest.m3u8?Billybob.saw.what.SANTA.does.to.the.reindeer!",
       "resolution": "",
       "category": "INT",
       "logo": "https://www.google.com/s2/favicons?sz=128&domain=sewv654wfcsdwfi87fwvgbngh.siauliairsavlt.pw"
