@@ -1328,7 +1328,56 @@ def harvest_streamtest_and_enrich_catalog() -> None:
     if cat_file.exists():
         try:
             cat = json.loads(cat_file.read_text(encoding="utf-8"))
+            # Fetch additional EU Free-TV & IPTV-org CH/BE/DE/PT/FR mirrors for No-VPN Sports & FTA!
+            extra_m3u_pools = [
+                ("CH", "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_switzerland.m3u8"),
+                ("BE", "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_belgium.m3u8"),
+                ("DE", "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_germany.m3u8"),
+                ("CH", "https://iptv-org.github.io/iptv/countries/ch.m3u"),
+                ("BE", "https://iptv-org.github.io/iptv/countries/be.m3u"),
+                ("DE", "https://iptv-org.github.io/iptv/countries/de.m3u"),
+                ("PT", "https://iptv-org.github.io/iptv/countries/pt.m3u"),
+                ("SPORT", "https://iptv-org.github.io/iptv/categories/sports.m3u"),
+            ]
+            eu_pool = []
+            for p_cc, p_url in extra_m3u_pools:
+                try:
+                    rr = requests.get(p_url, headers=HEADERS, timeout=12)
+                    if rr.status_code != 200:
+                        continue
+                    pname = ""
+                    for ln in rr.text.splitlines():
+                        ln = ln.strip()
+                        if ln.startswith("#EXTINF"):
+                            pname = ln.split(",")[-1].strip()
+                        elif ln.startswith("http") and pname:
+                            eu_pool.append((p_cc, pname, ln.split("|")[0].strip()))
+                            pname = ""
+                except Exception:
+                    pass
+
             for ch in cat.get("channels", []):
+                # Enrich CH/BE/DE/PT/FR sports from eu_pool while strictly blocking RU/AR mix-ups
+                ch_name_n = normalize(re.sub(r"\([^)]*\)", " ", ch.get("name", "")))
+                want_pt_fr = ch.get("country") in ("FR", "PT") or any(k in ch.get("id", "") for k in ("sporttv", "bein", "rmc", "rts", "rtbf", "zdf", "ard"))
+                if len(ch_name_n) >= 3 and eu_pool:
+                    ex_u = {s.get("url") for s in ch.get("streams", [])}
+                    for _, ename, eurl in eu_pool:
+                        if eurl in ex_u:
+                            continue
+                        if want_pt_fr and (any("\u0400" <= c <= "\u04ff" for c in ename) or ".ru/" in eurl.lower()):
+                            continue
+                        en_n = normalize(re.sub(r"\([^)]*\)", " ", ename))
+                        if en_n == ch_name_n or en_n.startswith(ch_name_n + " "):
+                            ch.setdefault("streams", []).append({
+                                "url": eurl,
+                                "format": "dash" if ".mpd" in eurl.lower() else "hls",
+                                "source": "AutoMirror",
+                                "verified": False,
+                            })
+                            ex_u.add(eurl)
+                            if len(ch["streams"]) >= 8:
+                                break
                 yt = ch.get("youtube")
                 if isinstance(yt, dict) and (not yt.get("is_live") or not yt.get("video_id")):
                     ch["youtube"] = None

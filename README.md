@@ -2,7 +2,7 @@
   <img src="docs/icon.svg" width="112" alt="Logo FNL TV" />
 </p>
 
-<h1 align="center">FNL TV v1.2.1 — World IPTV · Films & Séries VOD · Enregistrement Direct (DVR) · Sports · IA</h1>
+<h1 align="center">FNL TV v1.3 — World IPTV · Films & Séries VOD · Enregistrement Direct (DVR) · Sports · IA</h1>
 
 <p align="center">
   <strong>Android TV (Sony · Hisense · Mi Box · Google TV) · Smartphone Android · 🍎 iPhone &amp; iPad (Safari PWA · AirPlay · PiP) · Tesla 15" · M3U8 &amp; Xtream</strong><br/>
@@ -131,3 +131,17 @@ FNL TV fonctionne nativement sur **tous les iPhone et iPad (sans compte Apple De
 - **Traduction & Doublage IA** : Gemini Live audio temps réel, Studio IA anti-429, Mode Éco **Sous-titres IA seuls sans voix**, et packs hors ligne (ML Kit + Piper/Kokoro + Whisper sur l'édition Ultime).
 - **YouTube Sans Pub + SponsorBlock**, **Auto-VPN** (WireGuard / OpenVPN / VPNGate), **Multi-Vue 2 flux**, **Mini-Lecteur PiP**, **Chromecast** et **Sync Cloud GitHub / Dump Logs TV**.
 - **Mises à jour 100 % autonomes** : dépose simplement le nouveau **`latest.zip`** à la racine de `SupperFredo/FNL-TV` — GitHub Actions met automatiquement à jour ce `README.md`, le catalogue et publie les **2 APK (Ultime + Light)** signés avec la clé persistante `debug_keystore.zip`.
+
+---
+
+## 11. Passer le dépôt en 100 % PRIVÉ (Android + iPhone/iPad + Web)
+
+FNL TV v1.3 est **100 % compatible avec un dépôt GitHub privé** :
+
+1. **Android & Android TV (Catalogue + Mises à jour OTA + Sync + Dumps)** :
+   - Crée un **Personal Access Token (PAT)** GitHub avec droits `Contents: Read & Write` (ou scope `repo`).
+   - Colle ce PAT dans **FNL TV → Réglages → Sync GitHub**.
+   - L'application lit automatiquement `fnltv_catalog.json` via l'API GitHub authentifiée et télécharge les mises à jour APK directement depuis l'endpoint binaire privé (`Accept: application/octet-stream`).
+2. **iPhone, iPad, Web & Tesla 15" (alternative gratuite à GitHub Pages pour dépôt privé)** :
+   - Sur le plan GitHub Gratuit, *GitHub Pages* nécessite un dépôt public.
+   - Pour garder le dépôt **100 % privé gratuitement**, connecte ton dépôt privé `SupperFredo/FNL-TV` à **Cloudflare Pages** (ou **Vercel**) en sélectionnant le dossier de sortie **`docs`** : à chaque push de `latest.zip`, ton site iPhone/iPad/Web/Tesla se déploie automatiquement en 20 secondes sur une URL HTTPS privée gratuite !

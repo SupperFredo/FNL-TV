@@ -226,10 +226,21 @@
         <span class="pill-ios">iPhone &amp; iPad</span>
       </div>
       <div class="top-actions">
-        <button class="icon-btn" title="Mode Multi-Vue iPad (2 chaînes)" onclick="toggleSplitView()">📺</button>
-        <button class="icon-btn" title="Actualiser le catalogue" onclick="refreshAll()">🔄</button>
-        <button class="icon-btn" title="Importer M3U" onclick="openModal('m3uModal')">📥</button>
-        <button class="icon-btn" title="Coffre 18+ / Réglages" onclick="openModal('settingsModal')">⚙️</button>
+        <button class="icon-btn" title="Créer un raccourci iPhone / iPad / Android" onclick="openModal('shortcutModal')">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        </button>
+        <button class="icon-btn" title="Mode Multi-Vue iPad (2 chaînes)" onclick="toggleSplitView()">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+        </button>
+        <button class="icon-btn" title="Actualiser les liens" onclick="refreshAll()">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+        </button>
+        <button class="icon-btn" title="Importer M3U" onclick="openModal('m3uModal')">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        </button>
+        <button class="icon-btn" title="Réglages · Dépôt Privé · 18+" onclick="openModal('settingsModal')">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
       </div>
     </div>
     <div class="search-wrap">
@@ -289,11 +300,11 @@
 
   <!-- iOS Bottom Navigation Bar -->
   <nav class="tabbar">
-    <button class="tbtn active" id="navAll" onclick="setFilter('ALL')"><span class="ic">📺</span>Direct</button>
-    <button class="tbtn" id="navSport" onclick="openSports()"><span class="ic">⚽</span>Sports</button>
-    <button class="tbtn" id="navWorld" onclick="openModal('countriesModal')"><span class="ic">🌍</span>160+ Pays</button>
-    <button class="tbtn" id="navFav" onclick="setFilter('FAV')"><span class="ic">❤️</span>Favoris</button>
-    <button class="tbtn" id="navWeb" onclick="location.href='./index.html'"><span class="ic">💻</span>Web Pro</button>
+    <button class="tbtn active" id="navAll" onclick="setFilter('ALL')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/></svg><span>Direct</span></button>
+    <button class="tbtn" id="navSport" onclick="openSports()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="12 7 16 10 14.5 15 9.5 15 8 10"/></svg><span>Sports</span></button>
+    <button class="tbtn" id="navWorld" onclick="openModal('countriesModal')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>Pays</span></button>
+    <button class="tbtn" id="navFav" onclick="setFilter('FAV')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg><span>Favoris</span></button>
+    <button class="tbtn" id="navShortcut" onclick="openModal('shortcutModal')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg><span>Raccourci</span></button>
   </nav>
 
   <!-- Modal: World Countries (Add & Remove!) -->
@@ -327,6 +338,27 @@
     </div>
   </div>
 
+
+  <!-- Modal: Créer un raccourci iPhone, iPad & Android -->
+  <div id="shortcutModal" class="modal-bg" onclick="if(event.target===this)closeModal('shortcutModal')">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Créer un raccourci écran d'accueil</h3>
+        <button class="pbtn" onclick="closeModal('shortcutModal')">Fermer</button>
+      </div>
+      <div style="background:var(--surface2);padding:12px;border-radius:12px;display:flex;flex-direction:column;gap:8px;font-size:0.82rem;line-height:1.45">
+        <strong>iPhone &amp; iPad (Safari — méthode recommandée)</strong>
+        <p style="color:var(--muted)">1. Ouvre cette page dans <strong>Safari</strong>.<br/>2. Appuie sur <strong>Partager</strong> (carré avec flèche vers le haut).<br/>3. Choisis <strong>« Sur l'écran d'accueil »</strong> puis <strong>Ajouter</strong> : l'icône FNL TV s'ouvre en plein écran natif avec PiP &amp; AirPlay.</p>
+        <button class="m-btn" onclick="downloadAppleMobileConfig()">Télécharger le profil raccourci iOS (.mobileconfig)</button>
+      </div>
+      <div style="background:var(--surface2);padding:12px;border-radius:12px;display:flex;flex-direction:column;gap:8px;font-size:0.82rem;line-height:1.45">
+        <strong>Android (Chrome / Edge)</strong>
+        <p style="color:var(--muted)">Crée une icône directe sur ton écran d'accueil Android en 1 clic (ou installe l'APK natif depuis Releases).</p>
+        <button class="m-btn sec" onclick="triggerIosPagePwaInstall()">Créer le raccourci Android / Desktop</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal: Settings & 18+ PIN Vault -->
   <div id="settingsModal" class="modal-bg" onclick="if(event.target===this)closeModal('settingsModal')">
     <div class="modal">
@@ -348,6 +380,12 @@
             <button class="pbtn" onclick="lockAdult()">🔒 Verrouiller</button>
           </div>
         </div>
+      </div>
+      <div style="background:var(--surface2);padding:12px;border-radius:12px;display:flex;flex-direction:column;gap:8px">
+        <strong>Dépôt GitHub Privé (PAT optionnel)</strong>
+        <p style="color:var(--muted);font-size:0.75rem">Si ton dépôt SupperFredo/FNL-TV passe en privé (hébergé sur Cloudflare Pages / Vercel), colle ton PAT GitHub ici pour synchroniser le catalogue privé.</p>
+        <input id="ghPatInput" class="m-input" type="password" placeholder="ghp_... ou github_pat_..." />
+        <button class="pbtn green" onclick="saveIosPat()">Enregistrer le PAT privé &amp; actualiser</button>
       </div>
       <a class="m-btn sec" style="text-align:center;text-decoration:none" href="./fnltv.m3u" download>📋 Télécharger la playlist M3U8 (VLC / IPTVX / UHF)</a>
       <a class="m-btn sec" style="text-align:center;text-decoration:none" href="https://github.com/SupperFredo/FNL-TV" target="_blank" rel="noopener">🐙 Page GitHub SupperFredo/FNL-TV</a>
@@ -479,9 +517,9 @@ function renderChips() {
   const bar = document.getElementById("chipsBar");
   const extras = Object.keys(extraCountryBuckets).filter(c => !["FR","PT","ES"].includes(c));
   const chips = [
-    ["ALL", "🔥 Tout"],
-    ["SPORT", "⚽ Sports"],
-    ["FAST", "🎬 FAST TV"],
+    ["ALL", "Tout"],
+    ["SPORT", "Sports"],
+    ["FAST", "FAST TV"],
     ["FR", "🇫🇷 France"],
     ["PT", "🇵🇹 Portugal"],
     ["ES", "🇪🇸 Espagne"],
@@ -489,11 +527,11 @@ function renderChips() {
       const info = COUNTRIES.find(x => x[0] === cc);
       return [cc, `${info ? info[2] : "🌍"} ${info ? info[1] : cc} ✕`, true];
     }),
-    ["FAV", "❤️ Favoris"]
+    ["FAV", "Favoris"]
   ];
   if (adultUnlocked) chips.push(["ADULT", "🔞 18+"]);
 
-  bar.innerHTML = `<button class="chip blue" onclick="openModal('countriesModal')">🌍 160+ Pays</button>` +
+  bar.innerHTML = `<button class="chip blue" onclick="openModal('countriesModal')">160+ Pays</button>` +
     chips.map(([code, lbl, removable]) => {
       const act = currentFilter === code ? " active" : "";
       const click = removable
@@ -918,15 +956,94 @@ function openModal(id) {
 function closeModal(id) { document.getElementById(id).classList.remove("open"); }
 function renderAll() { renderChips(); renderGrid(); }
 
+
+let deferredIosPwa = null;
+window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredIosPwa = e; });
+
+async function triggerIosPagePwaInstall() {
+  if (deferredIosPwa) {
+    deferredIosPwa.prompt();
+    await deferredIosPwa.userChoice;
+    deferredIosPwa = null;
+    return;
+  }
+  toast("Menu navigateur (⋮) → Ajouter à l'écran d'accueil");
+}
+
+function downloadAppleMobileConfig() {
+  const targetUrl = location.href.split("#")[0];
+  const uuid1 = "FNLTV-" + Math.random().toString(16).slice(2, 10).toUpperCase() + "-WEBCLIP";
+  const uuid2 = "FNLTV-" + Math.random().toString(16).slice(2, 10).toUpperCase() + "-PROFILE";
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>PayloadContent</key>
+  <array>
+    <dict>
+      <key>FullScreen</key><true/>
+      <key>IsRemovable</key><true/>
+      <key>Label</key><string>FNL TV</string>
+      <key>PayloadDescription</key><string>Raccourci plein écran FNL TV</string>
+      <key>PayloadDisplayName</key><string>FNL TV</string>
+      <key>PayloadIdentifier</key><string>com.fnltv.webclip.${uuid1}</string>
+      <key>PayloadType</key><string>com.apple.webClip.managed</string>
+      <key>PayloadUUID</key><string>${uuid1}</string>
+      <key>PayloadVersion</key><integer>1</integer>
+      <key>Precomposed</key><true/>
+      <key>URL</key><string>${targetUrl}</string>
+    </dict>
+  </array>
+  <key>PayloadDisplayName</key><string>FNL TV — Raccourci iPhone / iPad</string>
+  <key>PayloadIdentifier</key><string>com.fnltv.profile.${uuid2}</string>
+  <key>PayloadType</key><string>Configuration</string>
+  <key>PayloadUUID</key><string>${uuid2}</string>
+  <key>PayloadVersion</key><integer>1</integer>
+</dict>
+</plist>`;
+  const blob = new Blob([xml], { type: "application/x-apple-aspen-config" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "FNL-TV-iPhone-iPad.mobileconfig";
+  a.click();
+  toast("Profil téléchargé ! Ouvre Réglages iOS → Profil téléchargé → Installer");
+}
+
+function saveIosPat() {
+  const val = (document.getElementById("ghPatInput").value || "").trim();
+  localStorage.setItem("fnl_ios_gh_pat", val);
+  toast(val ? "PAT GitHub privé enregistré !" : "PAT effacé");
+  closeModal("settingsModal");
+  refreshAll();
+}
+
 async function refreshAll() {
-  toast("🔄 Actualisation FNL TV...");
-  try {
-    const r = await fetch(`./data/fnltv_catalog.json?t=${Date.now()}`);
-    if (r.ok) {
-      const data = await r.json();
-      baseChannels = data.channels || [];
-    }
-  } catch {}
+  toast("Actualisation FNL TV...");
+  const savedPat = (localStorage.getItem("fnl_ios_gh_pat") || "").trim();
+  const patBox = document.getElementById("ghPatInput");
+  if (patBox && savedPat && !patBox.value) patBox.value = savedPat;
+  let loaded = false;
+  if (savedPat) {
+    try {
+      const rp = await fetch("https://api.github.com/repos/SupperFredo/FNL-TV/contents/docs/data/fnltv_catalog.json?ref=main", {
+        headers: { "Authorization": "Bearer " + savedPat, "Accept": "application/vnd.github.raw+json" }
+      });
+      if (rp.ok) {
+        const dp = await rp.json();
+        baseChannels = dp.channels || [];
+        loaded = true;
+      }
+    } catch {}
+  }
+  if (!loaded) {
+    try {
+      const r = await fetch(`./data/fnltv_catalog.json?t=${Date.now()}`);
+      if (r.ok) {
+        const data = await r.json();
+        baseChannels = data.channels || [];
+      }
+    } catch {}
+  }
   try {
     const r2 = await fetch(`./data/streamtest_live.json?t=${Date.now()}`);
     if (r2.ok) {

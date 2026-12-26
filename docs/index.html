@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="FNL TV" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
-  <title>FNL TV v1.2 — Direct ES · PT · FR · Foot EU · NHL · Sync &amp; Replay</title>
+  <title>FNL TV v1.3 — Direct ES · PT · FR · Foot EU · NHL · Sync &amp; Replay</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
@@ -68,7 +68,9 @@
   <header>
     <div class="brand"><img src="./icon.svg" alt="FNL TV" />BURRA<span>TV</span></div>
     <div class="controls">
-      <a class="btn primary" href="./ios.html">🍎 iPhone / iPad</a>
+      <a class="btn primary" href="./ios.html">iPhone · iPad</a>
+      <button id="webPipBtn" class="btn" onclick="triggerWebPiP()" title="Picture-in-Picture">PiP</button>
+      <button id="installPwaBtn" class="btn" onclick="triggerInstallShortcut()" title="Créer raccourci écran d'accueil">Raccourci</button>
       <input id="searchInput" type="search" style="width:210px;" />
       <button id="voiceBtn" class="btn" title="Commande vocale">🎙️</button>
       <button id="addChBtn" class="btn primary">➕</button>
@@ -88,11 +90,11 @@
       <div class="player-stage">
         <video id="hlsVideo" controls playsinline autoplay></video>
         <iframe id="ytFrame" style="display:none;" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
-        <div class="status-pill" id="statusPill">FNL TV v1.2</div>
+        <div class="status-pill" id="statusPill">FNL TV v1.3</div>
       </div>
       <div class="player-bar">
         <div>
-          <div class="now-title" id="nowTitle">FNL TV v1.2</div>
+          <div class="now-title" id="nowTitle">FNL TV v1.3</div>
           <div class="now-sub" id="nowSub">🇪🇸 ES · 🇵🇹 PT · 🇫🇷 FR · ⚽ Foot EU · 🏒 NHL</div>
         </div>
         <div class="sources-row" id="sourcesRow"></div>
@@ -484,5 +486,46 @@
       if (channels.length) selectChannel(channels[0]);
     });
   </script>
+
+<script>
+let deferredPwaPrompt = null;
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredPwaPrompt = e;
+});
+
+async function triggerWebPiP() {
+  const v = document.getElementById("hlsVideo");
+  if (!v) return;
+  try {
+    if (document.pictureInPictureElement) {
+      await document.exitPictureInPicture();
+    } else if (typeof v.webkitSetPresentationMode === "function") {
+      v.webkitSetPresentationMode(v.webkitPresentationMode === "picture-in-picture" ? "inline" : "picture-in-picture");
+    } else if (document.pictureInPictureEnabled && typeof v.requestPictureInPicture === "function") {
+      await v.requestPictureInPicture();
+    } else {
+      alert("Le mode Picture-in-Picture n'est pas supporté par ce navigateur (utilise Chrome, Edge ou Safari).");
+    }
+  } catch (err) {
+    alert("Lance d'abord une chaîne vidéo directe avant d'activer le mode PiP.");
+  }
+}
+
+async function triggerInstallShortcut() {
+  if (deferredPwaPrompt) {
+    deferredPwaPrompt.prompt();
+    await deferredPwaPrompt.userChoice;
+    deferredPwaPrompt = null;
+    return;
+  }
+  const ua = navigator.userAgent;
+  if (/iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) {
+    location.href = "./ios.html#shortcut";
+    return;
+  }
+  alert("Pour créer un raccourci écran d'accueil sur Android/PC : ouvre le menu du navigateur (⋮) puis « Ajouter à l'écran d'accueil » ou « Installer l'application ».");
+}
+</script>
 </body>
 </html>

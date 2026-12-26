@@ -1,8 +1,92 @@
 {
   "source": "https://streamtest.in/logs",
-  "updated_at": "2026-12-26T13:22:14.048517+00:00",
-  "count": 28,
+  "updated_at": "2026-12-26T13:54:02.907035+00:00",
+  "count": 35,
   "channels": [
+    {
+      "name": "a02d (38)",
+      "url": "http://38.107.110.140:61400/play/a02d/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "a02d (38)",
+      "url": "http://38.107.110.156:61400/play/a02d/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "a02d (38)",
+      "url": "http://38.107.110.0:61400/play/a02d/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "82079 (live)",
+      "url": "https://live.livedoomovies.com:4433/live_v2/82079/playlist.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=live.livedoomovies.com:4433"
+    },
+    {
+      "name": "a07a (38)",
+      "url": "http://38.107.110.140:61400/play/a07a/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "a02d (38)",
+      "url": "http://38.95.86.246:61400/play/a02d/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "a071 (38)",
+      "url": "http://38.107.110.0:61400/play/a071/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "a071 (38)",
+      "url": "http://38.107.110.156:61400/play/a071/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "a02d (38)",
+      "url": "http://38.95.86.156:61400/play/a02d/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "a02d (38)",
+      "url": "http://38.95.86.140:61400/play/a02d/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "a071 (38)",
+      "url": "http://38.107.110.246:61400/play/a071/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "a02d (38)",
+      "url": "http://38.95.86.0:61400/play/a02d/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
     {
       "name": "15 (178)",
       "url": "http://178.79.22.137:8888/stream/15/index.m3u8",
@@ -149,41 +233,6 @@
       "resolution": "",
       "category": "INT",
       "logo": ""
-    },
-    {
-      "name": "4 (178)",
-      "url": "http://178.79.22.137:8888/stream/4/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "1 (178)",
-      "url": "http://178.79.22.137:8888/stream/1/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "82079 (live)",
-      "url": "https://live.livedoomovies.com:4433/live_v2/82079/playlist.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=live.livedoomovies.com:4433"
-    },
-    {
-      "name": "tv360 (ensonhaber-live)",
-      "url": "https://ensonhaber-live.ercdn.net/tv360/tv360_1080p.m3u8",
-      "resolution": "1080p",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=ensonhaber-live.ercdn.net"
-    },
-    {
-      "name": "playlist (cdn)",
-      "url": "https://cdn.jmvstream.com/w/AVJ-13076/playlist/playlist.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=cdn.jmvstream.com"
     },
     {
       "name": "example.com (example)",
