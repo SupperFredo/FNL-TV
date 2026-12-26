@@ -1,217 +1,147 @@
 {
   "source": "https://streamtest.in/logs",
-  "updated_at": "2026-12-26T19:53:14.242753+00:00",
-  "count": 32,
+  "updated_at": "2026-12-26T21:22:55.203247+00:00",
+  "count": 22,
   "channels": [
     {
-      "name": "a04v (207)",
-      "url": "http://207.191.165.237:8000/play/a04v/index.m3u8",
+      "name": "ctv.stream (edge59)",
+      "url": "https://edge59.dc.beltelecom.by/ctv/_definst_/ctv.stream/chunklist_w1781687465.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=edge59.dc.beltelecom.by"
+    },
+    {
+      "name": "xl (s3-minsk)",
+      "url": "https://s3-minsk.becloud.by/media-assets/news-by/ea84f62e-a331-4b2a-8a9a-1f2b0848790b/conversions/xl/stream.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=s3-minsk.becloud.by"
+    },
+    {
+      "name": "da760ca73396be9f7bc1589dba81 (bl)",
+      "url": "https://bl.rutube.ru/livestream/da760ca73396be9f7bc1589dba81036b/index.m3u8?s=WN6eGgkhHMljxvmjaqs7fw&e=2098319113&scheme=https",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=bl.rutube.ru"
+    },
+    {
+      "name": "8a442449 9234 4524 bc79 7cd4 (api)",
+      "url": "https://api.copellalive.net/static/hls/8a442449-9234-4524-bc79-7cd448cb732e/original_h264.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=api.copellalive.net"
+    },
+    {
+      "name": "smil:informacionnyy.smil (edge86)",
+      "url": "https://edge86.dc.beltelecom.by/ngtrk/_definst_/smil:informacionnyy.smil/chunklist_b1460000_sleng.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=edge86.dc.beltelecom.by"
+    },
+    {
+      "name": "39700892 (3)",
+      "url": "https://3.ntv.ru/public/files/39700892/chunk_multiple_4_h264.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=3.ntv.ru"
+    },
+    {
+      "name": "bTV (85)",
+      "url": "http://85.11.189.178:8080/bTV/index.m3u8",
       "resolution": "",
       "category": "INT",
       "logo": ""
     },
     {
-      "name": "a01v (207)",
-      "url": "http://207.191.165.237:8000/play/a01v/index.m3u8",
+      "name": "BNT1 HD (shift03)",
+      "url": "https://shift03.isp.bg/BNT1_HD/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=shift03.isp.bg"
+    },
+    {
+      "name": "jmp2.uk (jmp2)",
+      "url": "https://jmp2.uk/plu-5f1ac9a2d3611d0007a844bb.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=jmp2.uk"
+    },
+    {
+      "name": "HBO HD (141)",
+      "url": "http://141.94.193.53/HBO_HD/index.m3u8",
       "resolution": "",
       "category": "INT",
       "logo": ""
     },
     {
-      "name": "a0nw (190)",
-      "url": "http://190.7.19.206:8098/play/a0nw/index.m3u8",
+      "name": "jmp2.uk (jmp2)",
+      "url": "https://jmp2.uk/plu-62ba60f059624e000781c436.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=jmp2.uk"
+    },
+    {
+      "name": "test rtl zwei tizen (dash4)",
+      "url": "https://dash4.antik.sk/live/test_rtl_zwei_tizen/playlist.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=dash4.antik.sk"
+    },
+    {
+      "name": "a01d (45)",
+      "url": "http://45.68.35.219:7002/play/a01d/index.m3u8",
       "resolution": "",
       "category": "INT",
       "logo": ""
     },
     {
-      "name": "a0oz (190)",
-      "url": "http://190.7.19.206:8098/play/a0oz/index.m3u8",
+      "name": "a007 (45)",
+      "url": "http://45.68.35.219:7002/play/a007/index.m3u8",
       "resolution": "",
       "category": "INT",
       "logo": ""
     },
     {
-      "name": "a0p1 (190)",
-      "url": "http://190.7.19.206:8098/play/a0p1/index.m3u8",
+      "name": "a00y (45)",
+      "url": "http://45.68.35.219:7002/play/a00y/index.m3u8",
       "resolution": "",
       "category": "INT",
       "logo": ""
     },
     {
-      "name": "a0nx (190)",
-      "url": "http://190.7.19.206:8098/play/a0nx/index.m3u8",
+      "name": "a01k (45)",
+      "url": "http://45.68.35.219:7002/play/a01k/index.m3u8",
       "resolution": "",
       "category": "INT",
       "logo": ""
     },
     {
-      "name": "a0mo (190)",
-      "url": "http://190.7.19.206:8098/play/a0mo/index.m3u8",
+      "name": "a00v (45)",
+      "url": "http://45.68.35.219:7002/play/a00v/index.m3u8",
       "resolution": "",
       "category": "INT",
       "logo": ""
     },
     {
-      "name": "tv2 comedy (88)",
-      "url": "http://88.212.7.14/live/tv2_comedy/index.m3u8",
+      "name": "a01m (45)",
+      "url": "http://45.68.35.219:7002/play/a01m/index.m3u8",
       "resolution": "",
       "category": "INT",
       "logo": ""
     },
     {
-      "name": "a087 (181)",
-      "url": "http://181.119.215.61:8000/play/a087/index.m3u8",
+      "name": "kopliku (157)",
+      "url": "http://157.90.135.165:8081/yWbXvr1S/kopliku/playlist.m3u8",
       "resolution": "",
       "category": "INT",
       "logo": ""
     },
     {
-      "name": "a07v (181)",
-      "url": "http://181.119.215.61:8000/play/a07v/index.m3u8",
+      "name": "12 (167)",
+      "url": "http://167.86.125.240:25461/live/kopliku/12/1.m3u8",
       "resolution": "",
       "category": "INT",
       "logo": ""
-    },
-    {
-      "name": "a07u (181)",
-      "url": "http://181.119.215.61:8000/play/a07u/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "a00i (103)",
-      "url": "http://103.111.40.242:9901/play/a00i/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "a04v (103)",
-      "url": "http://103.111.40.242:9901/play/a04v/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "a07m (181)",
-      "url": "http://181.78.14.26:4000/play/a07m/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "1098 (sewv654wfcsdwfi87fwvgbngh)",
-      "url": "http://sewv654wfcsdwfi87fwvgbngh.siauliairsavlt.pw/iptv/WKH4UCY7ZDL84NDB8RLC3ZXS/1098/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=sewv654wfcsdwfi87fwvgbngh.siauliairsavlt.pw"
-    },
-    {
-      "name": "1064 (sewv654wfcsdwfi87fwvgbngh)",
-      "url": "http://sewv654wfcsdwfi87fwvgbngh.siauliairsavlt.pw/iptv/NX4R48ZBQKCMCF/1064/manifest.m3u8?Billybob.saw.what.SANTA.does.to.the.reindeer!",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=sewv654wfcsdwfi87fwvgbngh.siauliairsavlt.pw"
-    },
-    {
-      "name": "giatv 211474 (183)",
-      "url": "https://183.giatvcdn.com/giatvplayout7/giatv-211474/playlist.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=183.giatvcdn.com"
-    },
-    {
-      "name": "58.82.168.138:5002 (58)",
-      "url": "http://58.82.168.138:5002/hdgd03.m3u8?token=guoziyun&gid=hdgd03&channel=zhongying",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "bqEPNDeMWrxh (gohyperspeed)",
-      "url": "http://gohyperspeed.com/live/bbbfudfm/bqEPNDeMWrxh/400392339.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=gohyperspeed.com"
-    },
-    {
-      "name": "hls (rr3)",
-      "url": "http://rr3.tvdosug.net/~201c530646afaf2b318ce39031c622e319c/26382/hls/pl.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=rr3.tvdosug.net"
-    },
-    {
-      "name": "hls (rr3)",
-      "url": "http://rr3.tvdosug.net/~201c530646afaf2b318ce39031c622e319c/54375/hls/pl.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=rr3.tvdosug.net"
-    },
-    {
-      "name": "hls (rr3)",
-      "url": "http://rr3.tvdosug.net/~201c530646afaf2b318ce39031c622e319c/95026/hls/pl.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=rr3.tvdosug.net"
-    },
-    {
-      "name": "hls (rr3)",
-      "url": "http://rr3.tvdosug.net/~201c530646afaf2b318ce39031c622e319c/47354/hls/pl.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=rr3.tvdosug.net"
-    },
-    {
-      "name": "hls (rr3)",
-      "url": "http://rr3.tvdosug.net/~201c530646afaf2b318ce39031c622e319c/93665/hls/pl.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=rr3.tvdosug.net"
-    },
-    {
-      "name": "hls (rr3)",
-      "url": "http://rr3.tvdosug.net/~201c530646afaf2b318ce39031c622e319c/92273/hls/pl.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=rr3.tvdosug.net"
-    },
-    {
-      "name": "hls (rr3)",
-      "url": "http://rr3.tvdosug.net/~201c530646afaf2b318ce39031c622e319c/91663/hls/pl.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=rr3.tvdosug.net"
-    },
-    {
-      "name": "hls (rr3)",
-      "url": "http://rr3.tvdosug.net/~201c530646afaf2b318ce39031c622e319c/54982/hls/pl.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=rr3.tvdosug.net"
-    },
-    {
-      "name": "hls (rr3)",
-      "url": "http://rr3.tvdosug.net/~201c530646afaf2b318ce39031c622e319c/90254/hls/pl.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=rr3.tvdosug.net"
-    },
-    {
-      "name": "hls (rr3)",
-      "url": "http://rr3.tvdosug.net/~201c530646afaf2b318ce39031c622e319c/62847/hls/pl.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=rr3.tvdosug.net"
-    },
-    {
-      "name": "2162 (sewv654wfcsdwfi87fwvgbngh)",
-      "url": "http://sewv654wfcsdwfi87fwvgbngh.siauliairsavlt.pw/iptv/NX4R48ZBQKCMCF/2162/manifest.m3u8?Billybob.saw.what.SANTA.does.to.the.reindeer!",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=sewv654wfcsdwfi87fwvgbngh.siauliairsavlt.pw"
     },
     {
       "name": "example.com (example)",
