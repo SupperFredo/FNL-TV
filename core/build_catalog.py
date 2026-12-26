@@ -1420,7 +1420,7 @@ def harvest_sports_schedule_j8() -> None:
         ("UCL", "Ligue des Champions", "FOOT", f"https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates={drange}",
          ["Canal+ Foot", "RTS 2", "RTL Club", "ZDF", "Sport TV 1"], ["foot_canal_yt", "foot_rts2_ch", "foot_rtl_club_be", "foot_zdf_rtl_de", "sport_sporttv_pt"]),
         ("UEL", "Europa League", "FOOT", f"https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa/scoreboard?dates={drange}",
-         ["Canal+ Sport", "RTBF Tipik", "SIC / TVI", "RTS 2", "M6 / W9"], ["foot_canal_yt", "foot_rtbf_tipik_be", "foot_sic_uel_pt", "foot_rts2_ch", "m6_fr"]),
+         ["Canal+ Sport", "RTBF Tipik", "SIC / TVI", "RTS 2", "M6", "W9"], ["foot_canal_yt", "foot_rtbf_tipik_be", "foot_sic_uel_pt", "foot_rts2_ch", "m6_fr"]),
         ("UECL", "Conference League", "FOOT", f"https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/scoreboard?dates={drange}",
          ["Canal+ Sport", "RTBF Tipik", "Sport TV 2"], ["foot_canal_yt", "foot_rtbf_tipik_be", "sport_sporttv_2_pt"]),
         ("L1", "Ligue 1", "FOOT", f"https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates={drange}",
@@ -1485,7 +1485,7 @@ def harvest_sports_schedule_j8() -> None:
     # Compléter avec TheSportsDB (prochains matchs garantis même pendant les trêves!)
     tsdb_leagues = [
         ("UCL", "Ligue des Champions", "FOOT", "4480", ["Canal+ Foot", "RTS 2", "RTL Club", "ZDF", "Sport TV 1"], ["foot_canal_yt", "foot_rts2_ch", "foot_rtl_club_be", "foot_zdf_rtl_de", "sport_sporttv_pt"]),
-        ("UEL", "Europa League", "FOOT", "4481", ["Canal+ Sport", "RTBF Tipik", "SIC / TVI", "RTS 2", "M6 / W9"], ["foot_canal_yt", "foot_rtbf_tipik_be", "foot_sic_uel_pt", "foot_rts2_ch", "m6_fr"]),
+        ("UEL", "Europa League", "FOOT", "4481", ["Canal+ Sport", "RTBF Tipik", "SIC / TVI", "RTS 2", "M6", "W9"], ["foot_canal_yt", "foot_rtbf_tipik_be", "foot_sic_uel_pt", "foot_rts2_ch", "m6_fr"]),
         ("UECL", "Conference League", "FOOT", "5071", ["Canal+ Sport", "RTBF Tipik", "Sport TV 2"], ["foot_canal_yt", "foot_rtbf_tipik_be", "sport_sporttv_2_pt"]),
         ("L1", "Ligue 1", "FOOT", "4334", ["DAZN 1", "beIN SPORTS 1", "Sport TV 2"], ["sport_dazn_1_fr", "sport_beinsports_fr", "sport_sporttv_2_pt"]),
         ("LIGA", "LaLiga", "FOOT", "4335", ["beIN SPORTS 1", "beIN SPORTS 2", "Gol Play"], ["sport_beinsports_fr", "sport_beinsports_2_fr", "foot_gol_play_es"]),

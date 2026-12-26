@@ -1,4 +1,4 @@
-## FNL TV v{{VERSION}} — Fix MAJ OTA Tél & TV · Organisation & Édition Totale des Chaînes · Proxy Cloudflare + Traduction IA Web/iOS/Tesla
+## FNL TV v{{VERSION}} — Ordre Strict (Favoris ★ → FR → PT → ES → Sports) · Backup .zip Google Drive · Manuel TV · 100 % Icônes Gris Uniformes
 
 ### Quelle édition choisir ?
 
@@ -6,21 +6,18 @@
 | :--- | :---: | :---: |
 | **Poids de l'APK** | **~{{FULL_MB}} Mo** *(ARM32+ARM64 compressé)* | **~{{LIGHT_MB}} Mo** *(ultra-léger)* |
 | **Appareils conseillés** | Smartphones, Pliables & TV Sony / Google TV | **TV Hisense / Mi Box** & mobiles légers |
-| **MAJ OTA dans l'app réparée (Tél + Android TV, dépôt Public & Privé PAT)** | Oui | Oui |
-| **Organisation libre 100 % fonctionnelle (`<` `>` `#1` `✎` + Position exacte `#N`)** | Oui | Oui |
-| **Édition complète de toutes les chaînes (tous les liens de secours HLS/DASH préservés)** | Oui | Oui |
-| **Web / iPhone / iPad / Tesla : Proxy Cloudflare Worker + Traduction IA Web + `sw.js` Network-First** | Oui | Oui |
+| **Favoris en #1 (Étoile grise ★) → FR (M6 & W9 séparées) → PT → ES → Sports** | Oui | Oui |
+| **Backup & Restauration `.zip` (Placement seul OU Complet) vers Google Drive** | Oui | Oui |
+| **Manuel TV intégré (explications complètes Android TV & télécommande)** | Oui | Oui |
+| **100 % Icônes gris uniforme (`#C2C5D6`) partout + Auto-reprise dernière chaîne** | Oui | Oui |
 | **Packs IA hors ligne (ML Kit + Piper/Kokoro + ASR Whisper)** | Oui | Non *(exclus pour alléger l'APK)* |
 
-### Correctifs & Nouveautés v{{VERSION}}
-- **Fix définitif des mises à jour OTA dans l'app (Téléphone + Android TV)** :
-  - Gestion sécurisée des redirections GitHub (`Authorization` envoyé uniquement à `api.github.com` / `github.com` et retiré automatiquement sur la redirection CDN `objects.githubusercontent.com` qui provoquait des erreurs `HTTP 400 / 403`).
-  - Lancement de l'installeur Android sur le thread principal (`Dispatchers.Main`) avec secours `ACTION_INSTALL_PACKAGE` + secours paramètres sources inconnues pour Android TV (Sony / Hisense / Mi Box).
-- **Organisation & Édition 100 % réparées et complètes** :
-  - `customOrder` passe désormais **en priorité absolue** (fini les favoris figés en haut qui empêchaient de déplacer les chaînes `#1..#5` ou d'envoyer une chaîne en `#1` !).
-  - Remplacement des boutons vides du mode édition par des icônes vectorielles nettes **`<` · `>` · `#1` · `✎`** gris uniforme.
-  - **Tout est modifiable** dans l'éditeur : **Position exacte (`N°`)**, **Nom**, **Favori**, **13 catégories/pays**, **multi-lignes Flux HLS/DASH** (préserve et permet d'éditer tous les liens de secours !), YouTube, Web, Replay, Logo, EPG et Auto-VPN.
-- **Portage complet des fonctions Web / iPhone / iPad / Tesla de BurraTV vers FNL-TV** :
-  - **`docs/sw.js` (`fnltv-pwa-v180`)** en mode **Network-First** + purge automatique de tous les anciens caches (`burratv-pwa-*`, `fnltv-pwa-*`).
-  - **`docs/cloudflare_worker.js`** + intégration dans **`ios.html`**, **`index.html`** et **`tesla.html`** : débloque 100 % des flux CORS et HTTP Mixed-Content sur iPhone, iPad, Chrome et Tesla (bouton *Copier le code Worker* en 1 clic dans Réglages).
-  - **`docs/fnl_ai_web.js`** : **Traduction IA en direct** dans le navigateur via Web Audio API (WAV 16 kHz / 5 s) + rotation **Anti-429** Gemini + Sous-titres incrustés (**Mode Éco API**) + **Doublage Vocal Web gratuit** (`speechSynthesis` avec ducking automatique) + secours pistes **`CC`** natives.
+### Nouveautés & Optimisations v{{VERSION}}
+- **Ordre automatique parfait** : **1. Favoris** (toujours en tête avec la nouvelle **étoile grise** à la place du cœur) → **2. Chaînes Françaises** (ordre TNT avec **M6 et W9 strictement séparées**, jamais mélangées !) → **3. Chaînes Portugaises** → **4. Chaînes Espagnoles** → **5. Chaînes Sport étrangères**.
+- **Backup & Restauration `.zip` vers Google Drive (Multi-Appareils)** (`BackupRestoreManager.kt`) :
+  - **Backup Placement `.zip`** : exporte uniquement l'ordre exact de tes chaînes, favoris et éditions.
+  - **Backup Complet `.zip`** : exporte 100 % de l'application (chaînes, favoris, M3U/Xtream, addons Ciné, PIN 18+, clé Gemini, PAT GitHub, profils VPN et réglages).
+  - Envoi direct vers **Google Drive** en 1 clic ou enregistrement `.zip`, et **Restauration 1-clic** sur tous tes appareils (téléphone, tablette, Sony/Hisense Android TV).
+- **Nouveau « Manuel TV » interactif** (`TvManualDialog.kt`) : accessible depuis l'icône `?` en haut et depuis Réglages — 4 onglets navigables à la télécommande (**Télécommande & Couleurs**, **Organisation**, **Lecteur & IA**, **Backup Drive**).
+- **100 % Icônes gris uniforme (`#C2C5D6`) partout** : suppression des derniers cœurs rouges et icônes colorées (bouclier VPN vert, Replay bleu, Épingle ambre, Poubelle rouge, etc.) sur Android, Android TV, Web & iPhone/iPad.
+- **Optimisation max & Auto-reprise** : `contentType` Compose pour défilement 120 FPS fluide + nouvelle option **Auto-reprise de la dernière chaîne** au lancement dans Réglages.

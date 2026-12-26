@@ -331,7 +331,7 @@
           2 Flux
         </button>
         <button class="pbtn" id="favPlayerBtn" onclick="toggleCurrentFav()">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
           Favori
         </button>
         <a class="pbtn" id="btnAppOpen" href="#">
@@ -353,7 +353,7 @@
     <button class="tbtn active" id="navAll" onclick="setFilter('ALL')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/></svg><span>Direct</span></button>
     <button class="tbtn" id="navSport" onclick="openSports()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polygon points="12 7 16 10 14.5 15 9.5 15 8 10"/></svg><span>Sports</span></button>
     <button class="tbtn" id="navWorld" onclick="openModal('countriesModal')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>Pays</span></button>
-    <button class="tbtn" id="navFav" onclick="setFilter('FAV')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg><span>Favoris</span></button>
+    <button class="tbtn" id="navFav" onclick="setFilter('FAV')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>Favoris</span></button>
     <button class="tbtn" id="navShortcut" onclick="openModal('shortcutModal')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg><span>Raccourci</span></button>
   </nav>
 
@@ -579,7 +579,8 @@ function canonicalChannelKey(ch) {
     .replace(/\b(2160p|1080p|720p|480p|4k|uhd|fhd|hd|sd|direct|live|sat|int)\b/g, " ")
     .replace(/[^a-z0-9+]+/g, " ").replace(/\s+/g, " ").trim();
   if (/^tf\s*1$/.test(c)) c = "tf1";
-  else if (/^m\s*6(\s*w9)?$/.test(c)) c = "m6";
+  else if (/^m\s*6$/.test(c)) c = "m6";
+  else if (/^w\s*9$/.test(c)) c = "w9";
   else if (/^france\s*2$/.test(c)) c = "france2";
   else if (/^france\s*3$/.test(c)) c = "france3";
   else if (/^france\s*4$/.test(c)) c = "france4";
@@ -677,19 +678,19 @@ function renderChips() {
   const bar = document.getElementById("chipsBar");
   const extras = Object.keys(extraCountryBuckets).filter(c => !["FR","PT","ES"].includes(c));
   const chips = [
+    ["FAV", "Favoris"],
     ["ALL", "Tout"],
+    ["FR", "France"],
+    ["PT", "Portugal"],
+    ["ES", "Espagne"],
     ["SPORT", "Sports"],
     ["MATCHES", "Matchs"],
     ["CINE", "Ciné & Séries"],
     ["FAST", "FAST TV"],
-    ["FR", "France"],
-    ["PT", "Portugal"],
-    ["ES", "Espagne"],
     ...extras.map(cc => {
       const info = COUNTRIES.find(x => x[0] === cc);
       return [cc, `${info ? info[1] : cc} ×`, true];
     }),
-    ["FAV", "Favoris"]
   ];
   if (adultUnlocked) chips.push(["ADULT", "18+"]);
 
@@ -741,7 +742,8 @@ function renderGrid() {
     return true;
   });
 
-  list.sort((a, b) => (favorites.has(b.id) ? 1 : 0) - (favorites.has(a.id) ? 1 : 0));
+  const bkt = (c) => ({ FR:1, PT:2, ES:3, SPORT:4, FOOT:4, NHL:4, FAST:5 }[(c.country || "").toUpperCase()] || 6);
+  list.sort((a, b) => (favorites.has(b.id) ? 1 : 0) - (favorites.has(a.id) ? 1 : 0) || bkt(a) - bkt(b));
   renderedList = list;
 
   if (!list.length) {
@@ -761,8 +763,8 @@ function renderGrid() {
       : `<div class="logo-fallback">${masked ? "18+" : code}</div>`;
     const badgeTxt = hlsList.length > 1 ? `${hlsList.length} HLS` : (hlsList.length === 1 ? "HLS" : "WEB");
     const favSvg = isFav
-      ? `<svg width="15" height="15" viewBox="0 0 24 24" fill="#FF2A3B" stroke="#FF2A3B" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>`
-      : `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>`;
+      ? `<svg width="15" height="15" viewBox="0 0 24 24" fill="#C2C5D6" stroke="#C2C5D6" stroke-width="2" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`
+      : `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
     return `
       <div class="card${isPlaying ? " playing" : ""}" onclick="playChannelByIdx(${idx})">
         <div class="card-top">

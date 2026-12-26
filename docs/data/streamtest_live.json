@@ -1,8 +1,57 @@
 {
   "source": "https://streamtest.in/logs",
-  "updated_at": "2026-12-26T18:15:55.017176+00:00",
-  "count": 34,
+  "updated_at": "2026-12-26T19:29:34.203017+00:00",
+  "count": 32,
   "channels": [
+    {
+      "name": "tv2 comedy (88)",
+      "url": "http://88.212.7.14/live/tv2_comedy/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "a087 (181)",
+      "url": "http://181.119.215.61:8000/play/a087/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "a07v (181)",
+      "url": "http://181.119.215.61:8000/play/a07v/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "a07u (181)",
+      "url": "http://181.119.215.61:8000/play/a07u/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "a00i (103)",
+      "url": "http://103.111.40.242:9901/play/a00i/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "a04v (103)",
+      "url": "http://103.111.40.242:9901/play/a04v/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "a07m (181)",
+      "url": "http://181.78.14.26:4000/play/a07m/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
     {
       "name": "1098 (sewv654wfcsdwfi87fwvgbngh)",
       "url": "http://sewv654wfcsdwfi87fwvgbngh.siauliairsavlt.pw/iptv/WKH4UCY7ZDL84NDB8RLC3ZXS/1098/index.m3u8",
@@ -37,13 +86,6 @@
       "resolution": "",
       "category": "INT",
       "logo": "https://www.google.com/s2/favicons?sz=128&domain=gohyperspeed.com"
-    },
-    {
-      "name": "a07m (181)",
-      "url": "http://181.78.14.26:4000/play/a07m/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
     },
     {
       "name": "hls (rr3)",
@@ -170,62 +212,6 @@
       "resolution": "",
       "category": "INT",
       "logo": "https://www.google.com/s2/favicons?sz=128&domain=sewv654wfcsdwfi87fwvgbngh.siauliairsavlt.pw"
-    },
-    {
-      "name": "245 (sewv654wfcsdwfi87fwvgbngh)",
-      "url": "http://sewv654wfcsdwfi87fwvgbngh.siauliairsavlt.pw/iptv/NX4R48ZBQKCMCF/245/manifest.m3u8?Billybob.saw.what.SANTA.does.to.the.reindeer!",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=sewv654wfcsdwfi87fwvgbngh.siauliairsavlt.pw"
-    },
-    {
-      "name": "1064 (233d3515)",
-      "url": "http://233d3515.kazmazpaz.ru/iptv/iptv/NX4R48ZBQKCMCF/1064/manifest.m3u8?Billybob.saw.what.SANTA.does.to.the.reindeer!",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=233d3515.kazmazpaz.ru"
-    },
-    {
-      "name": "9346 (233d3515)",
-      "url": "http://233d3515.kazmazpaz.ru/iptv/iptv/NX4R48ZBQKCMCF/9346/manifest.m3u8?Billybob.saw.what.SANTA.does.to.the.reindeer!",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=233d3515.kazmazpaz.ru"
-    },
-    {
-      "name": "244 (233d3515)",
-      "url": "http://233d3515.kazmazpaz.ru/iptv/iptv/NX4R48ZBQKCMCF/244/manifest.m3u8?Billybob.saw.what.SANTA.does.to.the.reindeer!",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=233d3515.kazmazpaz.ru"
-    },
-    {
-      "name": "910 (233d3515)",
-      "url": "http://233d3515.kazmazpaz.ru/iptv/iptv/NX4R48ZBQKCMCF/910/manifest.m3u8?Billybob.saw.what.SANTA.does.to.the.reindeer!",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=233d3515.kazmazpaz.ru"
-    },
-    {
-      "name": "245 (233d3515)",
-      "url": "http://233d3515.kazmazpaz.ru/iptv/iptv/NX4R48ZBQKCMCF/245/manifest.m3u8?Billybob.saw.what.SANTA.does.to.the.reindeer!",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=233d3515.kazmazpaz.ru"
-    },
-    {
-      "name": "243 (233d3515)",
-      "url": "http://233d3515.kazmazpaz.ru/iptv/iptv/NX4R48ZBQKCMCF/243/manifest.m3u8?Billybob.saw.what.SANTA.does.to.the.reindeer!",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=233d3515.kazmazpaz.ru"
-    },
-    {
-      "name": "2162 (233d3515)",
-      "url": "http://233d3515.kazmazpaz.ru/iptv/iptv/NX4R48ZBQKCMCF/2162/manifest.m3u8?Billybob.saw.what.SANTA.does.to.the.reindeer!",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=233d3515.kazmazpaz.ru"
     },
     {
       "name": "example.com (example)",
