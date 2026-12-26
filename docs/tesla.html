@@ -8,6 +8,7 @@
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
   <script src="./fnl_sync.js"></script>
+  <script src="./fnl_ai_web.js"></script>
   <style>
     :root { --bg:#08080C; --panel:#111119; --card:#181823; --hover:#222232; --red:#E50914; --text:#F6F6FA; --muted:#9898AE; --border:#252536; }
     * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
@@ -99,7 +100,8 @@
         <div class="clock-pill" id="clockPill">--:--</div>
 
         <div class="slot audio-on" id="slotA" onclick="focusSlot(0)">
-          <video id="vidA" controls playsinline autoplay></video>
+          <video id="vidA" crossorigin="anonymous" controls playsinline autoplay></video>
+        <div id="aiSubTesla" style="position:absolute;left:8%;right:8%;bottom:42px;z-index:25;display:none;background:rgba(7,7,11,0.85);border:1px solid rgba(255,255,255,0.18);color:#fff;padding:8px 14px;border-radius:10px;font-size:0.95rem;font-weight:800;text-align:center;pointer-events:none;"></div>
           <iframe id="ytA" style="display:none;" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
           <div class="web-fb" id="webFbA"></div>
           <div class="slot-badge" id="badgeA">Écran A</div>
@@ -144,6 +146,17 @@
       <input id="tsToken" type="password" placeholder="Token GitHub PAT (pour envoyer depuis Tesla)" />
       <div style="display:flex;gap:8px;">
         <button class="btn red" id="tsSave" style="flex:1;">Enregistrer</button>
+      <hr style="border:0;border-top:1px solid var(--border);margin:6px 0;" />
+      <h4 style="font-size:0.9rem;font-weight:900;">Proxy HLS Cloudflare &amp; Traduction IA Web</h4>
+      <div><label>URL Proxy HLS (Cloudflare Worker — débloque CORS/HTTP)</label><input id="proProxyUrl" placeholder="https://fnltv-proxy.ton-compte.workers.dev" /></div>
+      <div><label>Clé API Gemini (Traduction IA en direct + Doublage Web)</label><input id="proGeminiKey" type="password" placeholder="AIza..." /></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="btn" style="flex:1;justify-content:center;" onclick="saveWebProModal()">Enregistrer Proxy &amp; IA</button>
+        <button class="btn" style="flex:1;justify-content:center;" onclick="FnlWebPro.copyWorkerCode().then(ok=>showToast(ok?'Code Worker copié !':'Erreur copie'))">Copier Worker</button>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="btn primary" style="flex:1;justify-content:center;" onclick="FnlWebPro.toggleAi(document.getElementById('vidA'), document.getElementById('aiSubTesla')); showToast(FnlWebPro.state.status);">Activer / Couper Trad IA</button>
+      </div>
         <button class="btn" id="tsPull" style="flex:1;">⬇️ Sync</button>
         <button class="btn" onclick="document.getElementById('syncModal').classList.remove('open')">OK</button>
       </div>
@@ -469,5 +482,22 @@
       if (channels.length) openChannel(channels[0]);
     });
   </script>
+
+<script>
+function saveWebProModal() {
+  if (!window.FnlWebPro) return;
+  FnlWebPro.saveConfig({
+    proxyUrl: document.getElementById("proProxyUrl")?.value || "",
+    geminiKey: document.getElementById("proGeminiKey")?.value || ""
+  });
+  if (typeof showToast === "function") showToast("Proxy Cloudflare & Clé Gemini enregistrés !");
+}
+window.addEventListener("DOMContentLoaded", () => {
+  if (window.FnlWebPro) {
+    const p = document.getElementById("proProxyUrl"); if (p) p.value = FnlWebPro.state.proxyUrl;
+    const g = document.getElementById("proGeminiKey"); if (g) g.value = FnlWebPro.state.geminiKey;
+  }
+});
+</script>
 </body>
 </html>

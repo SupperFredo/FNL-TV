@@ -1,4 +1,4 @@
-## FNL TV v{{VERSION}} — Fix Mini-PiP → PiP Système + Contrôles PiP Natifs · Gestes Luminosité/Volume · Zapping Rapide · 100 % Icônes Modernes
+## FNL TV v{{VERSION}} — Fix MAJ OTA Tél & TV · Organisation & Édition Totale des Chaînes · Proxy Cloudflare + Traduction IA Web/iOS/Tesla
 
 ### Quelle édition choisir ?
 
@@ -6,16 +6,21 @@
 | :--- | :---: | :---: |
 | **Poids de l'APK** | **~{{FULL_MB}} Mo** *(ARM32+ARM64 compressé)* | **~{{LIGHT_MB}} Mo** *(ultra-léger)* |
 | **Appareils conseillés** | Smartphones, Pliables & TV Sony / Google TV | **TV Hisense / Mi Box** & mobiles légers |
-| **Fix Mini-PiP interne → PiP Système externe + Boutons Préc. / Pause / Suiv. dans la fenêtre PiP** | Oui | Oui |
-| **Gestes Pro dans le lecteur (Glisser gauche = Luminosité · Droite = Volume)** | Oui | Oui |
-| **Tiroir Zapping Rapide (`Chaînes`) sans couper la vidéo** | Oui | Oui |
-| **100 % Icônes modernes gris uniforme partout (Accueil, Réglages, Dialogues, YouTube, Web, Tesla)** | Oui | Oui |
-| **Ciné → Renvoi direct Apps Officielles (Netflix, Disney+, Prime, TF1+, M6+…) & Matchs Sports J+35** | Oui | Oui |
+| **MAJ OTA dans l'app réparée (Tél + Android TV, dépôt Public & Privé PAT)** | Oui | Oui |
+| **Organisation libre 100 % fonctionnelle (`<` `>` `#1` `✎` + Position exacte `#N`)** | Oui | Oui |
+| **Édition complète de toutes les chaînes (tous les liens de secours HLS/DASH préservés)** | Oui | Oui |
+| **Web / iPhone / iPad / Tesla : Proxy Cloudflare Worker + Traduction IA Web + `sw.js` Network-First** | Oui | Oui |
 | **Packs IA hors ligne (ML Kit + Piper/Kokoro + ASR Whisper)** | Oui | Non *(exclus pour alléger l'APK)* |
 
-### Nouveautés & Correctifs v{{VERSION}}
-- **Fix définitif Mini-PiP → PiP Système externe** : le passage depuis le Mini-Lecteur interne vers le PiP Android (via le bouton PiP ou la touche Accueil) ferme désormais instantanément l'arrière-plan d'accueil (`isMiniActive = false`) pour afficher **uniquement la vidéo plein cadre** dans la fenêtre flottante.
-- **Contrôles natifs dans la fenêtre PiP Android** : boutons **Précédente**, **Lecture / Pause** et **Suivante** intégrés directement dans le PiP système pour zapper ou mettre en pause sans rouvrir l'application.
-- **Gestes tactiles Pro (style VLC / MX Player)** : glisse verticalement sur la moitié **gauche** du lecteur pour régler la **Luminosité**, et sur la moitié **droite** pour régler le **Volume** (avec jauge OLED translucide).
-- **Tiroir de Zapping Rapide dans le lecteur (`Chaînes`)** : parcours, filtre et zappe vers tes chaînes ou favoris depuis un tiroir latéral sans jamais couper le direct en cours.
-- **100 % Icônes modernes partout (y compris Réglages, YouTube & toutes les modales)** : purge complète des anciens emojis sur l'ensemble des écrans Android et uniformisation en gris argenté moderne (`#C2C5D6`), plus affinage de la barre d'onglets pour éviter les coupures sur téléphone.
+### Correctifs & Nouveautés v{{VERSION}}
+- **Fix définitif des mises à jour OTA dans l'app (Téléphone + Android TV)** :
+  - Gestion sécurisée des redirections GitHub (`Authorization` envoyé uniquement à `api.github.com` / `github.com` et retiré automatiquement sur la redirection CDN `objects.githubusercontent.com` qui provoquait des erreurs `HTTP 400 / 403`).
+  - Lancement de l'installeur Android sur le thread principal (`Dispatchers.Main`) avec secours `ACTION_INSTALL_PACKAGE` + secours paramètres sources inconnues pour Android TV (Sony / Hisense / Mi Box).
+- **Organisation & Édition 100 % réparées et complètes** :
+  - `customOrder` passe désormais **en priorité absolue** (fini les favoris figés en haut qui empêchaient de déplacer les chaînes `#1..#5` ou d'envoyer une chaîne en `#1` !).
+  - Remplacement des boutons vides du mode édition par des icônes vectorielles nettes **`<` · `>` · `#1` · `✎`** gris uniforme.
+  - **Tout est modifiable** dans l'éditeur : **Position exacte (`N°`)**, **Nom**, **Favori**, **13 catégories/pays**, **multi-lignes Flux HLS/DASH** (préserve et permet d'éditer tous les liens de secours !), YouTube, Web, Replay, Logo, EPG et Auto-VPN.
+- **Portage complet des fonctions Web / iPhone / iPad / Tesla de BurraTV vers FNL-TV** :
+  - **`docs/sw.js` (`fnltv-pwa-v180`)** en mode **Network-First** + purge automatique de tous les anciens caches (`burratv-pwa-*`, `fnltv-pwa-*`).
+  - **`docs/cloudflare_worker.js`** + intégration dans **`ios.html`**, **`index.html`** et **`tesla.html`** : débloque 100 % des flux CORS et HTTP Mixed-Content sur iPhone, iPad, Chrome et Tesla (bouton *Copier le code Worker* en 1 clic dans Réglages).
+  - **`docs/fnl_ai_web.js`** : **Traduction IA en direct** dans le navigateur via Web Audio API (WAV 16 kHz / 5 s) + rotation **Anti-429** Gemini + Sous-titres incrustés (**Mode Éco API**) + **Doublage Vocal Web gratuit** (`speechSynthesis` avec ducking automatique) + secours pistes **`CC`** natives.

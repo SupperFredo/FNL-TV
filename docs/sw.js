@@ -1,23 +1,25 @@
-const CACHE = "fnltv-pwa-v160";
+const CACHE = "fnltv-pwa-v180";
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll([
-    "./", "./ios.html", "./index.html", "./tesla.html", "./fnl_sync.js",
+    "./", "./ios.html", "./index.html", "./tesla.html",
+    "./fnl_sync.js", "./fnl_ai_web.js", "./cloudflare_worker.js",
     "./manifest.json", "./icon.svg", "./collab_logo.svg", "./apple-touch-icon.png"
   ])));
   self.skipWaiting();
 });
 self.addEventListener("activate", (e) => {
   e.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
-// Network-first so every GitHub Pages deploy updates immediately on mobile & Tesla!
 self.addEventListener("fetch", (e) => {
+  if (e.request.method !== "GET") return;
   e.respondWith(
-    fetch(e.request)
+    fetch(e.request, { cache: "no-store" })
       .then((res) => {
-        if (res && res.status === 200 && e.request.method === "GET") {
+        if (res && res.status === 200) {
           const copy = res.clone();
           caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {});
         }

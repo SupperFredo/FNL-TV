@@ -2,7 +2,7 @@
   <img src="docs/icon.svg" width="112" alt="Logo FNL TV" />
 </p>
 
-<h1 align="center">FNL TV v1.7 — World IPTV · Films & Séries VOD · Enregistrement Direct (DVR) · Sports · IA</h1>
+<h1 align="center">FNL TV v1.8 — World IPTV · Films & Séries VOD · Enregistrement Direct (DVR) · Sports · IA</h1>
 
 <p align="center">
   <strong>Android TV (Sony · Hisense · Mi Box · Google TV) · Smartphone Android · 🍎 iPhone &amp; iPad (Safari PWA · AirPlay · PiP) · Tesla 15" · M3U8 &amp; Xtream</strong><br/>
@@ -153,7 +153,7 @@ FNL TV fonctionne nativement sur **tous les iPhone et iPad (sans compte Apple De
 
 ## 11. Passer le dépôt en 100 % PRIVÉ (Android + iPhone/iPad + Web)
 
-FNL TV v1.7 est **100 % compatible avec un dépôt GitHub privé** :
+FNL TV v1.8 est **100 % compatible avec un dépôt GitHub privé** :
 
 1. **Android & Android TV (Catalogue + Mises à jour OTA + Sync + Dumps)** :
    - Crée un **Personal Access Token (PAT)** GitHub avec droits `Contents: Read & Write` (ou scope `repo`).
@@ -162,3 +162,19 @@ FNL TV v1.7 est **100 % compatible avec un dépôt GitHub privé** :
 2. **iPhone, iPad, Web & Tesla 15" (alternative gratuite à GitHub Pages pour dépôt privé)** :
    - Sur le plan GitHub Gratuit, *GitHub Pages* nécessite un dépôt public.
    - Pour garder le dépôt **100 % privé gratuitement**, connecte ton dépôt privé `SupperFredo/FNL-TV` à **Cloudflare Pages** (ou **Vercel**) en sélectionnant le dossier de sortie **`docs`** : à chaque push de `latest.zip`, ton site iPhone/iPad/Web/Tesla se déploie automatiquement en 20 secondes sur une URL HTTPS privée gratuite !
+
+---
+
+## 12. Proxy HLS Cloudflare Worker & Traduction IA sur Web / iPhone / Tesla
+
+### A. Débloquer 100 % des chaînes (CORS / HTTP) sur iPhone, iPad, Chrome & Tesla (Gratuit)
+
+1. Crée un Worker gratuit sur **[dash.cloudflare.com](https://dash.cloudflare.com)** (*Workers & Pages → Create → Create Worker*, 100 000 requêtes/jour gratuites).
+2. Clique sur **Copier le code Worker** dans **FNL-TV Web / iOS → Réglages** (ou copie le fichier `docs/cloudflare_worker.js`), colle-le dans Cloudflare et clique sur **Deploy**.
+3. Colle ton URL `https://fnltv-proxy.ton-compte.workers.dev` dans **Réglages → Proxy HLS Cloudflare** : toutes les chaînes HTTP ou protégées CORS (RTP, NHL, Sport TV, Aragón, Telemadrid…) se lancent immédiatement sur iPhone, iPad, Chrome et Tesla 15".
+
+### B. Traduction IA & Doublage Vocal en direct sur Web, iPhone, iPad & Tesla
+
+- Colle ta clé API **Gemini gratuite** dans **Réglages → Traduction IA Web**, puis appuie sur **`Trad IA`** dans le lecteur :
+  - **Capture audio directe (`Web Audio API`)** par blocs de 5 secondes (WAV 16 kHz) sans micro + **rotation Anti-429** multi-modèles Gemini + secours sur pistes **`CC`** natives.
+  - **Mode Éco API (Sous-titres traduits seuls)** activé par défaut + **Doublage Vocal Web gratuit** (`speechSynthesis` Apple/Google, 0 quota TTS) avec baisse automatique du volume vidéo pendant la parole.

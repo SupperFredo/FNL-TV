@@ -14,6 +14,7 @@
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
   <script src="https://www.gstatic.com/cv/js/sender/v1/cast_sender.js?loadCastFramework=1" async></script>
   <script src="./fnl_sync.js"></script>
+  <script src="./fnl_ai_web.js"></script>
   <style>
     :root { --bg:#08080C; --surface:#12121A; --surface-2:#1C1C29; --red:#E50914; --red-b:#FF2636; --text:#F5F5FA; --muted:#9898AE; --green:#00E676; --amber:#FFB300; --blue:#4C9AFF; --border:#252536; }
     * { box-sizing:border-box; margin:0; padding:0; }
@@ -120,7 +121,8 @@
     <div class="tabs" id="countryTabs"></div>
     <section class="player-section" id="playerSection">
       <div class="player-stage">
-        <video id="hlsVideo" controls playsinline autoplay></video>
+        <video id="hlsVideo" crossorigin="anonymous" controls playsinline autoplay></video>
+        <div id="aiSubWeb" style="position:absolute;left:8%;right:8%;bottom:42px;z-index:25;display:none;background:rgba(7,7,11,0.85);border:1px solid rgba(255,255,255,0.18);color:#fff;padding:8px 14px;border-radius:10px;font-size:0.95rem;font-weight:800;text-align:center;pointer-events:none;"></div>
         <iframe id="ytFrame" style="display:none;" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
         <div class="status-pill" id="statusPill">FNL-TV × Burra TV</div>
       </div>
@@ -173,6 +175,18 @@
         <button class="btn primary" id="sySaveBtn" style="flex:1;justify-content:center;">Enregistrer</button>
         <button class="btn" id="syPullBtn" style="flex:1;justify-content:center;">⬇️ Pull</button>
         <button class="btn" id="syPushBtn" style="flex:1;justify-content:center;">⬆️ Push</button>
+      </div>
+      
+      <hr style="border:0;border-top:1px solid var(--border);margin:6px 0;" />
+      <h4 style="font-size:0.9rem;font-weight:900;">Proxy HLS Cloudflare &amp; Traduction IA Web</h4>
+      <div><label>URL Proxy HLS (Cloudflare Worker — débloque CORS/HTTP)</label><input id="proProxyUrl" placeholder="https://fnltv-proxy.ton-compte.workers.dev" /></div>
+      <div><label>Clé API Gemini (Traduction IA en direct + Doublage Web)</label><input id="proGeminiKey" type="password" placeholder="AIza..." /></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="btn" style="flex:1;justify-content:center;" onclick="saveWebProModal()">Enregistrer Proxy &amp; IA</button>
+        <button class="btn" style="flex:1;justify-content:center;" onclick="FnlWebPro.copyWorkerCode().then(ok=>showToast(ok?'Code Worker copié !':'Erreur copie'))">Copier Worker</button>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="btn primary" style="flex:1;justify-content:center;" onclick="FnlWebPro.toggleAi(document.getElementById('hlsVideo'), document.getElementById('aiSubWeb')); showToast(FnlWebPro.state.status);">Activer / Couper Trad IA</button>
       </div>
       <button class="btn" onclick="closeModals()" style="justify-content:center;">Fermer</button>
     </div>
@@ -234,11 +248,11 @@
       stopPlayers(); videoEl.style.display = "block"; statusPill.textContent = "LIVE · HLS";
       if (window.Hls && Hls.isSupported()) {
         hlsInstance = new Hls({ lowLatencyMode: true });
-        hlsInstance.loadSource(url); hlsInstance.attachMedia(videoEl);
+        hlsInstance.loadSource(window.FnlWebPro ? FnlWebPro.wrapUrl(url) : url); hlsInstance.attachMedia(videoEl);
         hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => videoEl.play().catch(() => {}));
         hlsInstance.on(Hls.Events.ERROR, (e, d) => { if (d.fatal && onFail) onFail(); });
       } else if (videoEl.canPlayType("application/vnd.apple.mpegurl")) {
-        videoEl.src = url; videoEl.play().catch(() => {});
+        videoEl.src = window.FnlWebPro ? FnlWebPro.wrapUrl(url) : url; videoEl.play().catch(() => {});
       } else if (onFail) onFail();
     }
 
@@ -564,6 +578,23 @@ async function triggerInstallShortcut() {
   }
   alert("Pour créer un raccourci écran d'accueil sur Android/PC : ouvre le menu du navigateur (⋮) puis « Ajouter à l'écran d'accueil » ou « Installer l'application ».");
 }
+</script>
+
+<script>
+function saveWebProModal() {
+  if (!window.FnlWebPro) return;
+  FnlWebPro.saveConfig({
+    proxyUrl: document.getElementById("proProxyUrl")?.value || "",
+    geminiKey: document.getElementById("proGeminiKey")?.value || ""
+  });
+  if (typeof showToast === "function") showToast("Proxy Cloudflare & Clé Gemini enregistrés !");
+}
+window.addEventListener("DOMContentLoaded", () => {
+  if (window.FnlWebPro) {
+    const p = document.getElementById("proProxyUrl"); if (p) p.value = FnlWebPro.state.proxyUrl;
+    const g = document.getElementById("proGeminiKey"); if (g) g.value = FnlWebPro.state.geminiKey;
+  }
+});
 </script>
 </body>
 </html>

@@ -15,6 +15,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
   <script src="https://www.gstatic.com/cv/js/sender/v1/cast_sender.js?loadCastFramework=1" async></script>
+  <script src="./fnl_ai_web.js"></script>
   <style>
     :root {
       --bg:#07070B; --surface:#111119; --surface2:#1B1B28; --glass:rgba(17,17,25,0.90);
@@ -102,6 +103,12 @@
     .video-box { position:relative; width:100%; aspect-ratio:16/9; max-height:52vh; background:#000; overflow:hidden; }
     .video-box.active-audio { outline:2px solid var(--red); outline-offset:-2px; }
     .video-box video { width:100%; height:100%; object-fit:contain; background:#000; }
+    .ai-sub-overlay {
+      position:absolute; left:8%; right:8%; bottom:34px; z-index:9; display:none;
+      background:rgba(7,7,11,0.84); border:1px solid rgba(255,255,255,0.16); color:#fff;
+      padding:7px 12px; border-radius:10px; font-size:0.86rem; font-weight:800;
+      text-align:center; line-height:1.35; pointer-events:none; text-shadow:0 1px 4px #000;
+    }
     .video-label {
       position:absolute; top:8px; left:8px; background:rgba(7,7,11,0.82); backdrop-filter:blur(8px);
       padding:4px 9px; border-radius:8px; font-size:0.72rem; font-weight:800; pointer-events:none; z-index:5;
@@ -262,8 +269,9 @@
   <section id="playerSection">
     <div id="playerGrid" class="player-grid">
       <div id="boxA" class="video-box active-audio" onclick="selectAudioDeck('A')">
-        <video id="videoA" playsinline webkit-playsinline controls autoplay></video>
+        <video id="videoA" crossorigin="anonymous" playsinline webkit-playsinline controls autoplay></video>
         <div id="labelA" class="video-label">Flux A</div>
+        <div id="aiSubA" class="ai-sub-overlay"></div>
         <div id="fallbackOverlay" class="stream-fallback">
           <h4 id="fbTitle">Flux bloqué par le navigateur</h4>
           <p id="fbDesc">Ce flux utilise HTTP non sécurisé ou bloque la lecture CORS dans le navigateur. Choisis une autre source ou ouvre-le dans l'application FNL TV.</p>
@@ -301,6 +309,10 @@
         <button class="pbtn" onclick="zap(1)">
           P+
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+        </button>
+        <button class="pbtn" id="btnWebAi" onclick="toggleIosWebAi()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+          <span id="btnWebAiTxt">Trad IA</span>
         </button>
         <button class="pbtn" onclick="triggerChromecast()">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 16.1A5 5 0 0 1 5.9 20M2 12.05A9 9 0 0 1 9.95 20M2 8V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/><line x1="2" y1="20" x2="2.01" y2="20"/></svg>
@@ -422,7 +434,39 @@
         <h3>Réglages FNL-TV</h3>
         <button class="pbtn" onclick="closeModal('settingsModal')">Fermer</button>
       </div>
-      <div style="background:var(--surface2);padding:12px;border-radius:12px;display:flex;flex-direction:column;gap:10px">
+      <div style="background:var(--surface2);padding:12px;border-radius:12px;display:flex;flex-direction:column;gap:8px">
+        <strong>Proxy HLS Cloudflare (Débloque CORS &amp; HTTP)</strong>
+        <p style="color:var(--muted);font-size:0.75rem">Débloque 100 % des chaînes (RTP, NHL, Sport TV, HTTP) sur iPhone, iPad, Chrome &amp; Tesla (100 000 req/jour gratuites).</p>
+        <input id="cfProxyInput" class="m-input" placeholder="https://fnltv-proxy.ton-compte.workers.dev" />
+        <label style="display:flex;align-items:center;gap:8px;font-size:0.78rem;color:#D8D8EC;cursor:pointer">
+          <input id="cfForceChk" type="checkbox" /> Forcer le Proxy HLS (recommandé pour Trad IA Web)
+        </label>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="pbtn active-src" onclick="saveProxyAndAiWeb()">Enregistrer Proxy</button>
+          <button class="pbtn" onclick="copyCfWorker()">Copier le code Worker</button>
+        </div>
+      </div>
+      <div style="background:var(--surface2);padding:12px;border-radius:12px;display:flex;flex-direction:column;gap:8px">
+        <strong>Traduction IA en direct (Gemini Web Audio + Voix)</strong>
+        <input id="webGeminiKeyInput" class="m-input" type="password" placeholder="Clé API Gemini (AIza...)" />
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <select id="webAiLangSel" class="m-input" style="width:auto;flex:1">
+            <option value="fr">Traduire en Français</option>
+            <option value="pt">Traduire en Português</option>
+            <option value="es">Traduire en Español</option>
+            <option value="en">Traduire en English</option>
+          </select>
+        </div>
+        <label style="display:flex;align-items:center;gap:8px;font-size:0.78rem;color:#D8D8EC;cursor:pointer">
+          <input id="webAiEcoChk" type="checkbox" checked /> Mode Éco API (Sous-titres seuls sans voix)
+        </label>
+        <label style="display:flex;align-items:center;gap:8px;font-size:0.78rem;color:#D8D8EC;cursor:pointer">
+          <input id="webAiVoiceChk" type="checkbox" /> Doublage Vocal Web gratuit (speechSynthesis + Ducking)
+        </label>
+        <div id="webAiStatusTxt" style="font-size:0.74rem;color:var(--green)">Prêt</div>
+        <button class="pbtn active-src" onclick="saveProxyAndAiWeb()">Enregistrer Trad IA Web</button>
+      </div>
+      <div style="background:var(--surface2);padding:12px;border-radius:12px;display:flex;flex-direction:column;gap:8px">
         <strong>Coffre Adulte 18+ (PIN défaut : 1818)</strong>
         <div id="adultLockedBox" style="display:flex;gap:8px">
           <input id="pinInput" class="m-input" type="password" inputmode="numeric" maxlength="4" placeholder="Code PIN (1818)" />
@@ -771,17 +815,19 @@ function attachStreamToVideo(videoEl, url, deck) {
   if (deck === "B" && hlsB) { hlsB.destroy(); hlsB = null; }
   if (!url) { if (deck === "A") showFallback("Choisis une source ci-dessous"); return; }
 
-  // Mixed content guard on HTTPS page
-  if (deck === "A" && location.protocol === "https:" && url.startsWith("http://")) {
+  // Applique automatiquement le Proxy HLS Cloudflare Worker si configuré (débloque HTTP + CORS + Web Audio IA !)
+  const effectiveUrl = (window.FnlWebPro && FnlWebPro.hasProxy()) ? FnlWebPro.wrapUrl(url, false) : url;
+  if (deck === "A" && location.protocol === "https:" && effectiveUrl.startsWith("http://")) {
     if (autoTriedCount < activeSources.length - 1) {
       autoTriedCount++;
       activeSourceIdx = (activeSourceIdx + 1) % activeSources.length;
       loadActiveSource(true);
       return;
     }
-    showFallback("Flux HTTP bloqué par sécurité navigateur");
+    showFallback("Flux HTTP bloqué — configure le Proxy Cloudflare gratuit dans Réglages");
     return;
   }
+  url = effectiveUrl;
 
   let played = false;
   const markOk = () => { played = true; clearTimeout(stallTimer); hideFallback(); };
@@ -826,6 +872,12 @@ function attachStreamToVideo(videoEl, url, deck) {
     inst.on(Hls.Events.ERROR, (_, data) => {
       if (data.fatal && deck === "A") {
         clearTimeout(stallTimer);
+        const rawSrc = activeSources[activeSourceIdx]?.url || "";
+        if (window.FnlWebPro && FnlWebPro.hasProxy() && !url.startsWith(FnlWebPro.state.proxyUrl)) {
+          toast("Bascule automatique via Proxy Cloudflare...");
+          attachStreamToVideo(videoEl, FnlWebPro.wrapUrl(rawSrc, true), "A");
+          return;
+        }
         if (autoTriedCount < activeSources.length - 1) {
           autoTriedCount++;
           activeSourceIdx = (activeSourceIdx + 1) % activeSources.length;
@@ -1335,7 +1387,60 @@ function onSearch() {
   renderGrid();
 }
 function clearSearch() { document.getElementById("searchInput").value = ""; onSearch(); }
+
+function syncWebProInputs() {
+  if (!window.FnlWebPro) return;
+  const st = FnlWebPro.state;
+  const p = document.getElementById("cfProxyInput"); if (p) p.value = st.proxyUrl;
+  const f = document.getElementById("cfForceChk"); if (f) f.checked = st.forceProxy;
+  const g = document.getElementById("webGeminiKeyInput"); if (g) g.value = st.geminiKey;
+  const l = document.getElementById("webAiLangSel"); if (l) l.value = st.targetLang;
+  const e = document.getElementById("webAiEcoChk"); if (e) e.checked = st.ecoSubtitlesOnly;
+  const v = document.getElementById("webAiVoiceChk"); if (v) v.checked = st.voiceEnabled;
+  const s = document.getElementById("webAiStatusTxt"); if (s) s.textContent = st.status;
+  const btn = document.getElementById("btnWebAi");
+  const txt = document.getElementById("btnWebAiTxt");
+  if (btn && txt) {
+    btn.classList.toggle("active-src", st.aiEnabled);
+    txt.textContent = st.aiEnabled ? `Trad IA ON (${st.apiCalls})` : "Trad IA";
+  }
+}
+
+function saveProxyAndAiWeb() {
+  if (!window.FnlWebPro) return;
+  FnlWebPro.saveConfig({
+    proxyUrl: document.getElementById("cfProxyInput")?.value || "",
+    forceProxy: !!document.getElementById("cfForceChk")?.checked,
+    geminiKey: document.getElementById("webGeminiKeyInput")?.value || "",
+    targetLang: document.getElementById("webAiLangSel")?.value || "fr",
+    ecoSubtitlesOnly: !!document.getElementById("webAiEcoChk")?.checked,
+    voiceEnabled: !!document.getElementById("webAiVoiceChk")?.checked
+  });
+  toast("Proxy HLS & Traduction IA enregistrés");
+  if (activeChannel) loadActiveSource(false);
+}
+
+async function copyCfWorker() {
+  const ok = window.FnlWebPro ? await FnlWebPro.copyWorkerCode() : false;
+  toast(ok ? "Code Cloudflare Worker copié dans le presse-papiers !" : "Ouvre docs/cloudflare_worker.js");
+}
+
+function toggleIosWebAi() {
+  if (!window.FnlWebPro) return;
+  if (!FnlWebPro.state.geminiKey) {
+    openModal("settingsModal");
+    toast("Renseigne ta clé API Gemini gratuite dans Réglages");
+    return;
+  }
+  const active = FnlWebPro.toggleAi(document.getElementById("videoA"), document.getElementById("aiSubA"));
+  syncWebProInputs();
+  toast(active ? "Traduction IA Web activée" : "Traduction IA Web coupée");
+}
+
+if (window.FnlWebPro) FnlWebPro.onChange(syncWebProInputs);
+
 function openModal(id) {
+  if (id === "settingsModal") syncWebProInputs();
   if (id === "countriesModal") renderCountriesModal();
   if (id === "m3uModal") renderSavedM3us();
   document.getElementById(id).classList.add("open");
