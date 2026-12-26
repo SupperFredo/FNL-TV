@@ -915,6 +915,11 @@ async function openCineIos() {
       <a class="pbtn" href="https://pluto.tv/fr/on-demand" target="_blank" rel="noopener">Pluto VOD</a>
       <a class="pbtn" href="https://watch.plex.tv/movies-and-shows" target="_blank" rel="noopener">Plex Free</a>
       <a class="pbtn" href="https://www.rakuten.tv/fr/gardens/free" target="_blank" rel="noopener">Rakuten Free</a>
+      <a class="pbtn" style="background:#92400E" href="https://www.justwatch.com/fr" target="_blank" rel="noopener">JustWatch FR</a>
+      <a class="pbtn" href="https://app.molotov.tv/" target="_blank" rel="noopener">Molotov TNT</a>
+      <a class="pbtn red" href="https://www.youtube.com/movies?hl=fr" target="_blank" rel="noopener">YouTube Films</a>
+      <a class="pbtn" href="https://vod.mediatheque-numerique.com/" target="_blank" rel="noopener">Médiathèque</a>
+      <a class="pbtn" href="https://www.openculture.com/freemoviesonline" target="_blank" rel="noopener">Open Culture</a>
     </div>
   </div>` + iosCineCache.map(m => `
     <div class="card" onclick="${m.isCinemeta ? `window.open('https://www.arte.tv/fr/search/?q=' + encodeURIComponent('${(m.title||"").replace(/'/g,"\\'")}'), '_blank')` : `playArchiveIos('${m.id}','${(m.title||"").replace(/'/g,"\\'")}')`}">
