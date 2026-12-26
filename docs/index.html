@@ -62,6 +62,7 @@
     .modal input, .modal select { width:100%; }
     .toast { position:fixed; bottom:20px; right:20px; background:var(--red); color:#fff; padding:10px 16px; border-radius:10px; font-weight:800; opacity:0; transition:0.25s; pointer-events:none; z-index:99; }
     .toast.show { opacity:1; }
+    .btn svg, .pill svg { color:#C2C5D6; } .btn.primary svg, .btn.active svg, .btn.red svg { color:#FFFFFF; }
   </style>
 </head>
 <body>
@@ -250,7 +251,7 @@
 
     function selectChannel(ch) {
       currentChannel = ch;
-      nowTitle.textContent = `#${ch._num} · ${ch.name}`;
+      nowTitle.textContent = `#${ch._num} · ${(ch.name||'').replace(/\s*\([^)]*\)/g,'').trim() || ch.name}`;
       nowSub.textContent = `${ch.region || ch.country} · ${ch.works_in_france ? "🇫🇷 FR OK" : "🛡️ VPN " + (ch.required_vpn || ch.country)}`;
       sourcesRow.innerHTML = "";
       const hlsList = (ch.streams || []).filter(s => s.format === "hls" || s.format === "dash");
@@ -386,7 +387,7 @@
         card.className = "card" + (currentChannel && currentChannel.id === ch.id ? " playing" : "");
         card.onclick = () => selectChannel(ch);
         card.innerHTML = `
-          <div class="card-top"><div class="logo-box">${logoMarkup(ch.logo, ch.short_code)}</div><div><div class="ch-name">${ch.name}</div><div class="ch-region">${ch.region || ch.country}</div></div></div>
+          <div class="card-top"><div class="logo-box">${logoMarkup(ch.logo, ch.short_code)}</div><div><div class="ch-name">${(ch.name||'').replace(/\s*\([^)]*\)/g,'').trim() || ch.name}</div><div class="ch-region">${ch.region || ch.country}</div></div></div>
           <div class="badges">
             <div style="display:flex;gap:4px;">
               <span class="badge b-num">${ch._num}</span>

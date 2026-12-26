@@ -1357,6 +1357,8 @@ def harvest_streamtest_and_enrich_catalog() -> None:
                     pass
 
             for ch in cat.get("channels", []):
+                if ch.get("name"):
+                    ch["name"] = re.sub(r"\s+", " ", re.sub(r"\s*\[[^\]]*\]", "", re.sub(r"\s*\([^)]*\)", "", ch["name"]))).strip() or ch["name"]
                 # Enrich CH/BE/DE/PT/FR sports from eu_pool while strictly blocking RU/AR mix-ups
                 ch_name_n = normalize(re.sub(r"\([^)]*\)", " ", ch.get("name", "")))
                 want_pt_fr = ch.get("country") in ("FR", "PT") or any(k in ch.get("id", "") for k in ("sporttv", "bein", "rmc", "rts", "rtbf", "zdf", "ard"))
@@ -1479,6 +1481,54 @@ def harvest_sports_schedule_j8() -> None:
                 })
         except Exception as exc:
             print(f"[FNL TV] Sports schedule skip ({lcode}): {exc}")
+
+    # Compléter avec TheSportsDB (prochains matchs garantis même pendant les trêves!)
+    tsdb_leagues = [
+        ("UCL", "Ligue des Champions", "FOOT", "4480", ["Canal+ Foot", "RTS 2", "RTL Club", "ZDF", "Sport TV 1"], ["foot_canal_yt", "foot_rts2_ch", "foot_rtl_club_be", "foot_zdf_rtl_de", "sport_sporttv_pt"]),
+        ("UEL", "Europa League", "FOOT", "4481", ["Canal+ Sport", "RTBF Tipik", "SIC / TVI", "RTS 2", "M6 / W9"], ["foot_canal_yt", "foot_rtbf_tipik_be", "foot_sic_uel_pt", "foot_rts2_ch", "m6_fr"]),
+        ("UECL", "Conference League", "FOOT", "5071", ["Canal+ Sport", "RTBF Tipik", "Sport TV 2"], ["foot_canal_yt", "foot_rtbf_tipik_be", "sport_sporttv_2_pt"]),
+        ("L1", "Ligue 1", "FOOT", "4334", ["DAZN 1", "beIN SPORTS 1", "Sport TV 2"], ["sport_dazn_1_fr", "sport_beinsports_fr", "sport_sporttv_2_pt"]),
+        ("LIGA", "LaLiga", "FOOT", "4335", ["beIN SPORTS 1", "beIN SPORTS 2", "Gol Play"], ["sport_beinsports_fr", "sport_beinsports_2_fr", "foot_gol_play_es"]),
+        ("PL", "Premier League", "FOOT", "4328", ["Canal+ Foot", "DAZN 1", "Sport TV 1"], ["foot_canal_yt", "sport_dazn_1_fr", "sport_sporttv_pt"]),
+        ("SERIEA", "Serie A", "FOOT", "4332", ["beIN SPORTS 2", "DAZN 1", "TV8 Italia"], ["sport_beinsports_2_fr", "sport_dazn_1_fr", "foot_tv8_it"]),
+        ("BUNDES", "Bundesliga", "FOOT", "4331", ["beIN SPORTS 2", "ZDF / ARD", "DAZN 1"], ["sport_beinsports_2_fr", "foot_zdf_rtl_de", "ard_de"]),
+        ("LIGAPT", "Liga Portugal", "FOOT", "4344", ["Sport TV 1", "Sport TV 2", "Canal 11"], ["sport_sporttv_pt", "sport_sporttv_2_pt", "foot_canal11_pt"]),
+        ("NHL", "NHL Hockey", "NHL", "4380", ["beIN SPORTS 1", "DAZN NHL", "TVA Sports", "RDS"], ["sport_beinsports_fr", "nhl_dazn_free", "nhl_tva_sports_fr", "nhl_rds_fr"]),
+    ]
+    seen_keys = {(m["league_code"], m["home_team"].lower()[:5], m["away_team"].lower()[:5]) for m in matches}
+    for lcode, lname, sport, lid, bnames, rids in tsdb_leagues:
+        try:
+            rr = requests.get(f"https://www.thesportsdb.com/api/v1/json/3/eventsnextleague.php?id={lid}", headers=HEADERS, timeout=12)
+            if rr.status_code != 200:
+                continue
+            for ev in (rr.json().get("events") or []):
+                ht = (ev.get("strHomeTeam") or "").strip()
+                at = (ev.get("strAwayTeam") or "").strip()
+                if not ht or not at:
+                    continue
+                k = (lcode, ht.lower()[:5], at.lower()[:5])
+                if k in seen_keys:
+                    continue
+                ts = (ev.get("strTimestamp") or "").strip()
+                if not ts:
+                    ts = f"{ev.get('dateEvent', '')}T{(ev.get('strTime') or '20:00:00')}Z"
+                try:
+                    start_ms = int(datetime.fromisoformat(ts.replace("Z", "+00:00").replace(" ", "T")).timestamp() * 1000)
+                except Exception:
+                    continue
+                seen_keys.add(k)
+                matches.append({
+                    "id": f"{lcode}_tsdb_{ev.get('idEvent', '')}",
+                    "league_code": lcode, "league_name": lname, "sport": sport,
+                    "home_team": ht, "away_team": at,
+                    "home_logo": ev.get("strHomeTeamBadge") or "", "away_logo": ev.get("strAwayTeamBadge") or "",
+                    "home_score": "", "away_score": "",
+                    "start_millis": start_ms, "status_text": "",
+                    "is_live": False, "is_finished": False,
+                    "broadcast_names": bnames, "recommended_channel_ids": rids,
+                })
+        except Exception:
+            pass
 
     matches.sort(key=lambda x: (not x["is_live"], x["start_millis"]))
     out_file = DATA_DIR / "sports_schedule.json"

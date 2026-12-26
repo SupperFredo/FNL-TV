@@ -61,6 +61,7 @@
     .modal input, .modal select { width:100%; background:var(--bg); border:1px solid var(--border); color:#fff; padding:10px; border-radius:10px; font-size:0.94rem; }
     .toast { position:fixed; bottom:20px; right:20px; background:var(--red); color:#fff; padding:10px 16px; border-radius:10px; font-weight:800; opacity:0; transition:0.25s; pointer-events:none; z-index:99; }
     .toast.show { opacity:1; }
+    .btn svg, .pill svg { color:#C2C5D6; } .btn.primary svg, .btn.active svg, .btn.red svg { color:#FFFFFF; }
   </style>
 </head>
 <body>
@@ -297,7 +298,7 @@
 
       box.innerHTML = `
         ${logoImg}
-        <h3>${ch.name}</h3>
+        <h3>${(ch.name||'').replace(/\s*\([^)]*\)/g,'').trim() || ch.name}</h3>
         <p>${reasonText}</p>
         <div class="web-fb-actions">${directBtn}${ytBtn}${repBtn}${retryBtn}</div>
       `;
@@ -339,10 +340,10 @@
     function openChannel(ch) {
       const slot = dualMode ? activeSlot : 0;
       if (slot === 0) currentA = ch; else currentB = ch;
-      badges[slot].textContent = `${slot === 0 ? "A" : "B"} · #${ch._num} ${ch.name}`;
+      badges[slot].textContent = `${slot === 0 ? "A" : "B"} · #${ch._num} ${(ch.name||'').replace(/\s*\([^)]*\)/g,'').trim() || ch.name}`;
       document.getElementById("nowTitle").textContent = dualMode && currentA && currentB
         ? `A: ${currentA.name}  |  B: ${currentB.name}`
-        : `#${ch._num} · ${ch.name}`;
+        : `#${ch._num} · ${(ch.name||'').replace(/\s*\([^)]*\)/g,'').trim() || ch.name}`;
       document.getElementById("nowSub").textContent = `${ch.region || ch.country} · ${ch.works_in_france ? "🇫🇷 FR OK" : "🛡️ VPN " + (ch.required_vpn || ch.country)}`;
 
       const hlsList = (ch.streams || []).filter(s => s.format === "hls" || s.format === "dash");
@@ -453,7 +454,7 @@
         const isPlaying = (currentA && currentA.id === ch.id) || (dualMode && currentB && currentB.id === ch.id);
         const d = document.createElement("div"); d.className = "ch-item" + (isPlaying ? " active" : "");
         d.onclick = () => openChannel(ch);
-        d.innerHTML = `<div class="num-pill">${ch._num}</div><div class="logo">${logoHtml(ch.logo, ch.short_code)}</div><div class="ch-info"><div class="ch-name">${ch.name}</div><div class="ch-meta">${ch.region || ch.country}</div></div>`;
+        d.innerHTML = `<div class="num-pill">${ch._num}</div><div class="logo">${logoHtml(ch.logo, ch.short_code)}</div><div class="ch-info"><div class="ch-name">${(ch.name||'').replace(/\s*\([^)]*\)/g,'').trim() || ch.name}</div><div class="ch-meta">${ch.region || ch.country}</div></div>`;
         el.appendChild(d);
       });
     }

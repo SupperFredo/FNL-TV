@@ -2,7 +2,7 @@
   <img src="docs/icon.svg" width="112" alt="Logo FNL TV" />
 </p>
 
-<h1 align="center">FNL TV v1.5.3 — World IPTV · Films & Séries VOD · Enregistrement Direct (DVR) · Sports · IA</h1>
+<h1 align="center">FNL TV v1.7 — World IPTV · Films & Séries VOD · Enregistrement Direct (DVR) · Sports · IA</h1>
 
 <p align="center">
   <strong>Android TV (Sony · Hisense · Mi Box · Google TV) · Smartphone Android · 🍎 iPhone &amp; iPad (Safari PWA · AirPlay · PiP) · Tesla 15" · M3U8 &amp; Xtream</strong><br/>
@@ -153,7 +153,7 @@ FNL TV fonctionne nativement sur **tous les iPhone et iPad (sans compte Apple De
 
 ## 11. Passer le dépôt en 100 % PRIVÉ (Android + iPhone/iPad + Web)
 
-FNL TV v1.5.3 est **100 % compatible avec un dépôt GitHub privé** :
+FNL TV v1.7 est **100 % compatible avec un dépôt GitHub privé** :
 
 1. **Android & Android TV (Catalogue + Mises à jour OTA + Sync + Dumps)** :
    - Crée un **Personal Access Token (PAT)** GitHub avec droits `Contents: Read & Write` (ou scope `repo`).
