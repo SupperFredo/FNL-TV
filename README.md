@@ -2,10 +2,10 @@
   <img src="docs/icon.svg" width="112" alt="Logo FNL TV" />
 </p>
 
-<h1 align="center">FNL TV v1.2 — World IPTV · Films & Séries VOD · Enregistrement Direct (DVR) · Sports · IA</h1>
+<h1 align="center">FNL TV v1.2.1 — World IPTV · Films & Séries VOD · Enregistrement Direct (DVR) · Sports · IA</h1>
 
 <p align="center">
-  <strong>Android TV (Sony · Hisense · Mi Box · Google TV) · Smartphone Android · Web PWA · Tesla 15" · M3U8 & Xtream</strong><br/>
+  <strong>Android TV (Sony · Hisense · Mi Box · Google TV) · Smartphone Android · 🍎 iPhone &amp; iPad (Safari PWA · AirPlay · PiP) · Tesla 15" · M3U8 &amp; Xtream</strong><br/>
   Interface OLED sombre à accents rouge racing · 160+ Pays · Téléchargement Films/Séries IPTV hors ligne · Enregistrement Live TV (DVR) · Coffre 18+ masquable · Traduction & Doublage IA
 </p>
 
@@ -19,7 +19,8 @@
 | **⚡ APK Édition Light (Ultra-léger · Idéal TV Hisense / Mi Box)** | [`FNLTV-light-latest.apk`](https://github.com/SupperFredo/FNL-TV/releases/latest/download/FNLTV-light-latest.apk) |
 | **🚗 Mode Tesla 15" (Multi-Vue + Replays + YouTube)** | `https://SupperFredo.github.io/FNL-TV/tesla.html` |
 | **🚗 Tesla Plein Écran (Mode Theater)** | `https://www.youtube.com/redirect?q=https://SupperFredo.github.io/FNL-TV/tesla.html` |
-| **🌐 FNL TV Web / PWA** | `https://SupperFredo.github.io/FNL-TV/` |
+| **🍎 iPhone & iPad (App Web PWA · AirPlay · PiP · Multi-Vue iPad)** | [**Ouvrir FNL TV iPhone / iPad**](https://SupperFredo.github.io/FNL-TV/ios.html) (`https://SupperFredo.github.io/FNL-TV/ios.html`) |
+| **🌐 FNL TV Web / Desktop** | [**Ouvrir FNL TV Web**](https://SupperFredo.github.io/FNL-TV/) (`https://SupperFredo.github.io/FNL-TV/`) |
 | **📋 Playlist M3U8 Universelle (TiviMate, Kodi, VLC)** | `https://SupperFredo.github.io/FNL-TV/fnltv.m3u` |
 | **☁️ Sync Cloud (chaînes perso, ordre & favoris)** | `https://raw.githubusercontent.com/SupperFredo/FNL-TV/main/docs/data/user_sync.json` |
 | **🩺 Dernier Dump Diagnostic TV → GitHub** | `https://raw.githubusercontent.com/SupperFredo/FNL-TV/main/docs/data/last_dump.txt` |
@@ -57,7 +58,8 @@ Les deux éditions partagent la **même signature dédiée (`debug_keystore.zip`
 6. [Importeur Pro M3U / M3U8 & Xtream Codes](#6-importeur-pro-m3u--m3u8--xtream-codes)
 7. [Testeur de flux (Ping) & Stats for Nerds](#7-testeur-de-flux-ping--stats-for-nerds)
 8. [Guide complet des touches télécommande Android TV (Rouge · Verte · Jaune · Bleue)](#8-guide-complet-des-touches-télécommande-android-tv-rouge--verte--jaune--bleue)
-9. [Traduction IA, YouTube Sans Pub, Auto-VPN & Déploiement GitHub](#9-traduction-ia-youtube-sans-pub-auto-vpn--déploiement-github)
+9. [Compatibilité iPhone & iPad (Safari PWA · AirPlay · PiP · Multi-Vue iPad)](#9-compatibilité-iphone--ipad-safari-pwa--airplay--pip--multi-vue-ipad)
+10. [Traduction IA, YouTube Sans Pub, Auto-VPN & Déploiement GitHub](#10-traduction-ia-youtube-sans-pub-auto-vpn--déploiement-github)
 
 ---
 
@@ -116,7 +118,15 @@ Les deux éditions partagent la **même signature dédiée (`debug_keystore.zip`
 | **OK / MENU** | Ouvrir la chaîne | Afficher / Masquer l'OSD Cinéma (**1 clic simple** sur Trad IA, CC, Secours, Enreg.) |
 | **RETOUR** | Quitter / Retour | **1ᵉʳ appui** : ferme la barre horizontale OSD · **2ᵉ appui** : quitte la vidéo |
 
-## 9. Traduction IA, YouTube Sans Pub, Auto-VPN & Déploiement GitHub
+## 9. Compatibilité iPhone & iPad (Safari PWA · AirPlay · PiP · Multi-Vue iPad)
+
+FNL TV fonctionne nativement sur **tous les iPhone et iPad (sans compte Apple Developer ni expiration)** grâce à son interface dédiée **`https://SupperFredo.github.io/FNL-TV/ios.html`** :
+
+1. Ouvre **[`https://SupperFredo.github.io/FNL-TV/ios.html`](https://SupperFredo.github.io/FNL-TV/ios.html)** dans **Safari** sur ton iPhone ou iPad.
+2. Appuie sur le bouton **Partager ⬆️** puis **« Sur l'écran d'accueil »** : l'icône officielle **FNL TV** s'ajoute comme une vraie application plein écran (support Dynamic Island & encoche).
+3. Profite du **lecteur HLS natif Apple**, **AirPlay** vers Apple TV / Smart TV, **Picture-in-Picture (PiP) iOS**, **Multi-Vue 2 chaînes sur iPad**, **160+ pays retirables (`✕`)**, **Sports**, **FAST TV**, **Import M3U**, **Coffre 18+ PIN (`1818`)** et ouverture 1-clic dans **VLC / Infuse**.
+
+## 10. Traduction IA, YouTube Sans Pub, Auto-VPN & Déploiement GitHub
 
 - **Traduction & Doublage IA** : Gemini Live audio temps réel, Studio IA anti-429, Mode Éco **Sous-titres IA seuls sans voix**, et packs hors ligne (ML Kit + Piper/Kokoro + Whisper sur l'édition Ultime).
 - **YouTube Sans Pub + SponsorBlock**, **Auto-VPN** (WireGuard / OpenVPN / VPNGate), **Multi-Vue 2 flux**, **Mini-Lecteur PiP**, **Chromecast** et **Sync Cloud GitHub / Dump Logs TV**.

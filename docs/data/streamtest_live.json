@@ -1,8 +1,29 @@
 {
   "source": "https://streamtest.in/logs",
-  "updated_at": "2026-12-26T13:00:50.190235+00:00",
-  "count": 30,
+  "updated_at": "2026-12-26T13:22:14.048517+00:00",
+  "count": 28,
   "channels": [
+    {
+      "name": "15 (178)",
+      "url": "http://178.79.22.137:8888/stream/15/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "20 (178)",
+      "url": "http://178.79.22.137:8888/stream/20/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "live (playtv-live)",
+      "url": "http://playtv-live.ifeng.com/live/06OLEGEGM4G_audio.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=playtv-live.ifeng.com"
+    },
     {
       "name": "24 (178)",
       "url": "http://178.79.22.137:8888/stream/24/index.m3u8",
@@ -20,13 +41,6 @@
     {
       "name": "23 (178)",
       "url": "http://178.79.22.137:8888/stream/23/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "20 (178)",
-      "url": "http://178.79.22.137:8888/stream/20/index.m3u8",
       "resolution": "",
       "category": "INT",
       "logo": ""
@@ -62,13 +76,6 @@
     {
       "name": "17 (178)",
       "url": "http://178.79.22.137:8888/stream/17/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "15 (178)",
-      "url": "http://178.79.22.137:8888/stream/15/index.m3u8",
       "resolution": "",
       "category": "INT",
       "logo": ""
@@ -177,27 +184,6 @@
       "resolution": "",
       "category": "INT",
       "logo": "https://www.google.com/s2/favicons?sz=128&domain=cdn.jmvstream.com"
-    },
-    {
-      "name": "stream.ads.ottera.tv (stream)",
-      "url": "https://stream.ads.ottera.tv/playlist.m3u8?network_id=3028",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=stream.ads.ottera.tv"
-    },
-    {
-      "name": "stream.ads.ottera.tv (stream)",
-      "url": "https://stream.ads.ottera.tv/playlist.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=stream.ads.ottera.tv"
-    },
-    {
-      "name": "bqEPNDeMWrxh (gohyperspeed)",
-      "url": "http://gohyperspeed.com/live/bbbfudfm/bqEPNDeMWrxh/400392339.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=gohyperspeed.com"
     },
     {
       "name": "example.com (example)",

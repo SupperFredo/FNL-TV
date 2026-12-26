@@ -1,11 +1,30 @@
 {
-  "name": "FNL TV — World IPTV, Sports & StreamTest",
+  "name": "FNL TV — World IPTV, Sports & VOD",
   "short_name": "FNL TV",
-  "start_url": "./index.html",
+  "start_url": "./ios.html",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#07070B",
-  "theme_color": "#E50914",
+  "theme_color": "#07070B",
   "icons": [
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
     {
       "src": "icon.svg",
       "sizes": "any",
