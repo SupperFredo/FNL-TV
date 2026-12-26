@@ -2,11 +2,11 @@
   <img src="docs/icon.svg" width="112" alt="Logo FNL TV" />
 </p>
 
-<h1 align="center">FNL TV v1.0 — World IPTV · Sports · StreamTest.in · IA · Double Édition</h1>
+<h1 align="center">FNL TV v1.1 — World IPTV · Films & Séries VOD · Enregistrement Direct (DVR) · Sports · IA</h1>
 
 <p align="center">
   <strong>Android TV (Sony · Hisense · Mi Box · Google TV) · Smartphone Android · Web PWA · Tesla 15" · M3U8 & Xtream</strong><br/>
-  Interface OLED sombre à accents rouge racing · 160+ Pays · StreamTest.in/logs en direct · Mega-Hub Sports · FAST TV · Coffre 18+ PIN · Traduction & Doublage IA
+  Interface OLED sombre à accents rouge racing · 160+ Pays · Téléchargement Films/Séries IPTV hors ligne · Enregistrement Live TV (DVR) · Coffre 18+ masquable · Traduction & Doublage IA
 </p>
 
 ---
@@ -21,7 +21,6 @@
 | **🚗 Tesla Plein Écran (Mode Theater)** | `https://www.youtube.com/redirect?q=https://SupperFredo.github.io/FNL-TV/tesla.html` |
 | **🌐 FNL TV Web / PWA** | `https://SupperFredo.github.io/FNL-TV/` |
 | **📋 Playlist M3U8 Universelle (TiviMate, Kodi, VLC)** | `https://SupperFredo.github.io/FNL-TV/fnltv.m3u` |
-| **⚡ Flux StreamTest.in/logs JSON (MAJ auto 6h)** | `https://SupperFredo.github.io/FNL-TV/data/streamtest_live.json` |
 | **☁️ Sync Cloud (chaînes perso, ordre & favoris)** | `https://raw.githubusercontent.com/SupperFredo/FNL-TV/main/docs/data/user_sync.json` |
 | **🩺 Dernier Dump Diagnostic TV → GitHub** | `https://raw.githubusercontent.com/SupperFredo/FNL-TV/main/docs/data/last_dump.txt` |
 
@@ -29,22 +28,20 @@
 
 ## 📦 Comparatif : Édition Ultime vs Édition Light
 
-Les deux éditions partagent la **même signature dédiée (`debug_keystore.zip` propre à FNL TV)** : tu peux passer de l'une à l'autre sans perdre tes favoris, playlists M3U/Xtream, code PIN 18+, clé Gemini ni réglages. La mise à jour OTA dans l'app reste automatiquement sur l'édition installée.
+Les deux éditions partagent la **même signature dédiée (`debug_keystore.zip` propre à FNL TV)** : tu peux passer de l'une à l'autre sans perdre tes favoris, playlists M3U/Xtream, films téléchargés, enregistrements, code PIN 18+ ni réglages. La mise à jour OTA dans l'app reste automatiquement sur l'édition installée.
 
 | Fonctionnalité | 🔥 **Édition Ultime** (`FNLTV-latest.apk`) | ⚡ **Édition Light** (`FNLTV-light-latest.apk`) |
 | :--- | :---: | :---: |
 | **Poids APK (ARM32 + ARM64 compressé)** | **~45–55 Mo** | **~16–22 Mo** *(ultra-léger)* |
 | **Appareils recommandés** | Smartphones puissants & TV Sony / Google TV | **TV Hisense, Mi Box** & mobiles légers |
-| **🌍 Explorateur 160+ Pays (IPTV-Org + Free-TV + TDT + M3UPT)** | ✅ | ✅ |
-| **⚡ Intégration native `streamtest.in/logs` en direct + MAJ 6h** | ✅ | ✅ |
-| **⚽ Mega-Hub Sports (Foot, MMA, F1, NBA, NHL, Tennis, StreamTest)** | ✅ | ✅ |
-| **🎬 Bouquets FAST TV (Pluto TV, Samsung TV Plus, Plex Live)** | ✅ | ✅ |
-| **🔞 Coffre Adulte 18+ verrouillé par Code PIN + Mode Discret** | ✅ | ✅ |
-| **📥 Importeur Pro M3U / M3U8 URL + Xtream Codes** | ✅ | ✅ |
+| **🌍 Explorateur 160+ Pays (IPTV-Org + Free-TV + TDT + M3UPT + Flux web auto)** | ✅ | ✅ |
+| **🎬 Films & Séries IPTV (VOD) : lecture directe & téléchargement hors ligne** | ✅ | ✅ |
+| **⏺️ Enregistrement de Direct (DVR Live TV) + minuterie + export `Download/FNL-TV`** | ✅ | ✅ |
+| **⚽ Mega-Hub Sports (Foot, MMA, F1, NBA, NHL, Tennis) + 🎬 FAST TV** | ✅ | ✅ |
+| **🔞 Coffre Adulte 18+ verrouillé par PIN + Mode Discret + Bouton 18+ masquable** | ✅ | ✅ |
+| **📥 Importeur Pro M3U / M3U8 URL + Xtream Codes (Live + Films + Séries)** | ✅ | ✅ |
 | **🩺 Ping & Testeur de Flux temps réel + Stats for Nerds OSD** | ✅ | ✅ |
-| **Direct, Guide EPG, Replays Natifs/Hors ligne, Multi-Vue 2 chaînes** | ✅ | ✅ |
-| **YouTube Sans Pub + SponsorBlock, 24 Comptes Diffuseurs, Mode Simple** | ✅ | ✅ |
-| **Auto-VPN WireGuard/OpenVPN/VPNGate + Chromecast + Mini-Lecteur PiP** | ✅ | ✅ |
+| **YouTube Sans Pub + SponsorBlock, Auto-VPN, Replays, Multi-Vue, PiP, Chromecast** | ✅ | ✅ |
 | **Traduction Gemini (Live Simultané + Sous-titres IA seuls Éco API)** | ✅ | ✅ |
 | **Packs IA hors ligne (ML Kit + Voix Piper/Kokoro + ASR Whisper)** | ✅ | ❌ *(exclus pour alléger RAM & APK)* |
 
@@ -52,72 +49,74 @@ Les deux éditions partagent la **même signature dédiée (`debug_keystore.zip`
 
 ## 📑 Table des matières
 
-1. [Moteur IPTV Mondial (160+ Pays & Logos HD)](#1-moteur-iptv-mondial-160-pays--logos-hd)
-2. [Intégration directe `streamtest.in/logs`](#2-intégration-directe-streamtestinlogs)
-3. [Mega-Hub Sports & Bouquets FAST TV](#3-mega-hub-sports--bouquets-fast-tv)
-4. [Coffre Adulte 18+ sécurisé par Code PIN & Mode Discret](#4-coffre-adulte-18-sécurisé-par-code-pin--mode-discret)
-5. [Importeur Pro M3U / M3U8 & Xtream Codes](#5-importeur-pro-m3u--m3u8--xtream-codes)
-6. [Testeur de flux (Ping) & Stats for Nerds](#6-testeur-de-flux-ping--stats-for-nerds)
-7. [Guide complet des touches télécommande Android TV (Rouge · Verte · Jaune · Bleue)](#7-guide-complet-des-touches-télécommande-android-tv-rouge--verte--jaune--bleue)
-8. [Traduction IA, YouTube Sans Pub, Auto-VPN & Replays](#8-traduction-ia-youtube-sans-pub-auto-vpn--replays)
-9. [Déploiement & Mises à jour 100 % automatiques sur GitHub](#9-déploiement--mises-à-jour-100--automatiques-sur-github)
+1. [Moteur IPTV Mondial (160+ Pays, Logos HD & Flux Web Auto)](#1-moteur-iptv-mondial-160-pays-logos-hd--flux-web-auto)
+2. [Films & Séries IPTV (VOD) + Téléchargement Hors Ligne](#2-films--séries-iptv-vod--téléchargement-hors-ligne)
+3. [Enregistrement de Direct (DVR Live TV) & Export `Download/FNL-TV`](#3-enregistrement-de-direct-dvr-live-tv--export-downloadfnl-tv)
+4. [Mega-Hub Sports & Bouquets FAST TV](#4-mega-hub-sports--bouquets-fast-tv)
+5. [Coffre Adulte 18+ sécurisé par Code PIN, Mode Discret & Masquage total](#5-coffre-adulte-18-sécurisé-par-code-pin-mode-discret--masquage-total)
+6. [Importeur Pro M3U / M3U8 & Xtream Codes](#6-importeur-pro-m3u--m3u8--xtream-codes)
+7. [Testeur de flux (Ping) & Stats for Nerds](#7-testeur-de-flux-ping--stats-for-nerds)
+8. [Guide complet des touches télécommande Android TV (Rouge · Verte · Jaune · Bleue)](#8-guide-complet-des-touches-télécommande-android-tv-rouge--verte--jaune--bleue)
+9. [Traduction IA, YouTube Sans Pub, Auto-VPN & Déploiement GitHub](#9-traduction-ia-youtube-sans-pub-auto-vpn--déploiement-github)
 
 ---
 
-## 1. Moteur IPTV Mondial (160+ Pays & Logos HD)
+## 1. Moteur IPTV Mondial (160+ Pays, Logos HD & Flux Web Auto)
 
-- Appuie sur **`🌍 160+ Pays`** (ou la **touche 🟢 VERTE** de la télécommande TV) pour ouvrir l'explorateur mondial filtrable par continent (`Europe`, `Amériques`, `Afrique`, `Asie`, `Océanie`) ou recherche instantanée.
-- Chaque pays sélectionné agrège automatiquement **Free-TV/IPTV**, **IPTV-Org** (`countries/{code}.m3u`) ainsi que les sources nationales prioritaires (TDTChannels, M3UPT, Schumijo FR).
-- **Cascade de Logos HD** : `tvg-logo` → favicon haute définition du diffuseur → monogramme OLED / Rouge Racing pour zéro case vide.
+- Appuie sur **`🌍 160+ Pays`** (ou la **touche 🟢 VERTE** de la télécommande TV) pour charger n'importe quel pays classé par continent (`Europe`, `Amériques`, `Afrique`, `Asie`, `Océanie`) via **Free-TV/IPTV**, **IPTV-Org** et les sources nationales prioritaires (TDTChannels, M3UPT, Schumijo FR).
+- **Sources web communautaires intégrées en arrière-plan** : les flux publics issus des agrégateurs web (dont les logs communautaires actualisés toutes les 6h) sont classés automatiquement dans leurs bonnes catégories (Sports, Monde ou Coffre 18+) sans encombrer l'accueil, et pilotables directement depuis **Réglages → Sources Web Auto** (activation ON/OFF + bouton *Actualiser maintenant*).
+- **Cascade de Logos HD** : `tvg-logo` → favicon HD du diffuseur → monogramme OLED / Rouge Racing.
 
-## 2. Intégration directe `streamtest.in/logs`
+## 2. Films & Séries IPTV (VOD) + Téléchargement Hors Ligne
 
-- L'onglet **`⚡ StreamTest.in`** interroge directement **`https://streamtest.in/logs`** (et son flux miroité mis à jour toutes les 6h sur GitHub Pages `docs/data/streamtest_live.json`).
-- Extraction automatique des liens `.m3u8`, `.mpd` et `.ts`, détection des résolutions (`4K`, `1080p`, `720p`), et classement intelligent vers **StreamTest Live**, **Sports** ou **Coffre 18+**.
+- Ouvre **`🎬 VOD / REC`** depuis l'accueil (ou la **touche 🟡 JAUNE** en mode Sports) :
+  - **🎬 Films IPTV** : récupération automatique des films de tes serveurs **Xtream Codes** (`get_vod_streams`) et des playlists **M3U/M3U8** contenant des liens VOD (`.mp4`, `.mkv`, `.avi`, `.mov`, groupes *Films/Movies/VOD*).
+  - **📺 Séries IPTV** : navigation complète par **Série → Saisons → Épisodes** (Xtream Codes `get_series` + `get_series_info`).
+  - **⬇️ Téléchargement Hors Ligne** : télécharge n'importe quel film ou épisode (`.mp4`, `.mkv`, `.avi`, `.ts` ou `.m3u8` non-DRM) avec barre de progression temps réel, annulation et lecture 100 % hors connexion.
 
-## 3. Mega-Hub Sports & Bouquets FAST TV
+## 3. Enregistrement de Direct (DVR Live TV) & Export `Download/FNL-TV`
 
-- **⚽ Mega-Hub Sports** : agrège toutes les chaînes sportives mondiales (`iptv-org/categories/sports.m3u`, flux sportifs `streamtest.in/logs`, bouquets européens Foot & NHL) avec sous-filtres instantanés : `🔥 Tous`, `⚽ Foot`, `🥊 MMA/Combat`, `🏎️ F1/Auto`, `🏀 NBA`, `🏒 NHL`, `🎾 Tennis`, `⚡ StreamTest Sport`.
+- Pendant n'importe quel direct HLS (`.m3u8`) ou MPEG-TS (`.ts`), appuie sur **`⏺️ Enreg. Direct`** dans l'OSD du lecteur :
+  - Choisis une durée : **Libre (arrêt manuel)**, **30 min**, **1 heure** ou **2 heures (Match / Film)**.
+  - Un badge **`● REC 00:42 · 12.4 Mo (Stop)`** s'affiche en haut à droite en temps réel.
+  - À l'arrêt, le fichier est sauvegardé automatiquement dans **`💾 Mes Enreg. / Hors ligne`** et lisible immédiatement sans réseau.
+- **📂 Export 1-clic vers `Download/FNL-TV`** : exporte n'importe quel film téléchargé ou direct enregistré dans le dossier public `Download/FNL-TV` de ton téléphone ou de ta box Android TV (compatible VLC, MX Player et transfert USB).
+
+## 4. Mega-Hub Sports & Bouquets FAST TV
+
+- **⚽ Mega-Hub Sports** : agrège les chaînes sportives mondiales avec sous-filtres instantanés : `🔥 Tous Sports`, `⚽ Foot`, `🥊 MMA/Combat`, `🏎️ F1/Auto`, `🏀 NBA`, `🏒 NHL`, `🎾 Tennis`.
 - **🎬 FAST TV** : accès en 1 clic aux bouquets gratuits publics **Pluto TV**, **Samsung TV Plus**, **Plex Live** et cinéma mondial.
 
-## 4. Coffre Adulte 18+ sécurisé par Code PIN & Mode Discret
+## 5. Coffre Adulte 18+ sécurisé par Code PIN, Mode Discret & Masquage total
 
-- Les flux adultes (`iptv-org/categories/xxx.m3u`, flux 18+ détectés sur `streamtest.in/logs` et playlists M3U marquées 18+) sont **strictement isolés et invisibles** dans les listes normales, la recherche et le Mode Simple.
-- **Code PIN par défaut : `1818`** (modifiable en 4 chiffres dans la boîte `🔒 18+`).
-- **👁️ Mode Discret** : masque instantanément les titres et logos par `Canal Privé #N` à l'écran.
-- **Verrouillage automatique** à la fermeture de l'application ou à l'activation du Mode Simple.
+- Tous les flux 18+ (Live, VOD, Films & Séries) sont **strictement isolés et invisibles** dans les listes normales, la recherche et le Mode Simple.
+- **Code PIN par défaut : `1818`** (modifiable en 4 chiffres).
+- **👁️ Mode Discret** : masque instantanément les noms et logos par `Canal Privé #N`.
+- **🙈 Masquage complet sur l'accueil** : active **`Masquer le bouton 🔒 18+ sur l'accueil`** (dans **Réglages** ou dans le Coffre 18+) pour faire disparaître totalement le bouton 18+ de l'interface principale — l'accès reste disponible uniquement depuis **Réglages** avec ton code PIN.
 
-## 5. Importeur Pro M3U / M3U8 & Xtream Codes
+## 6. Importeur Pro M3U / M3U8 & Xtream Codes
 
-- Bouton **`📥 M3U/Xtream`** sur l'accueil avec 3 onglets dédiés :
-  1. **🔗 URL M3U/M3U8** : sauvegarde persistante multi-playlists avec rafraîchissement 1 clic et option Coffre 18+.
-  2. **📡 Xtream Codes** : connexion directe `Serveur + Utilisateur + Mot de passe` (`player_api.php`) avec récupération automatique des catégories, logos, EPG IDs et flux HLS/TS.
-  3. **📋 Coller M3U** : import instantané d'extraits M3U bruts.
+- Bouton **`📥 M3U/Xtream`** avec 3 onglets : **🔗 URL M3U/M3U8** (sauvegarde multi-playlists + option 18+), **📡 Xtream Codes** (Live + Films VOD + Séries complets) et **📋 Coller M3U**.
 
-## 6. Testeur de flux (Ping) & Stats for Nerds
+## 7. Testeur de flux (Ping) & Stats for Nerds
 
-- **🩺 Ping Live** : teste en parallèle les flux affichés et affiche la latence réelle directement sur chaque carte (`🟢 85ms`, `🟡 950ms`, `🔴 HS`), avec filtre 1-clic **`🟢 Actifs seuls`**.
-- **📊 Stats for Nerds** : appuyer sur la **touche 🔵 BLEUE** en plein écran affiche un HUD translucide indiquant la résolution réelle, le format audio, le moteur actif, le serveur hôte et la latence.
+- **🩺 Ping Live** : teste en parallèle les flux affichés (`🟢 ms`, `🟡 ms`, `🔴 HS`) + filtre 1-clic **`🟢 Actifs seuls`**.
+- **📊 Stats for Nerds** : appuyer sur la **touche 🔵 BLEUE** en plein écran affiche résolution, format audio, moteur actif, serveur hôte et latence.
 
-## 7. Guide complet des touches télécommande Android TV (Rouge · Verte · Jaune · Bleue)
+## 8. Guide complet des touches télécommande Android TV (Rouge · Verte · Jaune · Bleue)
 
 | Touche | Sur l'Accueil | Dans le Lecteur Plein Écran |
 | :--- | :--- | :--- |
 | **🔴 ROUGE** | Basculer **Favoris ❤️ ↔ Toutes les chaînes** | Ajouter / Retirer des **Favoris ❤️** |
 | **🟢 VERTE** | Ouvrir l'**Explorateur 🌍 160+ Pays** | Basculer sur la **Source / Flux de secours suivante** |
-| **🟡 JAUNE** | Basculer **⚽ Mega-Sports ↔ ⚡ StreamTest.in** | Ouvrir la **Traduction IA / Sous-titres IA Éco** |
+| **🟡 JAUNE** | Basculer **⚽ Mega-Sports ↔ 🎬 VOD & Enregistrements** | Ouvrir la **Traduction IA / Sous-titres IA Éco** |
 | **🔵 BLEUE** | Ouvrir **YouTube Sans Pub + SponsorBlock** | Changer **Format (`Normal/Zoom/Étiré`) + Stats for Nerds** |
 | **Pavé `0–9`** | Zapping direct par numéro | Zapping direct par numéro |
 | **CH+ / CH-** | Navigation | Zapping chaîne suivante / précédente |
-| **OK / MENU** | Ouvrir la chaîne | Afficher / Masquer l'OSD Cinéma & EPG |
+| **OK / MENU** | Ouvrir la chaîne | Afficher / Masquer l'OSD Cinéma (dont **⏺️ Enreg. Direct**) |
 
-## 8. Traduction IA, YouTube Sans Pub, Auto-VPN & Replays
+## 9. Traduction IA, YouTube Sans Pub, Auto-VPN & Déploiement GitHub
 
-- **Traduction & Doublage IA** : Gemini Live audio temps réel, Studio IA anti-429, Mode Éco **Sous-titres IA seuls sans voix**, et packs hors ligne (ML Kit + Sherpa-ONNX Piper/Kokoro + Whisper sur l'édition Ultime).
-- **YouTube Sans Pub + SponsorBlock** intégré, **Auto-VPN** (WireGuard / OpenVPN / VPNGate), **Replays natifs & hors ligne**, **Multi-Vue 2 flux**, **Mini-Lecteur PiP**, **Chromecast** et **Sync Cloud GitHub / Dump Logs TV**.
-
-## 9. Déploiement & Mises à jour 100 % automatiques sur GitHub
-
-1. **Première installation (une seule fois)** : dépose **`build-apk.yml`** dans `.github/workflows/build-apk.yml` et **`latest.zip`** à la racine du dépôt `SupperFredo/FNL-TV`.
-2. **Clé de signature dédiée auto-générée** : au premier lancement, GitHub Actions crée automatiquement `debug_keystore.zip` (`CN=FNL TV Debug`, valable 10 000 jours) et le commit dans le dépôt pour garantir des mises à jour OTA sans conflit de signature.
-3. **Toutes les mises à jour suivantes** : dépose uniquement le nouveau **`latest.zip`** à la racine — `README.md`, `docs/`, le catalogue, `streamtest_live.json` et les 2 APK (**Ultime + Light**) sont publiés automatiquement sur GitHub Releases !
+- **Traduction & Doublage IA** : Gemini Live audio temps réel, Studio IA anti-429, Mode Éco **Sous-titres IA seuls sans voix**, et packs hors ligne (ML Kit + Piper/Kokoro + Whisper sur l'édition Ultime).
+- **YouTube Sans Pub + SponsorBlock**, **Auto-VPN** (WireGuard / OpenVPN / VPNGate), **Multi-Vue 2 flux**, **Mini-Lecteur PiP**, **Chromecast** et **Sync Cloud GitHub / Dump Logs TV**.
+- **Mises à jour 100 % autonomes** : dépose simplement le nouveau **`latest.zip`** à la racine de `SupperFredo/FNL-TV` — GitHub Actions met automatiquement à jour ce `README.md`, le catalogue et publie les **2 APK (Ultime + Light)** signés avec la clé persistante `debug_keystore.zip`.
