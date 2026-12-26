@@ -1,8 +1,22 @@
 {
   "source": "https://streamtest.in/logs",
-  "updated_at": "2026-12-26T16:37:33.411038+00:00",
+  "updated_at": "2026-12-26T16:50:14.320911+00:00",
   "count": 29,
   "channels": [
+    {
+      "name": "6259 (a0bn5xro)",
+      "url": "http://a0bn5xro.rostelekom.xyz/iptv/SHQHNV72QRZFCT/6259/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=a0bn5xro.rostelekom.xyz"
+    },
+    {
+      "name": "6215 (a0bn5xro)",
+      "url": "http://a0bn5xro.rostelekom.xyz/iptv/D7FCL5T9NEFZVT/6215/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=a0bn5xro.rostelekom.xyz"
+    },
     {
       "name": "DEPELICULA (138)",
       "url": "http://138.121.15.230:9001/DEPELICULA/index.m3u8",
@@ -174,20 +188,6 @@
     {
       "name": "a01c (38)",
       "url": "http://38.250.175.21:2220/play/a01c/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "a01c (38)",
-      "url": "http://38.250.175.23:2220/play/a01c/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "a01c (38)",
-      "url": "http://38.250.175.18:2220/play/a01c/index.m3u8",
       "resolution": "",
       "category": "INT",
       "logo": ""
