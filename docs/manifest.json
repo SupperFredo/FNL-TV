@@ -1,0 +1,15 @@
+{
+  "name": "FNL TV — World IPTV, Sports & StreamTest",
+  "short_name": "FNL TV",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#07070B",
+  "theme_color": "#E50914",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
