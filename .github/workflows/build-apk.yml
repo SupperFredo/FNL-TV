@@ -4,7 +4,7 @@ on:
   push:
     branches: [ main, master ]
     paths:
-      - 'latest.zip'
+      - 'latest*.zip'
   schedule:
     - cron: '0 */6 * * *'
   workflow_dispatch:
@@ -35,7 +35,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Extract latest.zip safely (preserving user_sync.json & last_dump.txt)
+      - name: Extract latest.zip safely (auto-detects latest*.zip & preserves sync/dump)
         id: extract
         run: |
           set -euo pipefail
@@ -43,36 +43,67 @@ jobs:
           [ -f docs/data/user_sync.json ] && cp docs/data/user_sync.json _backup/user_sync.json || true
           [ -f docs/data/last_dump.txt ] && cp docs/data/last_dump.txt _backup/last_dump.txt || true
 
-          if [ -f latest.zip ]; then
-            unzip -qo latest.zip -d _build
-            [ -f _build/README.md ] && cp _build/README.md README.md
-            [ -f _build/RELEASE_NOTES.md ] && cp _build/RELEASE_NOTES.md RELEASE_NOTES.md
-            if [ -d _build/core ]; then
-              rm -rf core
-              cp -r _build/core core
-            fi
-            if [ -d _build/docs ]; then
-              mkdir -p docs
-              cp -r _build/docs/. docs/
-            fi
+          ZIP_FILE=""
+          if [ -f "latest.zip" ]; then
+            ZIP_FILE="latest.zip"
+          else
+            ZIP_FILE=$(ls -t latest*.zip 2>/dev/null | head -n 1 || true)
+          fi
+          if [ -z "$ZIP_FILE" ]; then
+            ZIP_FILE=$(ls -t *.zip 2>/dev/null | grep -v '^debug_keystore\.zip$' | head -n 1 || true)
+          fi
+
+          if [ -n "$ZIP_FILE" ] && [ -f "$ZIP_FILE" ]; then
+            echo "Extracting source archive: $ZIP_FILE"
+            unzip -qo "$ZIP_FILE" -d _build
+          elif [ -f "android/settings.gradle.kts" ]; then
+            echo "Using repository root android/ directly (no zip found)"
+            cp -r android _build/android
+            [ -f README.md ] && cp README.md _build/README.md || true
+            [ -f RELEASE_NOTES.md ] && cp RELEASE_NOTES.md _build/RELEASE_NOTES.md || true
+          else
+            echo "::error::Aucun fichier latest.zip (ni latest_*.zip) trouvé à la racine du dépôt ! Dépose latest.zip à la racine du dépôt FNL-TV."
+            ls -la
+            exit 1
+          fi
+
+          SETTINGS_FILE=$(find _build -maxdepth 4 -name "settings.gradle.kts" | head -n 1 || true)
+          if [ -z "$SETTINGS_FILE" ]; then
+            echo "::error::settings.gradle.kts introuvable dans $ZIP_FILE ! Contenu de _build :"
+            find _build -maxdepth 3
+            exit 1
+          fi
+          ANDROID_DIR=$(dirname "$SETTINGS_FILE")
+          SRC_ROOT=$(dirname "$ANDROID_DIR")
+          echo "Detected ANDROID_DIR=$ANDROID_DIR (SRC_ROOT=$SRC_ROOT)"
+
+          [ -f "$SRC_ROOT/README.md" ] && cp "$SRC_ROOT/README.md" README.md
+          [ -f "$SRC_ROOT/RELEASE_NOTES.md" ] && cp "$SRC_ROOT/RELEASE_NOTES.md" RELEASE_NOTES.md
+          if [ -d "$SRC_ROOT/core" ]; then
+            rm -rf core
+            cp -r "$SRC_ROOT/core" core
+          fi
+          if [ -d "$SRC_ROOT/docs" ]; then
+            mkdir -p docs
+            cp -r "$SRC_ROOT/docs/." docs/
           fi
 
           mkdir -p docs/data
           [ -f _backup/user_sync.json ] && cp _backup/user_sync.json docs/data/user_sync.json || true
           [ -f _backup/last_dump.txt ] && cp _backup/last_dump.txt docs/data/last_dump.txt || true
 
-          VER=$(python3 - <<'PY'
-          import re
+          VER=$(python3 - <<'PY' "$ANDROID_DIR/app/build.gradle.kts"
+          import re, sys
           from pathlib import Path
-          p = Path("_build/android/app/build.gradle.kts")
-          if not p.exists():
-              p = Path("android/app/build.gradle.kts")
+          p = Path(sys.argv[1])
           txt = p.read_text(encoding="utf-8") if p.exists() else ""
           m = re.search(r'\?: "([0-9]+\.[0-9]+\.[0-9]+)"', txt)
           print(m.group(1) if m else "1.0.0")
           PY
           )
           echo "version=$VER" >> "$GITHUB_OUTPUT"
+          echo "android_dir=$ANDROID_DIR" >> "$GITHUB_OUTPUT"
+          echo "src_root=$SRC_ROOT" >> "$GITHUB_OUTPUT"
           echo "Detected FNL TV version: $VER"
 
       - name: Setup Python & Refresh World Catalog + StreamTest.in/logs
@@ -87,8 +118,9 @@ jobs:
           if [ -f core/build_catalog.py ]; then
             python3 core/build_catalog.py || echo "Catalog refresh warning (non-fatal)"
           fi
-          if [ -f docs/data/fnltv_catalog.json ] && [ -d _build/android/app/src/main/assets ]; then
-            cp docs/data/fnltv_catalog.json _build/android/app/src/main/assets/fnltv_fallback.json
+          ANDROID_DIR="${{ steps.extract.outputs.android_dir }}"
+          if [ -f docs/data/fnltv_catalog.json ] && [ -d "$ANDROID_DIR/app/src/main/assets" ]; then
+            cp docs/data/fnltv_catalog.json "$ANDROID_DIR/app/src/main/assets/fnltv_fallback.json"
           fi
 
       - name: Commit updated README, docs & catalog back to repo
@@ -120,17 +152,19 @@ jobs:
         if: github.event_name != 'schedule' || github.event.inputs.build_apk == 'true'
         run: |
           set -euo pipefail
-          mkdir -p _build/android/keystore
+          ANDROID_DIR="${{ steps.extract.outputs.android_dir }}"
+          KS_DIR="$ANDROID_DIR/keystore"
+          mkdir -p "$KS_DIR"
           if [ -f debug.keystore ]; then
-            cp debug.keystore _build/android/keystore/debug.keystore
+            cp debug.keystore "$KS_DIR/debug.keystore"
           elif [ -f debug_keystore.zip ]; then
             unzip -qo debug_keystore.zip -d _ks_tmp
             KS_FOUND=$(find _ks_tmp -name "*.keystore" -o -name "*.jks" | head -n 1)
-            cp "$KS_FOUND" _build/android/keystore/debug.keystore
+            cp "$KS_FOUND" "$KS_DIR/debug.keystore"
           else
             echo "Generating brand-new dedicated debug.keystore for FNL TV..."
             keytool -genkeypair -v \
-              -keystore _build/android/keystore/debug.keystore \
+              -keystore "$KS_DIR/debug.keystore" \
               -storetype PKCS12 \
               -storepass android \
               -keypass android \
@@ -139,7 +173,7 @@ jobs:
               -keysize 2048 \
               -validity 10000 \
               -dname "CN=FNL TV Debug,O=SupperFredo,C=FR"
-            (cd _build/android/keystore && zip -q ../../../debug_keystore.zip debug.keystore)
+            (cd "$KS_DIR" && zip -q "$GITHUB_WORKSPACE/debug_keystore.zip" debug.keystore)
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add debug_keystore.zip
@@ -153,7 +187,8 @@ jobs:
         run: |
           set -euo pipefail
           VER="${{ steps.extract.outputs.version }}"
-          cd _build/android
+          ANDROID_DIR="${{ steps.extract.outputs.android_dir }}"
+          cd "$ANDROID_DIR"
           gradle assembleFullDebug assembleLightDebug \
             -PAPP_VERSION_NAME="$VER" \
             --no-daemon --stacktrace
@@ -165,9 +200,11 @@ jobs:
         run: |
           set -euo pipefail
           VER="${{ steps.extract.outputs.version }}"
+          ANDROID_DIR="${{ steps.extract.outputs.android_dir }}"
+          SRC_ROOT="${{ steps.extract.outputs.src_root }}"
           mkdir -p _dist
-          FULL_SRC="_build/android/app/build/outputs/apk/full/debug/app-full-debug.apk"
-          LIGHT_SRC="_build/android/app/build/outputs/apk/light/debug/app-light-debug.apk"
+          FULL_SRC="$ANDROID_DIR/app/build/outputs/apk/full/debug/app-full-debug.apk"
+          LIGHT_SRC="$ANDROID_DIR/app/build/outputs/apk/light/debug/app-light-debug.apk"
 
           cp "$FULL_SRC" "_dist/FNLTV-latest.apk"
           cp "$FULL_SRC" "_dist/FNLTV-v${VER}.apk"
@@ -177,11 +214,11 @@ jobs:
           FULL_MB=$(python3 -c "import os; print(f'{os.path.getsize(\"_dist/FNLTV-latest.apk\")/1048576:.1f}')")
           LIGHT_MB=$(python3 -c "import os; print(f'{os.path.getsize(\"_dist/FNLTV-light-latest.apk\")/1048576:.1f}')")
 
-          python3 - <<'PY' "$VER" "$FULL_MB" "$LIGHT_MB"
+          python3 - <<'PY' "$SRC_ROOT/RELEASE_NOTES.md" "$VER" "$FULL_MB" "$LIGHT_MB"
           import sys
           from pathlib import Path
-          ver, full_mb, light_mb = sys.argv[1], sys.argv[2], sys.argv[3]
-          src = Path("_build/RELEASE_NOTES.md")
+          rn_path, ver, full_mb, light_mb = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
+          src = Path(rn_path)
           txt = src.read_text(encoding="utf-8") if src.exists() else f"## FNL TV v{ver}\n"
           txt = txt.replace("{{VERSION}}", ver).replace("{{FULL_MB}}", full_mb).replace("{{LIGHT_MB}}", light_mb)
           Path("_dist/release_notes.md").write_text(txt, encoding="utf-8")
