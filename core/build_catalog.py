@@ -1275,5 +1275,88 @@ def build() -> None:
     print(f"[OK] FNL TV v3.0 généré : {counts}")
 
 
+
+
+# ==============================================================================
+# FNL TV Daily/6h Autonomous Stream Harvester (streamtest.in/logs + Fresh Mirrors)
+# ==============================================================================
+def harvest_streamtest_and_enrich_catalog() -> None:
+    out_file = DATA_DIR / "streamtest_live.json"
+    found = []
+    seen = set()
+    url_re = re.compile(
+        r'https?://[^\s"\'<>\\]+(?:\.m3u8|\.mpd|\.ts|/playlist\.m3u8|/index\.m3u8|/master\.m3u8)[^\s"\'<>\\]*',
+        re.IGNORECASE,
+    )
+    for page in ("https://streamtest.in/logs", "https://streamtest.in/logs?page=2", "https://streamtest.in/"):
+        try:
+            r = requests.get(page, headers=HEADERS, timeout=15)
+            if r.status_code != 200:
+                continue
+            html = r.text
+            for m in url_re.finditer(html):
+                u = m.group(0).replace("&amp;", "&").strip().rstrip(".,;)]}")
+                if u in seen or len(u) < 15 or len(u) > 500 or "streamtest.in/assets" in u:
+                    continue
+                seen.add(u)
+                ctx = html[max(0, m.start() - 180):min(len(html), m.end() + 180)]
+                res = "4K" if ("2160" in ctx or "4k" in u.lower()) else ("1080p" if "1080" in ctx else ("720p" if "720p" in ctx else ""))
+                host = re.sub(r"^https?://(www\.)?", "", u).split("/")[0]
+                tail = [p for p in u.split("?")[0].split("/") if p and not p.lower().endswith(".m3u8")]
+                name = (tail[-1].replace("-", " ").replace("_", " ").strip()[:28] if tail else host) or host
+                found.append({
+                    "name": f"{name} ({host.split('.')[0]})"[:40],
+                    "url": u,
+                    "resolution": res,
+                    "category": "INT",
+                    "logo": f"https://www.google.com/s2/favicons?sz=128&domain={host}" if not re.match(r"^\d+\.\d+", host) else "",
+                })
+                if len(found) >= 200:
+                    break
+        except Exception as exc:
+            print(f"[FNL TV] streamtest.in skip ({page}): {exc}")
+
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    out_file.write_text(json.dumps({
+        "source": "https://streamtest.in/logs",
+        "updated_at": datetime.now(timezone.utc).isoformat(),
+        "count": len(found),
+        "channels": found,
+    }, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    cat_file = DATA_DIR / "fnltv_catalog.json"
+    if cat_file.exists():
+        try:
+            cat = json.loads(cat_file.read_text(encoding="utf-8"))
+            for ch in cat.get("channels", []):
+                yt = ch.get("youtube")
+                if isinstance(yt, dict) and (not yt.get("is_live") or not yt.get("video_id")):
+                    ch["youtube"] = None
+                cname = normalize(re.sub(r"\([^)]*\)", " ", ch.get("name", "")))
+                if len(cname) >= 4 and found:
+                    existing_urls = {s.get("url") for s in ch.get("streams", [])}
+                    for st in found:
+                        st_norm = normalize(st["name"])
+                        if cname in st_norm and st["url"] not in existing_urls:
+                            ch.setdefault("streams", []).append({
+                                "url": st["url"],
+                                "format": "dash" if ".mpd" in st["url"].lower() else "hls",
+                                "source": "CommunityLive",
+                                "verified": False,
+                            })
+                            existing_urls.add(st["url"])
+                            if len(ch["streams"]) >= 6:
+                                break
+            cat_file.write_text(json.dumps(cat, ensure_ascii=False, indent=2), encoding="utf-8")
+            if ANDROID_FALLBACK.exists():
+                fb = dict(cat)
+                fb["channels"] = [c for c in cat.get("channels", []) if c.get("is_priority")][:75]
+                ANDROID_FALLBACK.write_text(json.dumps(fb, ensure_ascii=False, indent=2), encoding="utf-8")
+            print(f"[FNL TV] Daily/6h enrich complete: {len(found)} fresh streams checked, non-live YouTube cleaned.")
+        except Exception as exc:
+            print(f"[FNL TV] Enrich warning: {exc}")
+
+
 if __name__ == "__main__":
     build()
+    harvest_streamtest_and_enrich_catalog()

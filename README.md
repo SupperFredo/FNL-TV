@@ -2,7 +2,7 @@
   <img src="docs/icon.svg" width="112" alt="Logo FNL TV" />
 </p>
 
-<h1 align="center">FNL TV v1.1 — World IPTV · Films & Séries VOD · Enregistrement Direct (DVR) · Sports · IA</h1>
+<h1 align="center">FNL TV v1.2 — World IPTV · Films & Séries VOD · Enregistrement Direct (DVR) · Sports · IA</h1>
 
 <p align="center">
   <strong>Android TV (Sony · Hisense · Mi Box · Google TV) · Smartphone Android · Web PWA · Tesla 15" · M3U8 & Xtream</strong><br/>
@@ -112,8 +112,9 @@ Les deux éditions partagent la **même signature dédiée (`debug_keystore.zip`
 | **🟡 JAUNE** | Basculer **⚽ Mega-Sports ↔ 🎬 VOD & Enregistrements** | Ouvrir la **Traduction IA / Sous-titres IA Éco** |
 | **🔵 BLEUE** | Ouvrir **YouTube Sans Pub + SponsorBlock** | Changer **Format (`Normal/Zoom/Étiré`) + Stats for Nerds** |
 | **Pavé `0–9`** | Zapping direct par numéro | Zapping direct par numéro |
-| **CH+ / CH-** | Navigation | Zapping chaîne suivante / précédente |
-| **OK / MENU** | Ouvrir la chaîne | Afficher / Masquer l'OSD Cinéma (dont **⏺️ Enreg. Direct**) |
+| **P+ / P- (`CH+ / CH-`)** | Navigation | Zapping instantané **y compris dans les chaînes Web Officiel** |
+| **OK / MENU** | Ouvrir la chaîne | Afficher / Masquer l'OSD Cinéma (**1 clic simple** sur Trad IA, CC, Secours, Enreg.) |
+| **RETOUR** | Quitter / Retour | **1ᵉʳ appui** : ferme la barre horizontale OSD · **2ᵉ appui** : quitte la vidéo |
 
 ## 9. Traduction IA, YouTube Sans Pub, Auto-VPN & Déploiement GitHub
 

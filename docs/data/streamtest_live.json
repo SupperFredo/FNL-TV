@@ -1,6 +1,217 @@
 {
   "source": "https://streamtest.in/logs",
-  "updated_at": "2026-12-26T12:00:00Z",
-  "count": 0,
-  "channels": []
+  "updated_at": "2026-12-26T13:00:50.190235+00:00",
+  "count": 30,
+  "channels": [
+    {
+      "name": "24 (178)",
+      "url": "http://178.79.22.137:8888/stream/24/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "25 (178)",
+      "url": "http://178.79.22.137:8888/stream/25/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "23 (178)",
+      "url": "http://178.79.22.137:8888/stream/23/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "20 (178)",
+      "url": "http://178.79.22.137:8888/stream/20/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "18 (178)",
+      "url": "http://178.79.22.137:8888/stream/18/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "21 (178)",
+      "url": "http://178.79.22.137:8888/stream/21/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "22 (178)",
+      "url": "http://178.79.22.137:8888/stream/22/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "16 (178)",
+      "url": "http://178.79.22.137:8888/stream/16/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "17 (178)",
+      "url": "http://178.79.22.137:8888/stream/17/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "15 (178)",
+      "url": "http://178.79.22.137:8888/stream/15/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "13 (178)",
+      "url": "http://178.79.22.137:8888/stream/13/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "9 (178)",
+      "url": "http://178.79.22.137:8888/stream/9/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "10 (178)",
+      "url": "http://178.79.22.137:8888/stream/10/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "8 (178)",
+      "url": "http://178.79.22.137:8888/stream/8/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "12 (178)",
+      "url": "http://178.79.22.137:8888/stream/12/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "11 (178)",
+      "url": "http://178.79.22.137:8888/stream/11/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "6 (178)",
+      "url": "http://178.79.22.137:8888/stream/6/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "2 (178)",
+      "url": "http://178.79.22.137:8888/stream/2/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "3 (178)",
+      "url": "http://178.79.22.137:8888/stream/3/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "7 (178)",
+      "url": "http://178.79.22.137:8888/stream/7/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "4 (178)",
+      "url": "http://178.79.22.137:8888/stream/4/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "1 (178)",
+      "url": "http://178.79.22.137:8888/stream/1/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "82079 (live)",
+      "url": "https://live.livedoomovies.com:4433/live_v2/82079/playlist.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=live.livedoomovies.com:4433"
+    },
+    {
+      "name": "tv360 (ensonhaber-live)",
+      "url": "https://ensonhaber-live.ercdn.net/tv360/tv360_1080p.m3u8",
+      "resolution": "1080p",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=ensonhaber-live.ercdn.net"
+    },
+    {
+      "name": "playlist (cdn)",
+      "url": "https://cdn.jmvstream.com/w/AVJ-13076/playlist/playlist.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=cdn.jmvstream.com"
+    },
+    {
+      "name": "stream.ads.ottera.tv (stream)",
+      "url": "https://stream.ads.ottera.tv/playlist.m3u8?network_id=3028",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=stream.ads.ottera.tv"
+    },
+    {
+      "name": "stream.ads.ottera.tv (stream)",
+      "url": "https://stream.ads.ottera.tv/playlist.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=stream.ads.ottera.tv"
+    },
+    {
+      "name": "bqEPNDeMWrxh (gohyperspeed)",
+      "url": "http://gohyperspeed.com/live/bbbfudfm/bqEPNDeMWrxh/400392339.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=gohyperspeed.com"
+    },
+    {
+      "name": "example.com (example)",
+      "url": "https://example.com/live.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=example.com"
+    },
+    {
+      "name": "[10 20] (stream)",
+      "url": "http://stream.server.com/channel/[10-20]/stream.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=stream.server.com"
+    }
+  ]
 }
