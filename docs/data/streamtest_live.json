@@ -1,8 +1,29 @@
 {
   "source": "https://streamtest.in/logs",
-  "updated_at": "2026-12-26T14:23:43.817215+00:00",
-  "count": 31,
+  "updated_at": "2026-12-26T14:38:19.811867+00:00",
+  "count": 29,
   "channels": [
+    {
+      "name": "USA BUZZR (23)",
+      "url": "http://23.237.104.106:8080/USA_BUZZR/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "USA NBA (23)",
+      "url": "http://23.237.104.106:8080/USA_NBA/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "USA NFL NETWORK (23)",
+      "url": "http://23.237.104.27:8080/USA_NFL_NETWORK/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
     {
       "name": "DOCUBOX HD (dtv)",
       "url": "http://dtv.vol.net.ua/DOCUBOX-HD/index.m3u8",
@@ -167,41 +188,6 @@
     {
       "name": "22 (178)",
       "url": "http://178.79.22.137:8888/stream/22/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "16 (178)",
-      "url": "http://178.79.22.137:8888/stream/16/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "17 (178)",
-      "url": "http://178.79.22.137:8888/stream/17/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "13 (178)",
-      "url": "http://178.79.22.137:8888/stream/13/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "9 (178)",
-      "url": "http://178.79.22.137:8888/stream/9/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "10 (178)",
-      "url": "http://178.79.22.137:8888/stream/10/index.m3u8",
       "resolution": "",
       "category": "INT",
       "logo": ""

@@ -1,4 +1,4 @@
-## FNL TV v{{VERSION}} — Onglet Ciné & Séries (vStream/Plugins) · Guide Matchs Sports J+8 · Regroupement Universel
+## FNL TV v{{VERSION}} — Ciné & Séries Ultime (Store Addons 1-Clic · Saisons/Épisodes · Sniffer Web→Natif) + Correctif Compilation
 
 ### 📦 Quelle édition choisir ?
 
@@ -6,14 +6,17 @@
 | :--- | :---: | :---: |
 | **Poids de l'APK** | **~{{FULL_MB}} Mo** *(ARM32+ARM64 compressé)* | **~{{LIGHT_MB}} Mo** *(ultra-léger)* |
 | **Appareils conseillés** | Smartphones & TV Sony / Google TV | **TV Hisense / Mi Box** & mobiles légers |
-| **Regroupement universel des doublons (TF1, M6, Sport TV...) + Lien fonctionnel en #1** | ✅ | ✅ |
-| **Guide → Matchs Sports (J+8) : LDC, Europa, Top 6 Championnats, NHL + Renvoi direct** | ✅ | ✅ |
-| **Onglet Ciné & Séries (style vStream/Kodi/Stremio) + Plugins + Lecture & Téléchargement** | ✅ | ✅ |
-| **iPhone & iPad (`ios.html` : Matchs J+8 + Ciné + Raccourci + AirPlay + PiP) & Dépôt Privé** | ✅ | ✅ |
+| **Onglet Ciné & Séries Ultime : Store Addons 1-Clic + Saisons/Épisodes + Ma Liste + Bandes-Annonces VF** | ✅ | ✅ |
+| **8 Portails Streaming FR gratuits + Sniffer Web → Plein Écran Natif ExoPlayer & Hors Ligne** | ✅ | ✅ |
+| **Guide → Matchs Sports (J+8) : LDC, Europa, Top 6 Championnats, NHL + Regroupement Universel** | ✅ | ✅ |
+| **iPhone & iPad (`ios.html`), Web PiP, Raccourcis écran d'accueil & Dépôt Privé PAT** | ✅ | ✅ |
 | **Packs IA hors ligne (ML Kit + Piper/Kokoro + ASR Whisper)** | ✅ | ❌ *(exclus pour alléger l'APK)* |
 
-### ✨ Nouveautés v{{VERSION}}
-- **Regroupement universel des chaînes + Priorisation du lien fonctionnel (`StreamHealthManager`)** : toutes les chaînes identiques (`TF1`, `M6`, `Sport TV 1`, `beIN 1`, `RMC Sport 1`...) sont désormais fusionnées sur **une seule carte** affichant le compteur de liens (`X liens`), avec tri automatique permanent plaçant le flux fonctionnel en #1 et rétrogradant tout lien HS.
-- **Guide TV → Matchs Sports (J+8)** : calendrier automatique quotidien **8 jours à l'avance** pour **Ligue des Champions, Europa League, Conference League, Ligue 1, LaLiga, Premier League, Serie A, Bundesliga, Liga Portugal et NHL**, avec renvoi direct 1-clic vers les chaînes fonctionnelles + **Rappel Auto-Zap**.
-- **Nouvel onglet dédié « Ciné & Séries » (style vStream / Kodi / Stremio)** : films récents, séries, classiques FR en MP4 direct (`Archive.org FR`), portails FR (`Arte`, `France.tv`, `TV5MONDEplus`), intégration de tes VOD IPTV, **Gestionnaire de Plugins (Addons Stremio JSON + Portails Web FR avec sniffer)**, lecture directe native et téléchargement hors ligne.
-- **iPhone & iPad (`docs/ios.html`) enrichi** : ajout des vues **Matchs J+8** et **Ciné & Séries** en plus des raccourcis écran d'accueil, AirPlay, PiP et Multi-Vue iPad.
+### ✨ Nouveautés & Correctifs v{{VERSION}}
+- **🔧 Correctif compilation Kotlin (`BurraApp.kt:2302`)** : ajout de la branche `GuideTimeSlot.MATCHES` dans `GuideRowCard` (audit exhaustif de tous les `when` sur enums validé 0 erreur).
+- **🎬 Hub Ciné & Séries Ultime (style Kodi / Stremio / vStream)** :
+  - **12 Addons & Portails intégrés dès l'installation** : Cinemeta HD (Films récents, Nouveautés, Séries), WatchHub, Anime & Manga Kitsu, Archive.org FR (MP4 directs), Arte Cinéma, France.tv Films, TF1+, M6+, TV5MONDEplus, Pluto TV VOD, Plex Free et Rakuten TV Gratuit.
+  - **Store Addons 1-clic (`Addons → Store 1-clic`)** : installe en 1 tap **TMDB Français (affiches & résumés VF)**, **Catalogues Netflix · Prime · Disney+ · Max**, **Public Domain Movies MP4**, **CineStream**, ou colle n'importe quel **Addon Stremio (`manifest.json`) / Debrid / Site Streaming FR**.
+  - **Vrai navigateur Saisons & Épisodes** sur chaque série (Saison 1, 2, 3… + liste des épisodes cliquables avec résolution directe par épisode).
+  - **Ma Liste Ciné** (favoris films/séries persistants) + **Bande-Annonce VF** en 1 clic dans YouTube Sans Pub.
+  - **Bouton `▶ Natif` dans le Sniffer Web** : quand un portail ou site de streaming charge un flux `.m3u8` ou `.mp4`, bascule en 1 clic vers le lecteur natif plein écran ExoPlayer (avec Traduction IA, PiP & Chromecast) ou télécharge-le hors ligne !

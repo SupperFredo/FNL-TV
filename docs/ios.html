@@ -891,15 +891,33 @@ async function openCineIos() {
       }
     } catch {}
   }
+  if (!window._iosCinemetaLoaded) {
+    window._iosCinemetaLoaded = true;
+    try {
+      const rcm = await fetch("https://v3-cinemeta.strem.io/catalog/movie/top.json");
+      if (rcm.ok) {
+        const metas = ((await rcm.json()).metas || []).slice(0, 18).map(x => ({
+          id: "cm_" + x.id, title: x.name, year: (x.releaseInfo || "").slice(0, 4),
+          poster: x.poster || "", isCinemeta: true
+        }));
+        iosCineCache = metas.concat(iosCineCache);
+      }
+    } catch {}
+  }
   grid.innerHTML = `<div class="card" style="grid-column:1/-1;cursor:default">
-    <div style="font-weight:900;font-size:0.92rem">Ciné &amp; Séries FR (iPhone &amp; iPad)</div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
-      <a class="pbtn red" href="https://www.arte.tv/fr/videos/cinema/" target="_blank" rel="noopener">Arte Cinéma FR</a>
-      <a class="pbtn blue" href="https://www.france.tv/films/" target="_blank" rel="noopener">France.tv Films</a>
+    <div style="font-weight:900;font-size:0.92rem">Ciné &amp; Séries FR (iPhone &amp; iPad · Tendances + Portails Gratuits)</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+      <a class="pbtn red" href="https://www.arte.tv/fr/videos/cinema/" target="_blank" rel="noopener">Arte Cinéma</a>
+      <a class="pbtn blue" href="https://www.france.tv/films/" target="_blank" rel="noopener">France.tv</a>
+      <a class="pbtn" href="https://www.tf1.fr/films" target="_blank" rel="noopener">TF1+</a>
+      <a class="pbtn" href="https://www.m6plus.fr/" target="_blank" rel="noopener">M6+</a>
       <a class="pbtn green" href="https://www.tv5mondeplus.com/fr/cinema" target="_blank" rel="noopener">TV5MONDEplus</a>
+      <a class="pbtn" href="https://pluto.tv/fr/on-demand" target="_blank" rel="noopener">Pluto VOD</a>
+      <a class="pbtn" href="https://watch.plex.tv/movies-and-shows" target="_blank" rel="noopener">Plex Free</a>
+      <a class="pbtn" href="https://www.rakuten.tv/fr/gardens/free" target="_blank" rel="noopener">Rakuten Free</a>
     </div>
   </div>` + iosCineCache.map(m => `
-    <div class="card" onclick="playArchiveIos('${m.id}','${(m.title||"").replace(/'/g,"\\'")}')">
+    <div class="card" onclick="${m.isCinemeta ? `window.open('https://www.arte.tv/fr/search/?q=' + encodeURIComponent('${(m.title||"").replace(/'/g,"\\'")}'), '_blank')` : `playArchiveIos('${m.id}','${(m.title||"").replace(/'/g,"\\'")}')`}">
       <img src="${m.poster}" style="width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:10px;background:#1a1a28" loading="lazy" />
       <div class="ch-name">${m.title}</div>
       <div class="ch-meta">${m.year || "Classique"} · MP4 Direct</div>
