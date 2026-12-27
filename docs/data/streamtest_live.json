@@ -1,8 +1,22 @@
 {
   "source": "https://streamtest.in/logs",
-  "updated_at": "2026-12-27T22:04:36.702139+00:00",
-  "count": 48,
+  "updated_at": "2026-12-27T22:18:42.210829+00:00",
+  "count": 50,
   "channels": [
+    {
+      "name": "NovaTV (176)",
+      "url": "http://176.61.157.250/NovaTV/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "browser HLS8 (viamotionhsi)",
+      "url": "https://viamotionhsi.netplus.ch/live/eds/rts1hd/browser-HLS8/rts1hd.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=viamotionhsi.netplus.ch"
+    },
     {
       "name": "jmp2.uk (jmp2)",
       "url": "https://jmp2.uk/plu-5a74b8e1e22a61737979c6bf.m3u8",
