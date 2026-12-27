@@ -1,8 +1,22 @@
 {
   "source": "https://streamtest.in/logs",
-  "updated_at": "2026-12-27T19:26:42.902838+00:00",
-  "count": 37,
+  "updated_at": "2026-12-27T20:04:46.558586+00:00",
+  "count": 39,
   "channels": [
+    {
+      "name": "a080 (177)",
+      "url": "http://177.234.218.66:8084/play/a080/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "USA DISCOVERY (23)",
+      "url": "http://23.237.104.27:8080/USA_DISCOVERY/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
     {
       "name": "D65Qh.mp4 (cdn4)",
       "url": "https://cdn4.einthusan.io//etv/content/D65Qh.mp4/index.m3u8",
