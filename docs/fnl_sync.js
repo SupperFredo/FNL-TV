@@ -199,7 +199,7 @@ const BurraStore = {
 
 /* FNL-TV v2.3 — Cross-Device Netflix Resume (watch_progress) + Auto-Dismiss What's New */
 (function () {
-  const FNL_WEB_VER = "2.7.0";
+  const FNL_WEB_VER = "2.8.0";
   window.FnlCrossDevice = {
     getProgressList() {
       try {
