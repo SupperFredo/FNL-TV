@@ -148,41 +148,35 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Prepare or Auto-Initialize Per-App Persistent debug.keystore
+      - name: Prepare Persistent Signing Keystore (Strict OTA Compatibility)
         if: github.event_name != 'schedule' || github.event.inputs.build_apk == 'true'
         run: |
           set -euo pipefail
           ANDROID_DIR="${{ steps.extract.outputs.android_dir }}"
+          SRC_ROOT="${{ steps.extract.outputs.src_root }}"
           KS_DIR="$ANDROID_DIR/keystore"
           mkdir -p "$KS_DIR"
-          if [ -f debug.keystore ]; then
-            cp debug.keystore "$KS_DIR/debug.keystore"
-          elif [ -f debug_keystore.zip ]; then
+          KS_SRC=""
+          if [ -f "debug.keystore" ]; then
+            KS_SRC="debug.keystore"
+          elif [ -f "debug_keystore.zip" ]; then
+            rm -rf _ks_tmp && mkdir -p _ks_tmp
             unzip -qo debug_keystore.zip -d _ks_tmp
-            KS_FOUND=$(find _ks_tmp -name "*.keystore" -o -name "*.jks" | head -n 1)
-            cp "$KS_FOUND" "$KS_DIR/debug.keystore"
-          else
-            echo "Generating brand-new dedicated debug.keystore for FNL TV..."
-            keytool -genkeypair -v \
-              -keystore "$KS_DIR/debug.keystore" \
-              -storetype PKCS12 \
-              -storepass android \
-              -keypass android \
-              -alias androiddebugkey \
-              -keyalg RSA \
-              -keysize 2048 \
-              -validity 10000 \
-              -dname "CN=FNL TV Debug,O=SupperFredo,C=FR"
-            (cd "$KS_DIR" && zip -q "$GITHUB_WORKSPACE/debug_keystore.zip" debug.keystore)
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add debug_keystore.zip
-            git commit -m "chore: init per-app debug_keystore.zip"
-            git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" || true
-            git push origin "HEAD:${GITHUB_REF_NAME}"
+            KS_SRC=$(find _ks_tmp -type f \( -name "*.keystore" -o -name "*.jks" \) | head -n 1 || true)
+          elif [ -f "android/keystore/debug.keystore" ]; then
+            KS_SRC="android/keystore/debug.keystore"
           fi
 
-      - name: Build Dual APKs (Ultime Full + Ultra-Light)
+          if [ -z "$KS_SRC" ] || [ ! -f "$KS_SRC" ]; then
+            echo "::error::Keystore persistant introuvable (debug.keystore, debug_keystore.zip ou android/keystore/debug.keystore). Abandon pour préserver la signature OTA !"
+            exit 1
+          fi
+
+          echo "Keystore trouvé : $KS_SRC"
+          cp "$KS_SRC" "$KS_DIR/debug.keystore"
+          cp "$KS_SRC" "$SRC_ROOT/debug.keystore"
+
+      - name: Build Dual RELEASE APKs (Ultime Full + Ultra-Light AOT)
         if: github.event_name != 'schedule' || github.event.inputs.build_apk == 'true'
         run: |
           set -euo pipefail
@@ -190,17 +184,19 @@ jobs:
           ANDROID_DIR="${{ steps.extract.outputs.android_dir }}"
           export GRADLE_OPTS="-Dkotlin.compiler.execution.strategy=in-process -Xmx4096m -XX:MaxMetaspaceSize=1024m"
           cd "$ANDROID_DIR"
-          echo "=== [1/2] Compilation FNL TV Ultime (Full) ==="
-          gradle assembleFullDebug \
+          echo "=== [1/2] Compilation FNL TV Ultime RELEASE (Full AOT) ==="
+          gradle assembleFullRelease \
             -PAPP_VERSION_NAME="$VER" \
             -Dkotlin.compiler.execution.strategy=in-process \
             -Pkotlin.incremental=false \
+            -x lintVitalAnalyzeFullRelease \
             --max-workers=1 --no-daemon --stacktrace
-          echo "=== [2/2] Compilation FNL TV Light ==="
-          gradle assembleLightDebug \
+          echo "=== [2/2] Compilation FNL TV Light RELEASE (TV Ultra-Fluide AOT) ==="
+          gradle assembleLightRelease \
             -PAPP_VERSION_NAME="$VER" \
             -Dkotlin.compiler.execution.strategy=in-process \
             -Pkotlin.incremental=false \
+            -x lintVitalAnalyzeLightRelease \
             --max-workers=1 --no-daemon --stacktrace
 
       - name: Publish Dual APKs to GitHub Release (latest)
@@ -213,8 +209,8 @@ jobs:
           ANDROID_DIR="${{ steps.extract.outputs.android_dir }}"
           SRC_ROOT="${{ steps.extract.outputs.src_root }}"
           mkdir -p _dist
-          FULL_SRC="$ANDROID_DIR/app/build/outputs/apk/full/debug/app-full-debug.apk"
-          LIGHT_SRC="$ANDROID_DIR/app/build/outputs/apk/light/debug/app-light-debug.apk"
+          FULL_SRC="$ANDROID_DIR/app/build/outputs/apk/full/release/app-full-release.apk"
+          LIGHT_SRC="$ANDROID_DIR/app/build/outputs/apk/light/release/app-light-release.apk"
 
           cp "$FULL_SRC" "_dist/FNLTV-latest.apk"
           cp "$FULL_SRC" "_dist/FNLTV-v${VER}.apk"
