@@ -291,6 +291,9 @@
         showToast("Lien défini par défaut (★ #1)");
       };
       sourcesRow.appendChild(defB);
+      const aiB = document.createElement("button"); aiB.className = "btn"; aiB.textContent = "Trad IA";
+      aiB.onclick = () => { if (window.FnlWebPro) FnlWebPro.openAiModal(document.getElementById("hlsVideo"), document.getElementById("aiSubWeb")); };
+      sourcesRow.appendChild(aiB);
       const addLB = document.createElement("button"); addLB.className = "btn"; addLB.textContent = "+ Lien";
       addLB.onclick = () => {
         const u = prompt("Ajoute un lien .m3u8 / .mpd pour " + ch.name);

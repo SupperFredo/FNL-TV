@@ -13,7 +13,7 @@
     :root { --bg:#08080C; --panel:#111119; --card:#181823; --hover:#222232; --red:#E50914; --text:#F6F6FA; --muted:#9898AE; --border:#252536; }
     * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
     html, body { height:100%; overflow:hidden; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
-    .app { display:grid; grid-template-columns:365px 1fr; height:100vh; width:100vw; }
+    .app { display:grid; grid-template-columns:clamp(225px, 34vw, 355px) 1fr; height:100vh; width:100vw; }
     .app.theater { grid-template-columns:0px 1fr; }
     .sidebar { background:var(--panel); border-right:1px solid var(--border); display:flex; flex-direction:column; overflow:hidden; }
     .side-head { padding:12px 14px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; gap:5px; }
@@ -49,7 +49,13 @@
     .web-fb-actions .btn { padding:12px 18px; font-size:0.95rem; border-radius:12px; }
     .slot-badge { position:absolute; bottom:10px; left:10px; z-index:15; background:rgba(8,8,12,0.82); padding:5px 10px; border-radius:8px; font-size:0.8rem; font-weight:800; pointer-events:none; }
     video, iframe { width:100%; height:100%; border:0; background:#000; }
-    .topbar { background:var(--panel); border-top:1px solid var(--border); padding:10px 14px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; }
+    .topbar { background:var(--panel); border-top:none; padding:9px 12px; display:flex; flex-direction:column; gap:7px; flex-shrink:0; }
+    .topbar-head { display:flex; align-items:center; justify-content:space-between; gap:8px; min-width:0; }
+    .src-scroll { display:flex; gap:6px; overflow-x:auto; flex-wrap:nowrap; scrollbar-width:none; padding-bottom:2px; }
+    .src-scroll::-webkit-scrollbar { display:none; }
+    .src-scroll .btn { flex:0 0 auto; white-space:nowrap; display:inline-flex; align-items:center; gap:5px; border:none; }
+    .ch-edit-btn { background:none; border:none; color:#B4B4C8; padding:6px; border-radius:8px; cursor:pointer; display:inline-flex; align-items:center; flex-shrink:0; }
+    .ch-edit-btn:hover { background:#2A2A3E; color:#fff; }
     .now-title { font-weight:900; font-size:1.05rem; }
     .now-sub { color:var(--muted); font-size:0.82rem; }
     .btn { background:var(--card); border:1px solid var(--border); color:#fff; padding:8px 12px; border-radius:10px; font-weight:800; font-size:0.85rem; cursor:pointer; text-decoration:none; }
@@ -116,11 +122,17 @@
       </div>
 
       <div class="topbar">
-        <div>
-          <div class="now-title" id="nowTitle">FNL-TV × Burra TV — Tesla 15"</div>
-          <div class="now-sub" id="nowSub">Sync GitHub · Mode Multi-Vue 2 chaînes</div>
+        <div class="topbar-head">
+          <div style="min-width:0;flex:1;">
+            <div class="now-title" id="nowTitle" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">FNL-TV × Burra TV — Tesla 15"</div>
+            <div class="now-sub" id="nowSub" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Sync GitHub · Multi-Vue · Traduction IA</div>
+          </div>
+          <button class="btn" id="teslaAiBtn" onclick="openTeslaAiModal()" style="border:none;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+            <span id="teslaAiBtnTxt">Trad IA</span>
+          </button>
         </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;" id="srcBtns"></div>
+        <div class="src-scroll" id="srcBtns"></div>
       </div>
     </section>
   </div>
@@ -129,7 +141,7 @@
     <div class="modal">
       <h3>➕ Ajouter une chaîne (Sync TV / Mobile / Tesla)</h3>
       <input id="tName" placeholder="Nom de la chaîne *" />
-      <select id="tCountry"><option value="ES">🇪🇸 ES</option><option value="PT">🇵🇹 PT</option><option value="FR">🇫🇷 FR</option><option value="SPORT">⚽ SPORT</option></select>
+      <select id="tCountry"><option value="ES">🇪🇸 ES</option><option value="PT">🇵🇹 PT</option><option value="FR">FR</option><option value="SPORT">⚽ SPORT</option></select>
       <input id="tHls" placeholder="URL Flux HLS (.m3u8)" />
       <input id="tYt" placeholder="URL YouTube Live (optionnel)" />
       <input id="tLogo" placeholder="URL Logo (auto si vide)" />
@@ -159,6 +171,26 @@
       </div>
         <button class="btn" id="tsPull" style="flex:1;">⬇️ Sync</button>
         <button class="btn" onclick="document.getElementById('syncModal').classList.remove('open')">OK</button>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="modal-bg" id="editModal" onclick="if(event.target===this)this.classList.remove('open')">
+    <div class="modal" style="max-height:86vh;overflow-y:auto;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3 style="font-weight:900;font-size:1rem;">Modifier la chaîne</h3>
+        <button class="btn" onclick="document.getElementById('editModal').classList.remove('open')">Fermer</button>
+      </div>
+      <input id="edTName" placeholder="Nom de la chaîne *" />
+      <select id="edTCountry"><option value="FR">FR</option><option value="PT">PT</option><option value="ES">ES</option><option value="SPORT">Sports</option><option value="FAST">FAST</option><option value="INT">INT</option></select>
+      <textarea id="edTHls" rows="3" placeholder="Liens HLS / DASH (1 URL par ligne)" style="width:100%;background:var(--bg);border:1px solid var(--border);color:#fff;padding:9px;border-radius:10px;font-size:0.84rem;"></textarea>
+      <input id="edTWeb" placeholder="Direct Web Officiel (optionnel)" />
+      <input id="edTReplay" placeholder="URL Replay (optionnel)" />
+      <input id="edTLogo" placeholder="URL Logo (optionnel)" />
+      <div style="display:flex;gap:8px;">
+        <button class="btn" id="edTDel" style="background:#3A1A1E;flex:1;">Masquer / Suppr.</button>
+        <button class="btn red" id="edTSave" style="flex:1;">Enregistrer</button>
       </div>
     </div>
   </div>
@@ -215,7 +247,7 @@
       const tr = BurraStore.t();
       document.getElementById("langBtn").textContent = tr.flag;
       document.getElementById("searchEl").placeholder = tr.search;
-      document.getElementById("frBtn").textContent = frOnly ? "🇫🇷 FR" : "🌍 VPN";
+      document.getElementById("frBtn").textContent = frOnly ? "FR" : "🌍 VPN";
       theaterBtn.textContent = appRoot.classList.contains("theater") ? tr.showList : tr.theater;
       renderPills(); renderList();
     }
@@ -357,7 +389,7 @@
       document.getElementById("nowTitle").textContent = dualMode && currentA && currentB
         ? `A: ${currentA.name}  |  B: ${currentB.name}`
         : `#${ch._num} · ${(ch.name||'').replace(/\s*\([^)]*\)/g,'').trim() || ch.name}`;
-      document.getElementById("nowSub").textContent = `${ch.region || ch.country} · ${ch.works_in_france ? "🇫🇷 FR OK" : "🛡️ VPN " + (ch.required_vpn || ch.country)}`;
+      document.getElementById("nowSub").textContent = `${ch.region || ch.country} · ${ch.works_in_france ? "Sans VPN" : "VPN " + (ch.required_vpn || ch.country)}`;
 
       const hlsList = (ch.streams || []).filter(s => s.format === "hls" || s.format === "dash");
       let i = 0;
@@ -383,64 +415,79 @@
     function renderSourceBar() {
       const ch = (dualMode && activeSlot === 1 ? currentB : currentA) || currentA;
       const bar = document.getElementById("srcBtns"); bar.innerHTML = "";
-      const mv = document.createElement("button");
-      mv.className = "btn" + (dualMode ? " red" : "");
-      mv.textContent = dualMode ? "2 Flux ON" : "2 Flux";
-      mv.onclick = toggleDualMode;
-      bar.appendChild(mv);
-
-      if (dualMode) {
-        const sw = document.createElement("button"); sw.className = "btn"; sw.textContent = activeSlot === 0 ? "Son A" : "Son B";
-        sw.onclick = () => focusSlot(activeSlot === 0 ? 1 : 0); bar.appendChild(sw);
-      }
-
       if (ch) {
-        const hlsList = (ch.streams || []).filter(s => s.format === "hls" || s.format === "dash");
-        const defBtn = document.createElement("button"); defBtn.className = "btn"; defBtn.textContent = "Défaut ★";
+        const extraSt = ((userSync.channel_overrides || {})[ch.id]?.extra_streams || []);
+        const baseHls = (ch.streams || []).filter(s => s.format === "hls" || s.format === "dash");
+        const hlsList = [...extraSt, ...baseHls].filter((v, i, a) => v.url && a.findIndex(x => x.url === v.url) === i);
+        const prefU = (userSync.preferred_sources || {})[ch.id] || "";
+        const curSlotUrl = (dualMode && activeSlot === 1 ? window._teslaUrlB : window._teslaUrlA) || (hlsList[0] && hlsList[0].url) || "";
+
+        hlsList.forEach((s, i) => {
+          const b = document.createElement("button");
+          const isDef = prefU && s.url === prefU;
+          b.className = "btn" + (s.url === curSlotUrl ? " red" : "");
+          b.textContent = (isDef ? "★ " : "") + `Source ${i + 1}`;
+          b.onclick = () => {
+            if (dualMode && activeSlot === 1) window._teslaUrlB = s.url; else window._teslaUrlA = s.url;
+            playHlsSlot(dualMode ? activeSlot : 0, s.url, () => {
+              if (ch.web_player) showWebFallbackSlot(dualMode ? activeSlot : 0, ch, "Flux bloqué CORS dans le navigateur Tesla. Ouvre le Direct Officiel :");
+            });
+            renderSourceBar();
+          };
+          bar.appendChild(b);
+        });
+
+        const relB = document.createElement("button"); relB.className = "btn"; relB.textContent = "Recharger";
+        relB.onclick = () => { if (curSlotUrl) playHlsSlot(dualMode ? activeSlot : 0, curSlotUrl, () => {}); showToast("Flux rechargé"); };
+        bar.appendChild(relB);
+
+        const defBtn = document.createElement("button"); defBtn.className = "btn" + (prefU && prefU === curSlotUrl ? " red" : ""); defBtn.textContent = "Défaut ★";
         defBtn.onclick = () => {
-          const u = (hlsList[0] && hlsList[0].url) || "";
-          if (!u) return;
+          if (!curSlotUrl) return;
           userSync.preferred_sources = userSync.preferred_sources || {};
-          userSync.preferred_sources[ch.id] = u;
-          BurraStore.saveLocalSync(userSync);
-          showToast("Source définie par défaut (★ #1)");
+          userSync.preferred_sources[ch.id] = curSlotUrl;
+          BurraStore.saveLocalSync(userSync); renderSourceBar(); showToast("Source définie par défaut (★ #1)");
         };
         bar.appendChild(defBtn);
+
         const addBtnT = document.createElement("button"); addBtnT.className = "btn"; addBtnT.textContent = "+ Lien";
         addBtnT.onclick = () => {
-          const u = prompt("Ajouter un lien .m3u8 pour " + ch.name);
+          const u = prompt("Ajouter un lien .m3u8 / .mpd pour " + ch.name);
           if (u && /^https?:\/\//i.test(u.trim())) {
-            playHlsSlot(dualMode ? activeSlot : 0, u.trim(), () => {});
-            showToast("Lien lancé");
+            const cleanU = u.trim();
+            userSync.channel_overrides = userSync.channel_overrides || {};
+            const ov = userSync.channel_overrides[ch.id] || {};
+            ov.extra_streams = [{ url: cleanU, format: cleanU.includes(".mpd") ? "dash" : "hls", source: "Perso" }, ...(ov.extra_streams || [])];
+            userSync.channel_overrides[ch.id] = ov;
+            userSync.preferred_sources = userSync.preferred_sources || {};
+            userSync.preferred_sources[ch.id] = cleanU;
+            BurraStore.saveLocalSync(userSync);
+            if (dualMode && activeSlot === 1) window._teslaUrlB = cleanU; else window._teslaUrlA = cleanU;
+            playHlsSlot(dualMode ? activeSlot : 0, cleanU, () => {}); renderSourceBar(); showToast("Lien ajouté & défini par défaut ★");
           }
         };
         bar.appendChild(addBtnT);
-        hlsList.slice(0, 3).forEach((s, i) => {
-          const b = document.createElement("button"); b.className = "btn"; b.textContent = `HLS #${i+1}`;
-          b.onclick = () => playHlsSlot(dualMode ? activeSlot : 0, s.url, () => {
-            if (ch.web_player) showWebFallbackSlot(dualMode ? activeSlot : 0, ch, "Flux HLS bloqué par CORS dans le navigateur Tesla. Ouvre le Direct Officiel :");
-          });
-          bar.appendChild(b);
-        });
+
+        const editB = document.createElement("button"); editB.className = "btn"; editB.textContent = "Modifier";
+        editB.onclick = () => openTeslaEditor(ch.id);
+        bar.appendChild(editB);
+
         if (ch.youtube && ch.youtube.embed_url) {
-          const b = document.createElement("button"); b.className = "btn red"; b.textContent = "▶ YT";
-          b.onclick = () => playYtSlot(dualMode ? activeSlot : 0, ch.youtube.embed_url); bar.appendChild(b);
+          const yb = document.createElement("button"); yb.className = "btn"; yb.textContent = "YouTube";
+          yb.onclick = () => playYtSlot(dualMode ? activeSlot : 0, ch); bar.appendChild(yb);
         }
         if (ch.web_player) {
-          const a = document.createElement("a"); a.className = "btn red"; a.href = ch.web_player; a.target = "_blank"; a.rel = "noopener"; a.textContent = "🌐 Direct"; bar.appendChild(a);
-        }
-        if (ch.replay_url) {
-          const a = document.createElement("a"); a.className = "btn"; a.href = ch.replay_url; a.target = "_blank"; a.rel = "noopener"; a.textContent = "🎬 Replay"; bar.appendChild(a);
+          const wb = document.createElement("a"); wb.className = "btn"; wb.href = ch.web_player; wb.target = "_blank"; wb.textContent = "Web"; bar.appendChild(wb);
         }
       }
-      const fs = document.createElement("a"); fs.className = "btn"; fs.href = "https://www.youtube.com/redirect?q=" + encodeURIComponent(window.location.href); fs.textContent = "🚗 Theater"; bar.appendChild(fs);
+      const mv = document.createElement("button"); mv.className = "btn" + (dualMode ? " red" : ""); mv.textContent = dualMode ? "2 Flux ON" : "2 Flux"; mv.onclick = toggleDualMode; bar.appendChild(mv);
+      if (dualMode) { const sw = document.createElement("button"); sw.className = "btn"; sw.textContent = activeSlot === 0 ? "Son A" : "Son B"; sw.onclick = () => focusSlot(activeSlot === 0 ? 1 : 0); bar.appendChild(sw); }
     }
-
     function renderPills() {
       const tr = BurraStore.t();
       const TABS = [
         { id: "ALL", label: tr.all }, { id: "ES", label: tr.es }, { id: "PT", label: tr.pt },
-        { id: "FR", label: tr.fr }, { id: "SPORT", label: tr.sport || "⚽ Sport" },
+        { id: "FR", label: tr.fr }, { id: "SPORT", label: tr.sport || "Sports" },
         { id: "CUSTOM", label: tr.custom }, { id: "REPLAY", label: tr.replay }
       ];
       const el = document.getElementById("pillsEl"); el.innerHTML = "";
@@ -486,7 +533,7 @@
         const isPlaying = (currentA && currentA.id === ch.id) || (dualMode && currentB && currentB.id === ch.id);
         const d = document.createElement("div"); d.className = "ch-item" + (isPlaying ? " active" : "");
         d.onclick = () => openChannel(ch);
-        d.innerHTML = `<div class="num-pill">${ch._num}</div><div class="logo">${logoHtml(ch.logo, ch.short_code)}</div><div class="ch-info"><div class="ch-name">${(ch.name||'').replace(/\s*\([^)]*\)/g,'').trim() || ch.name}</div><div class="ch-meta">${ch.region || ch.country}</div></div>`;
+        d.innerHTML = `<div class="num-pill">${ch._num}</div><div class="logo">${logoHtml(ch.logo, ch.short_code)}</div><div class="ch-info"><div class="ch-name">${(ch.name||'').replace(/\s*\([^)]*\)/g,'').trim() || ch.name}</div><div class="ch-meta">${ch.region || ch.country}</div></div><button class="ch-edit-btn" title="Modifier" onclick="event.stopPropagation();openTeslaEditor('${ch.id}')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button>`;
         el.appendChild(d);
       });
     }
@@ -519,5 +566,65 @@ window.addEventListener("DOMContentLoaded", () => {
 });
 </script>
 <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).catch(() => {});</script>
+
+<script>
+let editingTeslaId = null;
+function openTeslaEditor(chId) {
+  const ch = channels.find(c => c.id === chId); if (!ch) return;
+  editingTeslaId = ch.id;
+  const ov = (userSync.channel_overrides || {})[ch.id] || {};
+  const allHls = [...(ov.extra_streams || []), ...(ch.streams || []).filter(s => s.format === "hls" || s.format === "dash")]
+    .map(s => s.url).filter((v, i, a) => v && a.indexOf(v) === i);
+  document.getElementById("edTName").value = (ch.name || "").replace(/\s*\([^)]*\)/g, "").trim();
+  document.getElementById("edTCountry").value = (ch.country || "FR").toUpperCase();
+  document.getElementById("edTHls").value = allHls.join("\n");
+  document.getElementById("edTWeb").value = ch.web_player || "";
+  document.getElementById("edTReplay").value = ch.replay_url || "";
+  document.getElementById("edTLogo").value = ch.logo || "";
+  document.getElementById("editModal").classList.add("open");
+}
+function openTeslaAiModal() {
+  if (window.FnlWebPro) FnlWebPro.openAiModal(document.getElementById("vidA"), document.getElementById("aiSubTesla"));
+}
+window.addEventListener("DOMContentLoaded", () => {
+  const saveBtn = document.getElementById("edTSave");
+  if (saveBtn) saveBtn.onclick = () => {
+    if (!editingTeslaId) return;
+    const name = document.getElementById("edTName").value.trim(); if (!name) return;
+    const urls = (document.getElementById("edTHls").value || "").split(/\r?\n/).map(s => s.trim()).filter(u => /^https?:\/\//i.test(u));
+    userSync.channel_overrides = userSync.channel_overrides || {};
+    const prevOv = userSync.channel_overrides[editingTeslaId] || {};
+    userSync.channel_overrides[editingTeslaId] = {
+      ...prevOv, name, country: document.getElementById("edTCountry").value,
+      web_player: document.getElementById("edTWeb").value.trim(),
+      replay_url: document.getElementById("edTReplay").value.trim(),
+      logo: document.getElementById("edTLogo").value.trim(),
+      extra_streams: urls.map((u, i) => ({ url: u, format: u.includes(".mpd") ? "dash" : "hls", source: "Perso #" + (i + 1) }))
+    };
+    if (urls.length) { userSync.preferred_sources = userSync.preferred_sources || {}; userSync.preferred_sources[editingTeslaId] = urls[0]; }
+    BurraStore.saveLocalSync(userSync);
+    document.getElementById("editModal").classList.remove("open");
+    if (typeof rebuildChannels === "function") rebuildChannels();
+    if (typeof renderList === "function") renderList();
+    renderSourceBar(); showToast("Chaîne modifiée : " + name);
+  };
+  const delBtn = document.getElementById("edTDel");
+  if (delBtn) delBtn.onclick = () => {
+    if (!editingTeslaId) return;
+    userSync.hidden_ids = Array.from(new Set([...(userSync.hidden_ids || []), editingTeslaId]));
+    BurraStore.saveLocalSync(userSync);
+    document.getElementById("editModal").classList.remove("open");
+    if (typeof rebuildChannels === "function") rebuildChannels();
+    if (typeof renderList === "function") renderList();
+    showToast("Chaîne masquée");
+  };
+  if (window.FnlWebPro) {
+    FnlWebPro.onChange((st) => {
+      const btn = document.getElementById("teslaAiBtn"), txt = document.getElementById("teslaAiBtnTxt");
+      if (btn && txt) { btn.classList.toggle("red", st.aiEnabled); txt.textContent = st.aiEnabled ? `Trad IA ON (${st.apiCalls})` : "Trad IA"; }
+    });
+  }
+});
+</script>
 </body>
 </html>

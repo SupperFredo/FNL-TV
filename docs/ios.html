@@ -92,15 +92,27 @@
     }
     #toast.show { opacity:1; }
 
-    /* Player Section */
-    #playerSection {
-      display:none; position:sticky; top:calc(54px + var(--safe-top)); z-index:35;
-      background:#000; border-bottom:none;
-    }
+    /* Adaptive Foldable / iPad / Mobile Layout (2-column split >= 680px so channels ALWAYS stay clickable!) */
+    .workspace { display:block; }
+    .browse-pane { min-width:0; }
+    #playerSection { display:none; position:relative; z-index:35; background:#000; }
     .player-grid { display:grid; grid-template-columns:1fr; gap:2px; background:#000; }
     .player-grid.split { grid-template-columns:1fr 1fr; }
-    @media (max-width:740px) { .player-grid.split { grid-template-columns:1fr; } }
-    .video-box { position:relative; width:100%; aspect-ratio:16/9; max-height:52vh; background:#000; overflow:hidden; }
+    .video-box { position:relative; width:100%; aspect-ratio:16/9; max-height:34vh; background:#000; overflow:hidden; }
+    @media (min-width:680px) {
+      .workspace.player-open { display:grid; grid-template-columns:minmax(340px, 56%) 1fr; align-items:start; }
+      .workspace.player-open #playerSection {
+        position:sticky; top:calc(56px + var(--safe-top));
+        height:calc(100vh - 124px - var(--safe-top) - var(--safe-bottom));
+        display:flex !important; flex-direction:column; background:var(--bg);
+      }
+      .workspace.player-open .video-box { max-height:46vh; }
+      .workspace.player-open .browse-pane {
+        max-height:calc(100vh - 124px - var(--safe-top) - var(--safe-bottom));
+        overflow-y:auto; -webkit-overflow-scrolling:touch; border-left:1px solid #1C1C2A;
+      }
+      .workspace.player-open .grid { grid-template-columns:repeat(auto-fill, minmax(148px, 1fr)); }
+    }
     .video-box.active-audio { outline:2px solid var(--red); outline-offset:-2px; }
     .video-box video { width:100%; height:100%; object-fit:contain; background:#000; }
     .unmute-pill {
@@ -277,7 +289,7 @@
     <button class="pbtn" onclick="dismissInstallBanner()">OK</button>
   </div>
 
-  <!-- Adaptive Player (HLS + Auto-Failover + Chromecast + AirPlay + PiP + Multi-Vue + Source Pills) -->
+  <div id="workspace" class="workspace">
   <section id="playerSection">
     <div id="playerGrid" class="player-grid">
       <div id="boxA" class="video-box active-audio" onclick="selectAudioDeck('A')">
@@ -333,7 +345,7 @@
         </button>
         <button class="pbtn" onclick="openAddExtraLinkModal()">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          + Lien
+          Lien
         </button>
         <button class="pbtn" id="btnWebAi" onclick="toggleIosWebAi()">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
@@ -371,8 +383,11 @@
     </div>
   </section>
 
-  <div id="chipsBar" class="chips"></div>
-  <main id="grid" class="grid"><div class="empty">Chargement de FNL-TV...</div></main>
+  <div class="browse-pane">
+    <div id="chipsBar" class="chips"></div>
+    <main id="grid" class="grid"><div class="empty">Chargement de FNL-TV...</div></main>
+  </div>
+  </div>
 
   <nav class="tabbar">
     <button class="tbtn active" id="navAll" onclick="setFilter('ALL')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/></svg><span>Direct</span></button>
@@ -1015,7 +1030,7 @@ function playChannelByIdx(idx, isAutoStart = false) {
   activeSourceIdx = 0;
   autoTriedCount = 0;
 
-  document.getElementById("playerSection").style.display = "block";
+  document.getElementById("playerSection").style.display = "block"; document.getElementById("workspace")?.classList.add("player-open");
   loadActiveSource(false);
   renderGrid();
   if (!isAutoStart) window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1097,7 +1112,7 @@ function closePlayer() {
   document.getElementById("videoA").src = "";
   document.getElementById("videoB").src = "";
   hideFallback();
-  document.getElementById("playerSection").style.display = "none";
+  document.getElementById("playerSection").style.display = "none"; document.getElementById("workspace")?.classList.remove("player-open");
   activeChannel = null;
   renderGrid();
 }
@@ -1108,7 +1123,7 @@ function playOnDeckB(idx) {
   const src = (ch.streams || []).find(s => s.url && s.url.startsWith("https://")) || (ch.streams || [])[0];
   if (!src) { toast("Aucun flux HLS direct pour le 2e écran"); return; }
   splitMode = true;
-  document.getElementById("playerSection").style.display = "block";
+  document.getElementById("playerSection").style.display = "block"; document.getElementById("workspace")?.classList.add("player-open");
   document.getElementById("playerGrid").classList.add("split");
   document.getElementById("boxB").style.display = "block";
   document.getElementById("labelB").textContent = `B · ${cleanChannelName(ch.name)}`;
@@ -1358,7 +1373,7 @@ async function playArchiveIos(id, title) {
     activeChannel = { id: "arch_" + id, name: title, region: "Ciné MP4 Direct", streams: [{ url, format: "hls", source: "MP4" }] };
     activeSources = [{ url, format: "hls", source: "MP4 Direct" }];
     activeSourceIdx = 0; autoTriedCount = 0;
-    document.getElementById("playerSection").style.display = "block";
+    document.getElementById("playerSection").style.display = "block"; document.getElementById("workspace")?.classList.add("player-open");
     loadActiveSource(false);
     window.scrollTo({ top: 0, behavior: "smooth" });
   } catch { toast("Erreur chargement MP4"); }
@@ -1537,14 +1552,7 @@ async function copyCfWorker() {
 
 function toggleIosWebAi() {
   if (!window.FnlWebPro) return;
-  if (!FnlWebPro.state.geminiKey) {
-    openModal("settingsModal");
-    toast("Renseigne ta clé API Gemini gratuite dans Réglages");
-    return;
-  }
-  const active = FnlWebPro.toggleAi(document.getElementById("videoA"), document.getElementById("aiSubA"));
-  syncWebProInputs();
-  toast(active ? "Traduction IA Web activée" : "Traduction IA Web coupée");
+  FnlWebPro.openAiModal(document.getElementById("videoA"), document.getElementById("aiSubA"));
 }
 
 if (window.FnlWebPro) FnlWebPro.onChange(syncWebProInputs);

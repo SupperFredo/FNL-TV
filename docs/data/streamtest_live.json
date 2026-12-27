@@ -1,112 +1,119 @@
 {
   "source": "https://streamtest.in/logs",
-  "updated_at": "2026-12-27T12:36:04.918565+00:00",
-  "count": 17,
+  "updated_at": "2026-12-27T15:57:08.929861+00:00",
+  "count": 18,
   "channels": [
     {
-      "name": "manifest.mpd (da-88fffe67)",
-      "url": "https://da-88fffe67.id.vtv-prod.vodafone.ro/wp/live.vtv-prod.vodafone.ro/5957/vxfmt=dp/manifest.mpd?device_profile=DASH_AVC_FULLHD",
+      "name": "tv 7510472b0133abb2 (flussonic)",
+      "url": "https://flussonic.mkpnet.ru/tv-7510472b0133abb2/video.m3u8",
       "resolution": "",
       "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=da-88fffe67.id.vtv-prod.vodafone.ro"
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=flussonic.mkpnet.ru"
     },
     {
-      "name": "13497.ts (feliznatalxp)",
-      "url": "http://feliznatalxp.live:80/3llohwk4g9/kwf099q30o/13497.ts",
+      "name": "2653.ts (restream-live)",
+      "url": "http://restream-live.realiptv.to:8080/live/nopbot/jbadWjxWV1/2653.ts",
       "resolution": "",
       "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=feliznatalxp.live:80"
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=restream-live.realiptv.to:8080"
     },
     {
-      "name": "sky news (edge02)",
-      "url": "http://edge02.cdn.omxx.net/live/pt/pt/unit/sky_news/playlist.m3u8",
+      "name": "cartoon (4)",
+      "url": "http://4.30.180.36:8420/cartoon/index.m3u8?token=test",
       "resolution": "",
       "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=edge02.cdn.omxx.net"
+      "logo": ""
     },
     {
-      "name": "dizi (edge02)",
-      "url": "http://edge02.cdn.omxx.net/live/pt/pt/unit/dizi/playlist.m3u8",
-      "resolution": "",
+      "name": "1135460737 (gjntpkk)",
+      "url": "http://gjntpkk.leadcool.xyz:900/live/2731921600/1135460737/401442710.m3u8",
+      "resolution": "4K",
       "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=edge02.cdn.omxx.net"
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=gjntpkk.leadcool.xyz:900"
     },
     {
-      "name": "245 (233d3515)",
-      "url": "http://233d3515.kazmazpaz.ru/iptv/iptv/NX4R48ZBQKCMCF/245/manifest.m3u8?Billybob.saw.what.SANTA.does.to.the.reindeer!",
+      "name": "cartoon (212)",
+      "url": "http://212.5.144.156:8080/cartoon/index.m3u8",
       "resolution": "",
       "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=233d3515.kazmazpaz.ru"
+      "logo": ""
     },
     {
-      "name": "cinemax 2 hd (edge02)",
-      "url": "http://edge02.cdn.omxx.net/live/pl/pl/unit/cinemax_2_hd/playlist.m3u8",
+      "name": "index.mpd (bpcdnmanprod)",
+      "url": "https://bpcdnmanprod.nexttv.ht.hr/bpk-tv/arena8/default/index.mpd",
       "resolution": "",
       "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=edge02.cdn.omxx.net"
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=bpcdnmanprod.nexttv.ht.hr"
     },
     {
-      "name": "cinemax hd (edge02)",
-      "url": "http://edge02.cdn.omxx.net/live/pl/pl/unit/cinemax_hd/playlist.m3u8",
+      "name": "index.mpd (bpcdnmanprod)",
+      "url": "https://bpcdnmanprod.nexttv.ht.hr/bpk-tv/arena3/default/index.mpd",
       "resolution": "",
       "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=edge02.cdn.omxx.net"
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=bpcdnmanprod.nexttv.ht.hr"
     },
     {
-      "name": "domo hd (edge02)",
-      "url": "http://edge02.cdn.omxx.net/live/pl/pl/unit/domo_hd/playlist.m3u8",
+      "name": "index.mpd (bpcdnmanprod)",
+      "url": "https://bpcdnmanprod.nexttv.ht.hr/bpk-tv/arena6/default/index.mpd",
       "resolution": "",
       "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=edge02.cdn.omxx.net"
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=bpcdnmanprod.nexttv.ht.hr"
     },
     {
-      "name": "golf channel hd (edge02)",
-      "url": "http://edge02.cdn.omxx.net/live/pl/pl/unit/golf_channel_hd/playlist.m3u8",
+      "name": "index.mpd (bpcdnmanprod)",
+      "url": "https://bpcdnmanprod.nexttv.ht.hr/bpk-tv/arena4/default/index.mpd",
       "resolution": "",
       "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=edge02.cdn.omxx.net"
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=bpcdnmanprod.nexttv.ht.hr"
     },
     {
-      "name": "outdoor channel hd (edge02)",
-      "url": "http://edge02.cdn.omxx.net/live/gr/gr/unit/outdoor_channel_hd/playlist.m3u8",
+      "name": "index.mpd (bpcdnmanprod)",
+      "url": "https://bpcdnmanprod.nexttv.ht.hr/bpk-tv/arena7/default/index.mpd",
       "resolution": "",
       "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=edge02.cdn.omxx.net"
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=bpcdnmanprod.nexttv.ht.hr"
     },
     {
-      "name": "alpha hd (edge02)",
-      "url": "http://edge02.cdn.omxx.net/live/gr/gr/unit/alpha_hd/playlist.m3u8",
+      "name": "index.mpd (bpcdnmanprod)",
+      "url": "https://bpcdnmanprod.nexttv.ht.hr/bpk-tv/arena5/default/index.mpd",
       "resolution": "",
       "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=edge02.cdn.omxx.net"
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=bpcdnmanprod.nexttv.ht.hr"
     },
     {
-      "name": "ant1 hd (edge02)",
-      "url": "http://edge02.cdn.omxx.net/live/gr/gr/unit/ant1_hd/playlist.m3u8",
+      "name": "index.mpd (bpcdnmanprod)",
+      "url": "https://bpcdnmanprod.nexttv.ht.hr/bpk-tv/arena9/default/index.mpd",
       "resolution": "",
       "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=edge02.cdn.omxx.net"
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=bpcdnmanprod.nexttv.ht.hr"
     },
     {
-      "name": "9346 (sewv654wfcsdwfi87fwvgbngh)",
-      "url": "http://sewv654wfcsdwfi87fwvgbngh.siauliairsavlt.pw/iptv/NX4R48ZBQKCMCF/9346/manifest.m3u8?Billybob.saw.what.SANTA.does.to.the.reindeer!",
+      "name": "index.mpd (bpcdnmanprod)",
+      "url": "https://bpcdnmanprod.nexttv.ht.hr/bpk-tv/arena1_n/default/index.mpd",
       "resolution": "",
       "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=sewv654wfcsdwfi87fwvgbngh.siauliairsavlt.pw"
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=bpcdnmanprod.nexttv.ht.hr"
     },
     {
-      "name": "zee tv (edge02)",
-      "url": "http://edge02.cdn.omxx.net/live/in/in/zee/zee_tv/index.m3u8",
+      "name": "index.mpd (bpcdnmanprod)",
+      "url": "https://bpcdnmanprod.nexttv.ht.hr/bpk-tv/arena2/default/index.mpd",
       "resolution": "",
       "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=edge02.cdn.omxx.net"
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=bpcdnmanprod.nexttv.ht.hr"
     },
     {
-      "name": "zee bollywood (edge02)",
-      "url": "http://edge02.cdn.omxx.net/live/in/in/zee/zee_bollywood/index.m3u8",
+      "name": "index.mpd (bpcdnmanprod)",
+      "url": "https://bpcdnmanprod.nexttv.ht.hr/bpk-tv/arena10/default/index.mpd",
       "resolution": "",
       "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=edge02.cdn.omxx.net"
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=bpcdnmanprod.nexttv.ht.hr"
+    },
+    {
+      "name": "USA CARTOON NETWORK (23)",
+      "url": "http://23.237.104.106:8080/USA_CARTOON_NETWORK/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
     },
     {
       "name": "example.com (example)",

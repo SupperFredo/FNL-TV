@@ -117,7 +117,8 @@
       "interactvty.pro",
       "canalsur-live",
       "flumotion"
-    ]
+    ],
+    "always_youtube_live": true
   },
   {
     "id": "tve_24h",
@@ -1375,7 +1376,11 @@
     "region": "Québec · Français",
     "epg_id": "",
     "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/canada/tva-sports-ca.png",
-    "match_keywords": [],
+    "match_keywords": [
+      "tva sports",
+      "tva sports 1",
+      "tva sports 2"
+    ],
     "fallback_hls": [],
     "youtube_channel_id": null,
     "youtube_handle": "@TVASports",
@@ -1398,7 +1403,11 @@
     "region": "Québec · Français",
     "epg_id": "",
     "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/canada/rds-ca.png",
-    "match_keywords": [],
+    "match_keywords": [
+      "rds",
+      "rds 2",
+      "rds info"
+    ],
     "fallback_hls": [],
     "youtube_channel_id": null,
     "youtube_handle": "@RDS",
@@ -1422,13 +1431,15 @@
     "epg_id": "",
     "logo": "https://www.google.com/s2/favicons?sz=128&domain=ran.de",
     "match_keywords": [
-      "prosieben maxx"
+      "prosieben maxx",
+      "prosiebenmaxx",
+      "pro7 maxx"
     ],
     "fallback_hls": [],
     "youtube_channel_id": null,
     "youtube_handle": "@ransport",
     "youtube_exclude_keywords": [],
-    "web_player": "https://www.ran.de/sports/eishockey/nhl",
+    "web_player": "https://www.joyn.de/play/live-tv",
     "replay_url": "https://www.ran.de/sports/eishockey/nhl/videos",
     "works_in_france": false
   },
@@ -2320,6 +2331,32 @@
     "youtube_exclude_keywords": [],
     "web_player": "https://www.eurosport.fr/",
     "replay_url": "https://www.eurosport.fr/",
+    "works_in_france": true
+  },
+  {
+    "id": "foot_canal_foot",
+    "rank": 41,
+    "country": "SPORT",
+    "required_vpn": null,
+    "name": "Canal+ Foot",
+    "short_code": "C+F",
+    "category": "Sport — Football & Coupes d'Europe",
+    "region": "France · LDC · Premier League",
+    "epg_id": "CanalPlusFoot.fr",
+    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/canal-plus-foot-fr.png",
+    "match_keywords": [
+      "canal+ foot",
+      "canal plus foot",
+      "canal+foot",
+      "c+ foot",
+      "canal+ sport 360"
+    ],
+    "fallback_hls": [],
+    "youtube_channel_id": null,
+    "youtube_handle": "@CANALPLUSSport",
+    "youtube_exclude_keywords": [],
+    "web_player": "https://www.canalplus.com/chaines/canal-plus-foot/",
+    "replay_url": "https://www.canalplus.com/sport/",
     "works_in_france": true
   }
 ]

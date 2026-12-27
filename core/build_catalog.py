@@ -133,10 +133,10 @@ def check_hls_status(url: str, timeout: int = 7) -> str:
             req_headers["User-Agent"] = "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:132.0) Gecko/20100101 Firefox/132.0"
             req_headers["Origin"] = "https://www.rtp.pt"
             req_headers["Referer"] = "https://www.rtp.pt/play/"
-        elif "cartv.es" in low_u or "aranova.es" in low_u or "aragontv" in low_u:
+        elif "cartv.es" in low_u or "aragontv" in low_u:
             req_headers["Origin"] = "https://www.cartv.es"
             req_headers["Referer"] = "https://www.cartv.es/"
-        elif "telemadrid" in low_u or "cross-media.es" in low_u:
+        elif "telemadrid" in low_u and "live.telemadrid.cross-media.es" not in low_u:
             req_headers["Origin"] = "https://www.telemadrid.es"
             req_headers["Referer"] = "https://www.telemadrid.es/emision-en-directo-telemadrid-int/"
         elif "rtve.es" in low_u:
@@ -199,15 +199,23 @@ def resolve_youtube_live(
         "is_live": False,
     }
 
+    YT_HEADERS = {
+        **HEADERS,
+        "Accept-Language": "fr-FR,fr;q=0.9,es;q=0.8,en;q=0.7",
+        "Cookie": "CONSENT=YES+cb.20240101-00-p0.fr+FX+999; SOCS=CAI",
+    }
     streams_urls = []
-    if handle:
-        streams_urls.append(f"https://www.youtube.com/{handle}/streams")
     if channel_id:
-        streams_urls.append(f"https://www.youtube.com/channel/{channel_id}/streams")
+        streams_urls.append(f"https://www.youtube.com/channel/{channel_id}/live?ucbcb=1")
+    if handle:
+        streams_urls.append(f"https://www.youtube.com/{handle}/live?ucbcb=1")
+        streams_urls.append(f"https://www.youtube.com/{handle}/streams?ucbcb=1")
+    if channel_id:
+        streams_urls.append(f"https://www.youtube.com/channel/{channel_id}/streams?ucbcb=1")
 
     for url in streams_urls:
         try:
-            resp = requests.get(url, headers=HEADERS, timeout=10)
+            resp = requests.get(url, headers=YT_HEADERS, timeout=10)
             if resp.status_code != 200:
                 continue
             html = resp.text
@@ -784,7 +792,7 @@ def enrich_beira_baixa_channel(p: Dict[str, Any], yt_info: Optional[Dict[str, An
                         "video_id": vid,
                         "watch_url": f"https://www.youtube.com/watch?v={vid}",
                         "embed_url": f"https://www.youtube.com/embed/{vid}?autoplay=1&playsinline=1",
-                        "is_live": True,
+                        "is_live": False,
                     }
                     yt_streams = [{"url": yt_info["watch_url"], "format": "youtube", "source": "BeiraBaixa-Direct", "verified": True}]
                     return yt_info, yt_streams, web_url
@@ -1418,17 +1426,17 @@ def harvest_sports_schedule_j8() -> None:
     drange = f"{now.strftime('%Y%m%d')}-{end.strftime('%Y%m%d')}"
     leagues = [
         ("UCL", "Ligue des Champions", "FOOT", f"https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates={drange}",
-         ["Canal+ Foot", "RTS 2", "RTL Club", "ZDF", "Sport TV 1"], ["foot_canal_yt", "foot_rts2_ch", "foot_rtl_club_be", "foot_zdf_rtl_de", "sport_sporttv_pt"]),
+         ["Canal+ Foot", "RTS 2", "RTL Club", "ZDF", "Sport TV 1"], ["foot_canal_foot", "foot_canal_yt", "foot_rts2_ch", "foot_rtl_club_be", "foot_zdf_rtl_de", "sport_sporttv_pt"]),
         ("UEL", "Europa League", "FOOT", f"https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa/scoreboard?dates={drange}",
-         ["Canal+ Sport", "RTBF Tipik", "SIC / TVI", "RTS 2", "M6", "W9"], ["foot_canal_yt", "foot_rtbf_tipik_be", "foot_sic_uel_pt", "foot_rts2_ch", "m6_fr"]),
+         ["Canal+ Sport", "RTBF Tipik", "SIC / TVI", "RTS 2", "M6", "W9"], ["foot_canal_foot", "foot_canal_yt", "foot_rtbf_tipik_be", "foot_sic_uel_pt", "foot_rts2_ch", "m6_fr"]),
         ("UECL", "Conference League", "FOOT", f"https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/scoreboard?dates={drange}",
-         ["Canal+ Sport", "RTBF Tipik", "Sport TV 2"], ["foot_canal_yt", "foot_rtbf_tipik_be", "sport_sporttv_2_pt"]),
+         ["Canal+ Sport", "RTBF Tipik", "Sport TV 2"], ["foot_canal_foot", "foot_canal_yt", "foot_rtbf_tipik_be", "sport_sporttv_2_pt"]),
         ("L1", "Ligue 1", "FOOT", f"https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates={drange}",
-         ["DAZN 1", "beIN SPORTS 1", "Sport TV 2"], ["sport_dazn_1_fr", "sport_beinsports_fr", "sport_sporttv_2_pt"]),
+         ["DAZN 1", "beIN SPORTS 1", "Sport TV 2"], ["foot_canal_foot", "sport_dazn_1_fr", "sport_beinsports_fr", "sport_sporttv_2_pt"]),
         ("LIGA", "LaLiga", "FOOT", f"https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates={drange}",
          ["beIN SPORTS 1", "beIN SPORTS 2", "Gol Play"], ["sport_beinsports_fr", "sport_beinsports_2_fr", "foot_gol_play_es"]),
         ("PL", "Premier League", "FOOT", f"https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates={drange}",
-         ["Canal+ Foot", "DAZN 1", "Sport TV 1"], ["foot_canal_yt", "sport_dazn_1_fr", "sport_sporttv_pt"]),
+         ["Canal+ Foot", "DAZN 1", "Sport TV 1"], ["foot_canal_foot", "foot_canal_yt", "sport_dazn_1_fr", "sport_sporttv_pt"]),
         ("SERIEA", "Serie A", "FOOT", f"https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard?dates={drange}",
          ["beIN SPORTS 2", "DAZN 1", "TV8 Italia"], ["sport_beinsports_2_fr", "sport_dazn_1_fr", "foot_tv8_it"]),
         ("BUNDES", "Bundesliga", "FOOT", f"https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/scoreboard?dates={drange}",
@@ -1484,12 +1492,12 @@ def harvest_sports_schedule_j8() -> None:
 
     # Compléter avec TheSportsDB (prochains matchs garantis même pendant les trêves!)
     tsdb_leagues = [
-        ("UCL", "Ligue des Champions", "FOOT", "4480", ["Canal+ Foot", "RTS 2", "RTL Club", "ZDF", "Sport TV 1"], ["foot_canal_yt", "foot_rts2_ch", "foot_rtl_club_be", "foot_zdf_rtl_de", "sport_sporttv_pt"]),
-        ("UEL", "Europa League", "FOOT", "4481", ["Canal+ Sport", "RTBF Tipik", "SIC / TVI", "RTS 2", "M6", "W9"], ["foot_canal_yt", "foot_rtbf_tipik_be", "foot_sic_uel_pt", "foot_rts2_ch", "m6_fr"]),
-        ("UECL", "Conference League", "FOOT", "5071", ["Canal+ Sport", "RTBF Tipik", "Sport TV 2"], ["foot_canal_yt", "foot_rtbf_tipik_be", "sport_sporttv_2_pt"]),
-        ("L1", "Ligue 1", "FOOT", "4334", ["DAZN 1", "beIN SPORTS 1", "Sport TV 2"], ["sport_dazn_1_fr", "sport_beinsports_fr", "sport_sporttv_2_pt"]),
+        ("UCL", "Ligue des Champions", "FOOT", "4480", ["Canal+ Foot", "RTS 2", "RTL Club", "ZDF", "Sport TV 1"], ["foot_canal_foot", "foot_canal_yt", "foot_rts2_ch", "foot_rtl_club_be", "foot_zdf_rtl_de", "sport_sporttv_pt"]),
+        ("UEL", "Europa League", "FOOT", "4481", ["Canal+ Sport", "RTBF Tipik", "SIC / TVI", "RTS 2", "M6", "W9"], ["foot_canal_foot", "foot_canal_yt", "foot_rtbf_tipik_be", "foot_sic_uel_pt", "foot_rts2_ch", "m6_fr"]),
+        ("UECL", "Conference League", "FOOT", "5071", ["Canal+ Sport", "RTBF Tipik", "Sport TV 2"], ["foot_canal_foot", "foot_canal_yt", "foot_rtbf_tipik_be", "sport_sporttv_2_pt"]),
+        ("L1", "Ligue 1", "FOOT", "4334", ["DAZN 1", "beIN SPORTS 1", "Sport TV 2"], ["foot_canal_foot", "sport_dazn_1_fr", "sport_beinsports_fr", "sport_sporttv_2_pt"]),
         ("LIGA", "LaLiga", "FOOT", "4335", ["beIN SPORTS 1", "beIN SPORTS 2", "Gol Play"], ["sport_beinsports_fr", "sport_beinsports_2_fr", "foot_gol_play_es"]),
-        ("PL", "Premier League", "FOOT", "4328", ["Canal+ Foot", "DAZN 1", "Sport TV 1"], ["foot_canal_yt", "sport_dazn_1_fr", "sport_sporttv_pt"]),
+        ("PL", "Premier League", "FOOT", "4328", ["Canal+ Foot", "DAZN 1", "Sport TV 1"], ["foot_canal_foot", "foot_canal_yt", "sport_dazn_1_fr", "sport_sporttv_pt"]),
         ("SERIEA", "Serie A", "FOOT", "4332", ["beIN SPORTS 2", "DAZN 1", "TV8 Italia"], ["sport_beinsports_2_fr", "sport_dazn_1_fr", "foot_tv8_it"]),
         ("BUNDES", "Bundesliga", "FOOT", "4331", ["beIN SPORTS 2", "ZDF / ARD", "DAZN 1"], ["sport_beinsports_2_fr", "foot_zdf_rtl_de", "ard_de"]),
         ("LIGAPT", "Liga Portugal", "FOOT", "4344", ["Sport TV 1", "Sport TV 2", "Canal 11"], ["sport_sporttv_pt", "sport_sporttv_2_pt", "foot_canal11_pt"]),
