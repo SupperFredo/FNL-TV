@@ -1,8 +1,57 @@
 {
   "source": "https://streamtest.in/logs",
-  "updated_at": "2026-12-27T20:33:17.678140+00:00",
-  "count": 43,
+  "updated_at": "2026-12-27T21:18:40.327444+00:00",
+  "count": 48,
   "channels": [
+    {
+      "name": "jmp2.uk (jmp2)",
+      "url": "https://jmp2.uk/plu-5a74b8e1e22a61737979c6bf.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=jmp2.uk"
+    },
+    {
+      "name": "deportivo111 (futbol9865)",
+      "url": "https://futbol9865.ultratv13.workers.dev/deportivo111/78.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=futbol9865.ultratv13.workers.dev"
+    },
+    {
+      "name": "69393EAE6ADBC65A68F942022362 (45)",
+      "url": "http://45.184.109.10/live/69393EAE6ADBC65A68F942022362A202/1552.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "primevideo (108)",
+      "url": "http://108.165.164.64:8080/primevideo/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "a0fg (190)",
+      "url": "http://190.128.255.62:2222/play/a0fg/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "a0hd (190)",
+      "url": "http://190.128.255.62:2222/play/a0hd/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "Antena 1 HD (34)",
+      "url": "http://34.92.70.128/Antena-1-HD/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
     {
       "name": "a0i6 (200)",
       "url": "http://200.10.163.132:8000/play/a0i6/index.m3u8",
@@ -275,20 +324,6 @@
       "resolution": "",
       "category": "INT",
       "logo": ""
-    },
-    {
-      "name": "index.mpd (bpcdnmanprod)",
-      "url": "https://bpcdnmanprod.nexttv.ht.hr/bpk-tv/arena8/default/index.mpd",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=bpcdnmanprod.nexttv.ht.hr"
-    },
-    {
-      "name": "index.mpd (bpcdnmanprod)",
-      "url": "https://bpcdnmanprod.nexttv.ht.hr/bpk-tv/arena3/default/index.mpd",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=bpcdnmanprod.nexttv.ht.hr"
     },
     {
       "name": "example.com (example)",

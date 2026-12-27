@@ -1,4 +1,4 @@
-## FNL TV v{{VERSION}} — vStream 100 % Fonctionnel : Tunnel DNS-over-HTTPS (dnspython) dans WebView · Explorateur Natif de Sites vStream · Scripts `sites/*.py` &amp; Filtrage Films/Séries FR
+## FNL TV v{{VERSION}} — vStream Natif V3 (Vraies Affiches HD + Recherche POST/GET + Extraction VF/VOSTFR avec Referer + Fix DNS) · Catch-Up TV dans Replay · Lecteur Vidéo Local Universel &amp; Résumés FR
 
 ### Quelle édition choisir ?
 
@@ -7,13 +7,16 @@
 | **Mode de compilation** | Release AOT signé (3×–5× plus rapide) | Release AOT signé (ultra-léger TV) |
 | **Poids de l'APK** | ~{{FULL_MB}} Mo | ~{{LIGHT_MB}} Mo |
 | **Appareils conseillés** | Smartphones, Pliables &amp; TV Sony / Google TV | TV Hisense 907 Mo / Mi Box &amp; Android 9 |
-| **Tunnel DNS-over-HTTPS (1.1.1.1 / 8.8.8.8) dans le navigateur WebView (débloque WiFlix, French-Stream sans VPN)** | Oui | Oui |
-| **Explorateur Natif vStream (parcours affiches, recherche multi-sites, extraction 45 hébergeurs + téléchargement)** | Oui | Oui |
-| **Lecture des vrais scripts `sites/*.py` + suppression des entrées parasites (`Proxy cloudflare`)** | Oui | Oui |
-| **IPTV Films/Séries séparés + Lecteur 100 % icônes + Bouton Chaînes tout à gauche** | Oui | Oui |
+| **vStream Natif V3 : mur d'affiches HD direct (sans pages genres), recherche DLE POST+GET &amp; extraction VF/VOSTFR + Referer** | Oui | Oui |
+| **Catch-Up TV &amp; More 100 % intégré dans `Replay > Catch-Up TV` (FR, BE, CH, PT, ES, CA, EU + Flux directs)** | Oui | Oui |
+| **Lecteur Vidéo Local Universel (`Ciné > Fichiers Locaux` + « Ouvrir avec FNL TV ») + Affiches &amp; Résumés Français Auto** | Oui | Oui |
+| **Panneau Réglages Pro dans le lecteur (sous-titres .srt/.vtt + taille/couleur, saut 5–60s, vitesse, boucle, boost +12 dB, veille)** | Oui | Oui |
 | **Packs IA hors ligne (ML Kit + Piper/Kokoro + ASR Whisper)** | Oui | Non |
 
-### Correctifs v{{VERSION}}
-- **Fin de l'écran noir sur WiFlix / French-Stream (Tunnel DNS-over-HTTPS dans WebView)** : Android WebView utilisait auparavant le DNS bloqué de ton opérateur (Orange/Free/SFR/Bouygues). Désormais, `TvCursorWebBrowser` fait transiter les requêtes via le moteur **DNS-over-HTTPS (1.1.1.1 / 8.8.8.8)** intégré (équivalent natif `dnspython`), avec un bouton **`DNS ON`** directement dans la barre du navigateur.
-- **Explorateur Natif vStream dans `Ciné > vStream / Kodi`** : clique sur n'importe quel site (French-Stream, WiFlix, Coflix, Adkami, Anime-Sama…) pour parcourir directement ses affiches, lancer une recherche, extraire les lecteurs vidéo (45 hébergeurs) et lire dans `ProVodExoPlayer` ou **Télécharger hors ligne**.
-- **Vrais scripts `resources/sites/*.py` &amp; priorité Films/Séries FR** : suppression automatique des faux sites (`Proxy cloudflare`, `pastebin`…), chargement parallèle des vraies URLs de recherche (`URL_SEARCH_MOVIES`, `URL_SEARCH_SERIES`, `MOVIE_NEWS`), nettoyage des préfixes IPTV (`|FR|`, `IFRI`, `(2026)`) avant recherche, et bouton **`Tester DNS`** dans *Kodi · vStream · DNS*.
+### Nouveautés &amp; Correctifs v{{VERSION}}
+- **Refonte complète vStream Natif V3 (« Mieux que Kodi »)** :
+  - **Correction du bug DNS DoH corrompu** : les URLs non-DNS (comme `api.tv5monde.com/.../resolve`) sont désormais rejetées et réparées automatiquement vers **Cloudflare `1.1.1.1`**.
+  - **Vraies affiches Films &amp; Séries (zéro faux menu Action/Comédie/Drame)** : le scraper filtre `<nav>`/`<footer>`/genres et n'affiche que les vraies affiches HD chargées directement en mur Netflix dans `Ciné > vStream / Kodi`.
+  - **Recherche DLE POST + GET &amp; Extraction profonde d'hébergeurs** : support natif de la recherche `POST` (`do=search&amp;subaction=search&amp;story=`) de French-Stream/WiFlix/Wawacity, détection des lecteurs inline (`data-url`, `data-link`, `changeIframe`, `loadVideo`, `onclick`, VF/VOSTFR) et transmission du **`Referer`** exact à `ProVodExoPlayer` et au téléchargeur hors ligne (fini les HTTP 403 sur Uqload/Vidmoly/StreamWish !).
+- **Catch-Up TV &amp; More 100 % fonctionnel dans `Replay > Catch-Up TV`** : filtres par pays (`Tous`, `Flux Directs`, `FR`, `BE`, `CH`, `PT`, `ES`, `CA`, `EU`, `Monde`), lecture native des flux `.m3u8`/`.mpd` et nettoyage automatique des anciennes entrées M3U `SylvainCecchetto`.
+- **Lecteur Vidéo Local Universel (`Ciné > Fichiers Locaux`)** : fichiers unitaires, dossiers/clés USB (détection auto `.srt`/`.vtt`/`.ass`), scan complet de l'appareil, « Ouvrir avec FNL TV », recherche automatique d'affiches HD &amp; résumés en français (Cinemeta + iTunes FR + Wikipédia FR) + panneau Réglages Pro dans le lecteur.

@@ -2,7 +2,7 @@
   <img src="docs/icon.svg" width="112" alt="Logo FNL TV" />
 </p>
 
-<h1 align="center">FNL TV v2.5 — IPTV Monde · Guide TV Complet · Ciné &amp; Séries · Enregistrement Direct · Sports · IA</h1>
+<h1 align="center">FNL TV v2.6 — IPTV Monde · Guide TV Complet · Ciné &amp; Séries · Enregistrement Direct · Sports · IA</h1>
 
 <p align="center">
   <strong>Android TV (Sony · Hisense · Mi Box · Google TV) · Smartphone &amp; Pliable Android · iPhone &amp; iPad (PWA · AirPlay · PiP) · Web · Tesla 15"</strong><br/>
