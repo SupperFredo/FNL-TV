@@ -1317,7 +1317,7 @@ def harvest_streamtest_and_enrich_catalog() -> None:
         r'https?://[^\s"\'<>\\]+(?:\.m3u8|\.mpd|\.ts|/playlist\.m3u8|/index\.m3u8|/master\.m3u8)[^\s"\'<>\\]*',
         re.IGNORECASE,
     )
-    for page in ("https://streamtest.in/logs", "https://streamtest.in/logs?page=2", "https://streamtest.in/"):
+    for page in ("https://streamtest.in/logs", "https://streamtest.in/logs?page=2", "https://streamtest.in/logs?page=3", "https://streamtest.in/logs?page=4", "https://streamtest.in/"):
         try:
             r = requests.get(page, headers=HEADERS, timeout=15)
             if r.status_code != 200:
@@ -1569,7 +1569,183 @@ def harvest_sports_schedule_j8() -> None:
     print(f"[FNL TV] sports_schedule.json generated: {len(matches)} matches (J+8)")
 
 
+
+
+def discover_github_public_m3u_urls() -> List[Tuple[str, str]]:
+    """Découvre automatiquement les playlists .m3u / .m3u8 publiques fraîchement mises à jour sur GitHub (FR, PT, ES, Sports)."""
+    import os
+    gh_headers = {**HEADERS, "Accept": "application/vnd.github+json"}
+    gh_tok = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    if gh_tok:
+        gh_headers["Authorization"] = f"Bearer {gh_tok}"
+
+    queries = [
+        ("SPORT", "iptv m3u8 sport canal bein rmc"),
+        ("PT", "iptv m3u portugal sport tv rtp"),
+        ("FR", "iptv m3u france tnt canal"),
+        ("ES", "iptv m3u spain tdt teledeporte"),
+    ]
+    discovered: List[Tuple[str, str]] = []
+    seen_urls = set()
+
+    for tag, q in queries:
+        try:
+            r = requests.get(
+                "https://api.github.com/search/repositories",
+                params={"q": q, "sort": "updated", "order": "desc", "per_page": 6},
+                headers=gh_headers,
+                timeout=12,
+            )
+            if r.status_code != 200:
+                continue
+            for repo in (r.json().get("items") or [])[:5]:
+                full_name = repo.get("full_name")
+                branch = repo.get("default_branch") or "main"
+                if not full_name:
+                    continue
+                tr = requests.get(
+                    f"https://api.github.com/repos/{full_name}/git/trees/{branch}?recursive=1",
+                    headers=gh_headers,
+                    timeout=10,
+                )
+                if tr.status_code != 200:
+                    continue
+                count_repo = 0
+                for node in (tr.json().get("tree") or []):
+                    p = (node.get("path") or "").strip()
+                    pl = p.lower()
+                    if not (pl.endswith(".m3u") or pl.endswith(".m3u8")):
+                        continue
+                    if any(bad in pl for bad in ("adult", "xxx", "porn", "radio", "ru.m3u", "ar.m3u")):
+                        continue
+                    raw_u = f"https://raw.githubusercontent.com/{full_name}/{branch}/{p}"
+                    if raw_u not in seen_urls:
+                        seen_urls.add(raw_u)
+                        discovered.append((tag, raw_u))
+                        count_repo += 1
+                        if count_repo >= 3:
+                            break
+                if len(discovered) >= 24:
+                    break
+        except Exception as exc:
+            print(f"[WebHarvester] GitHub search skip ({tag}): {exc}")
+    print(f"[WebHarvester] {len(discovered)} playlists M3U publiques découvertes sur GitHub")
+    return discovered
+
+
+def harvest_web_mirrors_for_channels(cat_file: Path) -> None:
+    """Scanne les playlists publiques découvertes sur le web & GitHub, vérifie les flux en parallèle (HTTP 200 + #EXTM3U)
+    et injecte automatiquement les liens actifs dans les cartes (Canal+, beIN, RMC Sport, Sport TV PT, DAZN, Eurosport, RTP, Teledeporte...)."""
+    if not cat_file.exists():
+        return
+    try:
+        cat = json.loads(cat_file.read_text(encoding="utf-8"))
+        channels = cat.get("channels") or []
+        if not channels:
+            return
+
+        target_patterns: Dict[str, List[str]] = {
+            "foot_canal_foot": ["canal+ foot", "canal plus foot", "canal+foot", "c+ foot"],
+            "foot_canal_yt": ["canal+ sport", "canal plus sport", "canal+ sport 360", "canal+ live"],
+            "sport_beinsports_fr": ["bein sports 1", "bein sport 1", "bein sports 1 fr", "bein 1 fr"],
+            "sport_beinsports_2_fr": ["bein sports 2", "bein sport 2", "bein sports 2 fr"],
+            "sport_beinsports_3_fr": ["bein sports 3", "bein sport 3", "bein sports 3 fr"],
+            "sport_rmcsport_fr": ["rmc sport 1", "rmc sport 1 fr", "rmc sport live 1"],
+            "sport_rmcsport_2_fr": ["rmc sport 2", "rmc sport 2 fr", "rmc sport live 2"],
+            "sport_rmcsport_3_fr": ["rmc sport 3", "rmc sport 3 fr", "rmc sport live 3"],
+            "sport_sporttv_pt": ["sport tv 1", "sport tv1", "sporttv 1", "sporttv1"],
+            "sport_sporttv_2_pt": ["sport tv 2", "sport tv2", "sporttv 2", "sporttv2"],
+            "sport_sporttv_3_pt": ["sport tv 3", "sport tv3", "sporttv 3", "sporttv3"],
+            "sport_sporttv_4_pt": ["sport tv 4", "sport tv4", "sporttv 4", "sporttv4"],
+            "sport_sporttv_5_pt": ["sport tv 5", "sport tv5", "sporttv 5", "sporttv5"],
+            "sport_sporttv_6_pt": ["sport tv 6", "sport tv6", "sporttv 6", "sporttv6"],
+            "sport_sporttv_plus_pt": ["sport tv+", "sport tv plus", "sporttv+"],
+            "sport_dazn_1_fr": ["dazn 1 fr", "dazn 1 france", "dazn ligue 1"],
+            "sport_eurosport_fr": ["eurosport 1 fr", "eurosport 1 france", "eurosport 2 fr"],
+            "sport_teledeporte_es": ["teledeporte", "tdp hd", "rtve teledeporte"],
+            "rtp_internacional": ["rtp internacional", "rtpi", "rtp int"],
+            "rtp_1": ["rtp 1", "rtp1"],
+            "rtp_2": ["rtp 2", "rtp2"],
+            "rtp_3": ["rtp 3", "rtp3"],
+        }
+
+        pools = discover_github_public_m3u_urls()
+        if not pools:
+            return
+
+        candidates_by_cid: Dict[str, List[str]] = {}
+        seen_all = set()
+
+        for tag, m3u_url in pools:
+            try:
+                r = requests.get(m3u_url, headers=HEADERS, timeout=10)
+                if r.status_code != 200 or "#EXTINF" not in r.text[:2000]:
+                    continue
+                pending_name = ""
+                for ln in r.text.splitlines():
+                    t = ln.strip()
+                    if t.startswith("#EXTINF"):
+                        pending_name = t.rsplit(",", 1)[-1].strip()
+                    elif t.startswith(("http://", "https://")):
+                        u = t.split("|", 1)[0].strip()
+                        if pending_name and u not in seen_all and not is_known_dead_url(u):
+                            n_low = normalize(pending_name)
+                            # Filtrage strict : jamais de flux RU/AR/TR dans les chaînes FR/PT
+                            is_foreign = any(x in n_low for x in ("(ru)", "(ar)", "mena", "(tr)", "arabic", "russia")) or ".ru/" in u.lower()
+                            if not is_foreign:
+                                for cid, kws in target_patterns.items():
+                                    if any(k in n_low for k in kws):
+                                        lst = candidates_by_cid.setdefault(cid, [])
+                                        if len(lst) < 6:
+                                            lst.append(u)
+                                            seen_all.add(u)
+                                        break
+                        pending_name = ""
+            except Exception:
+                continue
+
+        if not candidates_by_cid:
+            return
+
+        # Vérification parallèle rapide (uniquement les flux réellement ALIVE HTTP 200 + #EXTM3U !)
+        to_test = [(cid, u) for cid, urls in candidates_by_cid.items() for u in urls]
+        alive_by_cid: Dict[str, List[str]] = {}
+
+        def _probe(item: Tuple[str, str]) -> Tuple[str, str, str]:
+            return item[0], item[1], check_hls_status(item[1], timeout=6)
+
+        with ThreadPoolExecutor(max_workers=12) as pool:
+            for cid, u, st in pool.map(_probe, to_test):
+                if st == "ALIVE":
+                    alive_by_cid.setdefault(cid, []).append(u)
+
+        added = 0
+        by_id = {ch.get("id"): ch for ch in channels}
+        for cid, urls in alive_by_cid.items():
+            ch = by_id.get(cid)
+            if not ch:
+                continue
+            existing = {s.get("url") for s in (ch.get("streams") or [])}
+            for u in urls[:4]:
+                if u not in existing:
+                    ch.setdefault("streams", []).append({
+                        "url": u,
+                        "format": "dash" if ".mpd" in u.lower() else "hls",
+                        "source": "Web-Auto",
+                        "verified": True,
+                    })
+                    existing.add(u)
+                    added += 1
+
+        if added > 0:
+            cat_file.write_text(json.dumps(cat, ensure_ascii=False, indent=2), encoding="utf-8")
+            print(f"[WebHarvester] {added} flux vérifiés (200 OK) ajoutés au catalogue (Canal+, beIN, RMC, Sport TV PT...)")
+    except Exception as exc:
+        print(f"[WebHarvester] Warning: {exc}")
+
+
 if __name__ == "__main__":
     build()
     harvest_streamtest_and_enrich_catalog()
+    harvest_web_mirrors_for_channels(DATA_DIR / "fnltv_catalog.json")
     harvest_sports_schedule_j8()
