@@ -2,7 +2,7 @@
   <img src="docs/icon.svg" width="112" alt="Logo FNL TV" />
 </p>
 
-<h1 align="center">FNL TV v2.1 — IPTV Monde · Guide TV Complet · Ciné &amp; Séries · Enregistrement Direct · Sports · IA</h1>
+<h1 align="center">FNL TV v2.2 — IPTV Monde · Guide TV Complet · Ciné &amp; Séries · Enregistrement Direct · Sports · IA</h1>
 
 <p align="center">
   <strong>Android TV (Sony · Hisense · Mi Box · Google TV) · Smartphone &amp; Pliable Android · iPhone &amp; iPad (PWA · AirPlay · PiP) · Web · Tesla 15"</strong><br/>
@@ -74,6 +74,7 @@ Les deux éditions sont compilées en **Release AOT** et signées avec la **mêm
 ## 2. Performances Android TV (Release AOT · Zéro Gel GC · Anti-Crash)
 
 - **Zéro gel Garbage Collector** : toutes les listes dérivées sont pré-calculées dans un **`DerivedChannelsSnapshot`** immuable (aucun `by lazy` dans l'état UI), avec cache disque 4 h sur `Dispatchers.Default` et `android:largeHeap="true"`.
+- **Options confort lecteur dans Réglages** : gestes tactiles Luminosité & Volume **désactivés par défaut** (activables en 1 clic sur mobile), **Boost Audio matériel** (`Normal`, `+4 dB`, `+8 dB`), **durée d'affichage OSD réglable** (`5s` à `20s`), **horloge permanente discrète** (désactivée par défaut) et mémorisation automatique du format d'image.
 - **Zapping instantané (`ExoPlayer` unique persistant)** : le lecteur réutilise une seule instance d'`ExoPlayer` + `LiveAudioTapProcessor` (`DefaultLoadControl` Live TV 500 ms démarrage / 12 s max, et mode TV faible RAM ≤ 1,5 Go plafonné à 720p / 30 fps / 4 Mo avec secours auto 540p sur erreur décodeur matériel `OMX.MS.AVC.Decoder`).
 - **WebView &amp; YouTube anti-crash** : `RENDERER_PRIORITY_BOUND`, gestion `onRenderProcessGone` (détachement propre + carte de relance contour blanc 2 dp) et garde MSE H.264 bloquant `vp9`/`av01`/`webm` sur Android TV API ≤ 28.
 - **Zapping par chiffres 0–9 (télécommande &amp; pavé 123)** : `StateFlow<TypedDigitsState>` isolé jusqu'à 4 chiffres (`1–9999`), auto-zap 1 800 ms, overlay flottant `zIndex(50f)` sans recomposition du lecteur.

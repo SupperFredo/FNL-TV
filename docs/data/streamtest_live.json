@@ -1,8 +1,22 @@
 {
   "source": "https://streamtest.in/logs",
-  "updated_at": "2026-12-27T16:45:19.986895+00:00",
-  "count": 19,
+  "updated_at": "2026-12-27T17:02:31.832933+00:00",
+  "count": 21,
   "channels": [
+    {
+      "name": "a06s (185)",
+      "url": "http://185.234.217.55:8005/play/a06s/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "TVNHD (15)",
+      "url": "http://15.204.246.24:8080/TVNHD/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
     {
       "name": "9346 (233d3515)",
       "url": "http://233d3515.kazmazpaz.ru/iptv/iptv/NX4R48ZBQKCMCF/9346/manifest.m3u8?Billybob.saw.what.SANTA.does.to.the.reindeer!",

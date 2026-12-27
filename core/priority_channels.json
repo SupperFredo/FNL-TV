@@ -305,12 +305,16 @@
     "match_keywords": [
       "rtp internacional",
       "rtpi",
-      "rtp int"
+      "rtp int",
+      "rtp internacional europa",
+      "rtp internacional asia",
+      "rtp internacional america"
     ],
     "fallback_hls": [
       "https://streaming-live.rtp.pt/liverepeater/smil:rtpi.smil/playlist.m3u8",
-      "https://streaming-live.rtp.pt/livetvhlsDVR/rtpi.smil/playlist.m3u8",
-      "https://streaming-live.rtp.pt/liverepeater/smil:rtpiHD.smil/playlist.m3u8"
+      "https://streaming-live.rtp.pt/liverepeater/smil:rtpiNA.smil/playlist.m3u8",
+      "https://streaming-live.rtp.pt/liverepeater/rtpi.smil/playlist.m3u8",
+      "https://streaming-live.rtp.pt/livetvhlsDVR/rtpi.smil/playlist.m3u8"
     ],
     "youtube_channel_id": null,
     "youtube_handle": "@RTP",

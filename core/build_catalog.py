@@ -158,13 +158,16 @@ def check_hls_status(url: str, timeout: int = 7) -> str:
         if code not in (200, 206):
             r.close()
             return "TIMEOUT"
-        chunk = next(r.iter_content(chunk_size=1024), b"")
+        ct = (r.headers.get("Content-Type") or "").lower()
+        chunk = next(r.iter_content(chunk_size=2048), b"")
         r.close()
-        text = chunk.decode("utf-8", errors="ignore").lstrip()
+        text = chunk.decode("utf-8", errors="ignore").lstrip("\ufeff \t\r\n")
+        if "text/html" in ct or text.startswith("<html") or text.startswith("<!doc"):
+            return "DEAD"
         up = text.upper()
         if "SAMPLE-AES" in up or "WIDEVINE" in up:
             return "DEAD"
-        if ("#EXTM3U" in text) or ("<MPD" in text) or ("#EXT-X-" in text):
+        if text.startswith("#EXTM3U") or ("<MPD" in text) or ("#EXT-X-" in text):
             return "ALIVE"
         return "DEAD"
     except Exception:
@@ -846,26 +849,36 @@ def fetch_official_page_hls(channel_id: str) -> List[Dict[str, Any]]:
         if channel_id in rtp_map:
             slug = rtp_map[channel_id]
             rtp_hdrs = {**HEADERS, "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:132.0) Gecko/20100101 Firefox/132.0", "Referer": "https://www.rtp.pt/play/"}
-            r = requests.get(f"https://www.rtp.pt/play/direto/{slug}", headers=rtp_hdrs, timeout=10)
-            if r.status_code == 200:
+            for page_url in (f"https://www.rtp.pt/play/direto/{slug}", f"https://www.rtp.pt/play/direto/{slug}?mobile=1"):
+                r = requests.get(page_url, headers=rtp_hdrs, timeout=10)
+                if r.status_code != 200:
+                    continue
                 html = r.text
                 urls.extend(_extract_m3u8_urls(html))
-                # Obfuscation atob(["...","..."].join(""))
-                for m in re.finditer(r'atob\s*\(\s*\[([^\]]+)\]\s*\.join\s*\(\s*["\']{2}\s*\)\s*\)', html):
-                    joined = "".join(re.findall(r'["\']([^"\']+)["\']', m.group(1)))
-                    try:
-                        dec = unquote(base64.b64decode(joined).decode("utf-8", errors="ignore")).strip()
-                        if dec.startswith("http") and ".m3u8" in dec.lower():
-                            urls.append(dec)
-                    except Exception:
-                        pass
-                for m in re.finditer(r'atob\s*\(\s*["\']([A-Za-z0-9+/=%_-]{24,})["\']\s*\)', html):
-                    try:
-                        dec = unquote(base64.b64decode(m.group(1)).decode("utf-8", errors="ignore")).strip()
-                        if dec.startswith("http") and ".m3u8" in dec.lower():
-                            urls.append(dec)
-                    except Exception:
-                        pass
+                # Décode les tableaux JS .join("") et .join("/") (URL-encodés, Base64 ou mixtes)
+                for m in re.finditer(r'\[\s*((?:["\'][^"\']*["\']\s*,?\s*){2,})\s*\]\s*\.join\s*\(\s*["\']([^"\']*)["\']\s*\)', html):
+                    sep = m.group(2)
+                    joined = sep.join(re.findall(r'["\']([^"\']*)["\']', m.group(1)))
+                    for cand in (joined.replace("\\/", "/"), unquote(joined.replace("\\/", "/"))):
+                        if cand.startswith("http") and ".m3u8" in cand.lower():
+                            urls.append(cand)
+                        try:
+                            dec = unquote(base64.b64decode(cand).decode("utf-8", errors="ignore")).strip()
+                            if dec.startswith("http") and ".m3u8" in dec.lower():
+                                urls.append(dec)
+                        except Exception:
+                            pass
+                for m in re.finditer(r'atob\s*\(\s*(?:decodeURIComponent\s*\(\s*)?["\']([A-Za-z0-9+/=%_-]{24,})["\']', html):
+                    raw_b = m.group(1)
+                    for cand_b in (raw_b, unquote(raw_b)):
+                        try:
+                            dec = unquote(base64.b64decode(cand_b).decode("utf-8", errors="ignore")).strip()
+                            if dec.startswith("http") and ".m3u8" in dec.lower():
+                                urls.append(dec)
+                        except Exception:
+                            pass
+                if urls:
+                    break
         elif channel_id == "aragon_tv_int":
             for page in ("https://www.cartv.es/aragonnoticias/directo", "https://www.aragontelevision.es/directo"):
                 r = requests.get(page, headers=HEADERS, timeout=10)
