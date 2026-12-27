@@ -1,7 +1,7 @@
 {
   "app": "FNL TV",
   "version": "13.12.0",
-  "updated_at": "2026-12-27T23:31:26Z",
+  "updated_at": "2026-12-27T23:54:52Z",
   "epg_url": "https://www.tdtchannels.com/epg/TV.xml.gz",
   "epg_urls": {
     "ES": "https://www.tdtchannels.com/epg/TV.xml.gz",
@@ -9,13 +9,13 @@
     "FR": "https://epg.lat/files/fr.xml.gz"
   },
   "stats": {
-    "total_channels": 1873,
-    "verified_live_channels": 1429,
-    "works_in_france": 1809,
-    "es": 575,
-    "pt": 415,
-    "fr": 377,
-    "sport": 506
+    "total_channels": 1874,
+    "verified_live_channels": 1432,
+    "works_in_france": 1808,
+    "es": 574,
+    "pt": 417,
+    "fr": 376,
+    "sport": 507
   },
   "replays": [
     {
@@ -308,6 +308,20 @@
     }
   ],
   "replay_videos": [
+    {
+      "id": "rv_YnsMOKGAxXM",
+      "video_id": "YnsMOKGAxXM",
+      "stream_url": "",
+      "title": "Mikal Bridges got the shot to go down from behind the backboard 😱",
+      "category": "NBA",
+      "source_id": "rs_nba",
+      "source_name": "NBA Officiel",
+      "source_logo": "https://www.google.com/s2/favicons?sz=128&domain=nba.com",
+      "thumbnail": "https://i.ytimg.com/vi/YnsMOKGAxXM/hqdefault.jpg",
+      "published_at": "2026-12-27 23:28",
+      "watch_url": "https://www.youtube.com/watch?v=YnsMOKGAxXM",
+      "embed_url": "https://www.youtube.com/embed/YnsMOKGAxXM?autoplay=1&playsinline=1"
+    },
     {
       "id": "rv__CfUYsbJgWw",
       "video_id": "_CfUYsbJgWw",
@@ -1569,20 +1583,6 @@
       "embed_url": "https://www.youtube.com/embed/Z0dIsKYXN14?autoplay=1&playsinline=1"
     },
     {
-      "id": "rv_RDvqFM1WgPY",
-      "video_id": "RDvqFM1WgPY",
-      "stream_url": "",
-      "title": "The very best SAVES of 2026! 🔥👏",
-      "category": "F1",
-      "source_id": "rs_motogp",
-      "source_name": "MotoGP",
-      "source_logo": "https://www.google.com/s2/favicons?sz=128&domain=motogp.com",
-      "thumbnail": "https://i.ytimg.com/vi/RDvqFM1WgPY/hqdefault.jpg",
-      "published_at": "2026-12-27 17:00",
-      "watch_url": "https://www.youtube.com/watch?v=RDvqFM1WgPY",
-      "embed_url": "https://www.youtube.com/embed/RDvqFM1WgPY?autoplay=1&playsinline=1"
-    },
-    {
       "id": "rv_VEhDaz6SjvI",
       "video_id": "VEhDaz6SjvI",
       "stream_url": "",
@@ -1625,6 +1625,20 @@
       "embed_url": "https://www.youtube.com/embed/tPnbg3qfZHQ?autoplay=1&playsinline=1"
     },
     {
+      "id": "rv_RDvqFM1WgPY",
+      "video_id": "RDvqFM1WgPY",
+      "stream_url": "",
+      "title": "The very best SAVES of 2026! 🔥👏",
+      "category": "F1",
+      "source_id": "rs_motogp",
+      "source_name": "MotoGP",
+      "source_logo": "https://www.google.com/s2/favicons?sz=128&domain=motogp.com",
+      "thumbnail": "https://i.ytimg.com/vi/RDvqFM1WgPY/hqdefault.jpg",
+      "published_at": "2026-12-27 17:00",
+      "watch_url": "https://www.youtube.com/watch?v=RDvqFM1WgPY",
+      "embed_url": "https://www.youtube.com/embed/RDvqFM1WgPY?autoplay=1&playsinline=1"
+    },
+    {
       "id": "rv__lbIiZxisvc",
       "video_id": "_lbIiZxisvc",
       "stream_url": "",
@@ -1637,20 +1651,6 @@
       "published_at": "2026-12-27 16:45",
       "watch_url": "https://www.youtube.com/watch?v=_lbIiZxisvc",
       "embed_url": "https://www.youtube.com/embed/_lbIiZxisvc?autoplay=1&playsinline=1"
-    },
-    {
-      "id": "rv_fCFVehjkmTM",
-      "video_id": "fCFVehjkmTM",
-      "stream_url": "",
-      "title": "Cooper Flagg Pays Homage to Kyrie Irving With Smooth Reverse Layup and Signature Celebration 👀",
-      "category": "NBA",
-      "source_id": "rs_nba",
-      "source_name": "NBA Officiel",
-      "source_logo": "https://www.google.com/s2/favicons?sz=128&domain=nba.com",
-      "thumbnail": "https://i.ytimg.com/vi/fCFVehjkmTM/hqdefault.jpg",
-      "published_at": "2026-12-27 16:44",
-      "watch_url": "https://www.youtube.com/watch?v=fCFVehjkmTM",
-      "embed_url": "https://www.youtube.com/embed/fCFVehjkmTM?autoplay=1&playsinline=1"
     },
     {
       "id": "rv_qTDuWSRnK8s",
@@ -1681,20 +1681,6 @@
       "embed_url": "https://www.youtube.com/embed/-ZoP-V8c-fw?autoplay=1&playsinline=1"
     },
     {
-      "id": "rv_K9cEwbujDoE",
-      "video_id": "K9cEwbujDoE",
-      "stream_url": "",
-      "title": "Resumo: AFS 2-3 FC Porto B - Liga Portugal Meu Super | sport tv",
-      "category": "PT",
-      "source_id": "rs_sporttv",
-      "source_name": "Sport TV Portugal",
-      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/portugal/sport-tv-1-pt.png",
-      "thumbnail": "https://i.ytimg.com/vi/K9cEwbujDoE/hqdefault.jpg",
-      "published_at": "2026-12-27 16:28",
-      "watch_url": "https://www.youtube.com/watch?v=K9cEwbujDoE",
-      "embed_url": "https://www.youtube.com/embed/K9cEwbujDoE?autoplay=1&playsinline=1"
-    },
-    {
       "id": "rv_7l8INqGdtn0",
       "video_id": "7l8INqGdtn0",
       "stream_url": "",
@@ -1707,6 +1693,20 @@
       "published_at": "2026-12-27 16:28",
       "watch_url": "https://www.youtube.com/watch?v=7l8INqGdtn0",
       "embed_url": "https://www.youtube.com/embed/7l8INqGdtn0?autoplay=1&playsinline=1"
+    },
+    {
+      "id": "rv_K9cEwbujDoE",
+      "video_id": "K9cEwbujDoE",
+      "stream_url": "",
+      "title": "Resumo: AFS 2-3 FC Porto B - Liga Portugal Meu Super | sport tv",
+      "category": "PT",
+      "source_id": "rs_sporttv",
+      "source_name": "Sport TV Portugal",
+      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/portugal/sport-tv-1-pt.png",
+      "thumbnail": "https://i.ytimg.com/vi/K9cEwbujDoE/hqdefault.jpg",
+      "published_at": "2026-12-27 16:28",
+      "watch_url": "https://www.youtube.com/watch?v=K9cEwbujDoE",
+      "embed_url": "https://www.youtube.com/embed/K9cEwbujDoE?autoplay=1&playsinline=1"
     },
     {
       "id": "rv_W9pld0FCDo8",
@@ -2157,20 +2157,6 @@
       "embed_url": "https://www.youtube.com/embed/4WS-wEaWzZk?autoplay=1&playsinline=1"
     },
     {
-      "id": "rv_PHP_z3xCjUs",
-      "video_id": "PHP_z3xCjUs",
-      "stream_url": "",
-      "title": "Rescued it! 😮‍💨",
-      "category": "FOOT",
-      "source_id": "rs_uefa",
-      "source_name": "UEFA Champions League",
-      "source_logo": "https://www.google.com/s2/favicons?sz=128&domain=uefa.com",
-      "thumbnail": "https://i.ytimg.com/vi/PHP_z3xCjUs/hqdefault.jpg",
-      "published_at": "2026-12-27 12:00",
-      "watch_url": "https://www.youtube.com/watch?v=PHP_z3xCjUs",
-      "embed_url": "https://www.youtube.com/embed/PHP_z3xCjUs?autoplay=1&playsinline=1"
-    },
-    {
       "id": "rv_XuiWkXWjXn0",
       "video_id": "XuiWkXWjXn0",
       "stream_url": "",
@@ -2183,6 +2169,20 @@
       "published_at": "2026-12-27 12:00",
       "watch_url": "https://www.youtube.com/watch?v=XuiWkXWjXn0",
       "embed_url": "https://www.youtube.com/embed/XuiWkXWjXn0?autoplay=1&playsinline=1"
+    },
+    {
+      "id": "rv_PHP_z3xCjUs",
+      "video_id": "PHP_z3xCjUs",
+      "stream_url": "",
+      "title": "Rescued it! 😮‍💨",
+      "category": "FOOT",
+      "source_id": "rs_uefa",
+      "source_name": "UEFA Champions League",
+      "source_logo": "https://www.google.com/s2/favicons?sz=128&domain=uefa.com",
+      "thumbnail": "https://i.ytimg.com/vi/PHP_z3xCjUs/hqdefault.jpg",
+      "published_at": "2026-12-27 12:00",
+      "watch_url": "https://www.youtube.com/watch?v=PHP_z3xCjUs",
+      "embed_url": "https://www.youtube.com/embed/PHP_z3xCjUs?autoplay=1&playsinline=1"
     },
     {
       "id": "rv_fwDPvCVtPbc",
@@ -2241,20 +2241,6 @@
       "embed_url": "https://www.youtube.com/embed/WCRbWzhfZAc?autoplay=1&playsinline=1"
     },
     {
-      "id": "rv_cmvWRxJq9cg",
-      "video_id": "cmvWRxJq9cg",
-      "stream_url": "",
-      "title": "Marina, née sans main droite, joue du piano depuis toute petite.",
-      "category": "FR",
-      "source_id": "rs_francetv",
-      "source_name": "france.tv (F2 · F3 · F5)",
-      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/france-2-fr.png",
-      "thumbnail": "https://i.ytimg.com/vi/cmvWRxJq9cg/hqdefault.jpg",
-      "published_at": "2026-12-27 11:00",
-      "watch_url": "https://www.youtube.com/watch?v=cmvWRxJq9cg",
-      "embed_url": "https://www.youtube.com/embed/cmvWRxJq9cg?autoplay=1&playsinline=1"
-    },
-    {
       "id": "rv_Li_9WxAQKpo",
       "video_id": "Li_9WxAQKpo",
       "stream_url": "",
@@ -2267,6 +2253,20 @@
       "published_at": "2026-12-27 11:00",
       "watch_url": "https://www.youtube.com/watch?v=Li_9WxAQKpo",
       "embed_url": "https://www.youtube.com/embed/Li_9WxAQKpo?autoplay=1&playsinline=1"
+    },
+    {
+      "id": "rv_cmvWRxJq9cg",
+      "video_id": "cmvWRxJq9cg",
+      "stream_url": "",
+      "title": "Marina, née sans main droite, joue du piano depuis toute petite.",
+      "category": "FR",
+      "source_id": "rs_francetv",
+      "source_name": "france.tv (F2 · F3 · F5)",
+      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/france-2-fr.png",
+      "thumbnail": "https://i.ytimg.com/vi/cmvWRxJq9cg/hqdefault.jpg",
+      "published_at": "2026-12-27 11:00",
+      "watch_url": "https://www.youtube.com/watch?v=cmvWRxJq9cg",
+      "embed_url": "https://www.youtube.com/embed/cmvWRxJq9cg?autoplay=1&playsinline=1"
     },
     {
       "id": "rv_FNH0aKoSIIU",
@@ -2283,20 +2283,6 @@
       "embed_url": "https://www.youtube.com/embed/FNH0aKoSIIU?autoplay=1&playsinline=1"
     },
     {
-      "id": "rv_5GVTbjgEr8M",
-      "video_id": "5GVTbjgEr8M",
-      "stream_url": "",
-      "title": "LE MANS FC : DE LA 6E DIVISION À LA LIGUE 1, L'INCROYABLE RENAISSANCE",
-      "category": "FOOT",
-      "source_id": "rs_ligue1",
-      "source_name": "Ligue 1 McDonald's",
-      "source_logo": "https://www.google.com/s2/favicons?sz=128&domain=ligue1.fr",
-      "thumbnail": "https://i.ytimg.com/vi/5GVTbjgEr8M/hqdefault.jpg",
-      "published_at": "2026-12-27 11:00",
-      "watch_url": "https://www.youtube.com/watch?v=5GVTbjgEr8M",
-      "embed_url": "https://www.youtube.com/embed/5GVTbjgEr8M?autoplay=1&playsinline=1"
-    },
-    {
       "id": "rv_cGMiscnXYTA",
       "video_id": "cGMiscnXYTA",
       "stream_url": "",
@@ -2309,6 +2295,20 @@
       "published_at": "2026-12-27 11:00",
       "watch_url": "https://www.youtube.com/watch?v=cGMiscnXYTA",
       "embed_url": "https://www.youtube.com/embed/cGMiscnXYTA?autoplay=1&playsinline=1"
+    },
+    {
+      "id": "rv_5GVTbjgEr8M",
+      "video_id": "5GVTbjgEr8M",
+      "stream_url": "",
+      "title": "LE MANS FC : DE LA 6E DIVISION À LA LIGUE 1, L'INCROYABLE RENAISSANCE",
+      "category": "FOOT",
+      "source_id": "rs_ligue1",
+      "source_name": "Ligue 1 McDonald's",
+      "source_logo": "https://www.google.com/s2/favicons?sz=128&domain=ligue1.fr",
+      "thumbnail": "https://i.ytimg.com/vi/5GVTbjgEr8M/hqdefault.jpg",
+      "published_at": "2026-12-27 11:00",
+      "watch_url": "https://www.youtube.com/watch?v=5GVTbjgEr8M",
+      "embed_url": "https://www.youtube.com/embed/5GVTbjgEr8M?autoplay=1&playsinline=1"
     },
     {
       "id": "rv_9JyLiu6J60Y",
@@ -2549,20 +2549,6 @@
       "embed_url": "https://www.youtube.com/embed/cVi0y8frpq4?autoplay=1&playsinline=1"
     },
     {
-      "id": "rv_larlhC6Gnbg",
-      "video_id": "larlhC6Gnbg",
-      "stream_url": "",
-      "title": "Behind the scenes : Mirra Andreeva | Roland-Garros 2026",
-      "category": "TENNIS",
-      "source_id": "rs_rg",
-      "source_name": "Roland-Garros",
-      "source_logo": "https://www.google.com/s2/favicons?sz=128&domain=rolandgarros.com",
-      "thumbnail": "https://i.ytimg.com/vi/larlhC6Gnbg/hqdefault.jpg",
-      "published_at": "2026-12-27 09:00",
-      "watch_url": "https://www.youtube.com/watch?v=larlhC6Gnbg",
-      "embed_url": "https://www.youtube.com/embed/larlhC6Gnbg?autoplay=1&playsinline=1"
-    },
-    {
       "id": "rv_VpM_3gyPhfk",
       "video_id": "VpM_3gyPhfk",
       "stream_url": "",
@@ -2575,6 +2561,20 @@
       "published_at": "2026-12-27 09:00",
       "watch_url": "https://www.youtube.com/watch?v=VpM_3gyPhfk",
       "embed_url": "https://www.youtube.com/embed/VpM_3gyPhfk?autoplay=1&playsinline=1"
+    },
+    {
+      "id": "rv_larlhC6Gnbg",
+      "video_id": "larlhC6Gnbg",
+      "stream_url": "",
+      "title": "Behind the scenes : Mirra Andreeva | Roland-Garros 2026",
+      "category": "TENNIS",
+      "source_id": "rs_rg",
+      "source_name": "Roland-Garros",
+      "source_logo": "https://www.google.com/s2/favicons?sz=128&domain=rolandgarros.com",
+      "thumbnail": "https://i.ytimg.com/vi/larlhC6Gnbg/hqdefault.jpg",
+      "published_at": "2026-12-27 09:00",
+      "watch_url": "https://www.youtube.com/watch?v=larlhC6Gnbg",
+      "embed_url": "https://www.youtube.com/embed/larlhC6Gnbg?autoplay=1&playsinline=1"
     },
     {
       "id": "rv_pAf45B5py0A",
@@ -3053,20 +3053,6 @@
       "embed_url": "https://www.youtube.com/embed/S5teahM5vI0?autoplay=1&playsinline=1"
     },
     {
-      "id": "rv_JrtROBxg62w",
-      "video_id": "JrtROBxg62w",
-      "stream_url": "",
-      "title": "MotoGP HIGHLIGHTS 🏯 2026 Japanese GP",
-      "category": "F1",
-      "source_id": "rs_motogp",
-      "source_name": "MotoGP",
-      "source_logo": "https://www.google.com/s2/favicons?sz=128&domain=motogp.com",
-      "thumbnail": "https://i.ytimg.com/vi/JrtROBxg62w/hqdefault.jpg",
-      "published_at": "2026-12-26 15:00",
-      "watch_url": "https://www.youtube.com/watch?v=JrtROBxg62w",
-      "embed_url": "https://www.youtube.com/embed/JrtROBxg62w?autoplay=1&playsinline=1"
-    },
-    {
       "id": "rv_-alshl-fGt0",
       "video_id": "-alshl-fGt0",
       "stream_url": "",
@@ -3079,6 +3065,20 @@
       "published_at": "2026-12-26 15:00",
       "watch_url": "https://www.youtube.com/watch?v=-alshl-fGt0",
       "embed_url": "https://www.youtube.com/embed/-alshl-fGt0?autoplay=1&playsinline=1"
+    },
+    {
+      "id": "rv_JrtROBxg62w",
+      "video_id": "JrtROBxg62w",
+      "stream_url": "",
+      "title": "MotoGP HIGHLIGHTS 🏯 2026 Japanese GP",
+      "category": "F1",
+      "source_id": "rs_motogp",
+      "source_name": "MotoGP",
+      "source_logo": "https://www.google.com/s2/favicons?sz=128&domain=motogp.com",
+      "thumbnail": "https://i.ytimg.com/vi/JrtROBxg62w/hqdefault.jpg",
+      "published_at": "2026-12-26 15:00",
+      "watch_url": "https://www.youtube.com/watch?v=JrtROBxg62w",
+      "embed_url": "https://www.youtube.com/embed/JrtROBxg62w?autoplay=1&playsinline=1"
     },
     {
       "id": "rv_pleKuspcrag",
@@ -3795,20 +3795,6 @@
       "embed_url": "https://www.youtube.com/embed/HZzCum8j2D4?autoplay=1&playsinline=1"
     },
     {
-      "id": "rv_EI04SzRlF3A",
-      "video_id": "EI04SzRlF3A",
-      "stream_url": "",
-      "title": "Laurence Boccolini poussée à bout en plein tournage avec Billy Crawford !",
-      "category": "FR",
-      "source_id": "rs_w9",
-      "source_name": "W9",
-      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/w9-fr.png",
-      "thumbnail": "https://i.ytimg.com/vi/EI04SzRlF3A/hqdefault.jpg",
-      "published_at": "2026-12-25 08:00",
-      "watch_url": "https://www.youtube.com/watch?v=EI04SzRlF3A",
-      "embed_url": "https://www.youtube.com/embed/EI04SzRlF3A?autoplay=1&playsinline=1"
-    },
-    {
       "id": "rv_Bh2GpkdYk0M",
       "video_id": "Bh2GpkdYk0M",
       "stream_url": "",
@@ -3821,6 +3807,20 @@
       "published_at": "2026-12-25 08:00",
       "watch_url": "https://www.youtube.com/watch?v=Bh2GpkdYk0M",
       "embed_url": "https://www.youtube.com/embed/Bh2GpkdYk0M?autoplay=1&playsinline=1"
+    },
+    {
+      "id": "rv_EI04SzRlF3A",
+      "video_id": "EI04SzRlF3A",
+      "stream_url": "",
+      "title": "Laurence Boccolini poussée à bout en plein tournage avec Billy Crawford !",
+      "category": "FR",
+      "source_id": "rs_w9",
+      "source_name": "W9",
+      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/w9-fr.png",
+      "thumbnail": "https://i.ytimg.com/vi/EI04SzRlF3A/hqdefault.jpg",
+      "published_at": "2026-12-25 08:00",
+      "watch_url": "https://www.youtube.com/watch?v=EI04SzRlF3A",
+      "embed_url": "https://www.youtube.com/embed/EI04SzRlF3A?autoplay=1&playsinline=1"
     },
     {
       "id": "rv_EJIGMlkK4C0",
@@ -3949,20 +3949,6 @@
       "embed_url": "https://www.youtube.com/embed/66NgSM9fDp4?autoplay=1&playsinline=1"
     },
     {
-      "id": "rv_yLLulIz6vfo",
-      "video_id": "yLLulIz6vfo",
-      "stream_url": "",
-      "title": "❄️❄️❄️",
-      "category": "FOOT",
-      "source_id": "rs_uefa",
-      "source_name": "UEFA Champions League",
-      "source_logo": "https://www.google.com/s2/favicons?sz=128&domain=uefa.com",
-      "thumbnail": "https://i.ytimg.com/vi/yLLulIz6vfo/hqdefault.jpg",
-      "published_at": "2026-12-24 17:00",
-      "watch_url": "https://www.youtube.com/watch?v=yLLulIz6vfo",
-      "embed_url": "https://www.youtube.com/embed/yLLulIz6vfo?autoplay=1&playsinline=1"
-    },
-    {
       "id": "rv_ZJcKiatwKLE",
       "video_id": "ZJcKiatwKLE",
       "stream_url": "",
@@ -3975,6 +3961,20 @@
       "published_at": "2026-12-24 17:00",
       "watch_url": "https://www.youtube.com/watch?v=ZJcKiatwKLE",
       "embed_url": "https://www.youtube.com/embed/ZJcKiatwKLE?autoplay=1&playsinline=1"
+    },
+    {
+      "id": "rv_yLLulIz6vfo",
+      "video_id": "yLLulIz6vfo",
+      "stream_url": "",
+      "title": "❄️❄️❄️",
+      "category": "FOOT",
+      "source_id": "rs_uefa",
+      "source_name": "UEFA Champions League",
+      "source_logo": "https://www.google.com/s2/favicons?sz=128&domain=uefa.com",
+      "thumbnail": "https://i.ytimg.com/vi/yLLulIz6vfo/hqdefault.jpg",
+      "published_at": "2026-12-24 17:00",
+      "watch_url": "https://www.youtube.com/watch?v=yLLulIz6vfo",
+      "embed_url": "https://www.youtube.com/embed/yLLulIz6vfo?autoplay=1&playsinline=1"
     },
     {
       "id": "rv_kiqeGMYkM6w",
@@ -6470,6 +6470,12 @@
           "format": "hls",
           "source": "IPTV-org-Sport",
           "verified": true
+        },
+        {
+          "url": "https://ranapkz.site/RANAPKX73/MAXCDN9/play.php?id=941422",
+          "format": "hls",
+          "source": "IPTV-org-FR",
+          "verified": false
         },
         {
           "url": "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_2_fhd/index.m3u8",
@@ -12835,38 +12841,6 @@
         },
         {
           "url": "https://cl-2.backend.energeek.cl/bkp/egfan/mobile/index.m3u8?token=TDTCh4nnelsES",
-          "format": "hls",
-          "source": "TDTChannels",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
-      "id": "es_energeek_retro",
-      "rank": 999,
-      "country": "ES",
-      "required_vpn": null,
-      "name": "EnerGeek Retro",
-      "short_code": "ER",
-      "category": "📍 Infantiles",
-      "region": "Infantiles",
-      "epg_id": "EnergeekRetro.TV",
-      "logo": "https://pbs.twimg.com/profile_images/2088558300111556608/CrCydAjp_200x200.jpg",
-      "web_player": "https://neotv.energeek.cl/canal?slug=energeek",
-      "replay_url": "https://neotv.energeek.cl/canal?slug=energeek",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://cl-2.backend.energeek.cl/bkp/egretroweb/index.m3u8?token=TDTCh4nnelsES",
-          "format": "hls",
-          "source": "TDTChannels",
-          "verified": true
-        },
-        {
-          "url": "https://cl-2.backend.energeek.cl/bkp/egretro/mobile/index.m3u8?token=TDTCh4nnelsES",
           "format": "hls",
           "source": "TDTChannels",
           "verified": true
@@ -34229,6 +34203,70 @@
       "is_priority": false
     },
     {
+      "id": "pt_rtp_2_drm_legacy",
+      "rank": 999,
+      "country": "PT",
+      "required_vpn": "PT",
+      "name": "RTP 2",
+      "short_code": "R2D",
+      "category": "🇵🇹 Portugal (Auto-VPN PT)",
+      "region": "DRM test",
+      "epg_id": "RTP2.pt",
+      "logo": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/RTP2.pt.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": false,
+      "geo_es": true,
+      "streams": [
+        {
+          "url": "https://streaming-live.rtp.pt/liverepeater/rtpClean2HD.smil/manifest.mpd",
+          "format": "dash",
+          "source": "M3UPT",
+          "verified": true
+        },
+        {
+          "url": "https://streaming-live.rtp.pt/liverepeater/rtp2HD.smil/playlist.m3u8",
+          "format": "hls",
+          "source": "AutoMirror",
+          "verified": false
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
+      "id": "pt_rtp_2_drm_obsolete",
+      "rank": 999,
+      "country": "PT",
+      "required_vpn": "PT",
+      "name": "RTP 2",
+      "short_code": "R2D",
+      "category": "🇵🇹 Portugal (Auto-VPN PT)",
+      "region": "DRM test",
+      "epg_id": "RTP2.pt",
+      "logo": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/RTP2.pt.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": false,
+      "geo_es": true,
+      "streams": [
+        {
+          "url": "https://streaming-live.rtp.pt/liverepeater/rtpClean2HD.smil/manifest.mpd",
+          "format": "dash",
+          "source": "M3UPT",
+          "verified": true
+        },
+        {
+          "url": "https://streaming-live.rtp.pt/liverepeater/rtp2HD.smil/playlist.m3u8",
+          "format": "hls",
+          "source": "AutoMirror",
+          "verified": false
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
       "id": "pt_sic_drm_legacy",
       "rank": 999,
       "country": "PT",
@@ -38149,6 +38187,32 @@
           "url": "https://jmp2.uk/stvp-FRAJ38000061J",
           "format": "hls",
           "source": "Schumijo-FR",
+          "verified": true
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
+      "id": "fr_iltv",
+      "rank": 999,
+      "country": "FR",
+      "required_vpn": null,
+      "name": "ILTV",
+      "short_code": "ILTV",
+      "category": "🇫🇷 France — TNT & Infos",
+      "region": "Undefined",
+      "epg_id": "ILTV.fr@SD",
+      "logo": "https://i.imgur.com/fVhrJHK.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": true,
+      "geo_es": false,
+      "streams": [
+        {
+          "url": "https://live.creacast.com/iltv/smil:iltv.smil/playlist.m3u8",
+          "format": "hls",
+          "source": "IPTV-org-FR",
           "verified": true
         }
       ],
@@ -43575,32 +43639,6 @@
       "is_priority": false
     },
     {
-      "id": "fr_iltv",
-      "rank": 999,
-      "country": "FR",
-      "required_vpn": null,
-      "name": "ILTV",
-      "short_code": "ILTV",
-      "category": "🇫🇷 France — TNT & Infos",
-      "region": "Undefined",
-      "epg_id": "ILTV.fr@SD",
-      "logo": "https://i.imgur.com/fVhrJHK.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://live.creacast.com/iltv/smil:iltv.smil/playlist.m3u8",
-          "format": "hls",
-          "source": "IPTV-org-FR",
-          "verified": false
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
       "id": "fr_l_esprit_sorcier_tv",
       "rank": 999,
       "country": "FR",
@@ -43698,32 +43736,6 @@
           "url": "https://jmp2.uk/stvp-FR44000015M",
           "format": "hls",
           "source": "Schumijo-FR",
-          "verified": false
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
-      "id": "fr_moselle_tv",
-      "rank": 999,
-      "country": "FR",
-      "required_vpn": null,
-      "name": "Moselle TV",
-      "short_code": "MT",
-      "category": "🇫🇷 France — TNT & Infos",
-      "region": "General",
-      "epg_id": "MoselleTV.fr@SD",
-      "logo": "https://i.imgur.com/hrm5QnU.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://live.creacast.com/mirabelletv/smil:mirabelletv.smil/playlist.m3u8",
-          "format": "hls",
-          "source": "IPTV-org-FR",
           "verified": false
         }
       ],
@@ -48421,32 +48433,6 @@
       "is_priority": false
     },
     {
-      "id": "sport_lazio_style_channel_hd",
-      "rank": 999,
-      "country": "SPORT",
-      "required_vpn": null,
-      "name": "Lazio Style Channel HD",
-      "short_code": "LSC",
-      "category": "⚽ Sport",
-      "region": "Sports",
-      "epg_id": "LazioStyleChannel.it@HD",
-      "logo": "https://i.imgur.com/vDB8HFq.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://distribution.sportitalialive.it/origin/laziostyle_abr/playlist.m3u8",
-          "format": "hls",
-          "source": "IPTV-org-Sport",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
       "id": "sport_m_sports",
       "rank": 999,
       "country": "SPORT",
@@ -51235,6 +51221,32 @@
       "is_priority": false
     },
     {
+      "id": "sport_sportitalia_solocalcio",
+      "rank": 999,
+      "country": "SPORT",
+      "required_vpn": null,
+      "name": "Sportitalia Solocalcio",
+      "short_code": "SS",
+      "category": "⚽ Sport",
+      "region": "Sports",
+      "epg_id": "SportitaliaSolocalcio.it@SD",
+      "logo": "https://i.imgur.com/hu56Ya5.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": true,
+      "geo_es": false,
+      "streams": [
+        {
+          "url": "https://distribution.sportitalialive.it/sportitalia/sisolocalcio_abr/playlist.m3u8",
+          "format": "hls",
+          "source": "IPTV-org-Sport",
+          "verified": true
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
       "id": "sport_sportivnyy",
       "rank": 999,
       "country": "SPORT",
@@ -52526,6 +52538,32 @@
       "streams": [
         {
           "url": "https://ncdn.telewebion.ir/varzesh/live/playlist.m3u8",
+          "format": "hls",
+          "source": "IPTV-org-Sport",
+          "verified": true
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
+      "id": "sport_vinh_long_tv_4",
+      "rank": 999,
+      "country": "SPORT",
+      "required_vpn": null,
+      "name": "Vinh Long TV 4",
+      "short_code": "VLT",
+      "category": "⚽ Sport",
+      "region": "Culture;Entertainment;Sports;Travel",
+      "epg_id": "VinhLongTV4.vn@SD",
+      "logo": "https://i.imgur.com/ARhIkvR.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": true,
+      "geo_es": false,
+      "streams": [
+        {
+          "url": "https://dethich.pw/thvl4/index.m3u8",
           "format": "hls",
           "source": "IPTV-org-Sport",
           "verified": true
