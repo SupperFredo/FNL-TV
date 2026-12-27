@@ -1,8 +1,15 @@
 {
   "source": "https://streamtest.in/logs",
-  "updated_at": "2026-12-27T23:07:27.997118+00:00",
+  "updated_at": "2026-12-27T23:31:35.083296+00:00",
   "count": 50,
   "channels": [
+    {
+      "name": "index.mpd (bpcdnmanprod)",
+      "url": "https://bpcdnmanprod.nexttv.ht.hr/bpk-tv/arena1_n/default/index.mpd",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=bpcdnmanprod.nexttv.ht.hr"
+    },
     {
       "name": "jednotka (213)",
       "url": "https://213.81.133.133/jednotka/index.m3u8",
@@ -331,13 +338,6 @@
       "resolution": "",
       "category": "INT",
       "logo": ""
-    },
-    {
-      "name": "1135460737 (gjntpkk)",
-      "url": "http://gjntpkk.leadcool.xyz:900/live/2731921600/1135460737/401442710.m3u8",
-      "resolution": "4K",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=gjntpkk.leadcool.xyz:900"
     },
     {
       "name": "example.com (example)",
