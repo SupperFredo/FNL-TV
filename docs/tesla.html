@@ -62,7 +62,7 @@
     .modal input, .modal select { width:100%; background:var(--bg); border:1px solid var(--border); color:#fff; padding:10px; border-radius:10px; font-size:0.94rem; }
     .toast { position:fixed; bottom:20px; right:20px; background:var(--red); color:#fff; padding:10px 16px; border-radius:10px; font-weight:800; opacity:0; transition:0.25s; pointer-events:none; z-index:99; }
     .toast.show { opacity:1; }
-    .btn svg, .pill svg { color:#C2C5D6; } .btn.primary svg, .btn.active svg, .btn.red svg { color:#FFFFFF; }
+    .btn svg, .pill svg { color:#B4B4C8; } .btn.primary svg, .btn.active svg, .btn.red svg { color:#FFFFFF; }
   </style>
 </head>
 <body>
@@ -100,7 +100,7 @@
         <div class="clock-pill" id="clockPill">--:--</div>
 
         <div class="slot audio-on" id="slotA" onclick="focusSlot(0)">
-          <video id="vidA" crossorigin="anonymous" controls playsinline autoplay></video>
+          <video id="vidA" crossorigin="anonymous" poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 9'%3E%3Crect width='16' height='9' fill='%2307070B'/%3E%3C/svg%3E" controls playsinline autoplay></video>
         <div id="aiSubTesla" style="position:absolute;left:8%;right:8%;bottom:42px;z-index:25;display:none;background:rgba(7,7,11,0.85);border:1px solid rgba(255,255,255,0.18);color:#fff;padding:8px 14px;border-radius:10px;font-size:0.95rem;font-weight:800;text-align:center;pointer-events:none;"></div>
           <iframe id="ytA" style="display:none;" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
           <div class="web-fb" id="webFbA"></div>
@@ -108,7 +108,7 @@
         </div>
 
         <div class="slot" id="slotB" style="display:none;" onclick="focusSlot(1)">
-          <video id="vidB" controls playsinline autoplay muted></video>
+          <video id="vidB" poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 9'%3E%3Crect width='16' height='9' fill='%2307070B'/%3E%3C/svg%3E" controls playsinline autoplay muted></video>
           <iframe id="ytB" style="display:none;" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
           <div class="web-fb" id="webFbB"></div>
           <div class="slot-badge" id="badgeB">Écran B (clique une chaîne)</div>
@@ -385,18 +385,37 @@
       const bar = document.getElementById("srcBtns"); bar.innerHTML = "";
       const mv = document.createElement("button");
       mv.className = "btn" + (dualMode ? " red" : "");
-      mv.textContent = dualMode ? "📺 2 Flux ON" : "📺 2 Flux";
+      mv.textContent = dualMode ? "2 Flux ON" : "2 Flux";
       mv.onclick = toggleDualMode;
       bar.appendChild(mv);
 
       if (dualMode) {
-        const sw = document.createElement("button"); sw.className = "btn"; sw.textContent = activeSlot === 0 ? "🔊 Son A" : "🔊 Son B";
+        const sw = document.createElement("button"); sw.className = "btn"; sw.textContent = activeSlot === 0 ? "Son A" : "Son B";
         sw.onclick = () => focusSlot(activeSlot === 0 ? 1 : 0); bar.appendChild(sw);
       }
 
       if (ch) {
         const hlsList = (ch.streams || []).filter(s => s.format === "hls" || s.format === "dash");
-        hlsList.slice(0, 2).forEach((s, i) => {
+        const defBtn = document.createElement("button"); defBtn.className = "btn"; defBtn.textContent = "Défaut ★";
+        defBtn.onclick = () => {
+          const u = (hlsList[0] && hlsList[0].url) || "";
+          if (!u) return;
+          userSync.preferred_sources = userSync.preferred_sources || {};
+          userSync.preferred_sources[ch.id] = u;
+          BurraStore.saveLocalSync(userSync);
+          showToast("Source définie par défaut (★ #1)");
+        };
+        bar.appendChild(defBtn);
+        const addBtnT = document.createElement("button"); addBtnT.className = "btn"; addBtnT.textContent = "+ Lien";
+        addBtnT.onclick = () => {
+          const u = prompt("Ajouter un lien .m3u8 pour " + ch.name);
+          if (u && /^https?:\/\//i.test(u.trim())) {
+            playHlsSlot(dualMode ? activeSlot : 0, u.trim(), () => {});
+            showToast("Lien lancé");
+          }
+        };
+        bar.appendChild(addBtnT);
+        hlsList.slice(0, 3).forEach((s, i) => {
           const b = document.createElement("button"); b.className = "btn"; b.textContent = `HLS #${i+1}`;
           b.onclick = () => playHlsSlot(dualMode ? activeSlot : 0, s.url, () => {
             if (ch.web_player) showWebFallbackSlot(dualMode ? activeSlot : 0, ch, "Flux HLS bloqué par CORS dans le navigateur Tesla. Ouvre le Direct Officiel :");
@@ -499,5 +518,6 @@ window.addEventListener("DOMContentLoaded", () => {
   }
 });
 </script>
+<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).catch(() => {});</script>
 </body>
 </html>

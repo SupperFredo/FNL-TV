@@ -372,7 +372,7 @@
 
   async function copyWorkerCode() {
     try {
-      const r = await fetch("./cloudflare_worker.js");
+      const r = await fetch("./cloudflare_hls_proxy.js");
       if (!r.ok) return false;
       const txt = await r.text();
       await navigator.clipboard.writeText(txt);

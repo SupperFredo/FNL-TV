@@ -2,7 +2,7 @@
   <img src="docs/icon.svg" width="112" alt="Logo FNL TV" />
 </p>
 
-<h1 align="center">FNL TV v1.9 — World IPTV · Films & Séries VOD · Enregistrement Direct (DVR) · Sports · IA</h1>
+<h1 align="center">FNL TV v2.0 — World IPTV · Films & Séries VOD · Enregistrement Direct (DVR) · Sports · IA</h1>
 
 <p align="center">
   <strong>Android TV (Sony · Hisense · Mi Box · Google TV) · Smartphone Android · 🍎 iPhone &amp; iPad (Safari PWA · AirPlay · PiP) · Tesla 15" · M3U8 &amp; Xtream</strong><br/>
@@ -153,7 +153,7 @@ FNL TV fonctionne nativement sur **tous les iPhone et iPad (sans compte Apple De
 
 ## 11. Passer le dépôt en 100 % PRIVÉ (Android + iPhone/iPad + Web)
 
-FNL TV v1.9 est **100 % compatible avec un dépôt GitHub privé** :
+FNL TV v2.0 est **100 % compatible avec un dépôt GitHub privé** :
 
 1. **Android & Android TV (Catalogue + Mises à jour OTA + Sync + Dumps)** :
    - Crée un **Personal Access Token (PAT)** GitHub avec droits `Contents: Read & Write` (ou scope `repo`).
@@ -170,7 +170,7 @@ FNL TV v1.9 est **100 % compatible avec un dépôt GitHub privé** :
 ### A. Débloquer 100 % des chaînes (CORS / HTTP) sur iPhone, iPad, Chrome & Tesla (Gratuit)
 
 1. Crée un Worker gratuit sur **[dash.cloudflare.com](https://dash.cloudflare.com)** (*Workers & Pages → Create → Create Worker*, 100 000 requêtes/jour gratuites).
-2. Clique sur **Copier le code Worker** dans **FNL-TV Web / iOS → Réglages** (ou copie le fichier `docs/cloudflare_worker.js`), colle-le dans Cloudflare et clique sur **Deploy**.
+2. Clique sur **Copier le code Worker** dans **FNL-TV Web / iOS → Réglages** (ou copie le fichier `docs/cloudflare_hls_proxy.js`), colle-le dans Cloudflare et clique sur **Deploy**.
 3. Colle ton URL `https://fnltv-proxy.ton-compte.workers.dev` dans **Réglages → Proxy HLS Cloudflare** : toutes les chaînes HTTP ou protégées CORS (RTP, NHL, Sport TV, Aragón, Telemadrid…) se lancent immédiatement sur iPhone, iPad, Chrome et Tesla 15".
 
 ### B. Traduction IA & Doublage Vocal en direct sur Web, iPhone, iPad & Tesla

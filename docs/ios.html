@@ -19,7 +19,7 @@
   <style>
     :root {
       --bg:#07070B; --surface:#111119; --surface2:#1B1B28; --glass:rgba(17,17,25,0.90);
-      --red:#E50914; --red-b:#FF2A3B; --text:#F6F6FB; --muted:#9A9AB2; --icon:#C2C5D6;
+      --red:#E50914; --red-b:#FF2A3B; --text:#F6F6FB; --muted:#9A9AB2; --icon:#B4B4C8;
       --green:#10E882; --amber:#FFB820; --blue:#4CA3FF; --border:#26263A;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -39,14 +39,14 @@
       position:sticky; top:0; z-index:40;
       padding: calc(10px + var(--safe-top)) calc(14px + var(--safe-right)) 10px calc(14px + var(--safe-left));
       background:var(--glass); backdrop-filter:blur(22px); -webkit-backdrop-filter:blur(22px);
-      border-bottom:1px solid var(--border);
+      border-bottom:none;
     }
     .top-row { display:flex; align-items:center; justify-content:space-between; gap:8px; }
     .brand { display:flex; align-items:center; gap:6px; text-decoration:none; }
     .brand img { width:auto; height:36px; display:block; }
     .top-actions { display:flex; align-items:center; gap:6px; }
     .icon-btn {
-      width:36px; height:36px; border-radius:50%; border:1px solid var(--border);
+      width:36px; height:36px; border-radius:50%; border:none;
       background:var(--surface2); color:var(--icon); display:inline-flex;
       align-items:center; justify-content:center; cursor:pointer;
     }
@@ -54,7 +54,7 @@
 
     .search-wrap { margin-top:10px; position:relative; }
     .search-wrap input {
-      width:100%; background:#0C0C13; color:var(--text); border:1px solid var(--border);
+      width:100%; background:#0C0C13; color:var(--text); border:none;
       border-radius:12px; padding:10px 36px 10px 14px; font-size:0.92rem; outline:none;
     }
     .search-wrap input:focus { border-color:var(--red); }
@@ -69,7 +69,7 @@
     }
     .chips::-webkit-scrollbar { display:none; }
     .chip {
-      flex:0 0 auto; border:1px solid var(--border); background:var(--surface);
+      flex:0 0 auto; border:none; background:var(--surface);
       color:#D6D6E8; border-radius:999px; padding:7px 13px; font-size:0.8rem; font-weight:700; cursor:pointer;
       white-space:nowrap; display:inline-flex; align-items:center; gap:6px;
     }
@@ -95,7 +95,7 @@
     /* Player Section */
     #playerSection {
       display:none; position:sticky; top:calc(54px + var(--safe-top)); z-index:35;
-      background:#000; border-bottom:1px solid var(--border);
+      background:#000; border-bottom:none;
     }
     .player-grid { display:grid; grid-template-columns:1fr; gap:2px; background:#000; }
     .player-grid.split { grid-template-columns:1fr 1fr; }
@@ -103,6 +103,15 @@
     .video-box { position:relative; width:100%; aspect-ratio:16/9; max-height:52vh; background:#000; overflow:hidden; }
     .video-box.active-audio { outline:2px solid var(--red); outline-offset:-2px; }
     .video-box video { width:100%; height:100%; object-fit:contain; background:#000; }
+    .unmute-pill {
+      position:absolute; right:10px; top:10px; z-index:12; display:none; align-items:center; gap:6px;
+      background:rgba(229,9,20,0.92); color:#fff; border:none; border-radius:999px;
+      padding:7px 13px; font-size:0.76rem; font-weight:800; cursor:pointer;
+    }
+    .card:focus-visible, .chip:focus-visible, .pbtn:focus-visible, .icon-btn:focus-visible { outline:2px solid #fff; outline-offset:0; }
+    .reorder-row { display:grid; grid-template-columns:repeat(4,1fr); gap:4px; margin-top:4px; }
+    .rbtn { background:#1F1F30; border:none; color:#B4B4C8; border-radius:7px; padding:6px 0; font-size:0.74rem; font-weight:800; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+    .rbtn:active { background:var(--red); color:#fff; }
     .ai-sub-overlay {
       position:absolute; left:8%; right:8%; bottom:34px; z-index:9; display:none;
       background:rgba(7,7,11,0.84); border:1px solid rgba(255,255,255,0.16); color:#fff;
@@ -134,7 +143,7 @@
     .player-btns, .source-pills { display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; }
     .player-btns::-webkit-scrollbar, .source-pills::-webkit-scrollbar { display:none; }
     .pbtn {
-      flex:0 0 auto; background:var(--surface2); border:1px solid var(--border); color:#E6E6F2;
+      flex:0 0 auto; background:var(--surface2); border:none; color:#E6E6F2;
       border-radius:10px; padding:7px 10px; font-size:0.75rem; font-weight:700; cursor:pointer;
       text-decoration:none; display:inline-flex; align-items:center; gap:5px;
     }
@@ -150,7 +159,7 @@
     }
     @media (min-width:768px) { .grid { grid-template-columns:repeat(auto-fill, minmax(215px, 1fr)); gap:12px; } }
     .card {
-      background:linear-gradient(180deg, #151521, #101018); border:1px solid var(--border);
+      background:linear-gradient(180deg, #151521, #101018); border:none;
       border-radius:14px; padding:10px; cursor:pointer; display:flex; flex-direction:column; gap:8px;
       transition:transform .12s, border-color .12s;
     }
@@ -184,7 +193,7 @@
       position:fixed; left:0; right:0; bottom:0; z-index:45;
       padding:6px calc(8px + var(--safe-right)) calc(8px + var(--safe-bottom)) calc(8px + var(--safe-left));
       background:rgba(12,12,19,0.95); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
-      border-top:1px solid var(--border); display:flex; justify-content:space-around;
+      border-top:none; display:flex; justify-content:space-around;
     }
     .tbtn {
       background:none; border:none; color:var(--icon); opacity:0.72; display:flex; flex-direction:column; align-items:center;
@@ -200,20 +209,20 @@
     .modal-bg.open { display:flex; }
     .modal {
       width:100%; max-width:560px; max-height:84vh; overflow-y:auto;
-      background:var(--surface); border:1px solid var(--border); border-radius:20px;
+      background:var(--surface); border:none; border-radius:20px;
       padding:16px; display:flex; flex-direction:column; gap:12px;
     }
     .modal-head { display:flex; align-items:center; justify-content:space-between; }
     .modal-head h3 { font-size:1rem; font-weight:900; display:flex; align-items:center; gap:8px; }
     .country-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(136px, 1fr)); gap:8px; }
     .c-item {
-      background:var(--surface2); border:1px solid var(--border); border-radius:12px;
+      background:var(--surface2); border:none; border-radius:12px;
       padding:9px 10px; display:flex; align-items:center; justify-content:space-between; gap:6px; cursor:pointer;
       font-size:0.8rem; font-weight:700;
     }
     .c-item.loaded { border-color:var(--green); background:#12291D; }
     .m-input {
-      width:100%; background:#0B0B12; color:#fff; border:1px solid var(--border);
+      width:100%; background:#0B0B12; color:#fff; border:none;
       border-radius:10px; padding:10px 12px; font-size:0.88rem; outline:none;
     }
     .m-btn {
@@ -221,7 +230,7 @@
       padding:11px; font-weight:800; font-size:0.86rem; cursor:pointer; text-align:center; text-decoration:none;
       display:inline-flex; align-items:center; justify-content:center; gap:7px;
     }
-    .m-btn.sec { background:var(--surface2); border:1px solid var(--border); color:#fff; }
+    .m-btn.sec { background:var(--surface2); border:none; color:#fff; }
     .empty { grid-column:1/-1; text-align:center; padding:34px 16px; color:var(--muted); font-size:0.9rem; }
   </style>
 </head>
@@ -247,6 +256,9 @@
         <button class="icon-btn" title="Importer M3U" onclick="openModal('m3uModal')">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
         </button>
+        <button class="icon-btn" title="Manuel FNL TV" onclick="openModal('manualModal')">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        </button>
         <button class="icon-btn" title="Réglages" onclick="openModal('settingsModal')">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </button>
@@ -269,7 +281,8 @@
   <section id="playerSection">
     <div id="playerGrid" class="player-grid">
       <div id="boxA" class="video-box active-audio" onclick="selectAudioDeck('A')">
-        <video id="videoA" crossorigin="anonymous" playsinline webkit-playsinline controls autoplay></video>
+        <video id="videoA" crossorigin="anonymous" poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 9'%3E%3Crect width='16' height='9' fill='%2307070B'/%3E%3C/svg%3E" playsinline webkit-playsinline controls autoplay></video>
+        <button id="unmuteBtnA" class="unmute-pill" onclick="unmuteVideoA()">Activer le son</button>
         <div id="labelA" class="video-label">Flux A</div>
         <div id="aiSubA" class="ai-sub-overlay"></div>
         <div id="fallbackOverlay" class="stream-fallback">
@@ -309,6 +322,18 @@
         <button class="pbtn" onclick="zap(1)">
           P+
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+        </button>
+        <button class="pbtn" onclick="reloadActiveWebStream()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+          Recharger
+        </button>
+        <button class="pbtn" id="btnDefaultSrc" onclick="setCurrentSourceAsDefault()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Défaut ★
+        </button>
+        <button class="pbtn" onclick="openAddExtraLinkModal()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          + Lien
         </button>
         <button class="pbtn" id="btnWebAi" onclick="toggleIosWebAi()">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
@@ -482,6 +507,15 @@
         </div>
       </div>
       <div style="background:var(--surface2);padding:12px;border-radius:12px;display:flex;flex-direction:column;gap:8px">
+        <strong>Backup &amp; Restauration (Multi-Appareils)</strong>
+        <p style="color:var(--muted);font-size:0.75rem">Exporte ou importe ton placement, favoris ★, liens perso (extra_streams), sources par défaut, M3U, Proxy et clé Gemini en 1 fichier JSON.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="pbtn active-src" onclick="exportWebBackupJson()">Exporter Backup</button>
+          <button class="pbtn" onclick="document.getElementById('webRestoreFile').click()">Importer Backup</button>
+          <input id="webRestoreFile" type="file" accept=".json,application/json" style="display:none" onchange="importWebBackupJson(event)" />
+        </div>
+      </div>
+      <div style="background:var(--surface2);padding:12px;border-radius:12px;display:flex;flex-direction:column;gap:8px">
         <strong>Dépôt GitHub Privé (PAT optionnel)</strong>
         <p style="color:var(--muted);font-size:0.75rem">Si ton dépôt SupperFredo/FNL-TV est en privé, colle ton PAT GitHub ici pour synchroniser le catalogue.</p>
         <input id="ghPatInput" class="m-input" type="password" placeholder="ghp_... ou github_pat_..." />
@@ -490,6 +524,34 @@
       <a class="m-btn sec" href="./fnltv.m3u" download>Télécharger la playlist M3U8</a>
       <a class="m-btn sec" href="./index.html">Ouvrir Web Desktop Pro</a>
       <a class="m-btn sec" href="./tesla.html">Ouvrir Mode Tesla 15"</a>
+    </div>
+  </div>
+
+
+  <!-- Modal: + Lien non destructif sur la chaîne en cours -->
+  <div id="addLinkModal" class="modal-bg" onclick="if(event.target===this)closeModal('addLinkModal')">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="alTitle">+ Lien sur la chaîne</h3>
+        <button class="pbtn" onclick="closeModal('addLinkModal')">Fermer</button>
+      </div>
+      <p style="font-size:0.78rem;color:var(--muted)">Ajoute 1 ou plusieurs liens (.m3u8 / .mpd, 1 par ligne) sans écraser les flux automatiques.</p>
+      <textarea id="alInput" class="m-input" rows="4" placeholder="https://.../playlist.m3u8"></textarea>
+      <label style="display:flex;align-items:center;gap:8px;font-size:0.8rem;color:#D8D8EC"><input id="alDefaultChk" type="checkbox" checked /> Définir le 1er lien en Défaut ★ (#1)</label>
+      <button class="m-btn" onclick="confirmAddExtraLinks()">Ajouter les liens</button>
+      <div id="alExistingList" style="display:flex;flex-direction:column;gap:6px"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Manuel FNL TV (5 onglets) -->
+  <div id="manualModal" class="modal-bg" onclick="if(event.target===this)closeModal('manualModal')">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Manuel FNL TV</h3>
+        <button class="pbtn" onclick="closeModal('manualModal')">Fermer</button>
+      </div>
+      <div class="chips" style="padding:0" id="manualTabsBar"></div>
+      <div id="manualContent" style="display:flex;flex-direction:column;gap:8px;font-size:0.8rem;line-height:1.45;color:var(--muted)"></div>
     </div>
   </div>
 
@@ -551,6 +613,13 @@ let hlsA = null, hlsB = null;
 let stallTimer = null;
 let autoTriedCount = 0;
 let renderedList = [];
+let reorderMode = false;
+let grabbedId = null;
+let customOrder = JSON.parse(localStorage.getItem("fnl_ios_custom_order") || "[]");
+let extraStreamsMap = JSON.parse(localStorage.getItem("fnl_ios_extra_streams") || "{}");
+let preferredSourcesMap = JSON.parse(localStorage.getItem("fnl_ios_preferred_sources") || "{}");
+let matchesRefreshTimer = null;
+let hasAutoResumedOnce = false;
 let castReady = false;
 
 // Initialize Google Cast SDK when available
@@ -671,7 +740,15 @@ function allChannels() {
   push(fastChannels);
   Object.values(extraCountryBuckets).forEach(push);
   push(adultChannels);
-  return Array.from(map.values());
+  const out = Array.from(map.values());
+  for (const ch of out) {
+    const ex = extraStreamsMap[ch.id] || [];
+    if (ex.length) {
+      const seenU = new Set((ch.streams || []).map(s => s.url));
+      ch.streams = [...ex.filter(s => s.url && !seenU.has(s.url)), ...(ch.streams || [])];
+    }
+  }
+  return out;
 }
 
 function renderChips() {
@@ -694,7 +771,8 @@ function renderChips() {
   ];
   if (adultUnlocked) chips.push(["ADULT", "18+"]);
 
-  bar.innerHTML = `<button class="chip" onclick="openModal('countriesModal')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/></svg>Pays</button>` +
+  bar.innerHTML = `<button class="chip${reorderMode ? " active" : ""}" onclick="toggleWebReorder()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 8 21 12 17 16"/><polyline points="7 16 3 12 7 8"/><line x1="3" y1="12" x2="21" y2="12"/></svg>${reorderMode ? "Terminer" : "Organiser"}</button>` +
+    `<button class="chip" onclick="openModal('countriesModal')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/></svg>Pays</button>` +
     chips.map(([code, lbl, removable]) => {
       const act = currentFilter === code ? " active" : "";
       const click = removable
@@ -743,7 +821,10 @@ function renderGrid() {
   });
 
   const bkt = (c) => ({ FR:1, PT:2, ES:3, SPORT:4, FOOT:4, NHL:4, FAST:5 }[(c.country || "").toUpperCase()] || 6);
-  list.sort((a, b) => (favorites.has(b.id) ? 1 : 0) - (favorites.has(a.id) ? 1 : 0) || bkt(a) - bkt(b));
+  const favArr = Array.from(favorites);
+  const ordIdx = (id) => { const i = customOrder.indexOf(id); return i >= 0 ? i : 999999; };
+  const favIdx = (id) => { const i = favArr.indexOf(id); return i >= 0 ? i : 999999; };
+  list.sort((a, b) => (favorites.has(b.id) ? 1 : 0) - (favorites.has(a.id) ? 1 : 0) || favIdx(a.id) - favIdx(b.id) || ordIdx(a.id) - ordIdx(b.id) || bkt(a) - bkt(b));
   renderedList = list;
 
   if (!list.length) {
@@ -763,7 +844,7 @@ function renderGrid() {
       : `<div class="logo-fallback">${masked ? "18+" : code}</div>`;
     const badgeTxt = hlsList.length > 1 ? `${hlsList.length} HLS` : (hlsList.length === 1 ? "HLS" : "WEB");
     const favSvg = isFav
-      ? `<svg width="15" height="15" viewBox="0 0 24 24" fill="#C2C5D6" stroke="#C2C5D6" stroke-width="2" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`
+      ? `<svg width="15" height="15" viewBox="0 0 24 24" fill="#B4B4C8" stroke="#B4B4C8" stroke-width="2" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`
       : `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
     return `
       <div class="card${isPlaying ? " playing" : ""}" onclick="playChannelByIdx(${idx})">
@@ -774,6 +855,13 @@ function renderGrid() {
             <div class="ch-meta">${ch.region || ch.country || "IPTV"}</div>
           </div>
         </div>
+        ${reorderMode ? `
+        <div class="reorder-row" onclick="event.stopPropagation()">
+          <button class="rbtn" onclick="moveWebChannel('${ch.id}', -1)">◀</button>
+          <button class="rbtn" onclick="moveWebChannel('${ch.id}', 1)">▶</button>
+          <button class="rbtn" onclick="moveWebChannelTop('${ch.id}')">#1</button>
+          <button class="rbtn" onclick="openAddExtraLinkForId('${ch.id}')">+ Lien</button>
+        </div>` : `
         <div class="card-foot">
           <div class="badges">
             <span class="num-b">${idx + 1}</span>
@@ -783,7 +871,7 @@ function renderGrid() {
             <button class="mini-ic" title="Ouvrir en 2e flux" onclick="playOnDeckB(${idx})"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/></svg></button>
             <button class="mini-ic" onclick="toggleFav('${ch.id}')">${favSvg}</button>
           </div>
-        </div>
+        </div>`}
       </div>`;
   }).join("");
 }
@@ -865,12 +953,12 @@ function attachStreamToVideo(videoEl, url, deck) {
   const isSafariNative = videoEl.canPlayType("application/vnd.apple.mpegurl") && !/Chrome|Android/i.test(navigator.userAgent);
   if (isSafariNative) {
     videoEl.src = url;
-    videoEl.play().catch(() => {});
+    videoEl.play().catch(() => { if (deck === "A") { videoEl.muted = true; const ub = document.getElementById("unmuteBtnA"); if (ub) ub.style.display = "inline-flex"; videoEl.play().catch(() => {}); } });
   } else if (window.Hls && Hls.isSupported()) {
     const inst = new Hls({ enableWorker: true, lowLatencyMode: true, maxBufferLength: 20 });
     inst.loadSource(url);
     inst.attachMedia(videoEl);
-    inst.on(Hls.Events.MANIFEST_PARSED, () => videoEl.play().catch(() => {}));
+    inst.on(Hls.Events.MANIFEST_PARSED, () => videoEl.play().catch(() => { if (deck === "A") { videoEl.muted = true; const ub = document.getElementById("unmuteBtnA"); if (ub) ub.style.display = "inline-flex"; videoEl.play().catch(() => {}); } }));
     inst.on(Hls.Events.ERROR, (_, data) => {
       if (data.fatal && deck === "A") {
         clearTimeout(stallTimer);
@@ -892,28 +980,45 @@ function attachStreamToVideo(videoEl, url, deck) {
     if (deck === "A") hlsA = inst; else hlsB = inst;
   } else {
     videoEl.src = url;
-    videoEl.play().catch(() => {});
+    videoEl.play().catch(() => { if (deck === "A") { videoEl.muted = true; const ub = document.getElementById("unmuteBtnA"); if (ub) ub.style.display = "inline-flex"; videoEl.play().catch(() => {}); } });
   }
 }
 
-function playChannelByIdx(idx) {
+function playChannelByIdx(idx, isAutoStart = false) {
   const ch = renderedList[idx];
   if (!ch) return;
+  if (reorderMode && !isAutoStart) {
+    if (grabbedId && grabbedId !== ch.id) {
+      moveWebChannelToTarget(grabbedId, ch.id);
+      grabbedId = null;
+      toast("Chaîne déplacée");
+    } else {
+      grabbedId = grabbedId === ch.id ? null : ch.id;
+      toast(grabbedId ? "Touche la chaîne destination" : "Sélection annulée");
+    }
+    renderGrid();
+    return;
+  }
   activeChannel = ch;
-  // Sort HTTPS direct HLS sources FIRST so Chrome/Safari plays them immediately!
+  localStorage.setItem("fnl_ios_last_channel_id", ch.id);
   const rawHls = (ch.streams || []).filter(s => s.url && (s.format === "hls" || s.format === "dash"));
-  activeSources = [
+  let ordered = [
     ...rawHls.filter(s => s.url.startsWith("https://")),
     ...rawHls.filter(s => !s.url.startsWith("https://"))
   ];
+  const prefUrl = preferredSourcesMap[ch.id];
+  if (prefUrl) {
+    const match = ordered.find(s => s.url === prefUrl);
+    if (match) ordered = [match, ...ordered.filter(s => s.url !== prefUrl)];
+  }
+  activeSources = ordered;
   activeSourceIdx = 0;
   autoTriedCount = 0;
 
-  // NEVER auto-redirect out of the web app (e.g. TF1): ALWAYS open player & show all source pills!
   document.getElementById("playerSection").style.display = "block";
   loadActiveSource(false);
   renderGrid();
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (!isAutoStart) window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function renderSourcePills() {
@@ -922,7 +1027,8 @@ function renderSourcePills() {
   let html = activeSources.map((s, i) => {
     const act = i === activeSourceIdx ? " active-src" : "";
     const tag = s.url.startsWith("https://") ? "HLS" : "HTTP";
-    return `<button class="pbtn${act}" onclick="selectSource(${i})">Source ${i + 1} · ${tag}</button>`;
+    const isDef = activeChannel && preferredSourcesMap[activeChannel.id] === s.url;
+    return `<button class="pbtn${act}" onclick="selectSource(${i})">${isDef ? "★ " : ""}Source ${i + 1} · ${tag}</button>`;
   }).join("");
   if (activeChannel.web_player) {
     html += `<a class="pbtn" href="${activeChannel.web_player}" target="_blank" rel="noopener">Lecteur Web Officiel</a>`;
@@ -1088,11 +1194,13 @@ function setFilter(code) {
 // MATCHS SPORTS (ESPN + TheSportsDB Next 15 Fixtures — NEVER EMPTY!)
 // =========================================================================
 let iosMatchesCache = [];
-async function openMatchesIos() {
+async function openMatchesIos(silent = false) {
+  clearInterval(matchesRefreshTimer);
+  matchesRefreshTimer = setInterval(() => { if (currentFilter === "MATCHES") openMatchesIos(true); }, 30000);
   currentFilter = "MATCHES";
   renderChips();
   const grid = document.getElementById("grid");
-  grid.innerHTML = `<div class="empty">Chargement du calendrier Foot &amp; NHL...</div>`;
+  if (!silent) grid.innerHTML = `<div class="empty">Chargement du calendrier Foot &amp; NHL...</div>`;
   const allM = [];
   try {
     const r = await fetch(`./data/sports_schedule.json?t=${Date.now()}`);
@@ -1441,7 +1549,173 @@ function toggleIosWebAi() {
 
 if (window.FnlWebPro) FnlWebPro.onChange(syncWebProInputs);
 
+
+function unmuteVideoA() {
+  const v = document.getElementById("videoA");
+  if (v) { v.muted = false; v.volume = 1; v.play().catch(() => {}); }
+  const ub = document.getElementById("unmuteBtnA");
+  if (ub) ub.style.display = "none";
+}
+
+function reloadActiveWebStream() {
+  if (!activeChannel) return;
+  autoTriedCount = 0;
+  loadActiveSource(false);
+  toast("Flux rechargé");
+}
+
+function setCurrentSourceAsDefault() {
+  if (!activeChannel || !activeSources[activeSourceIdx]) return;
+  const u = activeSources[activeSourceIdx].url;
+  preferredSourcesMap[activeChannel.id] = u;
+  localStorage.setItem("fnl_ios_preferred_sources", JSON.stringify(preferredSourcesMap));
+  renderSourcePills();
+  toast("Lien défini par défaut (★ #1)");
+}
+
+let addLinkTargetChannel = null;
+function openAddExtraLinkModal() {
+  if (!activeChannel) return;
+  openAddExtraLinkForId(activeChannel.id);
+}
+function openAddExtraLinkForId(chId) {
+  const ch = allChannels().find(c => c.id === chId) || activeChannel;
+  if (!ch) return;
+  addLinkTargetChannel = ch;
+  document.getElementById("alTitle").textContent = `+ Lien · ${cleanChannelName(ch.name)}`;
+  document.getElementById("alInput").value = "";
+  renderExistingExtraLinks();
+  openModal("addLinkModal");
+}
+function renderExistingExtraLinks() {
+  const box = document.getElementById("alExistingList");
+  if (!addLinkTargetChannel || !box) return;
+  const ex = extraStreamsMap[addLinkTargetChannel.id] || [];
+  box.innerHTML = ex.map((s, i) => `
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;background:var(--surface2);padding:7px 10px;border-radius:9px;font-size:0.74rem">
+      <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1">${s.url}</span>
+      <button class="pbtn" onclick="preferredSourcesMap['${addLinkTargetChannel.id}']='${s.url.replace(/'/g,"\\'")}';localStorage.setItem('fnl_ios_preferred_sources',JSON.stringify(preferredSourcesMap));toast('Défaut ★ enregistré');renderSourcePills()">★</button>
+      <button class="pbtn red" onclick="removeExtraLinkWeb('${addLinkTargetChannel.id}', ${i})">×</button>
+    </div>`).join("");
+}
+function confirmAddExtraLinks() {
+  if (!addLinkTargetChannel) return;
+  const raw = document.getElementById("alInput").value || "";
+  const asDef = !!document.getElementById("alDefaultChk").checked;
+  const urls = raw.split(/\r?\n/).map(s => s.trim()).filter(u => /^https?:\/\//i.test(u));
+  if (!urls.length) { toast("Entre au moins une URL http:// ou https://"); return; }
+  const cur = extraStreamsMap[addLinkTargetChannel.id] || [];
+  const added = urls.map(u => ({ url: u, format: u.includes(".mpd") ? "dash" : "hls", source: "Perso" }));
+  extraStreamsMap[addLinkTargetChannel.id] = [...added, ...cur.filter(x => !urls.includes(x.url))];
+  localStorage.setItem("fnl_ios_extra_streams", JSON.stringify(extraStreamsMap));
+  if (asDef) {
+    preferredSourcesMap[addLinkTargetChannel.id] = urls[0];
+    localStorage.setItem("fnl_ios_preferred_sources", JSON.stringify(preferredSourcesMap));
+  }
+  closeModal("addLinkModal");
+  renderAll();
+  if (activeChannel && activeChannel.id === addLinkTargetChannel.id) {
+    const idx = renderedList.findIndex(c => c.id === activeChannel.id);
+    if (idx >= 0) playChannelByIdx(idx);
+  }
+  toast(`${urls.length} lien(s) ajouté(s)`);
+}
+function removeExtraLinkWeb(chId, idx) {
+  const arr = extraStreamsMap[chId] || [];
+  arr.splice(idx, 1);
+  extraStreamsMap[chId] = arr;
+  localStorage.setItem("fnl_ios_extra_streams", JSON.stringify(extraStreamsMap));
+  renderExistingExtraLinks();
+  renderAll();
+}
+
+function toggleWebReorder() {
+  reorderMode = !reorderMode;
+  grabbedId = null;
+  renderAll();
+  if (reorderMode) toast("Mode Organiser : ◀ ▶ #1 ou touche 2 chaînes");
+}
+function saveWebOrder(ids) {
+  customOrder = ids;
+  localStorage.setItem("fnl_ios_custom_order", JSON.stringify(customOrder));
+  const favArr = Array.from(favorites).sort((a, b) => ids.indexOf(a) - ids.indexOf(b));
+  favorites = new Set(favArr);
+  localStorage.setItem("fnl_ios_favs", JSON.stringify(favArr));
+}
+function moveWebChannel(id, delta) {
+  const ids = renderedList.map(c => c.id);
+  const i = ids.indexOf(id);
+  const j = Math.max(0, Math.min(ids.length - 1, i + delta));
+  if (i < 0 || i === j) return;
+  ids.splice(i, 1); ids.splice(j, 0, id);
+  saveWebOrder(ids); renderGrid();
+}
+function moveWebChannelToTarget(srcId, dstId) {
+  const ids = renderedList.map(c => c.id);
+  const i = ids.indexOf(srcId), j = ids.indexOf(dstId);
+  if (i < 0 || j < 0 || i === j) return;
+  if (favorites.has(dstId)) favorites.add(srcId);
+  ids.splice(i, 1); ids.splice(j, 0, srcId);
+  saveWebOrder(ids); renderGrid();
+}
+function moveWebChannelTop(id) {
+  const ids = renderedList.map(c => c.id).filter(x => x !== id);
+  ids.unshift(id);
+  if (favorites.size > 0) favorites = new Set([id, ...Array.from(favorites).filter(x => x !== id)]);
+  saveWebOrder(ids); renderGrid(); toast("Placé en #1");
+}
+
+function exportWebBackupJson() {
+  const payload = {
+    app: "FNL-TV", version: "2.0.0", exportedAt: new Date().toISOString(),
+    favorites: Array.from(favorites), customOrder, extraStreamsMap, preferredSourcesMap,
+    savedM3us,
+    proxyUrl: localStorage.getItem("fnl_hls_proxy_url") || "",
+    geminiKey: localStorage.getItem("fnl_web_gemini_key") || ""
+  };
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" }));
+  a.download = `FNLTV_Web_Backup_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  toast("Backup Web JSON exporté");
+}
+function importWebBackupJson(ev) {
+  const f = ev.target.files && ev.target.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const d = JSON.parse(r.result);
+      if (Array.isArray(d.favorites)) { favorites = new Set(d.favorites); localStorage.setItem("fnl_ios_favs", JSON.stringify(d.favorites)); }
+      if (Array.isArray(d.customOrder)) { customOrder = d.customOrder; localStorage.setItem("fnl_ios_custom_order", JSON.stringify(d.customOrder)); }
+      if (d.extraStreamsMap) { extraStreamsMap = d.extraStreamsMap; localStorage.setItem("fnl_ios_extra_streams", JSON.stringify(d.extraStreamsMap)); }
+      if (d.preferredSourcesMap) { preferredSourcesMap = d.preferredSourcesMap; localStorage.setItem("fnl_ios_preferred_sources", JSON.stringify(d.preferredSourcesMap)); }
+      if (Array.isArray(d.savedM3us)) { savedM3us = d.savedM3us; localStorage.setItem("fnl_ios_m3us", JSON.stringify(d.savedM3us)); }
+      if (d.proxyUrl && window.FnlWebPro) FnlWebPro.saveConfig({ proxyUrl: d.proxyUrl, geminiKey: d.geminiKey || "" });
+      renderAll();
+      toast("Backup Web restauré avec succès !");
+    } catch { toast("Fichier Backup JSON invalide"); }
+  };
+  r.readAsText(f);
+}
+
+const MANUAL_SECTIONS = [
+  ["Navigation", "Appuie sur Direct, Sports, Matchs, Ciné ou Pays. Sur iPhone/iPad, utilise Partager → Sur l'écran d'accueil (ou le profil .mobileconfig dans Raccourci) pour le plein écran."],
+  ["Organiser & ★", "Les Favoris ★ restent toujours en #1. Active Organiser pour déplacer avec ◀ ▶ #1 ou en 2 touches. Utilise + Lien et Défaut ★ pour ajouter des flux sans écraser les liens auto."],
+  ["Guide & Matchs", "L'onglet Matchs rafraîchit les scores sportifs (LDC, Europa, Ligue 1, LaLiga, Premier League, Serie A, Bundesliga, Liga PT, NHL) automatiquement toutes les 30 secondes."],
+  ["Trad IA & Proxy", "Colle ton URL Cloudflare Worker (Copier le code Worker dans Réglages) pour débloquer 100 % des flux CORS/HTTP, puis active Trad IA avec ta clé Gemini gratuite."],
+  ["Backup & Cast", "Utilise Exporter/Importer Backup dans Réglages pour sauvegarder ton placement, favoris et liens. Diffuse en 1 clic via Cast, AirPlay ou PiP."]
+];
+function renderManualModal(idx = 0) {
+  const bar = document.getElementById("manualTabsBar");
+  const box = document.getElementById("manualContent");
+  if (!bar || !box) return;
+  bar.innerHTML = MANUAL_SECTIONS.map((s, i) => `<button class="chip${i === idx ? " active" : ""}" onclick="renderManualModal(${i})">${s[0]}</button>`).join("");
+  box.innerHTML = `<div style="background:var(--surface2);padding:14px;border-radius:12px;color:#E6E6F2"><strong style="display:block;margin-bottom:6px;color:#fff">${MANUAL_SECTIONS[idx][0]}</strong>${MANUAL_SECTIONS[idx][1]}</div>`;
+}
+
 function openModal(id) {
+  if (id === "manualModal") renderManualModal(0);
   if (id === "settingsModal") syncWebProInputs();
   if (id === "countriesModal") renderCountriesModal();
   if (id === "m3uModal") renderSavedM3us();
@@ -1477,10 +1751,16 @@ async function refreshAll() {
   } catch {}
   await loadUserM3us();
   renderAll();
+  if (!hasAutoResumedOnce && renderedList.length) {
+    hasAutoResumedOnce = true;
+    const lastId = localStorage.getItem("fnl_ios_last_channel_id");
+    const lastIdx = lastId ? renderedList.findIndex(c => c.id === lastId) : -1;
+    if (lastIdx >= 0) playChannelByIdx(lastIdx, true);
+  }
   toast(`${allChannels().length} chaînes regroupées prêtes`);
 }
 
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).catch(() => {});
 if (isIosSafari() && !localStorage.getItem("fnl_ios_banner_ok")) document.getElementById("iosInstallBanner").style.display = "flex";
 refreshAll();
 </script>

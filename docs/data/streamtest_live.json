@@ -1,8 +1,162 @@
 {
   "source": "https://streamtest.in/logs",
-  "updated_at": "2026-12-26T21:22:55.203247+00:00",
-  "count": 22,
+  "updated_at": "2026-12-27T00:37:28.682610+00:00",
+  "count": 26,
   "channels": [
+    {
+      "name": "manifest.mpd (da-88fffe67)",
+      "url": "https://da-88fffe67.id.vtv-prod.vodafone.ro/wp/live.vtv-prod.vodafone.ro/5957/vxfmt=dp/manifest.mpd?device_profile=DASH_AVC_FULLHD",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=da-88fffe67.id.vtv-prod.vodafone.ro"
+    },
+    {
+      "name": "playlist.mpd (tringcutv1)",
+      "url": "https://tringcutv1.akamaized.net/dash/CH_Sport1_BL/playlist.mpd",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=tringcutv1.akamaized.net"
+    },
+    {
+      "name": "manifest.mpd (da-88fffe67)",
+      "url": "https://da-88fffe67.id.vtv-prod.vodafone.ro/wp/live.vtv-prod.vodafone.ro/5570/vxfmt=dp/manifest.mpd?device_profile=DASH_AVC_FULLHD",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=da-88fffe67.id.vtv-prod.vodafone.ro"
+    },
+    {
+      "name": "manifest.mpd (da-88fffe67)",
+      "url": "https://da-88fffe67.id.vtv-prod.vodafone.ro/wp/live.vtv-prod.vodafone.ro/8039/vxfmt=dp/manifest.mpd?device_profile=DASH_AVC_FULLHD",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=da-88fffe67.id.vtv-prod.vodafone.ro"
+    },
+    {
+      "name": "manifest.mpd (da-88fffe66)",
+      "url": "https://da-88fffe66.id.vtv-prod.vodafone.ro/wp/live.vtv-prod.vodafone.ro/7018/vxfmt=dp/manifest.mpd?device_profile=DASH_AVC_FULLHD",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=da-88fffe66.id.vtv-prod.vodafone.ro"
+    },
+    {
+      "name": "12 (167)",
+      "url": "http://167.86.125.240:25461/live/kopliku/12/1.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "mastv (59ce1298bfb98)",
+      "url": "https://59ce1298bfb98.streamlock.net/mastv/mastv/playlist.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=59ce1298bfb98.streamlock.net"
+    },
+    {
+      "name": "ca98 (200)",
+      "url": "http://200.115.120.1:8000/play/ca98/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "6259 (233d3515)",
+      "url": "http://233d3515.kazmazpaz.ru/iptv/ULNG8ZG7M8KEV6/6259/manifest.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=233d3515.kazmazpaz.ru"
+    },
+    {
+      "name": "6259 (233d3515)",
+      "url": "http://233d3515.kazmazpaz.ru/iptv/ESMHU7B3S7N5NW/6259/manifest.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=233d3515.kazmazpaz.ru"
+    },
+    {
+      "name": "6259 (233d3515)",
+      "url": "http://233d3515.kazmazpaz.ru/iptv/4FTLMRQB8QAYPKMP33UUURAQ/6259/manifest.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=233d3515.kazmazpaz.ru"
+    },
+    {
+      "name": "bqEPNDeMWrxh (gohyperspeed)",
+      "url": "http://gohyperspeed.com/live/bbbfudfm/bqEPNDeMWrxh/400392339.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=gohyperspeed.com"
+    },
+    {
+      "name": "hls (rr3)",
+      "url": "http://rr3.tvdosug.net/~201c530646afaf2b318ce39031c622e319c/94951/hls/pl.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=rr3.tvdosug.net"
+    },
+    {
+      "name": "leo (185)",
+      "url": "http://185.98.209.11:81/leo/index.m3u8?token=test",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "a0ez (5)",
+      "url": "http://5.57.74.130:8000/play/a0ez/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "a0c3 (5)",
+      "url": "http://5.57.74.130:8000/play/a0c3/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "a0c8 (5)",
+      "url": "http://5.57.74.130:8000/play/a0c8/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "a0df (5)",
+      "url": "http://5.57.74.130:8000/play/a0df/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "streamhd.ts (51)",
+      "url": "http://51.77.216.96:53097/new/livestream2/moscow24_pgm_hd/streamhd.ts",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "39700892 (3)",
+      "url": "https://3.ntv.ru/public/files/39700892/chunk_multiple_4_h264.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=3.ntv.ru"
+    },
+    {
+      "name": "jmp2.uk (jmp2)",
+      "url": "https://jmp2.uk/plu-62ba60f059624e000781c436.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=jmp2.uk"
+    },
+    {
+      "name": "da760ca73396be9f7bc1589dba81 (bl)",
+      "url": "https://bl.rutube.ru/livestream/da760ca73396be9f7bc1589dba81036b/index.m3u8?s=WN6eGgkhHMljxvmjaqs7fw&e=2098319113&scheme=https",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=bl.rutube.ru"
+    },
     {
       "name": "ctv.stream (edge59)",
       "url": "https://edge59.dc.beltelecom.by/ctv/_definst_/ctv.stream/chunklist_w1781687465.m3u8",
@@ -16,132 +170,6 @@
       "resolution": "",
       "category": "INT",
       "logo": "https://www.google.com/s2/favicons?sz=128&domain=s3-minsk.becloud.by"
-    },
-    {
-      "name": "da760ca73396be9f7bc1589dba81 (bl)",
-      "url": "https://bl.rutube.ru/livestream/da760ca73396be9f7bc1589dba81036b/index.m3u8?s=WN6eGgkhHMljxvmjaqs7fw&e=2098319113&scheme=https",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=bl.rutube.ru"
-    },
-    {
-      "name": "8a442449 9234 4524 bc79 7cd4 (api)",
-      "url": "https://api.copellalive.net/static/hls/8a442449-9234-4524-bc79-7cd448cb732e/original_h264.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=api.copellalive.net"
-    },
-    {
-      "name": "smil:informacionnyy.smil (edge86)",
-      "url": "https://edge86.dc.beltelecom.by/ngtrk/_definst_/smil:informacionnyy.smil/chunklist_b1460000_sleng.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=edge86.dc.beltelecom.by"
-    },
-    {
-      "name": "39700892 (3)",
-      "url": "https://3.ntv.ru/public/files/39700892/chunk_multiple_4_h264.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=3.ntv.ru"
-    },
-    {
-      "name": "bTV (85)",
-      "url": "http://85.11.189.178:8080/bTV/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "BNT1 HD (shift03)",
-      "url": "https://shift03.isp.bg/BNT1_HD/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=shift03.isp.bg"
-    },
-    {
-      "name": "jmp2.uk (jmp2)",
-      "url": "https://jmp2.uk/plu-5f1ac9a2d3611d0007a844bb.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=jmp2.uk"
-    },
-    {
-      "name": "HBO HD (141)",
-      "url": "http://141.94.193.53/HBO_HD/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "jmp2.uk (jmp2)",
-      "url": "https://jmp2.uk/plu-62ba60f059624e000781c436.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=jmp2.uk"
-    },
-    {
-      "name": "test rtl zwei tizen (dash4)",
-      "url": "https://dash4.antik.sk/live/test_rtl_zwei_tizen/playlist.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=dash4.antik.sk"
-    },
-    {
-      "name": "a01d (45)",
-      "url": "http://45.68.35.219:7002/play/a01d/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "a007 (45)",
-      "url": "http://45.68.35.219:7002/play/a007/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "a00y (45)",
-      "url": "http://45.68.35.219:7002/play/a00y/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "a01k (45)",
-      "url": "http://45.68.35.219:7002/play/a01k/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "a00v (45)",
-      "url": "http://45.68.35.219:7002/play/a00v/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "a01m (45)",
-      "url": "http://45.68.35.219:7002/play/a01m/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "kopliku (157)",
-      "url": "http://157.90.135.165:8081/yWbXvr1S/kopliku/playlist.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "12 (167)",
-      "url": "http://167.86.125.240:25461/live/kopliku/12/1.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
     },
     {
       "name": "example.com (example)",

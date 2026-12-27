@@ -63,7 +63,7 @@
     .modal input, .modal select { width:100%; }
     .toast { position:fixed; bottom:20px; right:20px; background:var(--red); color:#fff; padding:10px 16px; border-radius:10px; font-weight:800; opacity:0; transition:0.25s; pointer-events:none; z-index:99; }
     .toast.show { opacity:1; }
-    .btn svg, .pill svg { color:#C2C5D6; } .btn.primary svg, .btn.active svg, .btn.red svg { color:#FFFFFF; }
+    .btn svg, .pill svg { color:#B4B4C8; } .btn.primary svg, .btn.active svg, .btn.red svg { color:#FFFFFF; }
   </style>
 </head>
 <body>
@@ -104,6 +104,8 @@
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="12" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
         Tesla 15"
       </a>
+      <button id="webReorderBtn" class="btn" onclick="toggleIndexOrganiser()">Organiser</button>
+      <button class="btn" onclick="openIndexManual()">Manuel</button>
       <button id="syncModalBtn" class="btn">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
         Sync
@@ -121,7 +123,8 @@
     <div class="tabs" id="countryTabs"></div>
     <section class="player-section" id="playerSection">
       <div class="player-stage">
-        <video id="hlsVideo" crossorigin="anonymous" controls playsinline autoplay></video>
+        <video id="hlsVideo" crossorigin="anonymous" poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 9'%3E%3Crect width='16' height='9' fill='%2307070B'/%3E%3C/svg%3E" controls playsinline autoplay></video>
+        <button id="webUnmuteBtn" onclick="const v=document.getElementById('hlsVideo');v.muted=false;v.play();this.style.display='none';" style="display:none;position:absolute;top:12px;right:12px;z-index:30;background:#E50914;color:#fff;border:none;border-radius:999px;padding:7px 14px;font-weight:800;cursor:pointer;">Activer le son</button>
         <div id="aiSubWeb" style="position:absolute;left:8%;right:8%;bottom:42px;z-index:25;display:none;background:rgba(7,7,11,0.85);border:1px solid rgba(255,255,255,0.18);color:#fff;padding:8px 14px;border-radius:10px;font-size:0.95rem;font-weight:800;text-align:center;pointer-events:none;"></div>
         <iframe id="ytFrame" style="display:none;" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
         <div class="status-pill" id="statusPill">FNL-TV × Burra TV</div>
@@ -198,7 +201,7 @@
     if (/Tesla/i.test(navigator.userAgent) && !window.location.search.includes("stay=1")) {
       window.location.replace("./tesla.html");
     }
-    if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).catch(() => {});
 
     let rawCatalog = { channels: [], replays: [] };
     let userSync = BurraStore.getLocalSync();
@@ -269,10 +272,39 @@
       nowSub.textContent = `${ch.region || ch.country} · ${ch.works_in_france ? "🇫🇷 FR OK" : "🛡️ VPN " + (ch.required_vpn || ch.country)}`;
       sourcesRow.innerHTML = "";
       const hlsList = (ch.streams || []).filter(s => s.format === "hls" || s.format === "dash");
-      hlsList.forEach((s, i) => {
-        const b = document.createElement("button"); b.className = "btn"; b.textContent = `HLS #${i+1}`;
-        b.onclick = () => playHls(s.url); sourcesRow.appendChild(b);
+      const prefU = (userSync.preferred_sources || {})[ch.id] || "";
+      const extraSt = ((userSync.channel_overrides || {})[ch.id]?.extra_streams || []);
+      const allHls = [...extraSt, ...hlsList].filter((v, i, a) => v.url && a.findIndex(x => x.url === v.url) === i);
+      allHls.forEach((s, i) => {
+        const b = document.createElement("button"); b.className = "btn" + (s.url === prefU ? " primary" : "");
+        b.textContent = (s.url === prefU ? "★ " : "") + `HLS #${i+1}`;
+        b.onclick = () => { window._activeIndexUrl = s.url; playHls(s.url); };
+        sourcesRow.appendChild(b);
       });
+      const defB = document.createElement("button"); defB.className = "btn"; defB.textContent = "Défaut ★";
+      defB.onclick = () => {
+        const u = window._activeIndexUrl || (allHls[0] && allHls[0].url);
+        if (!u) return;
+        userSync.preferred_sources = userSync.preferred_sources || {};
+        userSync.preferred_sources[ch.id] = u;
+        BurraStore.saveLocalSync(userSync);
+        showToast("Lien défini par défaut (★ #1)");
+      };
+      sourcesRow.appendChild(defB);
+      const addLB = document.createElement("button"); addLB.className = "btn"; addLB.textContent = "+ Lien";
+      addLB.onclick = () => {
+        const u = prompt("Ajoute un lien .m3u8 / .mpd pour " + ch.name);
+        if (u && /^https?:\/\//i.test(u.trim())) {
+          userSync.channel_overrides = userSync.channel_overrides || {};
+          const ov = userSync.channel_overrides[ch.id] || {};
+          ov.extra_streams = [{ url: u.trim(), format: u.includes(".mpd") ? "dash" : "hls", source: "Perso" }, ...(ov.extra_streams || [])];
+          userSync.channel_overrides[ch.id] = ov;
+          BurraStore.saveLocalSync(userSync);
+          playHls(u.trim());
+          showToast("Lien ajouté sans écraser les flux auto");
+        }
+      };
+      sourcesRow.appendChild(addLB);
       if (ch.youtube && ch.youtube.embed_url) {
         const b = document.createElement("button"); b.className = "btn primary"; b.textContent = "▶ YouTube";
         b.onclick = () => playYt(ch); sourcesRow.appendChild(b);
@@ -595,6 +627,18 @@ window.addEventListener("DOMContentLoaded", () => {
     const g = document.getElementById("proGeminiKey"); if (g) g.value = FnlWebPro.state.geminiKey;
   }
 });
+</script>
+<script>
+let idxReorder = false;
+function toggleIndexOrganiser() {
+  idxReorder = !idxReorder;
+  const b = document.getElementById("webReorderBtn");
+  if (b) { b.classList.toggle("primary", idxReorder); b.textContent = idxReorder ? "Terminer" : "Organiser"; }
+  showToast(idxReorder ? "Mode Organiser actif — clique le crayon sur une chaîne ou utilise ios.html pour le tri rapide" : "Mode Organiser terminé");
+}
+function openIndexManual() {
+  alert("Manuel FNL-TV Web :\n• Favoris ★ toujours en #1\n• Défaut ★ et + Lien dans la barre du lecteur\n• Proxy Cloudflare & Traduction IA dans Sync\n• PiP et Raccourci écran d'accueil dans la barre haute");
+}
 </script>
 </body>
 </html>
