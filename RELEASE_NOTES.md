@@ -1,4 +1,4 @@
-## FNL TV v{{VERSION}} — IPTV Films &amp; Séries Séparés + Nouveautés · Lecteur IPTV 100 % Icônes Modernes · Installation vStream Ultra-Rapide · Onglet Ciné &gt; vStream/Kodi · Bouton Chaînes Tout à Gauche
+## FNL TV v{{VERSION}} — vStream 100 % Fonctionnel : Tunnel DNS-over-HTTPS (dnspython) dans WebView · Explorateur Natif de Sites vStream · Scripts `sites/*.py` &amp; Filtrage Films/Séries FR
 
 ### Quelle édition choisir ?
 
@@ -7,15 +7,13 @@
 | **Mode de compilation** | Release AOT signé (3×–5× plus rapide) | Release AOT signé (ultra-léger TV) |
 | **Poids de l'APK** | ~{{FULL_MB}} Mo | ~{{LIGHT_MB}} Mo |
 | **Appareils conseillés** | Smartphones, Pliables &amp; TV Sony / Google TV | TV Hisense 907 Mo / Mi Box &amp; Android 9 |
-| **Bouton Chaînes tout à gauche du lecteur + Tiroir Chaînes TV/Mobile corrigé** | Oui | Oui |
-| **IPTV séparé (`Films IPTV`, `Séries IPTV`, `Nouveautés Films`, `Nouveautés Séries`) + Badges `FILM`/`SÉRIE`** | Oui | Oui |
-| **Lecteur IPTV / VOD 100 % icônes modernes + Téléchargement Films &amp; Épisodes hors ligne** | Oui | Oui |
-| **Installateur vStream ultra-rapide (`sites.json` < 1s) + Onglet dédié `Ciné > vStream / Kodi`** | Oui | Oui |
+| **Tunnel DNS-over-HTTPS (1.1.1.1 / 8.8.8.8) dans le navigateur WebView (débloque WiFlix, French-Stream sans VPN)** | Oui | Oui |
+| **Explorateur Natif vStream (parcours affiches, recherche multi-sites, extraction 45 hébergeurs + téléchargement)** | Oui | Oui |
+| **Lecture des vrais scripts `sites/*.py` + suppression des entrées parasites (`Proxy cloudflare`)** | Oui | Oui |
+| **IPTV Films/Séries séparés + Lecteur 100 % icônes + Bouton Chaînes tout à gauche** | Oui | Oui |
 | **Packs IA hors ligne (ML Kit + Piper/Kokoro + ASR Whisper)** | Oui | Non |
 
-### Nouveautés &amp; Correctifs v{{VERSION}}
-- **Bouton « Chaînes » placé tout à gauche dans le lecteur** : premier bouton de la barre horizontale (avant `Préc.`) en mode TV, mobile et pliable.
-- **IPTV séparé &amp; propre dans Ciné** : onglets distincts **`Films IPTV`**, **`Séries IPTV`**, **`Nouveautés Films`** et **`Nouveautés Séries`**, badges propres **`FILM`** / **`SÉRIE`** (fini `DIRECT` sur les films et fini `★ 0`).
-- **Lecteur IPTV / VOD 100 % icônes modernes (`ProVodExoPlayer`)** : boutons ronds épurés sans texte envahissant (`-10s`, Lecture/Pause, `+10s`, `+30s`, Audio VF/VO, Sous-titres, Vitesse, Boost Audio, Format, Télécharger hors ligne, Fermer).
-- **Téléchargement Films &amp; Séries IPTV + vStream intégré partout** : saisons et épisodes IPTV chargés directement dans la fiche série avec bouton **Télécharger** sur chaque épisode, sur chaque film IPTV, sur chaque lien vStream résolu et directement dans le lecteur.
-- **Installation vStream ultra-rapide &amp; onglet dédié `Ciné > vStream / Kodi`** : lecture directe de `sites.json` (< 1 s, fini le blocage *"Installation en cours..."*), correction du nom de plugin `addon.xml` (`provider-name` ignoré), et onglet dédié **`vStream / Kodi`** dans **Ciné** pour retrouver immédiatement tous tes plugins et sites installés.
+### Correctifs v{{VERSION}}
+- **Fin de l'écran noir sur WiFlix / French-Stream (Tunnel DNS-over-HTTPS dans WebView)** : Android WebView utilisait auparavant le DNS bloqué de ton opérateur (Orange/Free/SFR/Bouygues). Désormais, `TvCursorWebBrowser` fait transiter les requêtes via le moteur **DNS-over-HTTPS (1.1.1.1 / 8.8.8.8)** intégré (équivalent natif `dnspython`), avec un bouton **`DNS ON`** directement dans la barre du navigateur.
+- **Explorateur Natif vStream dans `Ciné > vStream / Kodi`** : clique sur n'importe quel site (French-Stream, WiFlix, Coflix, Adkami, Anime-Sama…) pour parcourir directement ses affiches, lancer une recherche, extraire les lecteurs vidéo (45 hébergeurs) et lire dans `ProVodExoPlayer` ou **Télécharger hors ligne**.
+- **Vrais scripts `resources/sites/*.py` &amp; priorité Films/Séries FR** : suppression automatique des faux sites (`Proxy cloudflare`, `pastebin`…), chargement parallèle des vraies URLs de recherche (`URL_SEARCH_MOVIES`, `URL_SEARCH_SERIES`, `MOVIE_NEWS`), nettoyage des préfixes IPTV (`|FR|`, `IFRI`, `(2026)`) avant recherche, et bouton **`Tester DNS`** dans *Kodi · vStream · DNS*.

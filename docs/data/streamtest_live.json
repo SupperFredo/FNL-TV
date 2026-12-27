@@ -1,8 +1,113 @@
 {
   "source": "https://streamtest.in/logs",
-  "updated_at": "2026-12-27T20:04:46.558586+00:00",
-  "count": 39,
+  "updated_at": "2026-12-27T20:33:17.678140+00:00",
+  "count": 43,
   "channels": [
+    {
+      "name": "a0i6 (200)",
+      "url": "http://200.10.163.132:8000/play/a0i6/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "a01g (200)",
+      "url": "http://200.10.163.132:8000/play/a01g/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "a0i5 (200)",
+      "url": "http://200.10.163.132:8000/play/a0i5/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "a0jf (200)",
+      "url": "http://200.10.163.132:8000/play/a0jf/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "a0id (200)",
+      "url": "http://200.10.163.132:8000/play/a0id/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "ant1 hd (edge02)",
+      "url": "http://edge02.cdn.omxx.net/live/gr/gr/unit/ant1_hd/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=edge02.cdn.omxx.net"
+    },
+    {
+      "name": "a08e (45)",
+      "url": "http://45.4.92.118:9090/play/a08e/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "a022 (45)",
+      "url": "http://45.4.92.118:9090/play/a022/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "a03k (45)",
+      "url": "http://45.4.92.118:9090/play/a03k/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "a020 (45)",
+      "url": "http://45.4.92.118:9090/play/a020/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "a07d (45)",
+      "url": "http://45.4.92.118:9090/play/a07d/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "a00p (181)",
+      "url": "http://181.115.239.66:8000/play/a00p/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "a012 (181)",
+      "url": "http://181.115.239.66:8000/play/a012/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "tyc24 (live-04-11-tyc-app-web)",
+      "url": "https://live-04-11-tyc-app-web.vodgc.net/tyc24/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=live-04-11-tyc-app-web.vodgc.net"
+    },
+    {
+      "name": "a04u (168)",
+      "url": "http://168.194.204.40:8000/play/a04u/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
     {
       "name": "a080 (177)",
       "url": "http://177.234.218.66:8084/play/a080/index.m3u8",
@@ -23,13 +128,6 @@
       "resolution": "",
       "category": "INT",
       "logo": "https://www.google.com/s2/favicons?sz=128&domain=cdn4.einthusan.io"
-    },
-    {
-      "name": "ant1 hd (edge02)",
-      "url": "http://edge02.cdn.omxx.net/live/gr/gr/unit/ant1_hd/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=edge02.cdn.omxx.net"
     },
     {
       "name": "ant1 hd (edge04)",
@@ -191,76 +289,6 @@
       "resolution": "",
       "category": "INT",
       "logo": "https://www.google.com/s2/favicons?sz=128&domain=bpcdnmanprod.nexttv.ht.hr"
-    },
-    {
-      "name": "index.mpd (bpcdnmanprod)",
-      "url": "https://bpcdnmanprod.nexttv.ht.hr/bpk-tv/arena6/default/index.mpd",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=bpcdnmanprod.nexttv.ht.hr"
-    },
-    {
-      "name": "index.mpd (bpcdnmanprod)",
-      "url": "https://bpcdnmanprod.nexttv.ht.hr/bpk-tv/arena4/default/index.mpd",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=bpcdnmanprod.nexttv.ht.hr"
-    },
-    {
-      "name": "index.mpd (bpcdnmanprod)",
-      "url": "https://bpcdnmanprod.nexttv.ht.hr/bpk-tv/arena7/default/index.mpd",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=bpcdnmanprod.nexttv.ht.hr"
-    },
-    {
-      "name": "index.mpd (bpcdnmanprod)",
-      "url": "https://bpcdnmanprod.nexttv.ht.hr/bpk-tv/arena5/default/index.mpd",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=bpcdnmanprod.nexttv.ht.hr"
-    },
-    {
-      "name": "index.mpd (bpcdnmanprod)",
-      "url": "https://bpcdnmanprod.nexttv.ht.hr/bpk-tv/arena9/default/index.mpd",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=bpcdnmanprod.nexttv.ht.hr"
-    },
-    {
-      "name": "index.mpd (bpcdnmanprod)",
-      "url": "https://bpcdnmanprod.nexttv.ht.hr/bpk-tv/arena1_n/default/index.mpd",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=bpcdnmanprod.nexttv.ht.hr"
-    },
-    {
-      "name": "index.mpd (bpcdnmanprod)",
-      "url": "https://bpcdnmanprod.nexttv.ht.hr/bpk-tv/arena2/default/index.mpd",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=bpcdnmanprod.nexttv.ht.hr"
-    },
-    {
-      "name": "index.mpd (bpcdnmanprod)",
-      "url": "https://bpcdnmanprod.nexttv.ht.hr/bpk-tv/arena10/default/index.mpd",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=bpcdnmanprod.nexttv.ht.hr"
-    },
-    {
-      "name": "USA CARTOON NETWORK (23)",
-      "url": "http://23.237.104.106:8080/USA_CARTOON_NETWORK/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "qxa (test02)",
-      "url": "https://test02.mdn.ors.at/orf/orf3/qxa/manifest.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=test02.mdn.ors.at"
     },
     {
       "name": "example.com (example)",
