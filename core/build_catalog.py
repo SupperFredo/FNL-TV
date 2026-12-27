@@ -140,11 +140,9 @@ def check_hls_status(url: str, timeout: int = 7) -> str:
             req_headers["Origin"] = "https://www.telemadrid.es"
             req_headers["Referer"] = "https://www.telemadrid.es/emision-en-directo-telemadrid-int/"
         elif "rtve.es" in low_u:
-            req_headers["Origin"] = "https://www.rtve.es"
             req_headers["Referer"] = "https://www.rtve.es/play/"
         elif "netplus.ch" in low_u:
-            req_headers["Origin"] = "https://www.netplus.ch"
-            req_headers["Referer"] = "https://www.netplus.ch/"
+            pass
         elif "interactvty.pro" in low_u or "canalsur" in low_u:
             req_headers["Origin"] = "https://www.canalsurmas.es"
             req_headers["Referer"] = "https://www.canalsurmas.es/"
@@ -847,7 +845,8 @@ def fetch_official_page_hls(channel_id: str) -> List[Dict[str, Any]]:
     try:
         if channel_id in rtp_map:
             slug = rtp_map[channel_id]
-            r = requests.get(f"https://www.rtp.pt/play/direto/{slug}", headers=HEADERS, timeout=10)
+            rtp_hdrs = {**HEADERS, "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:132.0) Gecko/20100101 Firefox/132.0", "Referer": "https://www.rtp.pt/play/"}
+            r = requests.get(f"https://www.rtp.pt/play/direto/{slug}", headers=rtp_hdrs, timeout=10)
             if r.status_code == 200:
                 html = r.text
                 urls.extend(_extract_m3u8_urls(html))
@@ -876,6 +875,15 @@ def fetch_official_page_hls(channel_id: str) -> List[Dict[str, Any]]:
                         break
         elif channel_id == "telemadrid_int":
             r = requests.get("https://www.telemadrid.es/emision-en-directo-telemadrid-int/", headers=HEADERS, timeout=10)
+            if r.status_code == 200:
+                urls.extend(_extract_m3u8_urls(r.text))
+        elif channel_id in ("sport_teledeporte_es", "la1_rtve_es", "tve_24h"):
+            rtve_pages = {
+                "sport_teledeporte_es": "https://www.rtve.es/play/videos/directo/deportes/tdp/",
+                "la1_rtve_es": "https://www.rtve.es/play/videos/directo/canales-lineales/la-1/",
+                "tve_24h": "https://www.rtve.es/play/videos/directo/canales-lineales/24h/",
+            }
+            r = requests.get(rtve_pages[channel_id], headers={**HEADERS, "Referer": "https://www.rtve.es/play/"}, timeout=10)
             if r.status_code == 200:
                 urls.extend(_extract_m3u8_urls(r.text))
     except Exception:
