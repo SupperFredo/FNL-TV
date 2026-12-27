@@ -1,8 +1,85 @@
 {
   "source": "https://streamtest.in/logs",
-  "updated_at": "2026-12-27T17:26:16.015634+00:00",
-  "count": 30,
+  "updated_at": "2026-12-27T19:14:56.683703+00:00",
+  "count": 37,
   "channels": [
+    {
+      "name": "ant1 hd (edge02)",
+      "url": "http://edge02.cdn.omxx.net/live/gr/gr/unit/ant1_hd/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=edge02.cdn.omxx.net"
+    },
+    {
+      "name": "ant1 hd (edge04)",
+      "url": "http://edge04.cdn.omxx.net/live/gr/gr/unit/ant1_hd/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=edge04.cdn.omxx.net"
+    },
+    {
+      "name": "6415884360001 (lcdn)",
+      "url": "https://lcdn.antennaplus.gr/r86d08d448885424196f6cd3ddc5d1489/eu-central-1/6415884360001/playlist_dvr.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=lcdn.antennaplus.gr"
+    },
+    {
+      "name": "HLS (mcdn)",
+      "url": "https://mcdn.antennaplus.gr/live/media0/Ant1/HLS/Ant1.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=mcdn.antennaplus.gr"
+    },
+    {
+      "name": "ant1 hd (edge03)",
+      "url": "http://edge03.cdn.omxx.net/live/gr/gr/unit/ant1_hd/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=edge03.cdn.omxx.net"
+    },
+    {
+      "name": "ant1 hd (edge01)",
+      "url": "http://edge01.cdn.omxx.net/live/gr/gr/unit/ant1_hd/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=edge01.cdn.omxx.net"
+    },
+    {
+      "name": "a02p (45)",
+      "url": "http://45.238.54.249:8000/play/a02p/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "EUROPAEUROPA HD (170)",
+      "url": "http://170.238.200.200/EUROPAEUROPA_HD/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "tvn (170)",
+      "url": "http://170.238.200.200/tvn/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "euronews (170)",
+      "url": "http://170.238.200.200/euronews/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "ELGOURMET HD (170)",
+      "url": "http://170.238.200.200/ELGOURMET_HD/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
     {
       "name": "TeleNostalgia (streamer)",
       "url": "https://streamer.metronethn.com/TeleNostalgia/index.m3u8",
@@ -170,34 +247,6 @@
       "resolution": "",
       "category": "INT",
       "logo": ""
-    },
-    {
-      "name": "manifest.mpd (da-88fffe67)",
-      "url": "https://da-88fffe67.id.vtv-prod.vodafone.ro/wp/live.vtv-prod.vodafone.ro/5957/vxfmt=dp/manifest.mpd?device_profile=DASH_AVC_FULLHD",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=da-88fffe67.id.vtv-prod.vodafone.ro"
-    },
-    {
-      "name": "13497.ts (feliznatalxp)",
-      "url": "http://feliznatalxp.live:80/3llohwk4g9/kwf099q30o/13497.ts",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=feliznatalxp.live:80"
-    },
-    {
-      "name": "sky news (edge02)",
-      "url": "http://edge02.cdn.omxx.net/live/pt/pt/unit/sky_news/playlist.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=edge02.cdn.omxx.net"
-    },
-    {
-      "name": "dizi (edge02)",
-      "url": "http://edge02.cdn.omxx.net/live/pt/pt/unit/dizi/playlist.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=edge02.cdn.omxx.net"
     },
     {
       "name": "example.com (example)",

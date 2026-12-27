@@ -1439,6 +1439,23 @@ def harvest_streamtest_and_enrich_catalog() -> None:
 
 
 
+def fetch_daily_fr_tv_broadcasters() -> Dict[str, List[str]]:
+    mapping: Dict[str, List[str]] = {}
+    known_tv = [("canal+ foot", "Canal+ Foot"), ("canal+ sport 360", "Canal+ Sport 360"), ("canal+ sport", "Canal+ Sport"), ("canal+", "Canal+"), ("bein sports 1", "beIN SPORTS 1"), ("bein sports 2", "beIN SPORTS 2"), ("bein sports 3", "beIN SPORTS 3"), ("dazn 1", "DAZN 1"), ("dazn", "DAZN 1"), ("rmc sport 1", "RMC Sport 1"), ("sport tv 1", "Sport TV 1"), ("sport tv 2", "Sport TV 2"), ("eurosport 1", "Eurosport 1"), ("l'equipe", "L'Équipe"), ("m6", "M6"), ("w9", "W9"), ("tf1", "TF1"), ("rts 2", "RTS 2"), ("rtl club", "RTL Club")]
+    for url in ("https://www.footao.tv/", "https://www.footmercato.net/programme-tv"):
+        try:
+            r = requests.get(url, headers=HEADERS, timeout=10)
+            if r.status_code != 200: continue
+            html = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", r.text))
+            for m in re.finditer(r"([A-ZÀ-ÿ][A-Za-zÀ-ÿ0-9.'\- ]{2,28})\s+(?:-|vs\.?)\s+([A-ZÀ-ÿ][A-Za-zÀ-ÿ0-9.'\- ]{2,28})", html):
+                ctx = normalize(html[m.start():min(len(html), m.end() + 180)])
+                fb = [label for tok, label in known_tv if tok in ctx]
+                if fb: mapping[f"{normalize(m.group(1))[:6]}_{normalize(m.group(2))[:6]}"] = list(dict.fromkeys(fb))[:4]
+            if mapping: break
+        except Exception: continue
+    return mapping
+
+
 def harvest_sports_schedule_j8() -> None:
     """Récupère tous les jours/6h à l'avance (J+8) les matchs LDC, Europa, Conference, Top 6 Championnats & NHL."""
     from datetime import timedelta
@@ -1467,6 +1484,7 @@ def harvest_sports_schedule_j8() -> None:
         ("NHL", "NHL Hockey", "NHL", f"https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates={drange}",
          ["beIN SPORTS 1", "DAZN NHL", "TVA Sports", "RDS"], ["sport_beinsports_fr", "nhl_dazn_free", "nhl_tva_sports_fr", "nhl_rds_fr"]),
     ]
+    daily_fr_tv = fetch_daily_fr_tv_broadcasters()
     matches = []
     for lcode, lname, sport, url, bnames, rids in leagues:
         try:
@@ -1505,7 +1523,7 @@ def harvest_sports_schedule_j8() -> None:
                     "status_text": st_type.get("shortDetail", ""),
                     "is_live": st_type.get("state") == "in",
                     "is_finished": st_type.get("state") == "post",
-                    "broadcast_names": bnames,
+                    "broadcast_names": (daily_fr_tv.get(f"{normalize(home_name)[:6]}_{normalize(away_name)[:6]}") or bnames),
                     "recommended_channel_ids": rids,
                 })
         except Exception as exc:

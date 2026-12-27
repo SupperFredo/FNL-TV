@@ -195,3 +195,54 @@ const BurraStore = {
     rec.start();
   }
 };
+
+
+/* FNL-TV v2.3 — Cross-Device Netflix Resume (watch_progress) + Auto-Dismiss What's New */
+(function () {
+  const FNL_WEB_VER = "2.3.0";
+  window.FnlCrossDevice = {
+    getProgressList() {
+      try {
+        const s = (typeof BurraStore !== "undefined" && BurraStore.loadLocalSync) ? BurraStore.loadLocalSync() : JSON.parse(localStorage.getItem("fnl_user_sync_v1") || "{}");
+        return Array.isArray(s.watch_progress) ? s.watch_progress : [];
+      } catch { return []; }
+    },
+    getResumeSec(url, title) {
+      const hit = this.getProgressList().find(x => x.stream_url === url || (title && x.title && x.title.toLowerCase() === title.toLowerCase()));
+      return hit ? Math.floor((hit.position_ms || 0) / 1000) : 0;
+    },
+    saveProgress(item, pushCloud = false) {
+      if (!item || !item.stream_url || !item.duration_ms || item.duration_ms < 30000) return;
+      try {
+        const s = (typeof BurraStore !== "undefined" && BurraStore.loadLocalSync) ? BurraStore.loadLocalSync() : {};
+        const done = item.position_ms >= item.duration_ms * 0.94;
+        const list = (Array.isArray(s.watch_progress) ? s.watch_progress : []).filter(x => x.stream_url !== item.stream_url && x.title !== item.title);
+        if (!done && item.position_ms >= 10000) {
+          list.unshift({ id: item.id || ("wp_" + Date.now()), title: item.title || "Vidéo", type: item.type || "movie", stream_url: item.stream_url, poster: item.poster || "", source_name: item.source_name || "FNL TV Web", season: item.season || 0, episode: item.episode || 0, position_ms: Math.floor(item.position_ms), duration_ms: Math.floor(item.duration_ms), updated_at: Date.now() });
+        }
+        s.watch_progress = list.slice(0, 40);
+        if (typeof BurraStore !== "undefined" && BurraStore.saveLocalSync) {
+          BurraStore.saveLocalSync(s);
+          if (pushCloud && BurraStore.pushToGitHub) BurraStore.pushToGitHub(s).catch(() => {});
+        }
+      } catch {}
+    },
+    showWhatsNewOnce() {
+      if (localStorage.getItem("fnl_web_seen_ver") === FNL_WEB_VER) return;
+      let sec = 10;
+      const bg = document.createElement("div");
+      bg.style.cssText = "position:fixed;inset:0;z-index:290;background:rgba(5,5,10,0.78);display:flex;align-items:center;justify-content:center;padding:16px;";
+      bg.innerHTML = `<div style="max-width:440px;width:100%;background:#111119;border:2px solid #fff;border-radius:16px;padding:16px;color:#fff;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;"><strong style="font-size:0.98rem;">Nouveautés FNL TV v${FNL_WEB_VER}</strong><span id="fnlWnSec" style="background:#E50914;border-radius:6px;padding:2px 7px;font-size:0.75rem;font-weight:800;">${sec}s</span></div>
+        <div style="font-size:0.8rem;color:#D8D8E6;line-height:1.45;">• Reprise multi-appareils synchronisée (TV ↔ Mobile ↔ Web ↔ Tesla)<br>• Rotation Multi-Clés API Gemini (1 par ligne ou séparées par virgule)<br>• Effacement auto de la recherche au clic sur Tout / Pays</div>
+        <button id="fnlWnOk" style="background:#E50914;color:#fff;border:none;border-radius:10px;padding:9px;font-weight:900;cursor:pointer;">OK · Compris</button>
+      </div>`;
+      const close = () => { localStorage.setItem("fnl_web_seen_ver", FNL_WEB_VER); bg.remove(); };
+      bg.onclick = (e) => { if (e.target === bg) close(); };
+      document.body.appendChild(bg);
+      const okBtn = document.getElementById("fnlWnOk"); if (okBtn) okBtn.onclick = close;
+      const iv = setInterval(() => { sec--; const sp = document.getElementById("fnlWnSec"); if (sp) sp.textContent = sec + "s"; if (sec <= 0) { clearInterval(iv); close(); } }, 1000);
+    }
+  };
+  window.addEventListener("DOMContentLoaded", () => { setTimeout(() => { try { window.FnlCrossDevice.showWhatsNewOnce(); } catch {} }, 1200); });
+})();

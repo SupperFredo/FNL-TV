@@ -140,7 +140,9 @@
     for (const model of (tryList.length ? tryList : pool)) {
       try {
         state.apiCalls++; emit();
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(state.geminiKey)}`;
+        const allK = state.geminiKey.split(/[\r\n,;\s]+/).map(x => x.trim()).filter(x => x.length >= 20);
+        const activeK = allK.length ? allK[state.apiCalls % allK.length] : state.geminiKey;
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(activeK)}`;
         const resp = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ contents: [{ parts }], generationConfig: { temperature: 0.2, maxOutputTokens: 120 } }) });
         if (resp.status === 429) { state.cooldowns[model] = Date.now() + 65_000; state.status = `Anti-429 : rotation ${model}...`; emit(); continue; }
         if (resp.status === 404 || resp.status === 400) { state.cooldowns[model] = Date.now() + 300_000; continue; }

@@ -2,7 +2,7 @@
   <img src="docs/icon.svg" width="112" alt="Logo FNL TV" />
 </p>
 
-<h1 align="center">FNL TV v2.2 — IPTV Monde · Guide TV Complet · Ciné &amp; Séries · Enregistrement Direct · Sports · IA</h1>
+<h1 align="center">FNL TV v2.3 — IPTV Monde · Guide TV Complet · Ciné &amp; Séries · Enregistrement Direct · Sports · IA</h1>
 
 <p align="center">
   <strong>Android TV (Sony · Hisense · Mi Box · Google TV) · Smartphone &amp; Pliable Android · iPhone &amp; iPad (PWA · AirPlay · PiP) · Web · Tesla 15"</strong><br/>
@@ -94,6 +94,10 @@ Les deux éditions sont compilées en **Release AOT** et signées avec la **mêm
 ## 4. Enregistrement Direct (DVR HLS) &amp; Onglet Ciné / Séries
 
 - **REC Direct (`OfflineReplayManager`)** : clique sur **`REC`** dans le lecteur HLS pour enregistrer les segments `.ts` en direct dans `local.m3u8` (avec pastille rouge `● REC mm:ss · X Mo`), puis relis hors ligne ou exporte vers `Download/FNL-TV`.
+- **Moteur Natif Plugins Kodi, vStream (45+ hébergeurs), DNS-over-HTTPS &amp; Pont JSON-RPC optionnel** : installation 1-clic de vStream ou tout plugin `.zip`/GitHub/Python, résolution native de 45 hébergeurs vidéo, déblocage FAI par DNS-over-HTTPS (1.1.1.1, 8.8.8.8, AdGuard, Quad9) et pont JSON-RPC optionnel.
+- **Reprise multi-appareils façon Netflix (`watch_progress`) &amp; Lecteur VOD Pro** : reprends tes films/séries IPTV, vStream ou Replays exactement là où tu les as laissés entre ta TV, ton téléphone, iOS/Web et Tesla, avec barre de progression, `-10s/+10s`, pistes Audio VF/VO, Sous-titres, vitesse `0.75x–2.0x` et Boost Audio.
+- **Onglet Chaînes à gauche dans le lecteur (Android TV &amp; Mobile)** : navigation D-Pad isolée sans bug, focus blanc 2,5 dp, recherche, filtres (Tout, Favoris, Récents, FR, PT, ES, Sports, FAST, Perso) et programme EPG en direct.
+- **Traduction IA Multi-Clés API Gemini + Session Gemini Pro Web** : colle plusieurs clés API (1 par ligne) ou une clé facturée Tier-1 pour multiplier les quotas Live, ou ouvre directement ta session Web Gemini Pro.
 - **Onglet Ciné &amp; Séries** : catalogues HD, saisons/épisodes, gestionnaire d'addons Stremio (`manifest.json`), fusion de tes VOD IPTV, plateformes gratuites FR et **renvoi direct vers les applications officielles installées** (Netflix, Disney+, Prime Video, Canal+, Max, Apple TV+, TF1+, M6+, ARTE, France.tv…).
 
 ---
