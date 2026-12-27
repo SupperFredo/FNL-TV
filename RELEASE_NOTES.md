@@ -1,4 +1,4 @@
-## FNL TV v{{VERSION}} — Fix French-Stream (`data-*` &amp; Vidzy/Fsvid) · Téléchargement 1-Clic à Côté de Play Partout (Même vStream) · Catch-Up TV 100 % Propre &amp; Nommé
+## FNL TV v{{VERSION}} — Fix Films Locaux (1er Clic + Jauge d'Avancement + Résumés 100 % Français) · Fix Build vStream `data-*` · Vraies Chaînes Catch-Up TV &amp; Replays Officiels
 
 ### Quelle édition choisir ?
 
@@ -7,14 +7,14 @@
 | **Mode de compilation** | Release AOT signé (3×–5× plus rapide) | Release AOT signé (ultra-léger TV) |
 | **Poids de l'APK** | ~{{FULL_MB}} Mo | ~{{LIGHT_MB}} Mo |
 | **Appareils conseillés** | Smartphones, Pliables &amp; TV Sony / Google TV | TV Hisense 907 Mo / Mi Box &amp; Android 9 |
-| **Fix French-Stream / Coflix (scan universel `data-*`, dépliage `trembed`/`s.php`, unpacker Vidzy/Fsvid &amp; priorité Cpasmieux)** | Oui | Oui |
-| **Téléchargement 1-clic à côté de ▶ LIRE partout (IPTV, Ciné et affiches vStream)** | Oui | Oui |
-| **Catch-Up TV &amp; More 100 % propre &amp; nommé (12 Directs HD + 35 Portails Replay par pays, zéro flux illisible)** | Oui | Oui |
+| **Fix Films Locaux : ouverture immédiate au 1er clic + Jauge d'avancement fluide + Résumés 100 % Français** | Oui | Oui |
+| **Fix compilation `KodiPluginEngine.kt:896` + vStream `data-*` (French-Stream/Coflix) + Téléchargement 1-clic** | Oui | Oui |
+| **Catch-Up TV : vraies chaînes Direct TV vérifiées de FNL-TV + 38 Replays officiels par pays** | Oui | Oui |
 | **Packs IA hors ligne (ML Kit + Piper/Kokoro + ASR Whisper)** | Oui | Non |
 
 ### Correctifs majeurs v{{VERSION}}
-- **Fix French-Stream (`fs11.site`), Coflix &amp; vStream** :
-  - Scan universel de **TOUS les attributs `data-*`** (ex. `data-vidzy`, `data-fsvid`, `data-uqload`, `data-vidoza`, `data-filemoon` dans `#film-data` / `#episode-data` de French-Stream) en Kotlin et dans le Sniffer invisible JS.
-  - Dépliage automatique des liens intermédiaires WordPress/Coflix (`trembed=`, `/player/`, `/s.php?`), décodeur Dean Edwards Packer compatible guillemets simples &amp; doubles (Vidzy/Fsvid/Filemoon/StreamWish), priorité en tête à **Cpasmieux**, **PurStream** et **Cpasmal**, et télémétrie complète dans le **Dump Diagnostic**.
-- **Téléchargement direct 1-clic à côté de ▶ LIRE partout (même sur vStream)** : bouton **`Téléch.`** toujours visible à côté de **`LIRE LE FILM`** dans chaque fiche film/série, icône **`⬇`** de téléchargement automatique sur chaque affiche vStream, et mode `downloadOnly` dans le moteur auto-play / Sniffer DoH.
-- **Catch-Up TV &amp; More entièrement nettoyé dans `Replay > Catch-Up TV`** : suppression définitive des URLs brutes illisibles (`29375 107244`, `%s.isml`, `V3n5YY.smil`, `Drm`, `&amp;`), remplacées par **12 chaînes Direct HD nommées** (ARTE, France 24, LCP, TV5MONDE Info, BRUZZ, Léman Bleu, Canal 24h, TV Galicia, Andalucía TV, Extremadura, Euronews FR/PT) et **35 portails Replay officiels** clairement décrits par pays.
+- **Bug Films Locaux corrigé (ouverture immédiate au 1er clic)** : `DialogsHost` s'ouvre désormais instantanément dès que `localMediaState.selectedItem` (ou un explorateur vStream) est sélectionné — plus besoin de cliquer sur un autre film pour déclencher la fiche !
+- **Jauge d'avancement toujours visible &amp; fluide dans `ProVodExoPlayer`** : activation de `DefaultExtractorsFactory().setConstantBitrateSeekingEnabled(true)` (corrige la durée `--:--` sur les MP4/MKV/MP4A-LATM locaux), secours `MediaMetadataRetriever` pour lire la durée exacte des fichiers locaux, mise à jour sur `onTimelineChanged`, glissement fluide sans saut et verrouillage tactile de la barre basse pour ne plus masquer les boutons en cliquant.
+- **Résumés 100 % en français (Locaux + Ciné)** : User-Agent Wikimedia conforme pour Wikipédia FR, traduction automatique gratuite vers le français de tout résumé anglais issu de Cinemeta, et ré-enrichissement automatique des fiches locales anglaises déjà enregistrées.
+- **Catch-Up TV basé sur les vraies chaînes vérifiées de FNL-TV** : l'onglet **`Directs TV`** de `Replay > Catch-Up TV` affiche maintenant les vraies chaînes Direct TV testées et vérifiées quotidiennement (TF1, France 2/3/5, M6, ARTE, BFM, L'Équipe, RTS 2, RTP 1/Internacional, TVI, SIC, La 1, Canal 24h, Extremadura, TV Galicia, Andalucía TV…) avec bascule multi-sources, séparées clairement des **38 Replays Officiels**.
+- **Correction de l'erreur de compilation Kotlin `KodiPluginEngine.kt:896`** (chaîne brute sur la regex `wpEmbedRe`).
