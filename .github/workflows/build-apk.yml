@@ -189,14 +189,12 @@ jobs:
             -PAPP_VERSION_NAME="$VER" \
             -Dkotlin.compiler.execution.strategy=in-process \
             -Pkotlin.incremental=false \
-            -x lintVitalAnalyzeFullRelease \
             --max-workers=1 --no-daemon --stacktrace
           echo "=== [2/2] Compilation FNL TV Light RELEASE (TV Ultra-Fluide AOT) ==="
           gradle assembleLightRelease \
             -PAPP_VERSION_NAME="$VER" \
             -Dkotlin.compiler.execution.strategy=in-process \
             -Pkotlin.incremental=false \
-            -x lintVitalAnalyzeLightRelease \
             --max-workers=1 --no-daemon --stacktrace
 
       - name: Publish Dual APKs to GitHub Release (latest)
