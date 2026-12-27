@@ -1,8 +1,43 @@
 {
   "source": "https://streamtest.in/logs",
-  "updated_at": "2026-12-27T00:37:28.682610+00:00",
-  "count": 26,
+  "updated_at": "2026-12-27T04:00:55.769055+00:00",
+  "count": 21,
   "channels": [
+    {
+      "name": "tvn (iptv)",
+      "url": "https://iptv.bitred.cl/tvn/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=iptv.bitred.cl"
+    },
+    {
+      "name": "mega (iptv)",
+      "url": "https://iptv.bitred.cl/mega/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=iptv.bitred.cl"
+    },
+    {
+      "name": "live (cdns)",
+      "url": "http://cdns.jp-primehome.com:8000/zhongying/live/playlist.m3u8?cid=bs15&isp=10&bind=0&uin=159413&playseek=0",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=cdns.jp-primehome.com:8000"
+    },
+    {
+      "name": "1 (178)",
+      "url": "http://178.79.22.137:8888/stream/1/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "streamhd.ts (51)",
+      "url": "http://51.77.216.96:53097/new/vesti_reg/tambov_hd/streamhd.ts",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
     {
       "name": "manifest.mpd (da-88fffe67)",
       "url": "https://da-88fffe67.id.vtv-prod.vodafone.ro/wp/live.vtv-prod.vodafone.ro/5957/vxfmt=dp/manifest.mpd?device_profile=DASH_AVC_FULLHD",
@@ -100,76 +135,6 @@
       "resolution": "",
       "category": "INT",
       "logo": ""
-    },
-    {
-      "name": "a0ez (5)",
-      "url": "http://5.57.74.130:8000/play/a0ez/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "a0c3 (5)",
-      "url": "http://5.57.74.130:8000/play/a0c3/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "a0c8 (5)",
-      "url": "http://5.57.74.130:8000/play/a0c8/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "a0df (5)",
-      "url": "http://5.57.74.130:8000/play/a0df/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "streamhd.ts (51)",
-      "url": "http://51.77.216.96:53097/new/livestream2/moscow24_pgm_hd/streamhd.ts",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "39700892 (3)",
-      "url": "https://3.ntv.ru/public/files/39700892/chunk_multiple_4_h264.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=3.ntv.ru"
-    },
-    {
-      "name": "jmp2.uk (jmp2)",
-      "url": "https://jmp2.uk/plu-62ba60f059624e000781c436.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=jmp2.uk"
-    },
-    {
-      "name": "da760ca73396be9f7bc1589dba81 (bl)",
-      "url": "https://bl.rutube.ru/livestream/da760ca73396be9f7bc1589dba81036b/index.m3u8?s=WN6eGgkhHMljxvmjaqs7fw&e=2098319113&scheme=https",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=bl.rutube.ru"
-    },
-    {
-      "name": "ctv.stream (edge59)",
-      "url": "https://edge59.dc.beltelecom.by/ctv/_definst_/ctv.stream/chunklist_w1781687465.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=edge59.dc.beltelecom.by"
-    },
-    {
-      "name": "xl (s3-minsk)",
-      "url": "https://s3-minsk.becloud.by/media-assets/news-by/ea84f62e-a331-4b2a-8a9a-1f2b0848790b/conversions/xl/stream.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=s3-minsk.becloud.by"
     },
     {
       "name": "example.com (example)",
