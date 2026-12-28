@@ -384,14 +384,7 @@
         <h3>Sync Cloud · Proxy Cloudflare · IA</h3>
         <button class="btn" onclick="document.getElementById('syncModal').classList.remove('open')">Fermer</button>
       </div>
-      <div>
-        <label>Token GitHub PAT (Sync SupperFredo/FNL-TV)</label>
-        <input id="tsToken" type="password" placeholder="ghp_... (pour synchroniser depuis Tesla)" />
-      </div>
-      <div style="display:flex;gap:8px;">
-        <button class="btn red" id="tsSave" style="flex:1;justify-content:center;">Enregistrer Token</button>
-        <button class="btn" id="tsPull" style="flex:1;justify-content:center;">Synchroniser maintenant</button>
-      </div>
+      <div id="teslaMultiDeviceSyncBox"></div>
       <hr style="border:0;border-top:1px solid var(--border);margin:4px 0;" />
       <div>
         <label>URL Proxy HLS Cloudflare Worker (débloque CORS &amp; Xtream HTTP sur Tesla)</label>
@@ -707,16 +700,41 @@
       yts[idx].src = embed;
     }
 
-    // SAUVEGARDE REPRISE DE LECTURE VOD (LOCALE + SYNC)
+    // SAUVEGARDE REPRISE DE LECTURE VOD (LOCALE + SYNC MULTI-APPAREILS)
     function loadVodResumeMap() {
-      try { return JSON.parse(localStorage.getItem(LS_VOD_RESUME) || "{}"); } catch (_) { return {}; }
+      let localMap = {};
+      try { localMap = JSON.parse(localStorage.getItem(LS_VOD_RESUME) || "{}"); } catch (_) {}
+      const merged = { ...localMap };
+      if (window.FnlCrossDevice && typeof FnlCrossDevice.getProgressList === "function") {
+        FnlCrossDevice.getProgressList().forEach(wp => {
+          if (!wp || !wp.stream_url) return;
+          const k = wp.id || wp.stream_url;
+          const item = {
+            key: k, title: wp.title || "Vidéo", url: wp.stream_url, poster: wp.poster || "",
+            posSec: Math.floor((wp.position_ms || 0) / 1000),
+            durSec: Math.floor((wp.duration_ms || 0) / 1000),
+            updatedAt: wp.updated_at || 0, deviceName: wp.device_name || ""
+          };
+          if (!merged[k] || (item.updatedAt || 0) >= (merged[k].updatedAt || 0)) merged[k] = item;
+        });
+      }
+      return merged;
     }
-    function saveVodResume(key, title, url, poster, posSec, durSec) {
+    function saveVodResume(key, title, url, poster, posSec, durSec, pushCloud) {
       if (!key || !durSec || durSec < 60) return;
-      const map = loadVodResumeMap();
+      let map = {};
+      try { map = JSON.parse(localStorage.getItem(LS_VOD_RESUME) || "{}"); } catch (_) {}
+      const devName = (window.BurraStore && BurraStore.getSyncCfg) ? BurraStore.getSyncCfg().deviceName : 'Tesla 15"';
       if (posSec < 15 || posSec > durSec * 0.94) delete map[key];
-      else map[key] = { key, title, url, poster, posSec: Math.floor(posSec), durSec: Math.floor(durSec), updatedAt: Date.now() };
+      else map[key] = { key, title, url, poster, posSec: Math.floor(posSec), durSec: Math.floor(durSec), updatedAt: Date.now(), deviceName: devName };
       localStorage.setItem(LS_VOD_RESUME, JSON.stringify(map));
+      if (window.FnlCrossDevice && typeof FnlCrossDevice.saveProgress === "function") {
+        FnlCrossDevice.saveProgress({
+          id: key, title, type: String(key).startsWith("xtep_") ? "series" : "movie",
+          stream_url: url, poster, source_name: 'Tesla 15"',
+          position_ms: Math.floor(posSec * 1000), duration_ms: Math.floor(durSec * 1000)
+        }, Boolean(pushCloud));
+      }
     }
     setInterval(() => {
       if (activeVodMeta && vids[0] && !vids[0].paused && vids[0].duration > 60) {
@@ -745,6 +763,7 @@
       const slot = dualMode ? activeSlot : 0;
       activeVodMeta = null;
       if (slot === 0) currentA = ch; else currentB = ch;
+      if (window.BurraStore && ch) BurraStore.setLastChannel(ch.id, ch.name);
       const cleanName = (ch.name || "").replace(/\s*\([^)]*\)/g, "").trim() || ch.name;
       badges[slot].textContent = `${slot === 0 ? "A" : "B"} · ${ch._num ? "#" + ch._num + " " : ""}${cleanName}`;
       document.getElementById("nowTitle").textContent = dualMode && currentA && currentB
@@ -919,11 +938,14 @@
       } else if (activeMode === "IPTV_LIVE") {
         addPill("+ Config IPTV", false, () => openIptvModal(), "green");
         addPill(`Tout (${iptvLiveChannels.length})`, iptvLiveCatFilter === "ALL", () => { iptvLiveCatFilter = "ALL"; renderPills(); renderList(); });
+        addPill("★ Favoris", iptvLiveCatFilter === "__FAV__", () => { iptvLiveCatFilter = "__FAV__"; renderPills(); renderList(); });
         iptvLiveCats.slice(0, 24).forEach(cat => addPill(cat, iptvLiveCatFilter === cat, () => { iptvLiveCatFilter = cat; renderPills(); renderList(); }));
       } else if (activeMode === "VOD") {
         addPill("+ Config IPTV", false, () => openIptvModal(), "green");
         const resumes = Object.keys(loadVodResumeMap()).length;
         if (resumes > 0) addPill(`En cours (${resumes})`, iptvVodCatFilter === "__RESUME__", () => { iptvVodCatFilter = "__RESUME__"; renderPills(); renderList(); });
+        const vodFavCnt = ((userSync.cine_watchlist || []).length);
+        addPill(`★ Favoris (${vodFavCnt})`, iptvVodCatFilter === "__FAV__", () => { iptvVodCatFilter = "__FAV__"; renderPills(); renderList(); });
         addPill(`Tous (${iptvVodMovies.length})`, iptvVodCatFilter === "ALL", () => { iptvVodCatFilter = "ALL"; renderPills(); renderList(); });
         ["2026", "2025", "2024"].forEach(yr => addPill(yr, iptvVodYearFilter === yr, () => { iptvVodYearFilter = (iptvVodYearFilter === yr ? "ALL" : yr); renderPills(); renderList(); }));
         addPill(iptvVodMinRat === 7 ? "★ 7+ ON" : "★ 7+", iptvVodMinRat === 7, () => { iptvVodMinRat = (iptvVodMinRat === 7 ? 0 : 7); renderPills(); renderList(); });
@@ -960,8 +982,10 @@
           el.innerHTML = `<div class="empty-box"><div>Aucune chaîne IPTV chargée sur Tesla.</div><button class="btn red" onclick="openIptvModal()">Connecter Xtream Codes ou M3U</button></div>`;
           return;
         }
+        const liveFavSet = new Set(userSync.favorites || []);
         iptvLiveChannels.filter(c => {
-          if (iptvLiveCatFilter !== "ALL" && c.category !== iptvLiveCatFilter) return false;
+          if (iptvLiveCatFilter === "__FAV__" && !liveFavSet.has(c.id)) return false;
+          if (iptvLiveCatFilter !== "ALL" && iptvLiveCatFilter !== "__FAV__" && c.category !== iptvLiveCatFilter) return false;
           if (q && !(c.name.toLowerCase().includes(q) || (c.category || "").toLowerCase().includes(q))) return false;
           return true;
         }).slice(0, 140).forEach(ch => {
@@ -985,15 +1009,17 @@
           items.forEach(r => {
             const d = document.createElement("div"); d.className = "ch-item";
             d.onclick = () => openVodItem({ id: r.key, title: r.title, streamUrl: r.url, poster: r.poster, category: "Reprise" });
-            d.innerHTML = `<div class="logo" style="padding:0;background:#000;">${logoHtml(r.poster, "VOD")}</div><div class="ch-info"><div class="ch-name">${r.title}</div><div class="ch-meta" style="color:#86EFAC;">Reprendre à ${Math.floor(r.posSec / 60)} min</div></div>`;
+            d.innerHTML = `<div class="logo" style="padding:0;background:#000;">${logoHtml(r.poster, "VOD")}</div><div class="ch-info"><div class="ch-name">${r.title}</div><div class="ch-meta" style="color:#86EFAC;">Reprendre à ${Math.floor(r.posSec / 60)} min${r.deviceName ? " · " + r.deviceName.slice(0, 14) : ""}</div></div>`;
             el.appendChild(d);
           });
           return;
         }
         const grid = document.createElement("div");
         grid.className = "vod-grid";
+        const vodFavSet = new Set([...(userSync.cine_watchlist || []), ...((userSync.iptv_favorites || []).map(x => x.id))]);
         let vodFiltered = iptvVodMovies.filter(m => {
-          if (iptvVodCatFilter !== "ALL" && m.category !== iptvVodCatFilter) return false;
+          if (iptvVodCatFilter === "__FAV__" && !vodFavSet.has(m.id)) return false;
+          if (iptvVodCatFilter !== "ALL" && iptvVodCatFilter !== "__FAV__" && m.category !== iptvVodCatFilter) return false;
           if (iptvVodYearFilter !== "ALL" && m.year !== iptvVodYearFilter) return false;
           if (iptvVodMinRat > 0 && (parseFloat(String(m.rating || "0").replace(",", ".")) || 0) < iptvVodMinRat) return false;
           if (q && !(m.title.toLowerCase().includes(q) || (m.year || "").includes(q) || (m.category || "").toLowerCase().includes(q))) return false;
@@ -1006,7 +1032,22 @@
           card.className = "vod-card";
           card.onclick = () => openVodItem(m);
           const rat = cleanRating(m.rating);
-          card.innerHTML = `<div class="vod-poster">${m.poster ? `<img src="${m.poster}" loading="lazy" alt="" onerror="this.style.display='none'">` : ""}<span class="vod-badge">${m.ext.toUpperCase()}</span>${rat ? `<span class="vod-rating">★ ${rat}</span>` : ""}</div><div class="vod-meta"><div class="vod-title">${m.title}</div><div class="vod-sub">${[m.year, m.category].filter(Boolean).join(" · ")}</div></div>`;
+          const isFav = vodFavSet.has(m.id);
+          card.innerHTML = `<div class="vod-poster">${m.poster ? `<img src="${m.poster}" loading="lazy" alt="" onerror="this.style.display='none'">` : ""}<span class="vod-badge">${m.ext.toUpperCase()}</span>${rat ? `<span class="vod-rating" style="top:auto;bottom:6px;left:6px;right:auto;">★ ${rat}</span>` : ""}<button type="button" class="vod-fav-btn" style="position:absolute;top:6px;right:6px;background:${isFav ? "#E50914" : "rgba(5,5,8,0.82)"};color:#fff;border:0;border-radius:6px;width:24px;height:24px;font-weight:900;cursor:pointer;">${isFav ? "★" : "+"}</button></div><div class="vod-meta"><div class="vod-title">${m.title}</div><div class="vod-sub">${[m.year, m.category].filter(Boolean).join(" · ")}</div></div>`;
+          card.querySelector(".vod-fav-btn").onclick = (ev) => {
+            ev.stopPropagation();
+            const added = !vodFavSet.has(m.id);
+            userSync.cine_watchlist = added
+              ? [...new Set([m.id, ...(userSync.cine_watchlist || [])])].slice(0, 300)
+              : (userSync.cine_watchlist || []).filter(x => x !== m.id);
+            userSync.iptv_favorites = added
+              ? [{ id: m.id, title: m.title, type: "movie", poster_url: m.poster || "", year: m.year || "", rating: String(m.rating || ""), stream_url: m.streamUrl || "", category: m.category || "IPTV", source_name: "IPTV Tesla", added_at: Date.now() }, ...(userSync.iptv_favorites || []).filter(x => x && x.id !== m.id)].slice(0, 250)
+              : (userSync.iptv_favorites || []).filter(x => x && x.id !== m.id);
+            BurraStore.saveLocalSync(userSync);
+            if (BurraStore.getSyncCfg().token) BurraStore.pushSyncToGitHub(userSync).catch(() => {});
+            showToast(added ? "★ Ajouté aux favoris IPTV (synchronisé)" : "Retiré des favoris IPTV");
+            renderPills(); renderList();
+          };
           grid.appendChild(card);
         });
         el.appendChild(grid);
@@ -1395,19 +1436,18 @@
     document.getElementById("searchEl").oninput = (e) => { query = e.target.value; renderList(); };
     document.getElementById("addBtn").onclick = () => document.getElementById("addModal").classList.add("open");
     document.getElementById("syncBtn").onclick = () => {
-      document.getElementById("tsToken").value = BurraStore.getSyncCfg().token;
+      BurraStore.renderMultiDeviceSyncWidget("teslaMultiDeviceSyncBox", {
+        onToast: showToast,
+        onChanged: (nextSync) => {
+          userSync = nextSync || BurraStore.getLocalSync();
+          rebuildChannels(); renderPills(); renderList();
+        }
+      });
       if (window.FnlWebPro) {
         document.getElementById("proProxyUrl").value = FnlWebPro.state.proxyUrl || "";
         document.getElementById("proGeminiKey").value = FnlWebPro.state.geminiKey || "";
       }
       document.getElementById("syncModal").classList.add("open");
-    };
-    document.getElementById("tsSave").onclick = () => {
-      const c = BurraStore.getSyncCfg(); c.token = document.getElementById("tsToken").value; BurraStore.saveSyncCfg(c); showToast("Token GitHub enregistré");
-    };
-    document.getElementById("tsPull").onclick = async () => {
-      userSync = await BurraStore.pullSyncFromGitHub();
-      rebuildChannels(); renderPills(); renderList(); showToast("Synchronisation cloud terminée");
     };
     document.getElementById("tSaveBtn").onclick = async () => {
       const name = document.getElementById("tName").value.trim(); if (!name) return;

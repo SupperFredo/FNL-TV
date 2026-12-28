@@ -103,6 +103,8 @@ https://n-5-2.eu.cdn-redge.media/livehls/oeu/mt/live/lcp/live.livx/playlist.m3u8
 http://145.239.5.177/333/index.m3u8
 #EXTINF:-1 tvg-id="SportTV6.pt" tvg-name="Sport TV 6" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/portugal/sport-tv-6-pt.png" group-title="Sports · Sans VPN",Sport TV 6
 http://zntx.dyndns.org:8085/hls/stv6.m3u8
+#EXTINF:-1 tvg-id="beINSports2.fr" tvg-name="beIN SPORTS 2" tvg-logo="https://i.imgur.com/vUJZSvs.png" group-title="Sports · Sans VPN",beIN SPORTS 2
+https://ranapkz.site/RANAPKX73/MAXCDN9/play.php?id=941422
 #EXTINF:-1 tvg-id="RTSUn.ch" tvg-name="RTS 1" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/switzerland/rts-un-ch.png" group-title="Sports · Sans VPN",RTS 1
 https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8
 #EXTINF:-1 tvg-id="DasErste.de" tvg-name="ARD Das Erste" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/das-erste-de.png" group-title="Sports · Sans VPN",ARD Das Erste
@@ -414,7 +416,7 @@ https://video3.lhdserver.es/empordatv2/live.m3u8
 #EXTINF:-1 tvg-id="Enelpuntodemira.us@Spain" tvg-name="En el punto de mira" tvg-logo="https://i.imgur.com/E9grXd9.png" group-title="📍 Entertainment",En el punto de mira
 https://jmp2.uk/plu-61922be835f3910007fc58f6.m3u8
 #EXTINF:-1 tvg-id="EnergeekFan.TV" tvg-name="EnerGeek Fan" tvg-logo="https://cdn.energeek.cl/logos/EG-Fan-2025_pfp.png" group-title="📍 Infantiles",EnerGeek Fan
-https://cl-2.backend.energeek.cl/bkp/egfan/mobile/index.m3u8?token=TDTCh4nnelsES
+https://cl-2.backend.energeek.cl/bkp/egfanweb/index.m3u8?token=TDTCh4nnelsES
 #EXTINF:-1 tvg-id="EnergeekRetro.TV" tvg-name="EnerGeek Retro" tvg-logo="https://pbs.twimg.com/profile_images/2088558300111556608/CrCydAjp_200x200.jpg" group-title="📍 Infantiles",EnerGeek Retro
 https://cl-2.backend.energeek.cl/bkp/egretroweb/index.m3u8?token=TDTCh4nnelsES
 #EXTINF:-1 tvg-id="EsteponaTelevision.es@SD" tvg-name="Estepona Television" tvg-logo="https://i.imgur.com/rMAB720.png" group-title="🇪🇸 Espagne — Direct FR",Estepona Television
@@ -767,8 +769,6 @@ https://d1oyt3v08gcy18.cloudfront.net/index-events.m3u8
 https://crtvg-europa.flumotion.cloud/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="TV Hellín" tvg-logo="https://graph.facebook.com/tvhellin/picture?width=200&height=200" group-title="📍 Castilla-La Mancha",TV Hellín
 https://5940924978228.streamlock.net/directohellin/directohellin/playlist.m3u8
-#EXTINF:-1 tvg-id="TVR.TV" tvg-name="TV Rioja" tvg-logo="https://pbs.twimg.com/profile_images/1777371033835569152/vuHm8KUZ_200x200.jpg" group-title="📍 La Rioja",TV Rioja
-https://5924d3ad0efcf.streamlock.net/riojatv/riojatvlive/playlist.m3u8
 #EXTINF:-1 tvg-id="Xarxa_TV_Sabadell_Valles.TV" tvg-name="TV Sabadell - Vallès" tvg-logo="https://graph.facebook.com/tvsabadellvalles/picture?width=200&height=200" group-title="📍 Cataluña",TV Sabadell - Vallès
 https://ingest1-video.streaming-pro.com/canaltaronja/sabadell/playlist.m3u8
 #EXTINF:-1 tvg-id="TVSabadellValles.es@SD" tvg-name="TV Sabadell-Valles" tvg-logo="https://i.imgur.com/fSTsGbG.png" group-title="🇪🇸 Espagne — Direct FR",TV Sabadell-Valles
@@ -819,8 +819,6 @@ https://crtvg-infantil-schlive.flumotion.cloud/crtvglive/smil:channel5PRG.smil/p
 https://d16pwlnz9msuji.cloudfront.net/wct-dad9c712-1c61-4a61-aeee-8be9f5c9e6e9/continuous/8fbfd2f5-30c2-4d48-a24e-73f5d35ba491/index.m3u8
 #EXTINF:-1 tvg-id="TVOJesus.es@SD" tvg-name="TVO Jesus" tvg-logo="https://tvomix.com/Logos/Tvojesus.png" group-title="📍 Religious",TVO Jesus
 https://cloud.tvomix.com/TVOJESUS/index.m3u8
-#EXTINF:-1 tvg-id="TVRLaRioja.es@SD" tvg-name="TVR La Rioja" tvg-logo="https://i.ibb.co/nRq3YfT/Logo-Rioja-Televisi-n-S-A.png" group-title="🇪🇸 Espagne — Direct FR",TVR La Rioja
-https://5924d3ad0efcf.streamlock.net/riojatv/riojatvlive/playlist.m3u8
 #EXTINF:-1 tvg-id="TVReus.es@SD" tvg-name="TVReus" tvg-logo="https://i.imgur.com/Ee0C8UH.jpg" group-title="🇪🇸 Espagne — Direct FR",TVReus
 https://eu1.servers10.com:8081/8166/index.m3u8
 #EXTINF:-1 tvg-id="UneVinalopo.es@SD" tvg-name="Une Vinalopó" tvg-logo="https://graph.facebook.com/UneVinalopo/picture?width=200&height=200" group-title="📍 C. Valenciana",Une Vinalopó
@@ -1791,6 +1789,8 @@ https://d1zx6l1dn8vaj5.cloudfront.net/out/v1/5e99aa024db04f4a877d37ad9512ef24/in
 https://directes-tv-cat.3catdirectes.cat/live-content/tem1-hls/master.m3u8
 #EXTINF:-1 tvg-id="AgroBrasilTV.br" tvg-name="AgroBrasil TV" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/AgroBrasilTV.br.png" group-title="🇵🇹 Portugal — Direct FR",AgroBrasil TV
 https://live.agrobrasiltv.com.br/memfs/0f1f8f3d-96cb-4792-babe-c2169f30a577.m3u8
+#EXTINF:-1 tvg-id="CubavisionInternacional.cu" tvg-name="Cubavisión Internacional" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/CubavisionInternacional.cu.png" group-title="🇵🇹 Portugal — Direct FR",Cubavisión Internacional
+https://cdn.teveo.cu/live/video/A36pWmuWvZBQskuZ/ngrp:gppfydfzpSUn9Udy.stream/playlist.m3u8
 #EXTINF:-1 tvg-id="HispanTV.ir" tvg-name="HispanTV" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/HispanTV.ir.png" group-title="🇵🇹 Portugal — Direct FR",HispanTV
 https://cloud.odysee.live/content/df0a443c1e8e53babc41fede14548c9b5fd1a6d2/live.m3u8
 #EXTINF:-1 tvg-id="MCMPop.fr@SD" tvg-name="MCM Pop" tvg-logo="https://i.imgur.com/j31lBL7.png" group-title="🇵🇹 Portugal — Direct FR",MCM Pop
@@ -1841,6 +1841,8 @@ https://africa24.vedge.infomaniak.com/livecast/ik:africa24/manifest.m3u8
 https://edge20.vedge.infomaniak.com/livecast/ik:africa24english/manifest.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Air Connect TV" tvg-logo="onnectTV.f" group-title="🇫🇷 France — TNT & Infos",Air Connect TV
 https://tv.airconnectradio.com/live.m3u8
+#EXTINF:-1 tvg-id="FR23000013B" tvg-name="Al Jazeera" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR23000013B_20251118T015405SQUARE.png" group-title="🇫🇷 France — TNT & Infos",Al Jazeera
+https://jmp2.uk/stvp-FR23000013B
 #EXTINF:-1 tvg-id="AlerteaMalibu.us@France" tvg-name="Alerte a Malibu" tvg-logo="https://i.imgur.com/hBiB6uk.png" group-title="🇫🇷 France — TNT & Infos",Alerte a Malibu
 https://jmp2.uk/plu-60afaa535580be0007ac9ee4.m3u8
 #EXTINF:-1 tvg-id="FR3600007GW" tvg-name="Alerte Cobra" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR3600007GW_20261006T034032SQUARE.png" group-title="🇫🇷 France — TNT & Infos",Alerte Cobra
@@ -1871,14 +1873,46 @@ https://livevideo.vedge.infomaniak.com/livecast/ik:bblackclassik/manifest.m3u8
 https://raw.githubusercontent.com/Paradise-91/ParaTV/main/streams/rtl/be/belrtl.m3u8
 #EXTINF:-1 tvg-id="FR1400003Y0" tvg-name="BFM 2" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR1400003Y0_20241015T040216SQUARE.png" group-title="🇫🇷 France — TNT & Infos",BFM 2
 https://jmp2.uk/stvp-FR1400003Y0
+#EXTINF:-1 tvg-id="BFMAlsace.fr@SD" tvg-name="BFM Alsace" tvg-logo="https://i.imgur.com/iRsbEpg.png" group-title="🇫🇷 France — TNT & Infos",BFM Alsace
+https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_ALSACE/index.m3u8?end=END&start=LIVE
 #EXTINF:-1 tvg-id="BFMBusiness.fr@SD" tvg-name="BFM Business" tvg-logo="https://i.imgur.com/psqIHn4.png" group-title="🇫🇷 France — TNT & Infos",BFM Business
-https://jmp2.uk/stvp-FRBD4100006OC
+https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_BUSINESS/index.m3u8?end=END&start=LIVE
+#EXTINF:-1 tvg-id="BFMCotedAzur.fr@SD" tvg-name="BFM Cote d'Azur" tvg-logo="https://i.imgur.com/iiVFvIw.png" group-title="🇫🇷 France — TNT & Infos",BFM Cote d'Azur
+https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_NICECOTEDAZUR/index.m3u8?end=END&start=LIVE
+#EXTINF:-1 tvg-id="BFMDICIAlpesduSud.fr@SD" tvg-name="BFM DICI Alpes du Sud" tvg-logo="https://i.imgur.com/bV77l68.png" group-title="🇫🇷 France — TNT & Infos",BFM DICI Alpes du Sud
+https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_DICI_ALPESDUSUD/index.m3u8?end=END&start=LIVE
+#EXTINF:-1 tvg-id="DiciTvProvence.fr" tvg-name="BFM DICI HAUTE PROVENCE" tvg-logo="https://static-cdn.tv.sfr.net/data/img/apps/chaines/logos/img300BFMdiciHPcoul.png" group-title="🇫🇷 France — TNT & Infos",BFM DICI HAUTE PROVENCE
+https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_DICI_HAUTEPROVENCE/index.m3u8?start=LIVE&end=END
+#EXTINF:-1 tvg-id="BFMDICIHauteProvence.fr@SD" tvg-name="BFM DICI Haute-Provence" tvg-logo="https://i.imgur.com/bV77l68.png" group-title="🇫🇷 France — TNT & Infos",BFM DICI Haute-Provence
+https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_DICI_HAUTEPROVENCE/index.m3u8?end=END&start=LIVE
 #EXTINF:-1 tvg-id="BFMGrandLille.fr" tvg-name="BFM Grand Lille" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/BFMGrandLille.fr.png" group-title="🇫🇷 France — TNT & Infos",BFM Grand Lille
 https://live-cdn-bfmtvlil-euw1.bfmtv.bct.nextradiotv.com/master.m3u8
+#EXTINF:-1 tvg-id="BFMGrandLittoral.fr@SD" tvg-name="BFM Grand Littoral" tvg-logo="https://i.imgur.com/j7F9MwH.png" group-title="🇫🇷 France — TNT & Infos",BFM Grand Littoral
+https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFMGRANDLITTORAL/index.m3u8?end=END&start=LIVE
 #EXTINF:-1 tvg-id="BFMGrandLittoral.fr" tvg-name="BFM Grand Littoral TV" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/BFMGrandLittoral.fr.png" group-title="🇫🇷 France — TNT & Infos",BFM Grand Littoral TV
 https://live-cdn-bfmtvgdl-euw1.bfmtv.bct.nextradiotv.com/master.m3u8
 #EXTINF:-1 tvg-id="FR300004J5" tvg-name="BFM Grands Reportages" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR300004J5_20241015T040221SQUARE.png" group-title="🇫🇷 France — TNT & Infos",BFM Grands Reportages
 https://jmp2.uk/stvp-FR300004J5
+#EXTINF:-1 tvg-id="BFMLyon.fr@SD" tvg-name="BFM Lyon" tvg-logo="https://i.imgur.com/0uiiZRo.png" group-title="🇫🇷 France — TNT & Infos",BFM Lyon
+https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_LYON/index.m3u8?end=END&start=LIVE
+#EXTINF:-1 tvg-id="BFMMarseille.fr@SD" tvg-name="BFM Marseille" tvg-logo="https://i.imgur.com/h7t0l6q.png" group-title="🇫🇷 France — TNT & Infos",BFM Marseille
+https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_MARSEILLEPROV/index.m3u8?end=END&start=LIVE
+#EXTINF:-1 tvg-id="ProvenceAzur.fr" tvg-name="BFM MARSEILLE PROVENCE" tvg-logo="https://static-cdn.tv.sfr.net/data/img/apps/chaines/logos/img300BFMmarseillecoul.png" group-title="🇫🇷 France — TNT & Infos",BFM MARSEILLE PROVENCE
+https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_MARSEILLEPROV/index.m3u8?start=LIVE&end=END
+#EXTINF:-1 tvg-id="AzurTV.fr" tvg-name="BFM NICE COTE D'AZUR" tvg-logo="https://static-cdn.tv.sfr.net/data/img/apps/chaines/logos/img300BFMnicecoul.png" group-title="🇫🇷 France — TNT & Infos",BFM NICE COTE D'AZUR
+https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_NICECOTEDAZUR/index.m3u8?start=LIVE&end=END
+#EXTINF:-1 tvg-id="BFMNormandie.fr@SD" tvg-name="BFM Normandie" tvg-logo="https://i.imgur.com/WWWQ44G.png" group-title="🇫🇷 France — TNT & Infos",BFM Normandie
+https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_NORMANDIE/index.m3u8?end=END&start=LIVE
+#EXTINF:-1 tvg-id="BFMTechCo.fr@SD" tvg-name="BFM Tech & Co" tvg-logo="https://i.imgur.com/FQ0FpXV.png" group-title="🇫🇷 France — TNT & Infos",BFM Tech & Co
+https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_TECHANDCO/index.m3u8?end=END&start=LIVE
+#EXTINF:-1 tvg-id="VarAzur.fr" tvg-name="BFM TOULON VAR" tvg-logo="https://static-cdn.tv.sfr.net/data/img/apps/chaines/logos/img300BFMtouloncoul.png" group-title="🇫🇷 France — TNT & Infos",BFM TOULON VAR
+https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_TOULONVAR/index.m3u8?start=LIVE&end=END
+#EXTINF:-1 tvg-id="BFM2.fr" tvg-name="BFM TV 2" tvg-logo="https://static-cdn.tv.sfr.net/data/img/apps/chaines/logos/img300BFM2coul.png" group-title="🇫🇷 France — TNT & Infos",BFM TV 2
+https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM2/index.m3u8?start=LIVE&end=END
+#EXTINF:-1 tvg-id="BFMGrandsReportages.fr" tvg-name="BFM TV GRANDS REPORTAGES" tvg-logo="https://static-cdn.tv.sfr.net/data/img/apps/chaines/logos/img300BFMGRANDSREPORTAGEScoul.png" group-title="🇫🇷 France — TNT & Infos",BFM TV GRANDS REPORTAGES
+https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_GRANDSREPORTAGES/index.m3u8?start=LIVE&end=END
+#EXTINF:-1 tvg-id="BFMVar.fr@SD" tvg-name="BFM Var" tvg-logo="https://i.imgur.com/vp1oVj3.png" group-title="🇫🇷 France — TNT & Infos",BFM Var
+https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_TOULONVAR/index.m3u8?end=END&start=LIVE
 #EXTINF:-1 tvg-id="BFM2.fr@HD" tvg-name="BFM2" tvg-logo="https://alloforfait.fr/wp-content/uploads/2024/03/logo-bfm2-300x200.jpg" group-title="🇫🇷 France — TNT & Infos",BFM2
 https://d1ib1gsg71oarf.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-scp7wda722jph/BFM2_FR.m3u8
 #EXTINF:-1 tvg-id="BIPTV.fr@SD" tvg-name="BIP TV" tvg-logo="https://i.imgur.com/YQjm4U5.png" group-title="🇫🇷 France — TNT & Infos",BIP TV
@@ -2071,6 +2105,8 @@ https://jmp2.uk/stvp-FRBB49000033R
 https://jmp2.uk/stvp-FR70000809
 #EXTINF:-1 tvg-id="FRAJ38000061J" tvg-name="iCarly" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FRAJ38000061J_20241106T142552SQUARE.png" group-title="🇫🇷 France — TNT & Infos",iCarly
 https://jmp2.uk/stvp-FRAJ38000061J
+#EXTINF:-1 tvg-id="ILTV.fr@SD" tvg-name="ILTV" tvg-logo="https://i.imgur.com/fVhrJHK.png" group-title="🇫🇷 France — TNT & Infos",ILTV
+https://live.creacast.com/iltv/smil:iltv.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="INA" tvg-logo="" group-title="🇫🇷 France — TNT & Infos",INA
 https://raw.githubusercontent.com/schumijo/iptv/main/playlists/francetv/ina.m3u8
 #EXTINF:-1 tvg-id="InazumaEleven.us@France" tvg-name="Inazuma Eleven" tvg-logo="https://i.imgur.com/pLv0T3D.png" group-title="🇫🇷 France — TNT & Infos",Inazuma Eleven
@@ -2327,6 +2363,8 @@ https://raw.githubusercontent.com/Paradise-91/ParaTV/main/streams/t18/t18-dm.m3u
 https://tebeo.streamakaci.tv/tebeo/tebeo-multi/playlist.m3u8
 #EXTINF:-1 tvg-id="FRBD4100010ZZ" tvg-name="Tech & Co" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FRBD4100010ZZ_20241015T042850SQUARE.png" group-title="🇫🇷 France — TNT & Infos",Tech & Co
 https://jmp2.uk/stvp-FRBD4100010ZZ
+#EXTINF:-1 tvg-id="01TV.fr" tvg-name="TECH&CO" tvg-logo="https://freebox.cdn.scw.iliad.fr/medium_logo_TECH_and_Co_fondblanc_freebox_1000x1000_dbcd77195a.png" group-title="🇫🇷 France — TNT & Infos",TECH&CO
+https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_TECHANDCO/index.m3u8?start=LIVE&end=END
 #EXTINF:-1 tvg-id="FRBC14000010C" tvg-name="Tele.Novela" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FRBC14000010C_20241015T042852SQUARE.png" group-title="🇫🇷 France — TNT & Infos",Tele.Novela
 https://jmp2.uk/stvp-FRBC14000010C
 #EXTINF:-1 tvg-id="Teva.fr@SD" tvg-name="Teva" tvg-logo="https://i.imgur.com/kDW0hN5.png" group-title="🇫🇷 France — TNT & Infos",Teva
@@ -2405,66 +2443,26 @@ https://jmp2.uk/stvp-FR360000680
 https://7689426c.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/U2Ftc3VuZy1mcl9aZWVNYWdpY19ITFM/playlist.m3u8
 #EXTINF:-1 tvg-id="zenith.fr@HD" tvg-name="zenith" tvg-logo="https://znth.tv/images/logo.png" group-title="🇫🇷 France — TNT & Infos",zenith
 https://live.azenagroup.com/zenith/index.ll.m3u8
-#EXTINF:-1 tvg-id="FR23000013B" tvg-name="Al Jazeera" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR23000013B_20251118T015405SQUARE.png" group-title="🇫🇷 France — TNT & Infos",Al Jazeera
-https://jmp2.uk/stvp-FR23000013B
 #EXTINF:-1 tvg-id="ARTEFrench.fr" tvg-name="Arte Ⓖ" tvg-logo="https://api-cdn.arte.tv/img/v2/image/j4EoSJjX26uySVWdmt3EmS/1920x1080" group-title="🇫🇷 France — TNT & Infos",Arte Ⓖ
 https://artesimulcast.akamaized.net/hls/live/2031003/artelive_fr/index.m3u8
 #EXTINF:-1 tvg-id="FR2900001UF" tvg-name="BBC Series" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR2900001UF_20250916T003553SQUARE.png" group-title="🇫🇷 France — TNT & Infos",BBC Series
 https://jmp2.uk/stvp-FR2900001UF
 #EXTINF:-1 tvg-id="FR1400001VU" tvg-name="Beyblade" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR1400001VU_20260421T125702SQUARE.png" group-title="🇫🇷 France — TNT & Infos",Beyblade
 https://jmp2.uk/stvp-FR1400001VU
-#EXTINF:-1 tvg-id="BFMAlsace.fr@SD" tvg-name="BFM Alsace" tvg-logo="https://i.imgur.com/iRsbEpg.png" group-title="🇫🇷 France — TNT & Infos",BFM Alsace
-https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_ALSACE/index.m3u8?end=END&start=LIVE
-#EXTINF:-1 tvg-id="BFMCotedAzur.fr@SD" tvg-name="BFM Cote d'Azur" tvg-logo="https://i.imgur.com/iiVFvIw.png" group-title="🇫🇷 France — TNT & Infos",BFM Cote d'Azur
-https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_NICECOTEDAZUR/index.m3u8?end=END&start=LIVE
-#EXTINF:-1 tvg-id="BFMDICIAlpesduSud.fr@SD" tvg-name="BFM DICI Alpes du Sud" tvg-logo="https://i.imgur.com/bV77l68.png" group-title="🇫🇷 France — TNT & Infos",BFM DICI Alpes du Sud
-https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_DICI_ALPESDUSUD/index.m3u8?end=END&start=LIVE
-#EXTINF:-1 tvg-id="DiciTvProvence.fr" tvg-name="BFM DICI HAUTE PROVENCE" tvg-logo="https://static-cdn.tv.sfr.net/data/img/apps/chaines/logos/img300BFMdiciHPcoul.png" group-title="🇫🇷 France — TNT & Infos",BFM DICI HAUTE PROVENCE
-https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_DICI_HAUTEPROVENCE/index.m3u8?start=LIVE&end=END
-#EXTINF:-1 tvg-id="BFMDICIHauteProvence.fr@SD" tvg-name="BFM DICI Haute-Provence" tvg-logo="https://i.imgur.com/bV77l68.png" group-title="🇫🇷 France — TNT & Infos",BFM DICI Haute-Provence
-https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_DICI_HAUTEPROVENCE/index.m3u8?end=END&start=LIVE
-#EXTINF:-1 tvg-id="BFMGrandLittoral.fr@SD" tvg-name="BFM Grand Littoral" tvg-logo="https://i.imgur.com/j7F9MwH.png" group-title="🇫🇷 France — TNT & Infos",BFM Grand Littoral
-https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFMGRANDLITTORAL/index.m3u8?end=END&start=LIVE
-#EXTINF:-1 tvg-id="BFMLyon.fr@SD" tvg-name="BFM Lyon" tvg-logo="https://i.imgur.com/0uiiZRo.png" group-title="🇫🇷 France — TNT & Infos",BFM Lyon
-https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_LYON/index.m3u8?end=END&start=LIVE
-#EXTINF:-1 tvg-id="BFMMarseille.fr@SD" tvg-name="BFM Marseille" tvg-logo="https://i.imgur.com/h7t0l6q.png" group-title="🇫🇷 France — TNT & Infos",BFM Marseille
-https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_MARSEILLEPROV/index.m3u8?end=END&start=LIVE
-#EXTINF:-1 tvg-id="ProvenceAzur.fr" tvg-name="BFM MARSEILLE PROVENCE" tvg-logo="https://static-cdn.tv.sfr.net/data/img/apps/chaines/logos/img300BFMmarseillecoul.png" group-title="🇫🇷 France — TNT & Infos",BFM MARSEILLE PROVENCE
-https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_MARSEILLEPROV/index.m3u8?start=LIVE&end=END
-#EXTINF:-1 tvg-id="AzurTV.fr" tvg-name="BFM NICE COTE D'AZUR" tvg-logo="https://static-cdn.tv.sfr.net/data/img/apps/chaines/logos/img300BFMnicecoul.png" group-title="🇫🇷 France — TNT & Infos",BFM NICE COTE D'AZUR
-https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_NICECOTEDAZUR/index.m3u8?start=LIVE&end=END
-#EXTINF:-1 tvg-id="BFMNormandie.fr@SD" tvg-name="BFM Normandie" tvg-logo="https://i.imgur.com/WWWQ44G.png" group-title="🇫🇷 France — TNT & Infos",BFM Normandie
-https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_NORMANDIE/index.m3u8?end=END&start=LIVE
-#EXTINF:-1 tvg-id="BFMTechCo.fr@SD" tvg-name="BFM Tech & Co" tvg-logo="https://i.imgur.com/FQ0FpXV.png" group-title="🇫🇷 France — TNT & Infos",BFM Tech & Co
-https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_TECHANDCO/index.m3u8?end=END&start=LIVE
-#EXTINF:-1 tvg-id="VarAzur.fr" tvg-name="BFM TOULON VAR" tvg-logo="https://static-cdn.tv.sfr.net/data/img/apps/chaines/logos/img300BFMtouloncoul.png" group-title="🇫🇷 France — TNT & Infos",BFM TOULON VAR
-https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_TOULONVAR/index.m3u8?start=LIVE&end=END
-#EXTINF:-1 tvg-id="BFM2.fr" tvg-name="BFM TV 2" tvg-logo="https://static-cdn.tv.sfr.net/data/img/apps/chaines/logos/img300BFM2coul.png" group-title="🇫🇷 France — TNT & Infos",BFM TV 2
-https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM2/index.m3u8?start=LIVE&end=END
-#EXTINF:-1 tvg-id="BFMGrandsReportages.fr" tvg-name="BFM TV GRANDS REPORTAGES" tvg-logo="https://static-cdn.tv.sfr.net/data/img/apps/chaines/logos/img300BFMGRANDSREPORTAGEScoul.png" group-title="🇫🇷 France — TNT & Infos",BFM TV GRANDS REPORTAGES
-https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_GRANDSREPORTAGES/index.m3u8?start=LIVE&end=END
-#EXTINF:-1 tvg-id="BFMVar.fr@SD" tvg-name="BFM Var" tvg-logo="https://i.imgur.com/vp1oVj3.png" group-title="🇫🇷 France — TNT & Infos",BFM Var
-https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_TOULONVAR/index.m3u8?end=END&start=LIVE
 #EXTINF:-1 tvg-id="BTLTV.nl@SD" tvg-name="BTL TV (Netherlands)" tvg-logo="https://yt3.googleusercontent.com/ytc/APkrFKZYgQTsDhkbaqmPRCPZIf0UgZqF1wa6aG2eo8ti=s176-c-k-c0x00ffffff-no-rj-mo" group-title="🇫🇷 France — TNT & Infos",BTL TV (Netherlands)
 https://cdn.liveplustv.com/v1/live/btl-tv/master.m3u8
-#EXTINF:-1 tvg-id="ILTV.fr@SD" tvg-name="ILTV" tvg-logo="https://i.imgur.com/fVhrJHK.png" group-title="🇫🇷 France — TNT & Infos",ILTV
-https://live.creacast.com/iltv/smil:iltv.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="LEspritSorcier.fr" tvg-name="L'ÉSPRIT SORCIER TV" tvg-logo="https://freebox.cdn.scw.iliad.fr/medium_220_Esprit_sorcier_alpha_orange_800x400_8e6009c26d.png" group-title="🇫🇷 France — TNT & Infos",L'ÉSPRIT SORCIER TV
 https://edge17.vedge.infomaniak.com/livecast/ik:bazikafrica/manifest.m3u8
 #EXTINF:-1 tvg-id="FR400000413" tvg-name="Mayday: Catastrophe Aérienne" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR400000413_20251209T004503SQUARE.png" group-title="🇫🇷 France — TNT & Infos",Mayday: Catastrophe Aérienne
 https://jmp2.uk/stvp-FR400000413
 #EXTINF:-1 tvg-id="FR44000015M" tvg-name="Metal.Rocks" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR44000015M_20260609T043411SQUARE.png" group-title="🇫🇷 France — TNT & Infos",Metal.Rocks
 https://jmp2.uk/stvp-FR44000015M
-#EXTINF:-1 tvg-id="MoselleTV.fr@SD" tvg-name="Moselle TV" tvg-logo="https://i.imgur.com/hrm5QnU.png" group-title="🇫🇷 France — TNT & Infos",Moselle TV
-https://live.creacast.com/mirabelletv/smil:mirabelletv.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="FR42000023H" tvg-name="Moviesphere" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR42000023H_20260324T034945SQUARE.png" group-title="🇫🇷 France — TNT & Infos",Moviesphere
 https://jmp2.uk/stvp-FR42000023H
 #EXTINF:-1 tvg-id="RMCLife.fr" tvg-name="RMC Life (ex-Chérie 25)" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Ch%C3%A9rie_25_2015_logo.svg/500px-Ch%C3%A9rie_25_2015_logo.svg.png" group-title="🇫🇷 France — TNT & Infos",RMC Life (ex-Chérie 25)
 http://145.239.5.177/333/index.m3u8
 #EXTINF:-1 tvg-id="FR2100001VM" tvg-name="Rookie Blue" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR2100001VM_20260609T043419SQUARE.png" group-title="🇫🇷 France — TNT & Infos",Rookie Blue
 https://jmp2.uk/stvp-FR2100001VM
-#EXTINF:-1 tvg-id="01TV.fr" tvg-name="TECH&CO" tvg-logo="https://freebox.cdn.scw.iliad.fr/medium_logo_TECH_and_Co_fondblanc_freebox_1000x1000_dbcd77195a.png" group-title="🇫🇷 France — TNT & Infos",TECH&CO
-https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_TECHANDCO/index.m3u8?start=LIVE&end=END
 #EXTINF:-1 tvg-id="TiVi5Monde.fr@SD" tvg-name="TiVi5 Monde" tvg-logo="https://i.imgur.com/fVVKpmk.png" group-title="🇫🇷 France — TNT & Infos",TiVi5 Monde
 https://ott.tv5monde.com/Content/HLS/Live/channel(tivi5)/variant.m3u8
 #EXTINF:-1 tvg-id="TV5MondeEurope.fr" tvg-name="TV5 Monde Europe" tvg-logo="https://i.imgur.com/uPmwTo9.png" group-title="🇫🇷 France — TNT & Infos",TV5 Monde Europe
@@ -2593,8 +2591,6 @@ https://cdn.pishow.tv/ott/live/1161/master.m3u8
 https://na.linear.zype.com/e0bd0e23-a958-4e43-8164-4f2fef8876a8/fd3614bd-90bf-4530-a277-65ae3a1720c8-zype/live.m3u8
 #EXTINF:-1 tvg-id="FRBD3600001BQ" tvg-name="Drive TV" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FRBD3600001BQ_20261020T053548SQUARE.png" group-title="⚽ Sport",Drive TV
 https://jmp2.uk/stvp-FRBD3600001BQ
-#EXTINF:-1 tvg-id="DSportsUruguayPremium.uy@SD" tvg-name="DSports Uruguay Premium" tvg-logo="https://i.imgur.com/d2ZVpVo.png" group-title="⚽ Sport",DSports Uruguay Premium
-http://186.33.57.100:8000/play/a2o3/index.m3u8
 #EXTINF:-1 tvg-id="DTPlay.bo@SD" tvg-name="DT Play" tvg-logo="https://i.imgur.com/2nVIjho.png" group-title="⚽ Sport",DT Play
 https://stmv1.deportetotal.com.bo/demo/demo/playlist.m3u8
 #EXTINF:-1 tvg-id="ElCanaldelFutbol.ec@SD" tvg-name="El Canal del Futbol" tvg-logo="https://i.imgur.com/Wj5ZaJw.png" group-title="⚽ Sport",El Canal del Futbol
@@ -2635,6 +2631,10 @@ http://85.237.89.160:9590/usa-s/ESPN-2-HD/index.m3u8
 http://38.211.118.56:50002/play/a0fa/index.m3u8
 #EXTINF:-1 tvg-id="ESPN3LatinAmerica.us@South" tvg-name="ESPN 3 Latin America" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/ESPN3_Logo.png/960px-ESPN3_Logo.png" group-title="⚽ Sport",ESPN 3 Latin America
 http://38.250.174.39:8199/play/a01l/index.m3u8
+#EXTINF:-1 tvg-id="ESPN4LatinAmerica.us@South" tvg-name="ESPN 4 Latin America" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/ESPN_4_logo.svg/960px-ESPN_4_logo.svg.png" group-title="⚽ Sport",ESPN 4 Latin America
+http://38.250.174.39:8199/play/a03i/index.m3u8
+#EXTINF:-1 tvg-id="ESPN6LatinAmerica.us@SD" tvg-name="ESPN 6 Latin America" tvg-logo="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/ESPN_6_logo.svg/960px-ESPN_6_logo.svg.png" group-title="⚽ Sport",ESPN 6 Latin America
+http://38.250.174.39:8199/play/a01a/index.m3u8
 #EXTINF:-1 tvg-id="ESPNDeportes.us@SD" tvg-name="ESPN Deportes" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/ESPN_Deportes.svg/960px-ESPN_Deportes.svg.png" group-title="⚽ Sport",ESPN Deportes
 http://168.228.194.242:48002/play/a0of/index.m3u8
 #EXTINF:-1 tvg-id="ESPNLatinAmerica.us@Colombia" tvg-name="ESPN Latin America Colombia" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/ESPN_wordmark.svg/960px-ESPN_wordmark.svg.png" group-title="⚽ Sport",ESPN Latin America Colombia
@@ -2981,8 +2981,6 @@ http://88.212.15.50/live/test_sport_2/playlist.m3u8
 http://88.212.7.14/live/sport2_cz_avc_25p/playlist.m3u8
 #EXTINF:-1 tvg-id="Sportitalia.it@SD" tvg-name="Sportitalia" tvg-logo="https://i.imgur.com/0CJGGgd.png" group-title="⚽ Sport",Sportitalia
 https://distribution.sportitalialive.it/sportitalia/sihd_abr2/playlist.m3u8
-#EXTINF:-1 tvg-id="SportitaliaSolocalcio.it@SD" tvg-name="Sportitalia Solocalcio" tvg-logo="https://i.imgur.com/hu56Ya5.png" group-title="⚽ Sport",Sportitalia Solocalcio
-https://distribution.sportitalialive.it/sportitalia/sisolocalcio_abr/playlist.m3u8
 #EXTINF:-1 tvg-id="SportsFirstTV.us@SD" tvg-name="Sports First TV" tvg-logo="https://i.imgur.com/Vxnwrjm.png" group-title="⚽ Sport",Sports First TV
 https://do5w74cshknmq.cloudfront.net/scheduler/scheduleMaster/442.m3u8
 #EXTINF:-1 tvg-id="SportsTelevision.kp@HD" tvg-name="Sports Television" tvg-logo="https://i.imgur.com/HvFpGeH.png" group-title="⚽ Sport",Sports Television
@@ -3079,10 +3077,6 @@ https://dethich.pw/thvl4/index.m3u8
 https://live.enfoque.media:5443/live/streams/vinxtv.m3u8
 #EXTINF:-1 tvg-id="Volleyball.ru@SD" tvg-name="Volleyball" tvg-logo="https://smotreshka.server-img.lfstrm.tv/images/media/59/20/592021ab74bddb93907e2b18997215a9.png" group-title="⚽ Sport",Volleyball
 https://fonbet.mediacdn.ru/live/volleyball/playlist.m3u8
-#EXTINF:-1 tvg-id="VTVPlus.uy@SD" tvg-name="VTV Plus" tvg-logo="https://i.imgur.com/nlHDv90.png" group-title="⚽ Sport",VTV Plus
-http://186.33.57.100:8000/play/a1st/index.m3u8
-#EXTINF:-1 tvg-id="VTV6.vn@HD" tvg-name="VTV6" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/4/4e/VTV6_new_logo_2026.webp" group-title="⚽ Sport",VTV6
-https://dethich.pw/vtv6/index.m3u8
 #EXTINF:-1 tvg-id="WSport.za@SD" tvg-name="W-Sport" tvg-logo="https://i.imgur.com/K4GDwMp.png" group-title="⚽ Sport",W-Sport
 http://88.212.7.14/live/wsport_atk/index.m3u8
 #EXTINF:-1 tvg-id="WillowSports.us@SD" tvg-name="Willow Sports" tvg-logo="https://provider-static.plex.tv/epg/cms/production/acf3d1d8-c53e-49ca-86e9-0d9410b106b4/Willow_Sports_dark_Background_1500_1000_color.png" group-title="⚽ Sport",Willow Sports
@@ -3169,6 +3163,8 @@ https://1853185335.rsc.cdn77.org/K192/tv/playlist.m3u8
 https://kwtspta.cdn.mangomolo.com/sp/smil:sp.stream.smil/chunklist.m3u8
 #EXTINF:-1 tvg-id="KTVSportPlus.kw@SD" tvg-name="KTV Sport Plus" tvg-logo="https://i.imgur.com/l4oX0gf.png" group-title="⚽ Sport",KTV Sport Plus
 https://kwtsplta.cdn.mangomolo.com/spl/smil:spl.stream.smil/chunklist.m3u8
+#EXTINF:-1 tvg-id="ONSports.vn@HD" tvg-name="ON Sports HD" tvg-logo="https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/refs/heads/master/ON%20Sports.png" group-title="⚽ Sport",ON Sports HD
+http://antm.dynu.net:14285/rtp/232.84.1.208:9222
 #EXTINF:-1 tvg-id="SkySportF1.de@SD" tvg-name="Sky Sport F1" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Sky_Sport_F1_-_Logo_2020.svg/960px-Sky_Sport_F1_-_Logo_2020.svg.png" group-title="⚽ Sport",Sky Sport F1
 http://94.130.48.67:8042/stream/51/index.m3u8
 #EXTINF:-1 tvg-id="SkySportGolf.de@SD" tvg-name="Sky Sport Golf" tvg-logo="https://i.imgur.com/nhhbHvs.png" group-title="⚽ Sport",Sky Sport Golf
@@ -3215,6 +3211,8 @@ https://ocshls-2-olympicchannel.akamaized.net/ocshls/OCTV_1.m3u8
 https://svs.itworkscdn.net/smc4sportslive/smc4tv.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="SkyRacing2.au@SD" tvg-name="Sky Racing 2" tvg-logo="https://i.imgur.com/TxQvFnQ.png" group-title="⚽ Sport",Sky Racing 2
 https://skylivetab-new.akamaized.net/hls/live/2038781/sky2/index.m3u8
+#EXTINF:-1 tvg-id="Sportitalia24.it@SD" tvg-name="Sportitalia 24" tvg-logo="https://i.imgur.com/RSwnoLn.png" group-title="⚽ Sport",Sportitalia 24
+https://di-yx2saj20.vo.lswcdn.net/sportitalia/smil:silive24.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="SportitaliaMotori.it@SD" tvg-name="Sportitalia Motori" tvg-logo="https://i.imgur.com/hu56Ya5.png" group-title="⚽ Sport",Sportitalia Motori
 https://di-yx2saj20.vo.lswcdn.net/sportitalia/smil:simotori.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="SuspilneSport.ua@SD" tvg-name="Suspilne. Sport" tvg-logo="https://i.imgur.com/16IhU0M.png" group-title="⚽ Sport",Suspilne. Sport

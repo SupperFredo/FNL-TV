@@ -169,18 +169,8 @@
   <!-- Modal Sync GitHub -->
   <div class="modal-bg" id="syncModal">
     <div class="modal">
-      <h3>Sync GitHub (TV ↔ Mobile ↔ Web ↔ Tesla)</h3>
-      <p style="font-size:0.8rem;color:var(--muted);">Les chaînes ajoutées ou modifiées sont enregistrées dans <code>docs/data/user_sync.json</code> sur ton dépôt et partagées sur tous tes appareils.</p>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-        <div><label>Owner</label><input id="syOwner" /></div>
-        <div><label>Repo</label><input id="syRepo" /></div>
-      </div>
-      <div><label>GitHub Token (PAT — Contents: Read &amp; Write)</label><input id="syToken" type="password" placeholder="ghp_... ou github_pat_..." /></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button class="btn primary" id="sySaveBtn" style="flex:1;justify-content:center;">Enregistrer</button>
-        <button class="btn" id="syPullBtn" style="flex:1;justify-content:center;">⬇️ Pull</button>
-        <button class="btn" id="syPushBtn" style="flex:1;justify-content:center;">⬆️ Push</button>
-      </div>
+      <h3>Sync Multi-Appareils &amp; Profils (Web ↔ TV ↔ Mobile ↔ Tesla)</h3>
+      <div id="webMultiDeviceSyncBox"></div>
       
       <hr style="border:0;border-top:1px solid var(--border);margin:6px 0;" />
       <h4 style="font-size:0.9rem;font-weight:900;">Proxy HLS Cloudflare &amp; Traduction IA Web</h4>
@@ -535,18 +525,19 @@
     };
 
     document.getElementById("syncModalBtn").onclick = () => {
-      const cfg = BurraStore.getSyncCfg();
-      document.getElementById("syOwner").value = cfg.owner;
-      document.getElementById("syRepo").value = cfg.repo;
-      document.getElementById("syToken").value = cfg.token;
+      BurraStore.renderMultiDeviceSyncWidget("webMultiDeviceSyncBox", {
+        onToast: showToast,
+        onChanged: (nextSync) => {
+          userSync = nextSync || BurraStore.getLocalSync();
+          rebuildMerged();
+        }
+      });
+      if (window.FnlWebPro) {
+        const pIn = document.getElementById("proProxyUrl"); if (pIn) pIn.value = FnlWebPro.state.proxyUrl || "";
+        const gIn = document.getElementById("proGeminiKey"); if (gIn) gIn.value = FnlWebPro.state.geminiKey || "";
+      }
       document.getElementById("syncModal").classList.add("open");
     };
-    document.getElementById("sySaveBtn").onclick = () => {
-      BurraStore.saveSyncCfg({ owner: document.getElementById("syOwner").value, repo: document.getElementById("syRepo").value, branch: "main", token: document.getElementById("syToken").value });
-      showToast("Config Sync enregistrée !");
-    };
-    document.getElementById("syPullBtn").onclick = async () => { userSync = await BurraStore.pullSyncFromGitHub(); rebuildMerged(); showToast("☁️ Synchronisé !"); };
-    document.getElementById("syPushBtn").onclick = async () => { const r = await BurraStore.pushSyncToGitHub(userSync); showToast(r.msg); };
 
     document.getElementById("voiceBtn").onclick = () => {
       BurraStore.startVoice((spoken) => {

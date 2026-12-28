@@ -1,8 +1,22 @@
 {
   "source": "https://streamtest.in/logs",
-  "updated_at": "2026-12-28T15:28:34.479805+00:00",
+  "updated_at": "2026-12-28T16:10:39.845887+00:00",
   "count": 35,
   "channels": [
+    {
+      "name": "AMC (vegafibratv)",
+      "url": "http://vegafibratv.com:8085/AMC/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=vegafibratv.com:8085"
+    },
+    {
+      "name": "calle13 (185)",
+      "url": "http://185.189.225.150:85/calle13/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
     {
       "name": "AJE (live-hls-web-aje-gcp)",
       "url": "https://live-hls-web-aje-gcp.thehlive.com/AJE/02.m3u8",
@@ -219,20 +233,6 @@
       "resolution": "",
       "category": "INT",
       "logo": ""
-    },
-    {
-      "name": "BNT1 (85)",
-      "url": "http://85.11.189.178:8080/BNT1/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "copellalive (delivery)",
-      "url": "https://delivery.two.ftctv.press/live/copellalive/index.m3u8?_ftctv_probe=1798455604578&cookieCheck=1",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=delivery.two.ftctv.press"
     },
     {
       "name": "example.com (example)",

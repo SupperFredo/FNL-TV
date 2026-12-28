@@ -133,22 +133,84 @@
     try { return JSON.parse(localStorage.getItem(LS_XTREAM) || "null"); } catch (_) { return null; }
   }
   function loadResumeMap() {
-    try { return JSON.parse(localStorage.getItem(LS_VOD_RESUME) || "{}"); } catch (_) { return {}; }
+    let localMap = {};
+    try { localMap = JSON.parse(localStorage.getItem(LS_VOD_RESUME) || "{}"); } catch (_) {}
+    const merged = { ...localMap };
+    if (window.FnlCrossDevice && typeof FnlCrossDevice.getProgressList === "function") {
+      FnlCrossDevice.getProgressList().forEach(wp => {
+        if (!wp || !wp.stream_url) return;
+        const k = wp.id || wp.stream_url;
+        const item = {
+          key: k,
+          title: wp.title || "Vidéo",
+          url: wp.stream_url,
+          poster: wp.poster || "",
+          posSec: Math.floor((wp.position_ms || 0) / 1000),
+          durSec: Math.floor((wp.duration_ms || 0) / 1000),
+          updatedAt: wp.updated_at || 0,
+          deviceName: wp.device_name || ""
+        };
+        if (!merged[k] || (item.updatedAt || 0) >= (merged[k].updatedAt || 0)) {
+          merged[k] = item;
+        }
+      });
+    }
+    return merged;
   }
-  function saveResume(key, title, url, poster, posSec, durSec) {
+  function saveResume(key, title, url, poster, posSec, durSec, pushCloud) {
     if (!key || !durSec || durSec < 60) return;
-    const map = loadResumeMap();
+    let map = {};
+    try { map = JSON.parse(localStorage.getItem(LS_VOD_RESUME) || "{}"); } catch (_) {}
+    const devName = (window.BurraStore && BurraStore.getSyncCfg) ? BurraStore.getSyncCfg().deviceName : "";
     if (posSec < 15 || posSec > durSec * 0.94) delete map[key];
-    else map[key] = { key, title, url, poster, posSec: Math.floor(posSec), durSec: Math.floor(durSec), updatedAt: Date.now() };
+    else map[key] = { key, title, url, poster, posSec: Math.floor(posSec), durSec: Math.floor(durSec), updatedAt: Date.now(), deviceName: devName };
     localStorage.setItem(LS_VOD_RESUME, JSON.stringify(map));
+    if (window.FnlCrossDevice && typeof FnlCrossDevice.saveProgress === "function") {
+      FnlCrossDevice.saveProgress({
+        id: key, title, type: String(key).startsWith("xtep_") ? "series" : String(key).startsWith("wcu_") ? "replay" : "movie",
+        stream_url: url, poster, source_name: "FNL TV Pro",
+        position_ms: Math.floor(posSec * 1000), duration_ms: Math.floor(durSec * 1000)
+      }, Boolean(pushCloud));
+    }
   }
   function loadFavSet() {
-    try { return new Set(JSON.parse(localStorage.getItem(LS_PRO_FAVS) || "[]")); } catch (_) { return new Set(); }
+    const s = new Set();
+    try { JSON.parse(localStorage.getItem(LS_PRO_FAVS) || "[]").forEach(id => s.add(id)); } catch (_) {}
+    if (window.BurraStore && typeof BurraStore.getLocalSync === "function") {
+      const sy = BurraStore.getLocalSync();
+      (sy.cine_watchlist || []).forEach(id => s.add(id));
+      (sy.iptv_favorites || []).forEach(f => { if (f && f.id) s.add(f.id); });
+    }
+    return s;
   }
   function toggleFavId(id) {
     const s = loadFavSet();
-    if (s.has(id)) s.delete(id); else s.add(id);
+    const added = !s.has(id);
+    if (added) s.add(id); else s.delete(id);
     localStorage.setItem(LS_PRO_FAVS, JSON.stringify(Array.from(s)));
+    if (window.BurraStore && typeof BurraStore.getLocalSync === "function") {
+      const sy = BurraStore.getLocalSync();
+      const vodObj = (st.xtVod || []).find(x => x.id === id);
+      const serObj = (st.xtSeries || []).find(x => x.id === id);
+      sy.cine_watchlist = added
+        ? [...new Set([id, ...(sy.cine_watchlist || [])])].slice(0, 300)
+        : (sy.cine_watchlist || []).filter(x => x !== id);
+      if (added && (vodObj || serObj)) {
+        const ref = vodObj || serObj;
+        const favItem = {
+          id, title: ref.title || "IPTV", type: vodObj ? "movie" : "series",
+          poster_url: ref.poster || "", year: ref.year || "", rating: String(ref.rating || ""),
+          stream_url: (vodObj && vodObj.url) || "", category: ref.category || "IPTV",
+          source_name: "IPTV Web", added_at: Date.now()
+        };
+        sy.iptv_favorites = [favItem, ...(sy.iptv_favorites || []).filter(x => x && x.id !== id)].slice(0, 250);
+      } else if (!added) {
+        sy.iptv_favorites = (sy.iptv_favorites || []).filter(x => x && x.id !== id);
+      }
+      BurraStore.saveLocalSync(sy);
+      if (BurraStore.getSyncCfg().token) BurraStore.pushSyncToGitHub(sy).catch(() => {});
+    }
+    notify(added ? "Ajouté aux favoris IPTV (synchronisé)" : "Retiré des favoris IPTV");
     renderBody();
   }
 
@@ -515,7 +577,7 @@
         <div style="display:flex;align-items:center;gap:8px;min-width:0;">
           <img src="./icon.svg" style="width:28px;height:28px;border-radius:7px;" alt="FNL" />
           <div>
-            <div style="font-weight:900;font-size:0.96rem;">FNL TV Pro Hub <span style="color:#E50914;">v4.3</span></div>
+            <div style="font-weight:900;font-size:0.96rem;">FNL TV Pro Hub <span style="color:#E50914;">v4.8</span></div>
             <div id="fnlProStatus" style="font-size:0.7rem;color:#9898AE;">Xtream VOD & Séries · Catch-Up Natif · Matchs · Sync Cloud</div>
           </div>
         </div>
@@ -583,15 +645,19 @@
         </div>
 
         <div style="background:#131520;border:1px solid rgba(255,255,255,0.09);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;">
-          <div style="font-weight:900;font-size:0.95rem;">Proxy HLS Cloudflare & Sync Cloud GitHub (Multi-Appareils)</div>
+          <div style="font-weight:900;font-size:0.95rem;">Proxy HLS Cloudflare (Débloque HTTP &amp; CORS)</div>
           <input id="fphProxyIn" class="fph-in" placeholder="https://fnltv-proxy.ton-compte.workers.dev (débloque HTTP/CORS)" value="${pUrl}" />
-          <input id="fphPatIn" class="fph-in" type="password" placeholder="Token GitHub PAT (SupperFredo/FNL-TV)" value="${pat}" />
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="fph-btn green" style="flex:1;" onclick="FnlProHub.saveSyncAndProxy()">Enregistrer Proxy & Token</button>
-            <button class="fph-btn" onclick="FnlProHub.pullCloudSync()">Synchroniser Favoris & Ordre</button>
-          </div>
+          <button class="fph-btn green" onclick="FnlProHub.saveProxyOnly()">Enregistrer Proxy Cloudflare</button>
         </div>
+
+        <div id="fphMultiSyncBox"></div>
       `;
+      if (window.BurraStore && typeof BurraStore.renderMultiDeviceSyncWidget === "function") {
+        BurraStore.renderMultiDeviceSyncWidget("fphMultiSyncBox", {
+          onToast: notify,
+          onChanged: () => { if (typeof window.refreshAll === "function") window.refreshAll(); }
+        });
+      }
       return;
     }
 
@@ -812,7 +878,7 @@
       ${resumes.length ? `<div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;">` + resumes.map((r, ri) =>
         `<div class="fph-row" style="min-width:210px;padding:7px 10px;" onclick="FnlProHub.playResumeIdx(${ri})">
           ${r.poster ? `<img src="${r.poster}" style="width:30px;height:44px;object-fit:cover;border-radius:5px;" onerror="this.style.display='none'" />` : ""}
-          <div style="flex:1;min-width:0;"><div style="font-weight:800;font-size:0.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${r.title}</div><div style="font-size:0.7rem;color:#86EFAC;">Reprendre ${Math.floor(r.posSec / 60)} min</div></div>
+          <div style="flex:1;min-width:0;"><div style="font-weight:800;font-size:0.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${r.title}</div><div style="font-size:0.7rem;color:#86EFAC;">Reprendre ${Math.floor(r.posSec / 60)} min${r.deviceName ? " · " + r.deviceName.slice(0, 14) : ""}</div></div>
         </div>`
       ).join("") + `</div>` : ""}
 
@@ -949,6 +1015,11 @@
       st.xtLive = []; st.xtVod = []; st.xtSeries = [];
       notify("Compte Xtream déconnecté");
       renderBody();
+    },
+    saveProxyOnly() {
+      const pUrl = (document.getElementById("fphProxyIn")?.value || "").trim();
+      if (window.FnlWebPro) FnlWebPro.saveConfig({ proxyUrl: pUrl });
+      notify("Proxy Cloudflare enregistré !");
     },
     saveSyncAndProxy() {
       const pUrl = (document.getElementById("fphProxyIn")?.value || "").trim();

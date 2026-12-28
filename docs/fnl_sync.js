@@ -1,7 +1,7 @@
-// FNL-TV × Burra TV Shared Web & Tesla Engine (I18N FR/PT/ES + GitHub Sync + CRUD + Voice)
+// FNL-TV x Burra TV Shared Web, iOS & Tesla Engine v4.7.0 (I18N FR/PT/ES + Selective Multi-Device GitHub Sync v2 + Cross-Device Resume + CRUD + Voice)
 const BURRA_I18N = {
   fr: {
-    flag: "🇫🇷", name: "Français", speech: "fr-FR",
+    flag: "FR", name: "Français", speech: "fr-FR",
     all: "Tout", es: "ES", pt: "PT", fr: "FR", foot: "Sports", nhl: "NHL", fav: "Favoris", custom: "Perso", replay: "Replay",
     frOk: "Sans VPN", withVpn: "+ VPN", addCh: "+ Chaîne", syncBtn: "Sync", voiceBtn: "Voix",
     search: "Nom ou n° (1, Extremadura, RTP, Foot, NHL...)",
@@ -10,68 +10,331 @@ const BURRA_I18N = {
     save: "Enregistrer", close: "Fermer", del: "Masquer / Suppr.", autoMeta: "Auto Logo & Guide EPG",
     syncPull: "Synchroniser", syncPush: "Envoyer sur GitHub",
     editorAdd: "Ajouter une chaîne", editorEdit: "Modifier la chaîne",
-    voiceListening: "🎙️ Parle maintenant (ex: 'TV Galicia', 'Chaîne 3', 'RTP 1')..."
+    voiceListening: "Parle maintenant (ex: 'TV Galicia', 'Chaîne 3', 'RTP 1')..."
   },
   pt: {
-    flag: "🇵🇹", name: "Português", speech: "pt-PT",
+    flag: "PT", name: "Português", speech: "pt-PT",
     all: "Tudo", es: "ES", pt: "PT", fr: "FR", sport: "Desporto", fav: "Favoris", custom: "Meus", replay: "Replay",
     frOk: "Sans VPN", withVpn: "+ VPN", addCh: "+ Canal", syncBtn: "Sync", voiceBtn: "Voix",
     search: "Nome ou n.º (1, RTP, SIC, TVG, Futebol...)",
     ready: "FNL-TV × Burra TV — Pronto",
     theater: "Ecrã inteiro", showList: "Canais",
-    save: "Guardar", close: "Fechar", del: "Ocultar / Apagar", autoMeta: "✨ Auto Logótipo & Guia EPG",
-    syncPull: "⬇️ Sincronizar", syncPush: "⬆️ Enviar para GitHub",
+    save: "Guardar", close: "Fechar", del: "Ocultar / Apagar", autoMeta: "Auto Logótipo & Guia EPG",
+    syncPull: "Sincronizar", syncPush: "Enviar para GitHub",
     editorAdd: "Adicionar canal", editorEdit: "Editar canal",
-    voiceListening: "🎙️ Fala agora (ex: 'RTP 1', 'Canal 2', 'SIC')..."
+    voiceListening: "Fala agora (ex: 'RTP 1', 'Canal 2', 'SIC')..."
   },
   es: {
-    flag: "🇪🇸", name: "Español", speech: "es-ES",
+    flag: "ES", name: "Español", speech: "es-ES",
     all: "Todo", es: "ES", pt: "PT", fr: "FR", sport: "Deportes", fav: "Favoris", custom: "Míos", replay: "Replay",
     frOk: "Sans VPN", withVpn: "+ VPN", addCh: "+ Canal", syncBtn: "Sync", voiceBtn: "Voix",
     search: "Nombre o n.º (1, Extremadura, TVG, Sur...)",
     ready: "FNL-TV × Burra TV — Listo",
     theater: "Pantalla completa", showList: "Canales",
-    save: "Guardar", close: "Cerrar", del: "Ocultar / Borrar", autoMeta: "✨ Auto Logo y Guía EPG",
-    syncPull: "⬇️ Sincronizar", syncPush: "⬆️ Subir a GitHub",
+    save: "Guardar", close: "Cerrar", del: "Ocultar / Borrar", autoMeta: "Auto Logo y Guía EPG",
+    syncPull: "Sincronizar", syncPush: "Subir a GitHub",
     editorAdd: "Añadir canal", editorEdit: "Editar canal",
-    voiceListening: "🎙️ Habla ahora (ej: 'Extremadura', 'Canal 3')..."
+    voiceListening: "Habla ahora (ej: 'Extremadura', 'Canal 3')..."
   }
 };
 
+function _fnlDetectWebDeviceMeta() {
+  const path = (location.pathname || "").toLowerCase();
+  const ua = (navigator.userAgent || "").toLowerCase();
+  if (path.includes("tesla") || ua.includes("tesla")) {
+    return { type: "Tesla", defaultName: 'Tesla 15"' };
+  }
+  if (path.includes("ios") || /iphone|ipad|ipod/.test(ua)) {
+    return { type: "iOS PWA", defaultName: /ipad/.test(ua) ? "iPad Safari" : "iPhone Safari" };
+  }
+  return { type: "Web", defaultName: "Navigateur Web" };
+}
+
+function _fnlFixRepoName(raw) {
+  const r = String(raw || "FNL-TV").trim();
+  if (!r || r.toLowerCase() === "fnl tv" || r.toLowerCase() === "burratv") return "FNL-TV";
+  return r.replace(/\s+/g, "-");
+}
+
+function _fnlEscHtml(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
 const BurraStore = {
+  _lastChId: "",
+  _lastChName: "",
+
   getLang() { return localStorage.getItem("burra_lang") || "fr"; },
   setLang(l) { localStorage.setItem("burra_lang", l); },
   t() { return BURRA_I18N[this.getLang()] || BURRA_I18N.fr; },
 
+  setLastChannel(id, name) {
+    this._lastChId = String(id || "");
+    this._lastChName = String(name || "");
+  },
+
+  getOrCreateDeviceId() {
+    let id = (localStorage.getItem("burra_sync_device_id") || "").trim();
+    if (!id) {
+      const rnd = Math.random().toString(36).slice(2, 12);
+      id = "web_" + rnd;
+      localStorage.setItem("burra_sync_device_id", id);
+    }
+    return id;
+  },
+
   getSyncCfg() {
+    const meta = _fnlDetectWebDeviceMeta();
+    const fallbackPat = (localStorage.getItem("fnl_ios_gh_pat") || "").trim();
+    const token = (localStorage.getItem("burra_gh_token") || fallbackPat || "").trim();
+    const rawLinked = (localStorage.getItem("burra_sync_linked_devices") || "").trim();
+    const linkedDeviceIds = rawLinked ? rawLinked.split(",").map(s => s.trim()).filter(Boolean) : [];
+    const savedMode = (localStorage.getItem("burra_sync_scope_mode") || "SELECTED").trim().toUpperCase();
+    const syncScopeMode = ["SELECTED", "PROFILE", "ALL", "LOCAL"].includes(savedMode) ? savedMode : "SELECTED";
     return {
-      owner: localStorage.getItem("burra_gh_owner") || "SupperFredo",
-      repo: localStorage.getItem("burra_gh_repo") || "FNL TV",
-      branch: localStorage.getItem("burra_gh_branch") || "main",
-      token: localStorage.getItem("burra_gh_token") || ""
+      owner: (localStorage.getItem("burra_gh_owner") || "SupperFredo").trim() || "SupperFredo",
+      repo: _fnlFixRepoName(localStorage.getItem("burra_gh_repo") || "FNL-TV"),
+      branch: (localStorage.getItem("burra_gh_branch") || "main").trim() || "main",
+      token,
+      deviceId: this.getOrCreateDeviceId(),
+      deviceName: (localStorage.getItem("burra_sync_device_name") || meta.defaultName).trim() || meta.defaultName,
+      profileName: (localStorage.getItem("burra_sync_profile_name") || "Principal").trim() || "Principal",
+      deviceType: meta.type,
+      syncScopeMode,
+      linkedDeviceIds,
+      syncWatchProgress: localStorage.getItem("burra_sync_watch_progress") !== "false",
+      syncChannelsData: localStorage.getItem("burra_sync_channels_data") !== "false"
     };
   },
+
   saveSyncCfg(cfg) {
-    localStorage.setItem("burra_gh_owner", (cfg.owner || "SupperFredo").trim());
-    localStorage.setItem("burra_gh_repo", (cfg.repo || "FNL TV").trim());
-    localStorage.setItem("burra_gh_branch", (cfg.branch || "main").trim());
-    localStorage.setItem("burra_gh_token", (cfg.token || "").trim());
+    const prev = this.getSyncCfg();
+    const merged = { ...prev, ...(cfg || {}) };
+    const cleanToken = (merged.token || "").trim();
+    const cleanMode = ["SELECTED", "PROFILE", "ALL", "LOCAL"].includes(String(merged.syncScopeMode || "").toUpperCase())
+      ? String(merged.syncScopeMode).toUpperCase()
+      : "SELECTED";
+    const linkedArr = Array.isArray(merged.linkedDeviceIds)
+      ? [...new Set(merged.linkedDeviceIds.map(s => String(s || "").trim()).filter(Boolean))]
+      : prev.linkedDeviceIds;
+
+    localStorage.setItem("burra_gh_owner", (merged.owner || "SupperFredo").trim() || "SupperFredo");
+    localStorage.setItem("burra_gh_repo", _fnlFixRepoName(merged.repo || "FNL-TV"));
+    localStorage.setItem("burra_gh_branch", (merged.branch || "main").trim() || "main");
+    localStorage.setItem("burra_gh_token", cleanToken);
+    if (cleanToken) localStorage.setItem("fnl_ios_gh_pat", cleanToken);
+    localStorage.setItem("burra_sync_device_name", (merged.deviceName || prev.deviceName).trim() || prev.deviceName);
+    localStorage.setItem("burra_sync_profile_name", (merged.profileName || "Principal").trim() || "Principal");
+    localStorage.setItem("burra_sync_scope_mode", cleanMode);
+    localStorage.setItem("burra_sync_linked_devices", linkedArr.join(","));
+    localStorage.setItem("burra_sync_watch_progress", merged.syncWatchProgress !== false ? "true" : "false");
+    localStorage.setItem("burra_sync_channels_data", merged.syncChannelsData !== false ? "true" : "false");
   },
 
   getLocalSync() {
     try {
       const raw = localStorage.getItem("burra_user_sync");
-      if (raw) return JSON.parse(raw);
+      if (raw) {
+        const p = JSON.parse(raw);
+        return {
+          version: p.version || 2,
+          updated_at: p.updated_at || "",
+          custom_channels: Array.isArray(p.custom_channels) ? p.custom_channels : [],
+          channel_overrides: p.channel_overrides || {},
+          custom_order: Array.isArray(p.custom_order) ? p.custom_order : [],
+          favorites: Array.isArray(p.favorites) ? p.favorites : ["extremadura_tv", "tv_galicia", "andalucia_tv"],
+          hidden_ids: Array.isArray(p.hidden_ids) ? p.hidden_ids : [],
+          preferred_sources: p.preferred_sources || {},
+          watch_progress: Array.isArray(p.watch_progress) ? p.watch_progress : [],
+          vstream_favorites: Array.isArray(p.vstream_favorites) ? p.vstream_favorites : [],
+          cine_watchlist: Array.isArray(p.cine_watchlist) ? p.cine_watchlist : [],
+          iptv_favorites: Array.isArray(p.iptv_favorites) ? p.iptv_favorites : [],
+          devices: (p.devices && typeof p.devices === "object") ? p.devices : {}
+        };
+      }
     } catch (_) {}
-    return { version: 1, updated_at: "", custom_channels: [], channel_overrides: {}, custom_order: [], favorites: ["extremadura_tv", "tv_galicia", "andalucia_tv"], hidden_ids: [] };
+    return {
+      version: 2, updated_at: "", custom_channels: [], channel_overrides: {}, custom_order: [],
+      favorites: ["extremadura_tv", "tv_galicia", "andalucia_tv"], hidden_ids: [],
+      preferred_sources: {}, watch_progress: [], vstream_favorites: [], cine_watchlist: [], iptv_favorites: [], devices: {}
+    };
   },
+
+  loadLocalSync() { return this.getLocalSync(); },
+
   saveLocalSync(data) {
+    if (!data || typeof data !== "object") return;
+    data.version = 2;
     data.updated_at = new Date().toISOString();
+    if (!data.devices || typeof data.devices !== "object") data.devices = {};
     localStorage.setItem("burra_user_sync", JSON.stringify(data));
+  },
+
+  _mergeWatchProgressArrays(listA, listB) {
+    const byKey = new Map();
+    [...(listA || []), ...(listB || [])].forEach(wp => {
+      if (!wp || (!wp.id && !wp.stream_url)) return;
+      const k = wp.id || wp.stream_url;
+      const prev = byKey.get(k);
+      if (!prev || (wp.updated_at || 0) >= (prev.updated_at || 0)) {
+        byKey.set(k, wp);
+      }
+    });
+    return Array.from(byKey.values()).sort((a, b) => (b.updated_at || 0) - (a.updated_at || 0)).slice(0, 50);
+  },
+
+  mergeLocalAndRemoteSync(localData, remoteData) {
+    const cfg = this.getSyncCfg();
+    const local = { ...this.getLocalSync(), ...(localData || {}) };
+    const remote = remoteData || {};
+    const combinedDevices = { ...(local.devices || {}), ...(remote.devices || {}) };
+
+    if (cfg.syncScopeMode === "LOCAL") {
+      return { ...local, version: 2, devices: combinedDevices };
+    }
+
+    const linkedSet = new Set(cfg.linkedDeviceIds || []);
+    const allRemoteDevs = Object.values(combinedDevices).filter(d => d && d.device_id && d.device_id !== cfg.deviceId);
+    const allowedProfiles = allRemoteDevs.filter(d => {
+      if (cfg.syncScopeMode === "SELECTED") return linkedSet.has(d.device_id);
+      if (cfg.syncScopeMode === "PROFILE") return String(d.profile_name || "").toLowerCase() === cfg.profileName.toLowerCase();
+      if (cfg.syncScopeMode === "ALL") return true;
+      return false;
+    }).sort((a, b) => String(b.last_seen_at || "").localeCompare(String(a.last_seen_at || "")));
+
+    const uniq = (arr) => [...new Set((arr || []).filter(Boolean))];
+    const dedupBy = (arr, keyFn) => {
+      const seen = new Set();
+      const out = [];
+      (arr || []).forEach(it => {
+        if (!it) return;
+        const k = keyFn(it);
+        if (k && !seen.has(k)) { seen.add(k); out.push(it); }
+      });
+      return out;
+    };
+
+    if (cfg.syncScopeMode === "SELECTED" || cfg.syncScopeMode === "PROFILE") {
+      if (!allowedProfiles.length) {
+        return { ...local, version: 2, devices: combinedDevices };
+      }
+      const mergedFavs = cfg.syncChannelsData
+        ? uniq([...(local.favorites || []), ...allowedProfiles.flatMap(p => p.favorites || [])])
+        : (local.favorites || []);
+      const newestOrderProf = allowedProfiles.find(p => p.custom_order && p.custom_order.length);
+      const mergedOrder = cfg.syncChannelsData
+        ? ((newestOrderProf && (!(local.custom_order && local.custom_order.length) || String(newestOrderProf.last_seen_at || "") > String(local.updated_at || "")))
+            ? newestOrderProf.custom_order
+            : ((local.custom_order && local.custom_order.length) ? local.custom_order : ((newestOrderProf && newestOrderProf.custom_order) || [])))
+        : (local.custom_order || []);
+      const mergedHidden = cfg.syncChannelsData
+        ? uniq([...(local.hidden_ids || []), ...allowedProfiles.flatMap(p => p.hidden_ids || [])])
+        : (local.hidden_ids || []);
+      const mergedCustom = cfg.syncChannelsData
+        ? dedupBy([...(local.custom_channels || []), ...allowedProfiles.flatMap(p => p.custom_channels || [])], c => c.id)
+        : (local.custom_channels || []);
+      const mergedOverrides = cfg.syncChannelsData
+        ? Object.assign({}, ...allowedProfiles.slice().reverse().map(p => p.channel_overrides || {}), local.channel_overrides || {})
+        : (local.channel_overrides || {});
+      const mergedPref = cfg.syncChannelsData
+        ? Object.assign({}, ...allowedProfiles.slice().reverse().map(p => p.preferred_sources || {}), local.preferred_sources || {})
+        : (local.preferred_sources || {});
+      const taggedWp = allowedProfiles.flatMap(p => (p.watch_progress || []).map(wp => (
+        wp.device_name ? wp : { ...wp, device_id: p.device_id, device_name: p.device_name }
+      )));
+      const mergedWp = cfg.syncWatchProgress
+        ? this._mergeWatchProgressArrays(local.watch_progress || [], taggedWp)
+        : (local.watch_progress || []);
+      const mergedVsFavs = cfg.syncChannelsData
+        ? dedupBy([...(local.vstream_favorites || []), ...allowedProfiles.flatMap(p => p.vstream_favorites || [])], x => x.page_url).slice(0, 200)
+        : (local.vstream_favorites || []);
+      const mergedIptvFavs = cfg.syncChannelsData
+        ? dedupBy([...(local.iptv_favorites || []), ...allowedProfiles.flatMap(p => p.iptv_favorites || [])], x => x.id).slice(0, 250)
+        : (local.iptv_favorites || []);
+      const mergedCineWl = cfg.syncChannelsData
+        ? uniq([...(local.cine_watchlist || []), ...allowedProfiles.flatMap(p => p.cine_watchlist || []), ...mergedIptvFavs.map(x => x.id)]).slice(0, 300)
+        : (local.cine_watchlist || []);
+
+      return {
+        version: 2,
+        updated_at: [local.updated_at || "", remote.updated_at || ""].sort().pop() || new Date().toISOString(),
+        custom_channels: mergedCustom,
+        channel_overrides: mergedOverrides,
+        custom_order: mergedOrder,
+        favorites: mergedFavs,
+        hidden_ids: mergedHidden,
+        preferred_sources: mergedPref,
+        watch_progress: mergedWp,
+        vstream_favorites: mergedVsFavs,
+        cine_watchlist: mergedCineWl,
+        iptv_favorites: mergedIptvFavs,
+        devices: combinedDevices
+      };
+    }
+
+    // Mode ALL (global retrocompatible + all registered devices)
+    const localNewer = Boolean(local.updated_at && (!remote.updated_at || local.updated_at > remote.updated_at));
+    const mergedFavs = cfg.syncChannelsData
+      ? uniq(localNewer
+        ? [...(local.favorites || []), ...(remote.favorites || []), ...allowedProfiles.flatMap(p => p.favorites || [])]
+        : [...(remote.favorites || []), ...(local.favorites || []), ...allowedProfiles.flatMap(p => p.favorites || [])])
+      : (local.favorites || []);
+    const mergedOrder = cfg.syncChannelsData
+      ? ((localNewer && (local.custom_order || []).length) ? local.custom_order : ((remote.custom_order || []).length ? remote.custom_order : (local.custom_order || [])))
+      : (local.custom_order || []);
+    const mergedHidden = cfg.syncChannelsData ? uniq([...(local.hidden_ids || []), ...(remote.hidden_ids || [])]) : (local.hidden_ids || []);
+    const mergedCustom = cfg.syncChannelsData
+      ? dedupBy([
+          ...(localNewer ? [...(local.custom_channels || []), ...(remote.custom_channels || [])] : [...(remote.custom_channels || []), ...(local.custom_channels || [])]),
+          ...allowedProfiles.flatMap(p => p.custom_channels || [])
+        ], c => c.id)
+      : (local.custom_channels || []);
+    const mergedOverrides = cfg.syncChannelsData
+      ? (localNewer ? { ...(remote.channel_overrides || {}), ...(local.channel_overrides || {}) } : { ...(local.channel_overrides || {}), ...(remote.channel_overrides || {}) })
+      : (local.channel_overrides || {});
+    const mergedPref = cfg.syncChannelsData
+      ? (localNewer ? { ...(remote.preferred_sources || {}), ...(local.preferred_sources || {}) } : { ...(local.preferred_sources || {}), ...(remote.preferred_sources || {}) })
+      : (local.preferred_sources || {});
+    const allDevWp = allowedProfiles.flatMap(p => (p.watch_progress || []).map(wp => (
+      wp.device_name ? wp : { ...wp, device_id: p.device_id, device_name: p.device_name }
+    )));
+    const mergedWp = cfg.syncWatchProgress
+      ? this._mergeWatchProgressArrays([...(local.watch_progress || []), ...(remote.watch_progress || [])], allDevWp)
+      : (local.watch_progress || []);
+    const mergedVsFavs = cfg.syncChannelsData
+      ? dedupBy([...(local.vstream_favorites || []), ...(remote.vstream_favorites || []), ...allowedProfiles.flatMap(p => p.vstream_favorites || [])], x => x.page_url).slice(0, 200)
+      : (local.vstream_favorites || []);
+    const mergedIptvFavs = cfg.syncChannelsData
+      ? dedupBy([...(local.iptv_favorites || []), ...(remote.iptv_favorites || []), ...allowedProfiles.flatMap(p => p.iptv_favorites || [])], x => x.id).slice(0, 250)
+      : (local.iptv_favorites || []);
+    const mergedCineWl = cfg.syncChannelsData
+      ? uniq([...(local.cine_watchlist || []), ...(remote.cine_watchlist || []), ...allowedProfiles.flatMap(p => p.cine_watchlist || []), ...mergedIptvFavs.map(x => x.id)]).slice(0, 300)
+      : (local.cine_watchlist || []);
+
+    return {
+      version: 2,
+      updated_at: [local.updated_at || "", remote.updated_at || ""].sort().pop() || new Date().toISOString(),
+      custom_channels: mergedCustom,
+      channel_overrides: mergedOverrides,
+      custom_order: mergedOrder,
+      favorites: mergedFavs,
+      hidden_ids: mergedHidden,
+      preferred_sources: mergedPref,
+      watch_progress: mergedWp,
+      vstream_favorites: mergedVsFavs,
+      cine_watchlist: mergedCineWl,
+      iptv_favorites: mergedIptvFavs,
+      devices: combinedDevices
+    };
   },
 
   async pullSyncFromGitHub() {
     const cfg = this.getSyncCfg();
+    const local = this.getLocalSync();
     try {
       let jsonStr = null;
       if (cfg.token) {
@@ -89,26 +352,79 @@ const BurraStore = {
       }
       if (jsonStr) {
         const parsed = JSON.parse(jsonStr);
-        this.saveLocalSync(parsed);
-        return parsed;
+        const merged = this.mergeLocalAndRemoteSync(local, parsed);
+        this.saveLocalSync(merged);
+        return merged;
       }
     } catch (e) { console.warn("Sync pull:", e); }
-    return this.getLocalSync();
+    return local;
   },
 
   async pushSyncToGitHub(data) {
-    this.saveLocalSync(data);
     const cfg = this.getSyncCfg();
-    if (!cfg.token) return { ok: false, msg: "Sauvegardé en local (ajoute ton Token GitHub dans ☁️ Sync pour TV/Mobile/Tesla)" };
+    const baseData = { ...this.getLocalSync(), ...(data || {}) };
+    const stamp = new Date().toISOString();
+
+    const myProfile = {
+      device_id: cfg.deviceId,
+      device_name: cfg.deviceName,
+      profile_name: cfg.profileName,
+      device_type: cfg.deviceType,
+      last_seen_at: stamp,
+      custom_channels: cfg.syncChannelsData ? (baseData.custom_channels || []) : [],
+      channel_overrides: cfg.syncChannelsData ? (baseData.channel_overrides || {}) : {},
+      custom_order: cfg.syncChannelsData ? (baseData.custom_order || []) : [],
+      favorites: cfg.syncChannelsData ? (baseData.favorites || []) : [],
+      hidden_ids: cfg.syncChannelsData ? (baseData.hidden_ids || []) : [],
+      preferred_sources: cfg.syncChannelsData ? (baseData.preferred_sources || {}) : {},
+      watch_progress: cfg.syncWatchProgress ? (baseData.watch_progress || []).slice(0, 50) : [],
+      vstream_favorites: cfg.syncChannelsData ? (baseData.vstream_favorites || []).slice(0, 200) : [],
+      cine_watchlist: cfg.syncChannelsData ? (baseData.cine_watchlist || []).slice(0, 300) : [],
+      iptv_favorites: cfg.syncChannelsData ? (baseData.iptv_favorites || []).slice(0, 250) : [],
+      last_channel_id: this._lastChId || "",
+      last_channel_name: this._lastChName || ""
+    };
+
+    const localWithDev = {
+      ...baseData,
+      version: 2,
+      updated_at: stamp,
+      devices: { ...(baseData.devices || {}), [cfg.deviceId]: myProfile }
+    };
+    this.saveLocalSync(localWithDev);
+
+    if (!cfg.token) return { ok: false, msg: "Sauvegardé en local (ajoute ton Token GitHub PAT dans Sync pour partager vers tes autres appareils)" };
+    if (cfg.syncScopeMode === "LOCAL") return { ok: false, msg: "Mode Local actif : données conservées uniquement sur cet appareil." };
+
     try {
       const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/docs/data/user_sync.json`;
       let sha = null;
+      let remoteExisting = null;
       const g = await fetch(`${apiUrl}?ref=${cfg.branch}`, {
         headers: { Authorization: `Bearer ${cfg.token}`, Accept: "application/vnd.github+json" }
       });
-      if (g.ok) sha = (await g.json()).sha;
-      const contentB64 = btoa(unescape(encodeURIComponent(JSON.stringify(data, null, 2))));
-      const body = { message: `sync: FNL TV Web/Tesla (${(data.custom_channels || []).length} custom)`, content: contentB64, branch: cfg.branch };
+      if (g.ok) {
+        const obj = await g.json();
+        sha = obj.sha || null;
+        try {
+          if (obj.content) {
+            const dec = decodeURIComponent(escape(atob(obj.content.replace(/\n/g, ""))));
+            remoteExisting = JSON.parse(dec);
+          }
+        } catch (_) {}
+      }
+
+      const mergedDevices = { ...((remoteExisting && remoteExisting.devices) || {}), [cfg.deviceId]: myProfile };
+      const toUpload = (cfg.syncScopeMode === "ALL" || !remoteExisting)
+        ? { ...localWithDev, devices: mergedDevices }
+        : { ...remoteExisting, version: 2, updated_at: stamp, devices: mergedDevices };
+
+      const contentB64 = btoa(unescape(encodeURIComponent(JSON.stringify(toUpload, null, 2))));
+      const body = {
+        message: `sync: ${cfg.deviceName} (${cfg.profileName}) — ${Object.keys(mergedDevices).length} appareils`,
+        content: contentB64,
+        branch: cfg.branch
+      };
       if (sha) body.sha = sha;
       const p = await fetch(apiUrl, {
         method: "PUT",
@@ -116,10 +432,228 @@ const BurraStore = {
         body: JSON.stringify(body)
       });
       if (!p.ok) return { ok: false, msg: `Erreur GitHub HTTP ${p.status}` };
-      return { ok: true, msg: `☁️ Synchronisé sur ${cfg.owner}/${cfg.repo} !` };
+      localWithDev.devices = mergedDevices;
+      this.saveLocalSync(localWithDev);
+      return { ok: true, msg: `Synchronisé : ${cfg.deviceName} (${Object.keys(mergedDevices).length} appareils sur ${cfg.owner}/${cfg.repo})` };
     } catch (e) {
       return { ok: false, msg: String(e) };
     }
+  },
+
+  pushToGitHub(data) { return this.pushSyncToGitHub(data); },
+
+  toggleLinkedDevice(targetDeviceId) {
+    const cfg = this.getSyncCfg();
+    if (!targetDeviceId || targetDeviceId === cfg.deviceId) return this.getLocalSync();
+    const set = new Set(cfg.linkedDeviceIds || []);
+    if (set.has(targetDeviceId)) set.delete(targetDeviceId); else set.add(targetDeviceId);
+    this.saveSyncCfg({
+      ...cfg,
+      syncScopeMode: cfg.syncScopeMode === "LOCAL" ? "SELECTED" : cfg.syncScopeMode,
+      linkedDeviceIds: Array.from(set)
+    });
+    const cur = this.getLocalSync();
+    const merged = this.mergeLocalAndRemoteSync(cur, cur);
+    this.saveLocalSync(merged);
+    return merged;
+  },
+
+  async copyFromRemoteDevice(sourceDeviceId) {
+    const cur = this.getLocalSync();
+    const src = (cur.devices || {})[sourceDeviceId];
+    if (!src) return { ok: false, msg: "Appareil introuvable" };
+    const uniq = (a) => [...new Set((a || []).filter(Boolean))];
+    const next = {
+      ...cur,
+      favorites: (src.favorites && src.favorites.length) ? uniq([...(src.favorites || []), ...(cur.favorites || [])]) : cur.favorites,
+      custom_order: (src.custom_order && src.custom_order.length) ? src.custom_order : cur.custom_order,
+      custom_channels: [...(src.custom_channels || []), ...(cur.custom_channels || [])].filter((c, i, arr) => c && arr.findIndex(x => x && x.id === c.id) === i),
+      channel_overrides: { ...(cur.channel_overrides || {}), ...(src.channel_overrides || {}) },
+      preferred_sources: { ...(cur.preferred_sources || {}), ...(src.preferred_sources || {}) },
+      vstream_favorites: [...(src.vstream_favorites || []), ...(cur.vstream_favorites || [])].filter((c, i, arr) => c && arr.findIndex(x => x && x.page_url === c.page_url) === i).slice(0, 200),
+      iptv_favorites: [...(src.iptv_favorites || []), ...(cur.iptv_favorites || [])].filter((c, i, arr) => c && arr.findIndex(x => x && x.id === c.id) === i).slice(0, 250),
+      cine_watchlist: uniq([...(src.cine_watchlist || []), ...(cur.cine_watchlist || [])]).slice(0, 300),
+      watch_progress: this._mergeWatchProgressArrays(cur.watch_progress || [], (src.watch_progress || []).map(wp => (wp.device_name ? wp : { ...wp, device_id: src.device_id, device_name: src.device_name })))
+    };
+    this.saveLocalSync(next);
+    if (this.getSyncCfg().token) {
+      await this.pushSyncToGitHub(next).catch(() => {});
+    }
+    return { ok: true, data: next, msg: `Données importées depuis « ${src.device_name || sourceDeviceId} » !` };
+  },
+
+  renderMultiDeviceSyncWidget(containerId, opts) {
+    const box = document.getElementById(containerId);
+    if (!box) return;
+    const cfg = this.getSyncCfg();
+    const syncData = this.getLocalSync();
+    const devices = Object.values(syncData.devices || {})
+      .filter(d => d && d.device_id && d.device_id !== cfg.deviceId)
+      .sort((a, b) => String(b.last_seen_at || "").localeCompare(String(a.last_seen_at || "")));
+    const linkedSet = new Set(cfg.linkedDeviceIds || []);
+    const pfx = containerId;
+    const onChanged = (opts && typeof opts.onChanged === "function") ? opts.onChanged : () => {};
+    const onToast = (opts && typeof opts.onToast === "function")
+      ? opts.onToast
+      : ((m) => { if (typeof window.showToast === "function") window.showToast(m); else if (typeof window.toast === "function") window.toast(m); });
+
+    const modeDesc = {
+      SELECTED: "Synchronise uniquement avec les appareils liés ci-dessous (autres utilisateurs isolés).",
+      PROFILE: `Synchronise automatiquement uniquement avec le profil « ${cfg.profileName} ».`,
+      ALL: "Partage global avec tous les appareils connectés au dépôt.",
+      LOCAL: "100 % local sur cet appareil ; aucune écriture cloud."
+    }[cfg.syncScopeMode] || "";
+
+    const btnStyle = (active, activeBg) => `padding:6px 9px;border-radius:8px;font-weight:800;font-size:0.75rem;cursor:pointer;border:1px solid ${active ? activeBg : "rgba(255,255,255,0.14)"};background:${active ? activeBg : "#191B29"};color:#fff;`;
+
+    box.innerHTML = `
+      <div style="display:flex;flex-direction:column;gap:8px;background:rgba(15,17,28,0.85);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:11px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+          <strong style="font-size:0.86rem;color:#fff;">Sync Multi-Appareils &amp; Profils (Illimité)</strong>
+          <span style="font-size:0.7rem;color:#4ADE80;font-weight:800;">Ici : ${_fnlEscHtml(cfg.deviceName)} (${_fnlEscHtml(cfg.deviceType)})</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+          <div>
+            <label style="font-size:0.7rem;color:#9898AE;display:block;margin-bottom:2px;">Nom de cet appareil</label>
+            <input id="${pfx}_devName" value="${_fnlEscHtml(cfg.deviceName)}" placeholder="ex: Tesla 15, iPhone Fred..." style="width:100%;background:#08080D;border:1px solid rgba(255,255,255,0.15);color:#fff;padding:7px 9px;border-radius:8px;font-size:0.8rem;" />
+          </div>
+          <div>
+            <label style="font-size:0.7rem;color:#9898AE;display:block;margin-bottom:2px;">Profil / Utilisateur</label>
+            <input id="${pfx}_profName" value="${_fnlEscHtml(cfg.profileName)}" placeholder="ex: Fred, Parents..." style="width:100%;background:#08080D;border:1px solid rgba(255,255,255,0.15);color:#fff;padding:7px 9px;border-radius:8px;font-size:0.8rem;" />
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px;">
+          <button type="button" data-md-mode="SELECTED" style="${btnStyle(cfg.syncScopeMode === "SELECTED", "#0E7A45")}">Choisis</button>
+          <button type="button" data-md-mode="PROFILE" style="${btnStyle(cfg.syncScopeMode === "PROFILE", "#1E4E8C")}">Profil</button>
+          <button type="button" data-md-mode="ALL" style="${btnStyle(cfg.syncScopeMode === "ALL", "#E50914")}">Tous</button>
+          <button type="button" data-md-mode="LOCAL" style="${btnStyle(cfg.syncScopeMode === "LOCAL", "#6D28D9")}">Local</button>
+        </div>
+        <div style="font-size:0.72rem;color:#9898AE;line-height:1.35;">${_fnlEscHtml(modeDesc)}</div>
+        ${cfg.syncScopeMode !== "LOCAL" ? `
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+            <button type="button" id="${pfx}_togWp" style="${btnStyle(cfg.syncWatchProgress, "#0E7A45")}">Films/Séries/Replays ${cfg.syncWatchProgress ? "ON" : "OFF"}</button>
+            <button type="button" id="${pfx}_togCh" style="${btnStyle(cfg.syncChannelsData, "#1E4E8C")}">Chaînes &amp; Favs ${cfg.syncChannelsData ? "ON" : "OFF"}</button>
+          </div>
+        ` : ""}
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+          <input id="${pfx}_owner" value="${_fnlEscHtml(cfg.owner)}" placeholder="Owner (SupperFredo)" style="width:100%;background:#08080D;border:1px solid rgba(255,255,255,0.15);color:#fff;padding:7px 9px;border-radius:8px;font-size:0.78rem;" />
+          <input id="${pfx}_repo" value="${_fnlEscHtml(cfg.repo)}" placeholder="Repo (FNL-TV)" style="width:100%;background:#08080D;border:1px solid rgba(255,255,255,0.15);color:#fff;padding:7px 9px;border-radius:8px;font-size:0.78rem;" />
+        </div>
+        <input id="${pfx}_token" type="password" value="${_fnlEscHtml(cfg.token)}" placeholder="Token GitHub PAT (ghp_... / github_pat_...)" style="width:100%;background:#08080D;border:1px solid rgba(255,255,255,0.15);color:#fff;padding:7px 9px;border-radius:8px;font-size:0.8rem;" />
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" id="${pfx}_saveBtn" style="${btnStyle(true, "#E50914")}flex:1;">Enregistrer appareil</button>
+          <button type="button" id="${pfx}_pullBtn" style="${btnStyle(true, "#1F3B2E")}flex:1;">Recevoir / Scanner</button>
+          <button type="button" id="${pfx}_pushBtn" style="${btnStyle(true, "#1E3254")}flex:1;">Envoyer</button>
+        </div>
+        <div style="background:#0B0C14;border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px;">
+          <div style="font-size:0.76rem;font-weight:900;color:#fff;">Appareils détectés (${devices.length + 1})</div>
+          ${devices.length === 0
+            ? `<div style="font-size:0.72rem;color:#9898AE;line-height:1.35;">Aucun autre appareil encore détecté. Enregistre ton nom puis clique <strong>Envoyer</strong> sur chaque appareil (Android, TV, Tesla, iPhone), puis <strong>Recevoir / Scanner</strong> ici.</div>`
+            : devices.map(d => {
+                const isL = linkedSet.has(d.device_id);
+                const wpCnt = Array.isArray(d.watch_progress) ? d.watch_progress.length : 0;
+                const favCnt = Array.isArray(d.favorites) ? d.favorites.length : 0;
+                return `
+                  <div style="display:flex;align-items:center;gap:6px;background:${isL ? "#14271F" : "#151724"};border:1px solid ${isL ? "#16A34A" : "rgba(255,255,255,0.08)"};border-radius:9px;padding:7px 8px;">
+                    <div style="flex:1;min-width:0;">
+                      <div style="font-size:0.8rem;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${_fnlEscHtml(d.device_name || d.device_id)} (${_fnlEscHtml(d.device_type || "Appareil")})</div>
+                      <div style="font-size:0.7rem;color:#9898AE;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Profil : ${_fnlEscHtml(d.profile_name || "Principal")} · ${wpCnt} en cours · ${favCnt} fav</div>
+                      ${d.last_channel_name ? `<div style="font-size:0.69rem;color:#F59E0B;">Dernier Direct : ${_fnlEscHtml(d.last_channel_name)}</div>` : ""}
+                    </div>
+                    <button type="button" data-md-link="${_fnlEscHtml(d.device_id)}" style="${btnStyle(isL, "#0E7A45")}">${isL ? "Lié" : "Lier"}</button>
+                    <button type="button" data-md-copy="${_fnlEscHtml(d.device_id)}" style="${btnStyle(false, "#1E4E8C")}">Copier</button>
+                  </div>`;
+              }).join("")}
+        </div>
+      </div>
+    `;
+
+    const collectAndSave = () => {
+      this.saveSyncCfg({
+        owner: document.getElementById(`${pfx}_owner`)?.value || cfg.owner,
+        repo: document.getElementById(`${pfx}_repo`)?.value || cfg.repo,
+        token: document.getElementById(`${pfx}_token`)?.value || "",
+        deviceName: document.getElementById(`${pfx}_devName`)?.value || cfg.deviceName,
+        profileName: document.getElementById(`${pfx}_profName`)?.value || cfg.profileName
+      });
+    };
+
+    box.querySelectorAll("[data-md-mode]").forEach(btn => {
+      btn.onclick = () => {
+        collectAndSave();
+        this.saveSyncCfg({ syncScopeMode: btn.getAttribute("data-md-mode") });
+        const cur = this.getLocalSync();
+        const merged = this.mergeLocalAndRemoteSync(cur, cur);
+        this.saveLocalSync(merged);
+        this.renderMultiDeviceSyncWidget(containerId, opts);
+        onChanged(merged);
+      };
+    });
+
+    const togWp = document.getElementById(`${pfx}_togWp`);
+    if (togWp) togWp.onclick = () => {
+      collectAndSave();
+      this.saveSyncCfg({ syncWatchProgress: !this.getSyncCfg().syncWatchProgress });
+      this.renderMultiDeviceSyncWidget(containerId, opts);
+      onChanged(this.getLocalSync());
+    };
+    const togCh = document.getElementById(`${pfx}_togCh`);
+    if (togCh) togCh.onclick = () => {
+      collectAndSave();
+      this.saveSyncCfg({ syncChannelsData: !this.getSyncCfg().syncChannelsData });
+      this.renderMultiDeviceSyncWidget(containerId, opts);
+      onChanged(this.getLocalSync());
+    };
+
+    const saveBtn = document.getElementById(`${pfx}_saveBtn`);
+    if (saveBtn) saveBtn.onclick = () => {
+      collectAndSave();
+      const c2 = this.getSyncCfg();
+      onToast(`Appareil enregistré : ${c2.deviceName} (${c2.profileName})`);
+      this.renderMultiDeviceSyncWidget(containerId, opts);
+      onChanged(this.getLocalSync());
+    };
+
+    const pullBtn = document.getElementById(`${pfx}_pullBtn`);
+    if (pullBtn) pullBtn.onclick = async () => {
+      collectAndSave();
+      onToast("Synchronisation multi-appareils...");
+      const merged = await this.pullSyncFromGitHub();
+      this.renderMultiDeviceSyncWidget(containerId, opts);
+      onChanged(merged);
+      onToast(`Synchronisé : ${Object.keys(merged.devices || {}).length} appareil(s), ${(merged.watch_progress || []).length} en cours`);
+    };
+
+    const pushBtn = document.getElementById(`${pfx}_pushBtn`);
+    if (pushBtn) pushBtn.onclick = async () => {
+      collectAndSave();
+      const res = await this.pushSyncToGitHub(this.getLocalSync());
+      this.renderMultiDeviceSyncWidget(containerId, opts);
+      onChanged(this.getLocalSync());
+      onToast(res.msg);
+    };
+
+    box.querySelectorAll("[data-md-link]").forEach(btn => {
+      btn.onclick = () => {
+        collectAndSave();
+        const id = btn.getAttribute("data-md-link");
+        const merged = this.toggleLinkedDevice(id);
+        this.renderMultiDeviceSyncWidget(containerId, opts);
+        onChanged(merged);
+        onToast("Liaison appareil mise à jour");
+      };
+    });
+
+    box.querySelectorAll("[data-md-copy]").forEach(btn => {
+      btn.onclick = async () => {
+        collectAndSave();
+        const id = btn.getAttribute("data-md-copy");
+        const res = await this.copyFromRemoteDevice(id);
+        this.renderMultiDeviceSyncWidget(containerId, opts);
+        if (res.data) onChanged(res.data);
+        onToast(res.msg);
+      };
+    });
   },
 
   mergeCatalog(baseCatalog, syncData) {
@@ -196,16 +730,15 @@ const BurraStore = {
   }
 };
 
-
-/* FNL-TV v2.3 — Cross-Device Netflix Resume (watch_progress) + Auto-Dismiss What's New */
+/* FNL-TV v4.7.0 — Cross-Device Resume (watch_progress + device_name) + Auto-Dismiss What's New */
 (function () {
-  const FNL_WEB_VER = "4.3.1";
+  const FNL_WEB_VER = "4.9.0";
   window.FnlCrossDevice = {
     getProgressList() {
       try {
-        const s = (typeof BurraStore !== "undefined" && BurraStore.loadLocalSync) ? BurraStore.loadLocalSync() : JSON.parse(localStorage.getItem("fnl_user_sync_v1") || "{}");
+        const s = (typeof BurraStore !== "undefined" && BurraStore.getLocalSync) ? BurraStore.getLocalSync() : {};
         return Array.isArray(s.watch_progress) ? s.watch_progress : [];
-      } catch { return []; }
+      } catch (_) { return []; }
     },
     getResumeSec(url, title) {
       const hit = this.getProgressList().find(x => x.stream_url === url || (title && x.title && x.title.toLowerCase() === title.toLowerCase()));
@@ -214,18 +747,35 @@ const BurraStore = {
     saveProgress(item, pushCloud = false) {
       if (!item || !item.stream_url || !item.duration_ms || item.duration_ms < 30000) return;
       try {
-        const s = (typeof BurraStore !== "undefined" && BurraStore.loadLocalSync) ? BurraStore.loadLocalSync() : {};
+        const cfg = (typeof BurraStore !== "undefined" && BurraStore.getSyncCfg) ? BurraStore.getSyncCfg() : { deviceId: "", deviceName: "Web" };
+        const s = (typeof BurraStore !== "undefined" && BurraStore.getLocalSync) ? BurraStore.getLocalSync() : { watch_progress: [] };
         const done = item.position_ms >= item.duration_ms * 0.94;
         const list = (Array.isArray(s.watch_progress) ? s.watch_progress : []).filter(x => x.stream_url !== item.stream_url && x.title !== item.title);
         if (!done && item.position_ms >= 10000) {
-          list.unshift({ id: item.id || ("wp_" + Date.now()), title: item.title || "Vidéo", type: item.type || "movie", stream_url: item.stream_url, poster: item.poster || "", source_name: item.source_name || "FNL TV Web", season: item.season || 0, episode: item.episode || 0, position_ms: Math.floor(item.position_ms), duration_ms: Math.floor(item.duration_ms), updated_at: Date.now() });
+          list.unshift({
+            id: item.id || ("wp_" + Date.now()),
+            title: item.title || "Vidéo",
+            type: item.type || "movie",
+            stream_url: item.stream_url,
+            poster: item.poster || "",
+            source_name: item.source_name || "FNL TV Web",
+            season: item.season || 0,
+            episode: item.episode || 0,
+            position_ms: Math.floor(item.position_ms),
+            duration_ms: Math.floor(item.duration_ms),
+            updated_at: Date.now(),
+            device_id: cfg.deviceId || "",
+            device_name: cfg.deviceName || "Web"
+          });
         }
-        s.watch_progress = list.slice(0, 40);
+        s.watch_progress = list.slice(0, 50);
         if (typeof BurraStore !== "undefined" && BurraStore.saveLocalSync) {
           BurraStore.saveLocalSync(s);
-          if (pushCloud && BurraStore.pushToGitHub) BurraStore.pushToGitHub(s).catch(() => {});
+          if (pushCloud && cfg.token && cfg.syncScopeMode !== "LOCAL" && cfg.syncWatchProgress !== false) {
+            BurraStore.pushSyncToGitHub(s).catch(() => {});
+          }
         }
-      } catch {}
+      } catch (_) {}
     },
     showWhatsNewOnce() {
       if (localStorage.getItem("fnl_web_seen_ver") === FNL_WEB_VER) return;
@@ -234,7 +784,7 @@ const BurraStore = {
       bg.style.cssText = "position:fixed;inset:0;z-index:290;background:rgba(5,5,10,0.78);display:flex;align-items:center;justify-content:center;padding:16px;";
       bg.innerHTML = `<div style="max-width:440px;width:100%;background:#111119;border:2px solid #fff;border-radius:16px;padding:16px;color:#fff;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;display:flex;flex-direction:column;gap:8px;">
         <div style="display:flex;justify-content:space-between;align-items:center;"><strong style="font-size:0.98rem;">Nouveautés FNL TV v${FNL_WEB_VER}</strong><span id="fnlWnSec" style="background:#E50914;border-radius:6px;padding:2px 7px;font-size:0.75rem;font-weight:800;">${sec}s</span></div>
-        <div style="font-size:0.8rem;color:#D8D8E6;line-height:1.45;">• Reprise multi-appareils synchronisée (TV ↔ Mobile ↔ Web ↔ Tesla)<br>• Rotation Multi-Clés API Gemini (1 par ligne ou séparées par virgule)<br>• Effacement auto de la recherche au clic sur Tout / Pays</div>
+        <div style="font-size:0.8rem;color:#D8D8E6;line-height:1.45;">• Sync Multi-Appareils &amp; Profils Sélective (choisis exactement quels appareils lier sur Tesla, iPhone, Web, Android &amp; TV)<br>• Reprise Films, Séries &amp; Replays avec nom de l'appareil d'origine<br>• Onglet Freebox Replay complet (55 services) sur Android &amp; TV</div>
         <button id="fnlWnOk" style="background:#E50914;color:#fff;border:none;border-radius:10px;padding:9px;font-weight:900;cursor:pointer;">OK · Compris</button>
       </div>`;
       const close = () => { localStorage.setItem("fnl_web_seen_ver", FNL_WEB_VER); bg.remove(); };
@@ -244,5 +794,5 @@ const BurraStore = {
       const iv = setInterval(() => { sec--; const sp = document.getElementById("fnlWnSec"); if (sp) sp.textContent = sec + "s"; if (sec <= 0) { clearInterval(iv); close(); } }, 1000);
     }
   };
-  window.addEventListener("DOMContentLoaded", () => { setTimeout(() => { try { window.FnlCrossDevice.showWhatsNewOnce(); } catch {} }, 1200); });
+  window.addEventListener("DOMContentLoaded", () => { setTimeout(() => { try { window.FnlCrossDevice.showWhatsNewOnce(); } catch (_) {} }, 1200); });
 })();

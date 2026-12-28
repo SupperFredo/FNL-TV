@@ -533,6 +533,7 @@
           <input id="webRestoreFile" type="file" accept=".json,application/json" style="display:none" onchange="importWebBackupJson(event)" />
         </div>
       </div>
+      <div id="iosMultiDeviceSyncBox"></div>
       <div style="background:var(--surface2);padding:12px;border-radius:12px;display:flex;flex-direction:column;gap:8px">
         <strong>Dépôt GitHub Privé (PAT optionnel)</strong>
         <p style="color:var(--muted);font-size:0.75rem">Si ton dépôt SupperFredo/FNL-TV est en privé, colle ton PAT GitHub ici pour synchroniser le catalogue.</p>
@@ -1505,6 +1506,7 @@ function downloadAppleMobileConfig() {
 function saveIosPat() {
   const val = (document.getElementById("ghPatInput").value || "").trim();
   localStorage.setItem("fnl_ios_gh_pat", val);
+  if (window.BurraStore && val) BurraStore.saveSyncCfg({ token: val });
   toast(val ? "PAT GitHub privé enregistré" : "PAT effacé");
   closeModal("settingsModal"); refreshAll();
 }
@@ -1726,6 +1728,12 @@ function renderManualModal(idx = 0) {
 }
 
 function openModal(id) {
+  if (id === "settingsModal" && window.BurraStore && typeof BurraStore.renderMultiDeviceSyncWidget === "function") {
+    BurraStore.renderMultiDeviceSyncWidget("iosMultiDeviceSyncBox", {
+      onToast: toast,
+      onChanged: () => { if (typeof refreshAll === "function") refreshAll(); }
+    });
+  }
   if (id === "manualModal") renderManualModal(0);
   if (id === "settingsModal") syncWebProInputs();
   if (id === "countriesModal") renderCountriesModal();
