@@ -1,8 +1,50 @@
 {
   "source": "https://streamtest.in/logs",
-  "updated_at": "2026-12-28T16:21:28.536303+00:00",
-  "count": 34,
+  "updated_at": "2026-12-28T17:24:13.706423+00:00",
+  "count": 31,
   "channels": [
+    {
+      "name": "primevideo (108)",
+      "url": "http://108.165.164.64:8080/primevideo/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": ".r (i)",
+      "url": "https://i.mjh.nz/.r/10-nsw.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=i.mjh.nz"
+    },
+    {
+      "name": "160430940338 (freeiptv)",
+      "url": "http://freeiptv.ottc.xyz/live/408828573414/160430940338/23236.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=freeiptv.ottc.xyz"
+    },
+    {
+      "name": "vtm fhd (edge02)",
+      "url": "http://edge02.cdn.omxx.net/live/be/be/unit/vtm_fhd/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=edge02.cdn.omxx.net"
+    },
+    {
+      "name": "vtm 2 hd (edge02)",
+      "url": "http://edge02.cdn.omxx.net/live/be/be/unit/vtm_2_hd/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=edge02.cdn.omxx.net"
+    },
+    {
+      "name": "disney (212)",
+      "url": "http://212.5.144.156:8080/disney/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
     {
       "name": "a00n (38)",
       "url": "http://38.134.250.110:8000/play/a00n/index.m3u8",
@@ -163,69 +205,6 @@
       "resolution": "",
       "category": "INT",
       "logo": "https://www.google.com/s2/favicons?sz=128&domain=sewv654wfcsdwfi87fwvgbngh.siauliairsavlt.pw"
-    },
-    {
-      "name": "1098 (sewv654wfcsdwfi87fwvgbngh)",
-      "url": "http://sewv654wfcsdwfi87fwvgbngh.siauliairsavlt.pw/iptv/4B4X9MGM3M7GS9/1098/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=sewv654wfcsdwfi87fwvgbngh.siauliairsavlt.pw"
-    },
-    {
-      "name": "a0i6 (181)",
-      "url": "http://181.209.194.253:8900/play/a0i6/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "a0i6 (181)",
-      "url": "http://181.209.194.253:5555/play/a0i6/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "a0i6 (181)",
-      "url": "http://181.209.194.253:8999/play/a0i6/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "a0i6 (181)",
-      "url": "http://181.209.194.253:8200/play/a0i6/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "a078 (190)",
-      "url": "http://190.61.37.125:8000/play/a078/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "a0b4 (45)",
-      "url": "http://45.224.96.220:18000/play/a0b4/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "a0i6 (186)",
-      "url": "http://186.189.215.34:8900/play/a0i6/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "a0i6 (186)",
-      "url": "http://186.189.215.34:8999/play/a0i6/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
     },
     {
       "name": "example.com (example)",
