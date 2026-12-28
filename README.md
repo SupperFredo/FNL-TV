@@ -5,7 +5,7 @@
 <h1>FNL TV — IPTV, Ciné &amp; Séries, TV, Mobile, iOS &amp; Tesla Theater</h1>
 
 <p>
-  <img src="https://img.shields.io/badge/VERSION-3.6.2%20PRO%20IPTV%20%26%20THEATER-E50914?style=for-the-badge&labelColor=4A4A52" alt="Version 3.6.2 Pro IPTV &amp; Theater" />
+  <img src="https://img.shields.io/badge/VERSION-3.7.0%20PRO%20IPTV%20%26%20THEATER-E50914?style=for-the-badge&labelColor=4A4A52" alt="Version 3.7.0 Pro IPTV &amp; Theater" />
   <img src="https://img.shields.io/badge/RELEASE%20AOT-Z%C3%89RO%20LAG%20%26%204K%20FLUIDE-16A34A?style=for-the-badge&labelColor=4A4A52" alt="Release AOT Zéro Lag" />
   <img src="https://img.shields.io/badge/LANGUES-FRAN%C3%87AIS%20%7C%20PORTUGU%C3%8AS%20%7C%20ESPA%C3%91OL-111119?style=for-the-badge&labelColor=4A4A52" alt="Langues Français Português Español" />
   <img src="https://img.shields.io/badge/CI%2FCD-1%20%C3%89TAPE%20AUTONOME-E50914?style=for-the-badge&labelColor=4A4A52" alt="CI/CD 1 Étape Autonome" />
