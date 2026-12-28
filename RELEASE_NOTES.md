@@ -1,4 +1,4 @@
-## FNL TV v{{VERSION}} — Cache Disque Instantané Ciné &amp; vStream (Delta Nouveautés) · Fix Décalage WiFlix &amp; `"> épisode"` · WiFlix dans Nouveautés 2026 · Jaquettes HD En Cours de Lecture
+## FNL TV v{{VERSION}} — Bouclier Anti-Faux Clips Pub/NSFW (8s) · Fix Recherche Secours Stricte (Fini les Mauvais Films) · Déblocage Lecteurs WiFlix (`/vd.php`)
 
 ### Quelle édition choisir ?
 
@@ -7,15 +7,14 @@
 | **Mode de compilation** | Release AOT signé (3×–5× plus rapide) | Release AOT signé (ultra-léger TV) |
 | **Poids de l'APK** | ~{{FULL_MB}} Mo | ~{{LIGHT_MB}} Mo |
 | **Appareils conseillés** | Smartphones, Pliables &amp; TV Sony / Google TV | TV Hisense 907 Mo / Mi Box &amp; Android 9 |
-| **Cache disque persistant Ciné &amp; vStream (ouverture instantanée &lt; 10 ms + mise à jour delta des nouveautés uniquement)** | Oui | Oui |
-| **Fix noms d'épisodes (`Épisode 1` propre sans `">`) + Fix décalage -1 des jaquettes WiFlix** | Oui | Oui |
-| **WiFlix intégré dans `Nouveautés` / `Multi-Sites FR` + Tri 2026 en tête + Extracteur `onclick`/`xload`** | Oui | Oui |
-| **Jaquettes HD sur TOUS les films en cours de lecture (`Reprendre la lecture`) + Bandeau dans `vStream` &amp; `Nouv. Films`** | Oui | Oui |
+| **Bouclier anti-clips pub/NSFW de 8s (rejet MP4 &lt; 20 Mo, HLS &lt; 3 min &amp; coupure auto &lt; 90s dans le lecteur)** | Oui | Oui |
+| **Correspondance stricte de titre en recherche multi-sites (ne lance plus jamais un film sans rapport)** | Oui | Oui |
+| **Déblocage lecteurs WiFlix (`/vd.php`, `/go.php`, `xload`) + Cache disque instantané Ciné &amp; vStream** | Oui | Oui |
 | **Packs IA hors ligne (ML Kit + Piper/Kokoro + ASR Whisper)** | Oui | Non |
 
-### Correctifs &amp; Nouveautés v{{VERSION}}
-- **Cache disque persistant + Actualisation incrémentale (delta) sur Ciné &amp; vStream (`KodiPluginEngine.kt`, `CineSeriesEngine.kt`)** : les films, séries et années déjà chargés restent enregistrés sur l'appareil (`fnltv_vstream_cache_v1.json` &amp; `fnltv_cine_web_cache_v1.json`) pour un affichage instantané au démarrage et sur Android TV. Seules les dernières nouveautés (Page 1) sont vérifiées et ajoutées en tête sans effacer le catalogue en cache.
-- **Fix des guillemets parasites sur les épisodes (`"> épisode 1` → `Épisode 1`)** : extraction propre du texte situé après la fermeture `>` de la balise `<a>` avec nettoyage des caractères parasites et majuscule initiale.
-- **Fix du décalage de jaquettes et liens sur WiFlix** : utilisation de frontières exactes de classes CSS `(?<=[\s"'])mov(?=[\s"'])` pour ne plus découper sur `.mov-t` / `.mov-i` ; chaque affiche WiFlix correspond désormais exactement à son titre et à son lien.
-- **WiFlix activé dans `Nouveautés` &amp; `Multi-Sites FR` + Dernières sorties 2026 en tête** : entrelacement round-robin WiFlix + Coflix + Cpasmieux + French-Stream, priorité aux sorties 2026, extracteur WiFlix `onclick`/`xload` et parseur JSON récursif PurStream.
-- **Jaquettes HD sur tous les films en cours de lecture (`Reprendre la lecture`)** : sauvegarde systématique de la jaquette dans `playVodStream` et `saveWatchProgressCrossDevice`, rattrapage automatique au démarrage pour les films déjà en cours, et affichage du bandeau dans **vStream** et **Nouv. Films**.
+### Correctifs majeurs v{{VERSION}} (issus du dump diagnostic)
+- **Suppression du faux secours de titre dans `searchVStreamAndResolveStreams`** : lorsqu'un film n'existait pas sur Cpasmieux, l'ancien `.ifEmpty { cards.take(1) }` lançait le 1er film aléatoire de la page (`22787-heretic.html`) à la place d'*Avengers Doomsday* ou *Jumanji*. Seules les fiches dont le titre correspond réellement sont désormais retenues.
+- **Double bouclier anti-clips pub/NSFW de 8 secondes (`KodiPluginEngine` + `ProVodExoPlayer`)** :
+  - `verifyDirectMediaUrl` rejette désormais avant même l'ouverture tout MP4 de moins de **20 Mo** et toute playlist HLS finie de moins de **3 minutes** (les clips pub/NSFW des hébergeurs expirés font 8s / ~2 Mo).
+  - En second filet de sécurité dans `ProVodExoPlayer`, toute vidéo distante prête avec une durée **&lt; 90 secondes** est immédiatement stoppée et bascule automatiquement vers le serveur suivant (ex. Coflix `lecteurvideo.com`).
+- **Déblocage des lecteurs WiFlix (`flemmix.mobi`)** : autorisation et dépliage des liens lecteurs internes `/vd.php?`, `/s.php?`, `/go.php?` qui étaient auparavant écartés par `isNonPlayerExternalUrl`.
