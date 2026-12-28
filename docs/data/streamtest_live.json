@@ -1,8 +1,15 @@
 {
   "source": "https://streamtest.in/logs",
-  "updated_at": "2026-12-28T04:26:46.937235+00:00",
-  "count": 41,
+  "updated_at": "2026-12-28T04:46:42.704001+00:00",
+  "count": 40,
   "channels": [
+    {
+      "name": "manifest.mpd (unipluslivedash)",
+      "url": "https://unipluslivedash.akamaized.net/universalpremiert0/manifest.mpd",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=unipluslivedash.akamaized.net"
+    },
     {
       "name": "rtlnitro.mpd (viamotionhsi)",
       "url": "https://viamotionhsi.netplus.ch/live/eds/rtlnitro/browser-dash/rtlnitro.mpd",
@@ -261,20 +268,6 @@
       "resolution": "",
       "category": "INT",
       "logo": "https://www.google.com/s2/favicons?sz=128&domain=lcdn.antennaplus.gr"
-    },
-    {
-      "name": "HLS (mcdn)",
-      "url": "https://mcdn.antennaplus.gr/live/media0/Ant1/HLS/Ant1.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=mcdn.antennaplus.gr"
-    },
-    {
-      "name": "ant1 hd (edge03)",
-      "url": "http://edge03.cdn.omxx.net/live/gr/gr/unit/ant1_hd/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=edge03.cdn.omxx.net"
     },
     {
       "name": "example.com (example)",

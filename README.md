@@ -1,14 +1,19 @@
 <div align="center">
 
-<img src="docs/icon.svg" width="84" alt="FNL TV" />
+<img src="docs/icon.svg" width="128" alt="FNL TV" />
 
-# FNL TV
+<h1>FNL TV — IPTV, Ciné &amp; Séries, TV, Mobile, iOS &amp; Tesla Theater</h1>
 
-**Plateforme IPTV, Ciné, Séries, vStream, Replay, YouTube sans pub et Lecteur Local — conçue pour Android TV, Smartphone, Pliable, iOS PWA, Web et Tesla 15".**
-
-`Version 3.6.1` · `Release AOT` · `OLED Dark / Accent Rouge` · `100 % Autonome via GitHub Actions`
+<p>
+  <img src="https://img.shields.io/badge/VERSION-3.6.2%20PRO%20IPTV%20%26%20THEATER-E50914?style=for-the-badge&labelColor=4A4A52" alt="Version 3.6.2 Pro IPTV &amp; Theater" />
+  <img src="https://img.shields.io/badge/RELEASE%20AOT-Z%C3%89RO%20LAG%20%26%204K%20FLUIDE-16A34A?style=for-the-badge&labelColor=4A4A52" alt="Release AOT Zéro Lag" />
+  <img src="https://img.shields.io/badge/LANGUES-FRAN%C3%87AIS%20%7C%20PORTUGU%C3%8AS%20%7C%20ESPA%C3%91OL-111119?style=for-the-badge&labelColor=4A4A52" alt="Langues Français Português Español" />
+  <img src="https://img.shields.io/badge/CI%2FCD-1%20%C3%89TAPE%20AUTONOME-E50914?style=for-the-badge&labelColor=4A4A52" alt="CI/CD 1 Étape Autonome" />
+</p>
 
 </div>
+
+**FNL TV** est une plateforme multimédia tout-en-un nouvelle génération au design **OLED Dark** (`#050508`) &amp; **Racing Red** (`#E50914`), conçue en priorité pour **TV Sony Bravia, TV Hisense &amp; Google TV** (100 % télécommande, édition Light ultra-fluide sur matériel 907 Mo / 1 Go RAM), **Smartphones &amp; Pliables Android**, **iPhone &amp; iPad (PWA · AirPlay · PiP)**, **Web** et **Tesla 15" Mode Theater** (plein écran sans barre d'adresse, IPTV Xtream Codes &amp; M3U, Films VOD, Séries et Multi-Vue).
 
 ---
 
@@ -16,29 +21,31 @@
 
 1. [Téléchargements directs](#téléchargements-directs)
 2. [Comparatif : Édition Ultime vs Édition Light](#comparatif--édition-ultime-vs-édition-light)
-3. [Toutes les fonctionnalités de A à Z](#toutes-les-fonctionnalités-de-a-à-z)
+3. [Cockpit Tesla 15" — Mode Theater, IPTV &amp; Multi-Vue](#cockpit-tesla-15--mode-theater-iptv--multi-vue)
+4. [Univers IPTV Complet (M3U · Xtream · VOD · Séries · EPG)](#univers-iptv-complet-m3u--xtream--vod--séries--epg)
+5. [Toutes les fonctionnalités de A à Z](#toutes-les-fonctionnalités-de-a-à-z)
    - [A — AdBlock · Android TV · Auto-Failover](#a--adblock--android-tv--auto-failover)
    - [B — Backup .zip · Bouclier Anti-Faux Clips](#b--backup-zip--bouclier-anti-faux-clips)
-   - [C — Cache Disque Instantané · Catch-Up TV · Chromecast Universel · Ciné & Séries](#c--cache-disque-instantané--catch-up-tv--chromecast-universel--ciné--séries)
-   - [D — DNS-over-HTTPS (DoH 1.1.1.1) · Doublage & Traduction IA · Dump Diagnostic](#d--dns-over-https-doh-1111--doublage--traduction-ia--dump-diagnostic)
-   - [E — Enregistrement Direct (REC) · EPG Guide TV · Épisodes & Saisons](#e--enregistrement-direct-rec--epg-guide-tv--épisodes--saisons)
-   - [F — Favoris Synchronisés (Étoile) · Filtres Pro & Recherche Avancée](#f--favoris-synchronisés-étoile--filtres-pro--recherche-avancée)
-   - [G — Gestionnaire Multi-Sources & Regroupement](#g--gestionnaire-multi-sources--regroupement)
-   - [H — Hors Ligne & Téléchargements (HLS + MP4)](#h--hors-ligne--téléchargements-hls--mp4)
+   - [C — Cache Disque Instantané · Catch-Up TV · Chromecast Universel · Ciné &amp; Séries](#c--cache-disque-instantané--catch-up-tv--chromecast-universel--ciné--séries)
+   - [D — DNS-over-HTTPS (DoH 1.1.1.1) · Doublage &amp; Traduction IA · Dump Diagnostic](#d--dns-over-https-doh-1111--doublage--traduction-ia--dump-diagnostic)
+   - [E — Enregistrement Direct (REC) · EPG Guide TV · Épisodes &amp; Saisons](#e--enregistrement-direct-rec--epg-guide-tv--épisodes--saisons)
+   - [F — Favoris Synchronisés (Étoile) · Filtres Pro &amp; Recherche Avancée](#f--favoris-synchronisés-étoile--filtres-pro--recherche-avancée)
+   - [G — Gestionnaire Multi-Sources &amp; Regroupement](#g--gestionnaire-multi-sources--regroupement)
+   - [H — Hors Ligne &amp; Téléchargements (HLS + MP4)](#h--hors-ligne--téléchargements-hls--mp4)
    - [I — IPTV M3U / Xtream · Interface OLED Monochrome](#i--iptv-m3u--xtream--interface-oled-monochrome)
    - [L — Lecteur Local Pro (SeekableLocalDataSource O(1))](#l--lecteur-local-pro-seekablelocaldatasource-o1)
    - [M — Mini-Résumés Français · Mises à jour OTA · Multi-Appareils](#m--mini-résumés-français--mises-à-jour-ota--multi-appareils)
    - [N — Navigateur DoH Sécurisé · Notifications Système](#n--navigateur-doh-sécurisé--notifications-système)
    - [P — Performance Zéro-Lag · Picture-in-Picture · Proxy LAN](#p--performance-zéro-lag--picture-in-picture--proxy-lan)
    - [R — Reprise Multi-Appareils · Retour au Résumé](#r--reprise-multi-appareils--retour-au-résumé)
-   - [S — Sécurité WebView · Sous-Titres Externes · Sports & Matchs · Synchronisation Cloud](#s--sécurité-webview--sous-titres-externes--sports--matchs--synchronisation-cloud)
-   - [T — Télécommande & Pavé Numérique · Tesla 15" · Traduction Hors Ligne](#t--télécommande--pavé-numérique--tesla-15--traduction-hors-ligne)
+   - [S — Sécurité WebView · Sous-Titres Externes · Sports &amp; Matchs · Synchronisation Cloud](#s--sécurité-webview--sous-titres-externes--sports--matchs--synchronisation-cloud)
+   - [T — Télécommande &amp; Pavé Numérique · Tesla 15" · Traduction Hors Ligne](#t--télécommande--pavé-numérique--tesla-15--traduction-hors-ligne)
    - [V — VPN Intégré · vStream Natif Headless](#v--vpn-intégré--vstream-natif-headless)
-   - [Y — YouTube Sans Pub & Mode TV](#y--youtube-sans-pub--mode-tv)
+   - [Y — YouTube Sans Pub &amp; Mode TV](#y--youtube-sans-pub--mode-tv)
    - [Z — Zéro Gel GC (Architecture Haute Fluidité)](#z--zéro-gel-gc-architecture-haute-fluidité)
-4. [Compatibilité par plateforme](#compatibilité-par-plateforme)
-5. [Architecture technique](#architecture-technique)
-6. [Déploiement autonome depuis mobile](#déploiement-autonome-depuis-mobile)
+6. [Compatibilité par plateforme](#compatibilité-par-plateforme)
+7. [Architecture technique](#architecture-technique)
+8. [Déploiement autonome depuis mobile](#déploiement-autonome-depuis-mobile)
 
 ---
 
@@ -50,10 +57,10 @@
 | **Android TV — Édition Light (Release AOT ultra-léger)** | [`FNLTV-light-latest.apk`](https://github.com/SupperFredo/FNL-TV/releases/latest/download/FNLTV-light-latest.apk) |
 | **iPhone, iPad &amp; Pliable (PWA · AirPlay · PiP)** | [`ios.html`](https://SupperFredo.github.io/FNL-TV/ios.html) |
 | **Application Web / Desktop** | [`index.html`](https://SupperFredo.github.io/FNL-TV/) |
-| **Cockpit Tesla 15" (Multi-Vue · Éditeur · IA)** | [`tesla.html`](https://SupperFredo.github.io/FNL-TV/tesla.html) |
-| **Tesla Plein Écran (Theater)** | `https://www.youtube.com/redirect?q=https://SupperFredo.github.io/FNL-TV/tesla.html` |
+| **Cockpit Tesla 15" (Theater · IPTV · Films · Séries · Multi-Vue)** | [`tesla.html`](https://SupperFredo.github.io/FNL-TV/tesla.html) |
+| **Tesla Plein Écran (Mode Theater Direct)** | `https://www.youtube.com/redirect?q=https://SupperFredo.github.io/FNL-TV/tesla.html` |
 | **Playlist M3U8 Universelle (VLC, Kodi, TiviMate)** | [`fnltv.m3u`](https://SupperFredo.github.io/FNL-TV/fnltv.m3u) |
-| **Proxy HLS Cloudflare Worker (CORS Web &amp; Tesla)** | [`docs/cloudflare_hls_proxy.js`](docs/cloudflare_hls_proxy.js) |
+| **Proxy HLS Cloudflare Worker (CORS / HTTP Web &amp; Tesla)** | [`docs/cloudflare_hls_proxy.js`](docs/cloudflare_hls_proxy.js) |
 | **Synchronisation Cloud (Favoris, Ordre, Reprise)** | [`docs/data/user_sync.json`](https://raw.githubusercontent.com/SupperFredo/FNL-TV/main/docs/data/user_sync.json) |
 | **Dernier Dump Diagnostic** | [`docs/data/last_dump.txt`](https://raw.githubusercontent.com/SupperFredo/FNL-TV/main/docs/data/last_dump.txt) |
 
@@ -72,6 +79,28 @@ Les deux éditions sont compilées en **Release AOT** et signées avec la même 
 | **Chromecast Universel (Live, VOD, vStream, Fichiers locaux)** | Oui | Oui |
 | **Architecture Zéro Gel GC &amp; Protection TV faible RAM** | Oui | Oui |
 | **Traduction &amp; Doublage IA hors ligne (ML Kit + Sherpa-ONNX)** | Oui | Non |
+
+---
+
+## Cockpit Tesla 15" — Mode Theater, IPTV &amp; Multi-Vue
+
+L'interface dédiée **`docs/tesla.html`** est optimisée pour l'écran tactile 15" des véhicules Tesla (Model Y / Model 3 / S / X), particulièrement lors des pauses Supercharger :
+
+- **Mode Theater Plein Écran 1-clic** : le bouton rouge **`Mode Theater`** ouvre directement FNL TV via `youtube.com/redirect` afin de masquer 100 % de la barre d'adresse du navigateur Tesla à l'arrêt. Un bouton **`Cinéma`** permet aussi de replier instantanément la colonne de gauche.
+- **IPTV complet directement dans la Tesla** :
+  - **Xtream Codes** : connecte ton serveur pour accéder aux **Chaînes Live IPTV**, aux **Films VOD** (jaquettes, filtre par année `2026`/`2025`/`2024`, note arrondie et reprise de lecture automatique) et aux **Séries IPTV** (sélecteur complet de Saisons et Épisodes).
+  - **Playlists M3U / M3U8** : ajout multiple de listes personnelles et thématiques.
+  - **Routage Proxy Cloudflare Worker** : bascule automatique sur `docs/cloudflare_hls_proxy.js` pour débloquer les flux HTTP et les serveurs bloquant CORS dans le navigateur Tesla.
+- **5 onglets rapides** (`Direct`, `IPTV`, `Films`, `Séries`, `Sports`), **Multi-Vue 2 écrans (A | B)** avec bascule audio en un tap, **Favoris Étoile synchronisés**, contrôles VOD tactiles larges (`-15s`, `Pause`, `+15s`, `+60s`, vitesse `0.75x–2.0x`, `Adapter / Zoom`), **Traduction IA en direct** et **Horloge Ambiante Supercharger** (tap sur l'horloge en haut à droite).
+
+---
+
+## Univers IPTV Complet (M3U · Xtream · VOD · Séries · EPG)
+
+- **Multi-comptes Xtream Codes &amp; M3U illimités** : import simultané des chaînes Live, Films VOD et Séries avec détection automatique de la langue (`FR`, `MULTI`, `VOSTFR`, `PT`, `ES`, `EN`) et séparation des contenus adultes derrière code PIN.
+- **Extraction fiable des années de sortie (`1920..2027`)** : empêche les titres futuristes (*Blade Runner 2049*, *2099*, *2073*, *LX 2048*) de fausser les catégories *Nouv. Films* et *Nouv. Séries*.
+- **Multi-sources &amp; Défaut Étoile** : ajoute tes propres liens `.m3u8` / `.mpd` sur n'importe quelle chaîne, définis ta source favorite en **#1 par défaut** et synchronise-la sur tous tes appareils via GitHub Sync.
+- **Enregistrement Direct (REC) &amp; Téléchargement VOD** : enregistre le direct ou télécharge un film/épisode IPTV hors ligne avec suivi par notification Android.
 
 ---
 
@@ -116,7 +145,7 @@ Les deux éditions sont compilées en **Release AOT** et signées avec la même 
 
 - **Favoris Étoile unifiés** : icône étoile disponible sur les chaînes TV, les affiches vStream, les fiches résumé, **Ma Liste** et directement dans la barre haute du lecteur vidéo pendant la lecture — synchronisés sur tous les appareils.
 - **Barre `Filtres Pro` &amp; Recherche multicritères** :
-  - Filtrage par **Année de sortie** (`2026`, `2025`, `2024`, `2020-23`, `2010-19`, `< 2010`) avec normalisation stricte `1920..2027` (empêche les titres futuristes comme *Blade Runner 2049* ou *2099* de fausser les nouveautés).
+  - Filtrage par **Année de sortie** (`2026`, `2025`, `2024`, `2020-23`, `2010-19`, `< 2010`) avec normalisation stricte `1920..2027`.
   - Filtrage par **Note minimale** (`6+`, `7+`, `8+`) avec arrondi propre (`7.6`).
   - **Tri dynamique** (`Défaut`, `Année ↓`, `Note ↓`, `A→Z`).
   - **Bouton `Surprends-moi`** : sélectionne un film ou une série au hasard correspondant aux filtres actifs.
@@ -162,7 +191,7 @@ Les deux éditions sont compilées en **Release AOT** et signées avec la même 
 
 ### R — Reprise Multi-Appareils · Retour au Résumé
 
-- **Reprendre la lecture** : mémorise la position exacte des films et séries (avec jaquette HD et rattrapage automatique des jaquettes manquantes au démarrage), synchronisée entre appareils et accessible dans **Ciné**, **Nouv. Films** et **vStream**.
+- **Reprendre la lecture** : mémorise la position exacte des films et séries (avec jaquette HD et rattrapage automatique des jaquettes manquantes au démarrage), synchronisée entre appareils et accessible dans **Ciné**, **Nouv. Films**, **vStream** et **Tesla VOD**.
 - **Retour au résumé &amp; position conservée** : quitter une vidéo ou fermer un lien mort rouvre automatiquement la fiche résumé du film sans jamais remonter en haut de la grille.
 
 ### S — Sécurité WebView · Sous-Titres Externes · Sports &amp; Matchs · Synchronisation Cloud
@@ -175,7 +204,7 @@ Les deux éditions sont compilées en **Release AOT** et signées avec la même 
 ### T — Télécommande &amp; Pavé Numérique · Tesla 15" · Traduction Hors Ligne
 
 - **Zapping numérique** : saisie directe du numéro de chaîne à la télécommande ou via le pavé virtuel.
-- **Interface Tesla 15"** : version web dédiée (`docs/tesla.html`) avec Multi-Vue et proxy HLS Cloudflare Worker.
+- **Cockpit Tesla 15" Ultimate (`docs/tesla.html`)** : Mode Theater 1-clic, IPTV Xtream/M3U complet (Direct, Films VOD, Séries &amp; Épisodes), Multi-Vue 2 écrans, Sports, Replays, Traduction IA et Horloge Ambiante Supercharger.
 
 ### V — VPN Intégré · vStream Natif Headless
 
@@ -202,6 +231,7 @@ Les deux éditions sont compilées en **Release AOT** et signées avec la même 
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | **Direct TV &amp; IPTV (M3U / Xtream)** | Oui | Oui | Oui | Oui | Oui |
 | **Ciné &amp; Séries IPTV (VOD / Séries)** | Oui | Oui | Oui | Oui | Oui |
+| **Mode Theater Plein Écran &amp; Multi-Vue** | PiP | Plein écran | PiP | Plein écran | Theater + 2 Flux |
 | **vStream Natif (DoH + Sniffer + Referer)** | Oui | Oui | Non* | Non* | Non* |
 | **Fichiers Locaux &amp; Hors ligne** | Oui | Oui | Non | Non | Non |
 | **Chromecast Universel / AirPlay** | Cast | Récepteur | AirPlay | Cast | Web |
@@ -225,6 +255,7 @@ Les deux éditions sont compilées en **Release AOT** et signées avec la même 
 | `cast/CastManager.kt` · `cast/LocalCastHttpServer.kt` | Diffusion Chromecast Live/VOD/Local avec serveur HTTP LAN `206 Range` et proxy DoH |
 | `offline/OfflineReplayManager.kt` | Téléchargements HLS/MP4 avec `Referer`/`Cookie`/AES-128 et notifications système Android |
 | `adblock/AdBlockEngine.kt` | Bloqueur de pubs DRM-Safe, blocage `.apk`/`intent://` et anti-fausses alertes JS |
+| `docs/tesla.html` · `docs/ios.html` · `docs/index.html` | Clients Web, iOS PWA et Cockpit Tesla 15" (Mode Theater, IPTV Xtream/M3U, Multi-Vue, Proxy Worker) |
 
 ---
 
@@ -233,5 +264,5 @@ Les deux éditions sont compilées en **Release AOT** et signées avec la même 
 Le projet est conçu pour être compilé et publié sans PC via **GitHub Actions** :
 
 1. Dépose l'archive **`latest.zip`** à la racine du dépôt `SupperFredo/FNL-TV` (sans modifier `.github/workflows/build-apk.yml`).
-2. Le workflow **`Build Dual RELEASE APKs`** extrait l'archive, compile les deux APK **Release AOT** signés (`FNLTV-latest.apk` et `FNLTV-light-latest.apk`), met à jour `docs/` (Web, iOS PWA, Tesla 15") et publie automatiquement la release GitHub.
+2. Le workflow **`Build Dual RELEASE APKs`** extrait l'archive, compile les deux APK **Release AOT** signés (`FNLTV-latest.apk` et `FNLTV-light-latest.apk`), met à jour `README.md` et `docs/` (Web, iOS PWA, Tesla 15") et publie automatiquement la release GitHub.
 3. Les appareils déjà équipés de FNL TV proposent la mise à jour OTA directement au lancement.
