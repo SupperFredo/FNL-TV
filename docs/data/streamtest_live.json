@@ -1,8 +1,15 @@
 {
   "source": "https://streamtest.in/logs",
-  "updated_at": "2026-12-28T00:09:01.711356+00:00",
-  "count": 51,
+  "updated_at": "2026-12-28T01:01:53.660710+00:00",
+  "count": 52,
   "channels": [
+    {
+      "name": "live 1080p3000000kbps (kanal24-live)",
+      "url": "https://kanal24-live.lg.mncdn.com/kanal24_turkmedya/live_1080p3000000kbps/index.m3u8",
+      "resolution": "1080p",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=kanal24-live.lg.mncdn.com"
+    },
     {
       "name": "a0h7 (200)",
       "url": "http://200.10.163.132:8000/play/a0h7/index.m3u8",
