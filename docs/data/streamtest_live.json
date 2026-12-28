@@ -1,8 +1,15 @@
 {
   "source": "https://streamtest.in/logs",
-  "updated_at": "2026-12-28T16:10:39.845887+00:00",
-  "count": 35,
+  "updated_at": "2026-12-28T16:21:28.536303+00:00",
+  "count": 34,
   "channels": [
+    {
+      "name": "a00n (38)",
+      "url": "http://38.134.250.110:8000/play/a00n/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
     {
       "name": "AMC (vegafibratv)",
       "url": "http://vegafibratv.com:8085/AMC/index.m3u8",
@@ -216,20 +223,6 @@
     {
       "name": "a0i6 (186)",
       "url": "http://186.189.215.34:8999/play/a0i6/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "a0i6 (186)",
-      "url": "http://186.189.215.34:8200/play/a0i6/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "a0i6 (186)",
-      "url": "http://186.189.215.34:5555/play/a0i6/index.m3u8",
       "resolution": "",
       "category": "INT",
       "logo": ""
