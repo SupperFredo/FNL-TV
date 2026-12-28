@@ -1,8 +1,57 @@
 {
   "source": "https://streamtest.in/logs",
-  "updated_at": "2026-12-28T14:23:59.791653+00:00",
-  "count": 43,
+  "updated_at": "2026-12-28T15:28:34.479805+00:00",
+  "count": 35,
   "channels": [
+    {
+      "name": "AJE (live-hls-web-aje-gcp)",
+      "url": "https://live-hls-web-aje-gcp.thehlive.com/AJE/02.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=live-hls-web-aje-gcp.thehlive.com"
+    },
+    {
+      "name": "AJE (live-hls-web-aje-gcp)",
+      "url": "https://live-hls-web-aje-gcp.thehlive.com/AJE/index_02.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=live-hls-web-aje-gcp.thehlive.com"
+    },
+    {
+      "name": "cable09061970 (5ea86ddd14ce7)",
+      "url": "https://5ea86ddd14ce7.streamlock.net/live/cable09061970/playlist.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=5ea86ddd14ce7.streamlock.net"
+    },
+    {
+      "name": "AJE (live-hls-web-aje-gcp)",
+      "url": "https://live-hls-web-aje-gcp.thehlive.com/AJE/index03.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=live-hls-web-aje-gcp.thehlive.com"
+    },
+    {
+      "name": "test sixx tizen (dash2)",
+      "url": "https://dash2.antik.sk/live/test_sixx_tizen/playlist.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=dash2.antik.sk"
+    },
+    {
+      "name": "AJE (live-hls-web-aje-gcp)",
+      "url": "https://live-hls-web-aje-gcp.thehlive.com/AJE/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=live-hls-web-aje-gcp.thehlive.com"
+    },
+    {
+      "name": "live stream playlist (mdstrm)",
+      "url": "https://mdstrm.com/live-stream-playlist/609b243156cca108312822a6.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=mdstrm.com"
+    },
     {
       "name": "test pro sieben tizen (dash2)",
       "url": "https://dash2.antik.sk/live/test_pro_sieben_tizen/playlist.m3u8",
@@ -184,111 +233,6 @@
       "resolution": "",
       "category": "INT",
       "logo": "https://www.google.com/s2/favicons?sz=128&domain=delivery.two.ftctv.press"
-    },
-    {
-      "name": "mncmedia.malingtv.workers.de (mncmedia)",
-      "url": "https://mncmedia.malingtv.workers.dev/rcti.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=mncmedia.malingtv.workers.dev"
-    },
-    {
-      "name": "live.iptvxxx.net (live)",
-      "url": "https://live.iptvxxx.net/passionxxxtv.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=live.iptvxxx.net"
-    },
-    {
-      "name": "hls (rr3)",
-      "url": "http://rr3.tvdosug.net/~201c530646afaf2b318ce39031c622e319c/97495/hls/pl.m3u8?Billybob!",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=rr3.tvdosug.net"
-    },
-    {
-      "name": "hls (rr3)",
-      "url": "http://rr3.tvdosug.net/~201c530646afaf2b318ce39031c622e319c/96460/hls/pl.m3u8?Billybob!",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=rr3.tvdosug.net"
-    },
-    {
-      "name": "hls (rr3)",
-      "url": "http://rr3.tvdosug.net/~201c530646afaf2b318ce39031c622e319c/97437/hls/pl.m3u8?Billybob!",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=rr3.tvdosug.net"
-    },
-    {
-      "name": "hls (rr3)",
-      "url": "http://rr3.tvdosug.net/~201c530646afaf2b318ce39031c622e319c/97242/hls/pl.m3u8?Billybob!",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=rr3.tvdosug.net"
-    },
-    {
-      "name": "hls (rr3)",
-      "url": "http://rr3.tvdosug.net/~201c530646afaf2b318ce39031c622e319c/97184/hls/pl.m3u8?Billybob!",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=rr3.tvdosug.net"
-    },
-    {
-      "name": "hls (rr3)",
-      "url": "http://rr3.tvdosug.net/~201c530646afaf2b318ce39031c622e319c/97493/hls/pl.m3u8?Billybob!",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=rr3.tvdosug.net"
-    },
-    {
-      "name": "streamhd.ts (51)",
-      "url": "http://51.77.216.96:53097/new/vesti_reg/saratov_hd/streamhd.ts",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "streamhd.ts (51)",
-      "url": "http://51.77.216.96:53097/new/vesti_reg/kirov_hd/streamhd.ts",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "streamhd.ts (51)",
-      "url": "http://51.77.216.96:53097/new/vesti_reg/ufa_hd/streamhd.ts",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "streamhd.ts (51)",
-      "url": "http://51.77.216.96:53097/new/vesti_reg/kaliningrad_hd/streamhd.ts",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "streamhd.ts (51)",
-      "url": "http://51.77.216.96:53097/new/vesti_reg/volgograd_hd/streamhd.ts",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "streamhd.ts (51)",
-      "url": "http://51.77.216.96:53097/new/vesti_reg/astrahan_hd/streamhd.ts",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "streamhd.ts (51)",
-      "url": "http://51.77.216.96:53097/new/vesti_reg/nazran_hd/streamhd.ts",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
     },
     {
       "name": "example.com (example)",
