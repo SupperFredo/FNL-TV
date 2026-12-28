@@ -15,6 +15,7 @@
   <script src="https://www.gstatic.com/cv/js/sender/v1/cast_sender.js?loadCastFramework=1" async></script>
   <script src="./fnl_sync.js"></script>
   <script src="./fnl_ai_web.js"></script>
+  <script src="./fnl_pro_web.js"></script>
   <style>
     :root { --bg:#08080C; --surface:#12121A; --surface-2:#1C1C29; --red:#E50914; --red-b:#FF2636; --text:#F5F5FA; --muted:#9898AE; --green:#00E676; --amber:#FFB300; --blue:#4C9AFF; --border:#252536; }
     * { box-sizing:border-box; margin:0; padding:0; }
@@ -72,7 +73,8 @@
       <img src="./collab_logo.svg" alt="FNL-TV × Burra TV" style="width:auto;height:40px;border-radius:0;" />
     </a>
     <div class="controls">
-      <a class="btn primary" href="./ios.html">
+      <button class="btn primary" onclick="FnlProHub.open('VOD')" title="Xtream Codes (Direct · Films · Séries) · Catch-Up TV Natif · Matchs · Filtres Pro">IPTV · Ciné · Catch-Up</button>
+      <a class="btn" href="./ios.html">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
         iPhone · iPad
       </a>

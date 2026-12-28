@@ -1,8 +1,8 @@
-const CACHE = "fnltv-pwa-v370";
+const CACHE = "fnltv-pwa-v401";
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll([
     "./", "./ios.html", "./index.html", "./tesla.html",
-    "./fnl_sync.js", "./fnl_ai_web.js", "./cloudflare_hls_proxy.js",
+    "./fnl_sync.js", "./fnl_ai_web.js", "./fnl_pro_web.js", "./cloudflare_hls_proxy.js",
     "./manifest.json", "./icon.svg", "./collab_logo.svg", "./apple-touch-icon.png"
   ])));
   self.skipWaiting();

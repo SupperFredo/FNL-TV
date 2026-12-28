@@ -5,7 +5,7 @@
 <h1>FNL TV — IPTV, Ciné &amp; Séries, TV, Mobile, iOS &amp; Tesla Theater</h1>
 
 <p>
-  <img src="https://img.shields.io/badge/VERSION-3.7.0%20PRO%20IPTV%20%26%20THEATER-E50914?style=for-the-badge&labelColor=4A4A52" alt="Version 3.7.0 Pro IPTV &amp; Theater" />
+  <img src="https://img.shields.io/badge/VERSION-4.0.1%20PRO%20IPTV%20%26%20THEATER-E50914?style=for-the-badge&labelColor=4A4A52" alt="Version 4.0.1 Pro IPTV &amp; Theater" />
   <img src="https://img.shields.io/badge/RELEASE%20AOT-Z%C3%89RO%20LAG%20%26%204K%20FLUIDE-16A34A?style=for-the-badge&labelColor=4A4A52" alt="Release AOT Zéro Lag" />
   <img src="https://img.shields.io/badge/LANGUES-FRAN%C3%87AIS%20%7C%20PORTUGU%C3%8AS%20%7C%20ESPA%C3%91OL-111119?style=for-the-badge&labelColor=4A4A52" alt="Langues Français Português Español" />
   <img src="https://img.shields.io/badge/CI%2FCD-1%20%C3%89TAPE%20AUTONOME-E50914?style=for-the-badge&labelColor=4A4A52" alt="CI/CD 1 Étape Autonome" />
@@ -122,7 +122,7 @@ L'interface dédiée **`docs/tesla.html`** est optimisée pour l'écran tactile 
 ### C — Cache Disque Instantané · Catch-Up TV · Chromecast Universel · Ciné &amp; Séries
 
 - **Cache disque persistant + mise à jour delta** : les catalogues Ciné (`fnltv_cine_web_cache_v1.json`) et vStream (`fnltv_vstream_cache_v1.json`, incluant les années enrichies) s'affichent instantanément au démarrage. Seules les dernières nouveautés (Page 1) sont vérifiées et ajoutées en tête. Un cache mémoire (`previewCache`) rend la réouverture des fiches instantanée.
-- **Catch-Up TV &amp; Replays propres** : sépare clairement les **Directs TV** vérifiés quotidiennement et **38 portails Replay officiels** classés par pays (`France`, `Belgique`, `Suisse`, `Portugal`, `Espagne`, `Canada`, `Europe`, `Monde`).
+- **Vrai Catch-Up TV &amp; More 100 % natif Kodi (Zéro page web)** : navigation hiérarchique par chaînes (`france.tv`, `ARTE.tv`, `Play RTS/SRF/RSI`, `RTVE Play`, `3Cat TV3`, `RTP Play`, `ARD Mediathek`, `vStream TV &amp; Docs`) chargeant les vraies émissions et résolvant directement les flux HLS/MP4 dans `ProVodExoPlayer` sans jamais ouvrir de navigateur web, accompagné de plus de 35 Directs TV Catch-Up HLS natifs indépendants.
 - **Chromecast Universel (`CastManager` + `LocalCastHttpServer`)** :
   - Bouton **Cast** disponible en direct pendant la lecture sur **Live TV**, **IPTV VOD**, **Séries**, **vStream**, **Hors ligne** et **Fichiers Locaux**.
   - Serveur HTTP LAN intégré diffusant les fichiers locaux (`content://`, `file://`) avec support complet **HTTP 206 Partial Content Range** (avance rapide sur TV), relayant les flux vStream protégés avec DNS DoH + `Referer` + `Cookie` + réécriture HLS, et convertissant automatiquement les sous-titres `.srt` en WebVTT.

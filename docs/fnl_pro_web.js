@@ -1,0 +1,865 @@
+/* FNL TV Web & iOS Pro Hub v4.0.0 — Xtream Codes (Live · Films VOD · Séries), Filtres Pro, Catch-Up TV Natif (Zéro page web), Matchs Sports Monde & Sync Cloud */
+(function () {
+  "use strict";
+
+  const LS_XTREAM = "fnl_tesla_xtream_v1";
+  const LS_VOD_RESUME = "fnl_tesla_vod_resume_v1";
+  const LS_PRO_FAVS = "fnl_web_vod_favs_v1";
+
+  const CATCHUP_LIVES = [
+    { id: "wcu_arte_fr", name: "ARTE Français · Direct HD", country: "FR", cat: "Culture · Cinéma · Docs", url: "https://artesimulcast.akamaized.net/hls/live/2031003/artelive_fr/master_v720.m3u8" },
+    { id: "wcu_f24_fr", name: "France 24 Français · Direct", country: "FR", cat: "Info Internationale 24/7", url: "https://live.france24.com/hls/live/2037179-b/F24_FR_HI_HLS/master_5000.m3u8" },
+    { id: "wcu_euro_fr", name: "Euronews Français · Direct", country: "FR", cat: "Actualités Europe", url: "https://euronews-euronews-french-1-fr.samsung.wurl.tv/playlist.m3u8" },
+    { id: "wcu_lcp", name: "LCP Assemblée Nationale", country: "FR", cat: "TNT 13 · Débats & Docs", url: "https://lcp.akamaized.net/hls/live/2033790/lcp/master.m3u8" },
+    { id: "wcu_ps", name: "Public Sénat · Direct", country: "FR", cat: "TNT 13 · Politique & Docs", url: "https://publicsenat.akamaized.net/hls/live/2033791/publicsenat/master.m3u8" },
+    { id: "wcu_sport_fr", name: "Sport en France · Direct HD", country: "FR", cat: "Sports CNOSF", url: "https://sp1564435593.guided.ss-omtrdc.net/hls/sportenfrance.m3u8" },
+    { id: "wcu_bfm_biz", name: "BFM Business · Direct", country: "FR", cat: "Économie & Marchés", url: "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_BUSINESS/index.m3u8?start=LIVE&end=END" },
+    { id: "wcu_bfm_paris", name: "BFM Paris Île-de-France", country: "FR", cat: "Info Régionale", url: "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_PARIS/index.m3u8?start=LIVE&end=END" },
+    { id: "wcu_bfm_alsace", name: "BFM Alsace · Grand Est", country: "FR", cat: "Info Régionale", url: "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_ALSACE/index.m3u8?start=LIVE&end=END" },
+    { id: "wcu_kto", name: "KTO TV · Direct", country: "FR", cat: "Documentaires & Culture", url: "https://live-kto.akamaized.net/hls/live/2033284/KTO/master.m3u8" },
+    { id: "wcu_bx1", name: "BX1 Bruxelles · Direct", country: "BE", cat: "TV Bruxelloise", url: "https://59959724487e3.streamlock.net/stream/live/playlist.m3u8" },
+    { id: "wcu_leman", name: "Léman Bleu Genève · Direct", country: "CH", cat: "Suisse Romande", url: "https://lemanbleu-live.hls.adaptive.level3.net/live/lemanbleu/master.m3u8" },
+    { id: "wcu_artv", name: "ARTV Parlamento · Portugal", country: "PT", cat: "Portugal Direct", url: "https://playout172.livextend.cloud/liveiframe/_definst_/liveartvabr/playlist.m3u8" },
+    { id: "wcu_tv3", name: "TV3 · 3Cat Catalunya Direct", country: "ES", cat: "Généraliste HD", url: "https://directes-tv-int.3catdirectes.cat/live-origin/tv3-hls/master.m3u8" },
+    { id: "wcu_esport3", name: "Esport3 · 3Cat Sport Direct", country: "ES", cat: "Sports Catalunya", url: "https://directes-tv-int.3catdirectes.cat/live-origin/esport3-hls/master.m3u8" },
+    { id: "wcu_zdf", name: "ZDF · Direct HD (Allemagne)", country: "EU", cat: "Sports & Docs DE", url: "https://zdf-hls-15.akamaized.net/hls/live/2016498/de/high/master.m3u8" },
+    { id: "wcu_ard", name: "ARD Das Erste · Direct HD", country: "EU", cat: "Sports & Info DE", url: "https://mcdn.daserste.de/daserste/de/master.m3u8" },
+    { id: "wcu_3sat", name: "3sat · Direct HD", country: "EU", cat: "Culture DACH", url: "https://zdf-hls-18.akamaized.net/hls/live/2016501/dach/high/master.m3u8" },
+    { id: "wcu_dw", name: "DW News · Direct HD", country: "INT", cat: "World News", url: "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8" },
+    { id: "wcu_nhk", name: "NHK World Japan · Direct HD", country: "INT", cat: "Docs & Info Japon", url: "https://nhkwlive-ojp.akamaized.net/hls/live/2003459/nhkwlive-ojp-en/index.m3u8" },
+    { id: "wcu_redbull", name: "Red Bull TV · Direct HD", country: "INT", cat: "Sports Extrêmes · F1 · Rallye", url: "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8" }
+  ];
+
+  const st = {
+    tab: "VOD", // IPTV_LIVE | VOD | SERIES | CATCHUP | MATCHES | SYNC
+    xtLive: [],
+    xtVod: [],
+    xtSeries: [],
+    xtLiveCats: [],
+    xtVodCats: [],
+    xtSeriesCats: [],
+    liveCat: "ALL",
+    vodCat: "ALL",
+    serCat: "ALL",
+    yearFilter: "ALL",
+    minRating: 0,
+    sortMode: "DEFAULT",
+    query: "",
+    cuCountry: "ALL",
+    cuNativeReplays: [],
+    matches: [],
+    activeSeries: null,
+    seriesData: null,
+    seriesSeason: null,
+    activeVod: null,
+    hlsObj: null,
+    loadingMsg: ""
+  };
+
+  function safeYear(title, rawField) {
+    const r = String(rawField || "").match(/(19\d{2}|20\d{2})/);
+    if (r) { const y = parseInt(r[1], 10); if (y >= 1920 && y <= 2027) return String(y); }
+    const m = [...String(title || "").matchAll(/[(\[](19\d{2}|20\d{2})[)\]]/g)].map(x => parseInt(x[1], 10)).filter(y => y >= 1920 && y <= 2027);
+    return m.length ? String(m[m.length - 1]) : "";
+  }
+
+  function cleanRat(raw) {
+    const n = parseFloat(String(raw || "").replace(",", "."));
+    return (!isNaN(n) && n > 0.05 && n <= 10) ? n.toFixed(1) : "";
+  }
+
+  function ratNum(raw) {
+    const n = parseFloat(String(raw || "").replace(",", "."));
+    return (!isNaN(n) && n > 0.05 && n <= 10) ? n : 0;
+  }
+
+  function matchYr(yStr, code) {
+    if (code === "ALL") return true;
+    const y = parseInt(String(yStr || "").slice(0, 4), 10) || 0;
+    if (!y) return false;
+    if (code === "2026") return y === 2026;
+    if (code === "2025") return y === 2025;
+    if (code === "2024") return y === 2024;
+    if (code === "2020_2023") return y >= 2020 && y <= 2023;
+    if (code === "OLD") return y < 2020;
+    return true;
+  }
+
+  function getProxyUrl(url, force) {
+    if (!url) return "";
+    if (window.FnlWebPro && FnlWebPro.hasProxy && FnlWebPro.hasProxy()) {
+      if (force || url.startsWith("http://")) return FnlWebPro.wrapUrl(url, true);
+    }
+    return url;
+  }
+
+  async function fetchSmart(url) {
+    const hasP = window.FnlWebPro && FnlWebPro.hasProxy && FnlWebPro.hasProxy();
+    const list = hasP ? [FnlWebPro.wrapUrl(url, true), url] : [url];
+    for (const u of list) {
+      try {
+        const r = await fetch(u);
+        if (r.ok) return await r.text();
+      } catch (_) {}
+    }
+    throw new Error("CORS/HTTP bloqué — configure ton Proxy Cloudflare dans Sync");
+  }
+
+  function notify(msg) {
+    if (typeof window.toast === "function") window.toast(msg);
+    else if (typeof window.showToast === "function") window.showToast(msg);
+    else {
+      const b = document.getElementById("fnlProStatus");
+      if (b) b.textContent = msg;
+    }
+  }
+
+  function loadXtCfg() {
+    try { return JSON.parse(localStorage.getItem(LS_XTREAM) || "null"); } catch (_) { return null; }
+  }
+  function loadResumeMap() {
+    try { return JSON.parse(localStorage.getItem(LS_VOD_RESUME) || "{}"); } catch (_) { return {}; }
+  }
+  function saveResume(key, title, url, poster, posSec, durSec) {
+    if (!key || !durSec || durSec < 60) return;
+    const map = loadResumeMap();
+    if (posSec < 15 || posSec > durSec * 0.94) delete map[key];
+    else map[key] = { key, title, url, poster, posSec: Math.floor(posSec), durSec: Math.floor(durSec), updatedAt: Date.now() };
+    localStorage.setItem(LS_VOD_RESUME, JSON.stringify(map));
+  }
+  function loadFavSet() {
+    try { return new Set(JSON.parse(localStorage.getItem(LS_PRO_FAVS) || "[]")); } catch (_) { return new Set(); }
+  }
+  function toggleFavId(id) {
+    const s = loadFavSet();
+    if (s.has(id)) s.delete(id); else s.add(id);
+    localStorage.setItem(LS_PRO_FAVS, JSON.stringify(Array.from(s)));
+    renderBody();
+  }
+
+  function getHostVideoEl() {
+    return document.getElementById("videoA") || document.getElementById("hlsVideo");
+  }
+
+  function playOnHostPlayer(title, rawUrl, subLabel, resumeKey, poster, forceProxy) {
+    const v = getHostVideoEl();
+    if (!v) return;
+    const finalUrl = getProxyUrl(rawUrl, Boolean(forceProxy));
+    const isFile = /\.(mp4|mkv|webm|mov)(\?|$)/i.test(rawUrl) && !rawUrl.includes(".m3u8");
+    const prevSec = resumeKey ? ((loadResumeMap()[resumeKey] || {}).posSec || 0) : 0;
+
+    st.activeVod = resumeKey ? { key: resumeKey, title, url: rawUrl, poster: poster || "" } : null;
+
+    // Make host player visible on iOS/Web
+    const pSec = document.getElementById("playerSection");
+    if (pSec) pSec.style.display = "block";
+    const ytF = document.getElementById("ytFrame");
+    if (ytF) { ytF.src = "about:blank"; ytF.style.display = "none"; }
+    v.style.display = "block";
+
+    const nt = document.getElementById("nowTitle") || document.getElementById("playerTitle");
+    if (nt) nt.textContent = title;
+    const ns = document.getElementById("nowSub") || document.getElementById("playerSub");
+    if (ns) ns.textContent = subLabel || "FNL TV Pro";
+
+    if (st.hlsObj) { try { st.hlsObj.destroy(); } catch (_) {} st.hlsObj = null; }
+    v.pause();
+
+    const retryProxy = () => {
+      if (!forceProxy && window.FnlWebPro && FnlWebPro.hasProxy && FnlWebPro.hasProxy()) {
+        playOnHostPlayer(title, rawUrl, subLabel + " (Proxy)", resumeKey, poster, true);
+      } else {
+        notify("Flux bloqué CORS/HTTP — configure le Proxy Cloudflare dans Sync");
+      }
+    };
+
+    if (isFile) {
+      v.src = finalUrl;
+      v.onloadedmetadata = () => { if (prevSec > 15 && v.duration > prevSec + 20) v.currentTime = prevSec; };
+      v.onerror = retryProxy;
+      v.play().catch(() => {});
+    } else if (v.canPlayType("application/vnd.apple.mpegurl")) {
+      // Safari iOS native HLS (AirPlay + PiP natif!)
+      v.src = finalUrl;
+      v.onloadedmetadata = () => { if (prevSec > 15 && v.duration > prevSec + 20) v.currentTime = prevSec; };
+      v.onerror = retryProxy;
+      v.play().catch(() => {});
+    } else if (window.Hls && Hls.isSupported()) {
+      st.hlsObj = new Hls({ lowLatencyMode: true });
+      st.hlsObj.loadSource(finalUrl);
+      st.hlsObj.attachMedia(v);
+      st.hlsObj.on(Hls.Events.MANIFEST_PARSED, () => {
+        if (prevSec > 15) v.currentTime = prevSec;
+        v.play().catch(() => {});
+      });
+      st.hlsObj.on(Hls.Events.ERROR, (_, d) => { if (d.fatal) retryProxy(); });
+    } else {
+      v.src = finalUrl;
+      v.play().catch(() => {});
+    }
+
+    closeHub();
+    notify("Lecture : " + title);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  setInterval(() => {
+    const v = getHostVideoEl();
+    if (st.activeVod && v && !v.paused && v.duration > 60) {
+      saveResume(st.activeVod.key, st.activeVod.title, st.activeVod.url, st.activeVod.poster, v.currentTime, v.duration);
+    }
+  }, 8000);
+
+  async function loadXtream(cfg, showToastMsg) {
+    if (!cfg || !cfg.server || !cfg.user || !cfg.pass) return;
+    st.loadingMsg = "Connexion Xtream Codes...";
+    renderBody();
+    try {
+      const base = `${cfg.server.replace(/\/+$/, "")}/player_api.php?username=${encodeURIComponent(cfg.user)}&password=${encodeURIComponent(cfg.pass)}`;
+      const [lcR, lR, vcR, vR, scR, sR] = await Promise.all([
+        fetchSmart(`${base}&action=get_live_categories`).catch(() => "[]"),
+        fetchSmart(`${base}&action=get_live_streams`).catch(() => "[]"),
+        fetchSmart(`${base}&action=get_vod_categories`).catch(() => "[]"),
+        fetchSmart(`${base}&action=get_vod_streams`).catch(() => "[]"),
+        fetchSmart(`${base}&action=get_series_categories`).catch(() => "[]"),
+        fetchSmart(`${base}&action=get_series`).catch(() => "[]")
+      ]);
+      const mkMap = (txt) => {
+        const m = {};
+        try { JSON.parse(txt).forEach(x => { if (x.category_id && x.category_name) m[x.category_id] = x.category_name; }); } catch (_) {}
+        return m;
+      };
+      const lcM = mkMap(lcR), vcM = mkMap(vcR), scM = mkMap(scR);
+      const srv = cfg.server.replace(/\/+$/, "");
+
+      st.xtLive = [];
+      try {
+        JSON.parse(lR).forEach(x => {
+          if (!x.stream_id || !x.name) return;
+          st.xtLive.push({
+            id: `xtl_${x.stream_id}`, name: x.name, logo: x.stream_icon || "",
+            category: lcM[x.category_id] || cfg.name || "IPTV",
+            url: `${srv}/live/${cfg.user}/${cfg.pass}/${x.stream_id}.m3u8`
+          });
+        });
+      } catch (_) {}
+
+      st.xtVod = [];
+      try {
+        JSON.parse(vR).forEach(x => {
+          if (!x.stream_id || !x.name) return;
+          const ext = (x.container_extension || "mp4").trim();
+          st.xtVod.push({
+            id: `xtv_${x.stream_id}`, title: x.name, poster: x.stream_icon || "",
+            rating: x.rating || "", ext, year: safeYear(x.name, x.releasedate || x.year || ""),
+            category: vcM[x.category_id] || "Films",
+            url: `${srv}/movie/${cfg.user}/${cfg.pass}/${x.stream_id}.${ext}`
+          });
+        });
+      } catch (_) {}
+
+      st.xtSeries = [];
+      try {
+        JSON.parse(sR).forEach(x => {
+          if (!x.series_id || !x.name) return;
+          st.xtSeries.push({
+            id: `xts_${x.series_id}`, seriesId: x.series_id, title: x.name,
+            poster: x.cover || "", rating: x.rating || "", plot: x.plot || "",
+            year: safeYear(x.name, x.releaseDate || ""),
+            category: scM[x.category_id] || "Séries"
+          });
+        });
+      } catch (_) {}
+
+      st.xtLiveCats = [...new Set(st.xtLive.map(x => x.category))].filter(Boolean);
+      st.xtVodCats = [...new Set(st.xtVod.map(x => x.category))].filter(Boolean);
+      st.xtSeriesCats = [...new Set(st.xtSeries.map(x => x.category))].filter(Boolean);
+      st.loadingMsg = "";
+      if (showToastMsg) notify(`Xtream connecté : ${st.xtLive.length} chaînes · ${st.xtVod.length} films · ${st.xtSeries.length} séries`);
+      renderBody();
+    } catch (e) {
+      st.loadingMsg = "";
+      if (showToastMsg) notify("Erreur Xtream : " + (e.message || "CORS/HTTP"));
+      renderBody();
+    }
+  }
+
+  async function openSeriesDetail(ser) {
+    const cfg = loadXtCfg();
+    if (!cfg) return;
+    st.activeSeries = ser;
+    st.seriesData = null;
+    st.seriesSeason = null;
+    renderBody();
+    try {
+      const srv = cfg.server.replace(/\/+$/, "");
+      const raw = await fetchSmart(`${srv}/player_api.php?username=${encodeURIComponent(cfg.user)}&password=${encodeURIComponent(cfg.pass)}&action=get_series_info&series_id=${ser.seriesId}`);
+      const parsed = JSON.parse(raw);
+      st.seriesData = parsed.episodes || {};
+      const keys = Object.keys(st.seriesData).sort((a, b) => Number(a) - Number(b));
+      st.seriesSeason = keys[0] || null;
+      renderBody();
+    } catch (e) {
+      st.seriesData = {};
+      notify("Impossible de charger les épisodes (" + (e.message || "CORS") + ")");
+      renderBody();
+    }
+  }
+
+  async function loadCatchUpNativeReplays() {
+    if (st.cuNativeReplays.length) return;
+    const out = [];
+    // 1. Play RTS (API publique SRG SSR JSON, compatible CORS!)
+    try {
+      const rtsRaw = await fetchSmart("https://il.srgssr.ch/integrationlayer/2.0/rts/mediaList/video/latestEpisodes.json?pageSize=20");
+      const arr = (JSON.parse(rtsRaw).mediaList || []);
+      arr.forEach(o => {
+        if (!o.id || !o.title) return;
+        out.push({
+          id: "wcu_rts_" + o.id, country: "CH", source: "Play RTS Natif",
+          name: (o.show && o.show.title && !o.title.includes(o.show.title)) ? `${o.show.title} — ${o.title}` : o.title,
+          poster: o.imageUrl || "", desc: (o.description || "").slice(0, 120),
+          resolveType: "SRG", resolveArg: o.id
+        });
+      });
+    } catch (_) {}
+    // 2. 3Cat TV3 Catalunya (API CCMA JSON)
+    try {
+      const cRaw = await fetchSmart("https://api.ccma.cat/videos?version=2.0&items_pagina=18&ordre=-data_emissio");
+      const items = (JSON.parse(cRaw)?.resposta?.items?.item) || [];
+      items.forEach(o => {
+        if (!o.id || !o.titol) return;
+        out.push({
+          id: "wcu_3cat_" + o.id, country: "ES", source: "3Cat TV3 Natif",
+          name: (o.programa && !o.titol.includes(o.programa)) ? `${o.programa} — ${o.titol}` : o.titol,
+          poster: (o.imatges && o.imatges.imatge && o.imatges.imatge[0] && o.imatges.imatge[0].text) || "",
+          desc: (o.entradeta || "").slice(0, 120),
+          resolveType: "CCMA", resolveArg: o.id
+        });
+      });
+    } catch (_) {}
+    st.cuNativeReplays = out;
+    renderBody();
+  }
+
+  async function playNativeCatchUpReplay(item) {
+    notify("Résolution flux natif " + item.source + "...");
+    try {
+      let mediaUrl = "";
+      if (item.resolveType === "SRG") {
+        const raw = await fetchSmart(`https://il.srgssr.ch/integrationlayer/2.0/rts/mediaComposition/video/${item.resolveArg}.json?onlyChapters=false&vector=portalplay`);
+        const m = raw.replace(/\\\//g, "/").match(/https?:\/\/[^"'\s\\]+\.m3u8[^"'\s\\]*/);
+        if (m) mediaUrl = m[0];
+      } else if (item.resolveType === "CCMA") {
+        const raw = await fetchSmart(`https://dinamics.ccma.cat/pvideo/media.jsp?media=video&version=0s&idint=${item.resolveArg}`);
+        const clean = raw.replace(/\\\//g, "/");
+        const m = clean.match(/https?:\/\/[^"'\s\\]+\.m3u8[^"'\s\\]*/) || clean.match(/https?:\/\/[^"'\s\\]+\.mp4[^"'\s\\]*/);
+        if (m) mediaUrl = m[0];
+      }
+      if (mediaUrl) {
+        playOnHostPlayer(item.name, mediaUrl, item.source + " · HLS Natif", item.id, item.poster, false);
+      } else {
+        notify("Flux natif indisponible pour cette émission");
+      }
+    } catch (e) {
+      notify("Erreur résolution flux : " + (e.message || "CORS"));
+    }
+  }
+
+  async function loadSportsMatches() {
+    try {
+      const r = await fetch("./data/sports_schedule.json?t=" + Date.now());
+      if (r.ok) {
+        const d = await r.json();
+        st.matches = d.matches || [];
+        renderBody();
+      }
+    } catch (_) {}
+  }
+
+  function injectStylesAndDom() {
+    if (document.getElementById("fnlProHubModal")) return;
+    const style = document.createElement("style");
+    style.textContent = `
+      #fnlProHubModal{position:fixed;inset:0;z-index:9990;background:rgba(4,4,8,0.92);display:none;flex-direction:column;backdrop-filter:blur(10px);color:#F5F5FA;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}
+      #fnlProHubModal.open{display:flex;}
+      .fph-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;background:#0C0D14;border-bottom:1px solid rgba(255,255,255,0.09);flex-shrink:0;}
+      .fph-tabs{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:#090A10;border-bottom:1px solid rgba(255,255,255,0.08);flex-shrink:0;scrollbar-width:none;}
+      .fph-tabs::-webkit-scrollbar{display:none;}
+      .fph-pill{background:#161824;border:1px solid rgba(255,255,255,0.1);color:#B4B4C8;padding:7px 12px;border-radius:999px;font-weight:800;font-size:0.78rem;cursor:pointer;white-space:nowrap;flex:0 0 auto;}
+      .fph-pill.active{background:#E50914;border-color:#E50914;color:#fff;}
+      .fph-pill.green{background:rgba(22,163,74,0.22);border-color:#16A34A;color:#86EFAC;}
+      .fph-pill.purple{background:#5B21B6;border-color:#7C3AED;color:#fff;}
+      .fph-body{flex:1;overflow-y:auto;padding:12px 14px 40px;display:flex;flex-direction:column;gap:10px;}
+      .fph-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:10px;}
+      .fph-card{background:#131520;border:1px solid rgba(255,255,255,0.09);border-radius:12px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;}
+      .fph-card:hover{border-color:#E50914;}
+      .fph-poster{width:100%;aspect-ratio:2/3;background:#1D2030;position:relative;overflow:hidden;}
+      .fph-poster img{width:100%;height:100%;object-fit:cover;display:block;}
+      .fph-b{position:absolute;top:6px;left:6px;background:rgba(5,5,8,0.84);color:#fff;font-size:0.65rem;font-weight:900;padding:2px 6px;border-radius:5px;}
+      .fph-r{position:absolute;top:6px;right:6px;background:rgba(5,5,8,0.84);color:#F59E0B;font-size:0.66rem;font-weight:900;padding:2px 6px;border-radius:5px;}
+      .fph-row{display:flex;align-items:center;gap:10px;background:#131520;border:1px solid rgba(255,255,255,0.09);border-radius:12px;padding:10px 12px;cursor:pointer;}
+      .fph-row:hover{border-color:#E50914;}
+      .fph-in{background:#08080D;border:1px solid rgba(255,255,255,0.14);color:#fff;padding:9px 12px;border-radius:10px;font-size:0.86rem;width:100%;}
+      .fph-btn{background:#1B1D2C;border:1px solid rgba(255,255,255,0.12);color:#fff;padding:8px 12px;border-radius:10px;font-weight:800;font-size:0.8rem;cursor:pointer;}
+      .fph-btn.red{background:#E50914;border-color:#E50914;}
+      .fph-btn.green{background:#14532D;border-color:#16A34A;}
+    `;
+    document.head.appendChild(style);
+
+    const modal = document.createElement("div");
+    modal.id = "fnlProHubModal";
+    modal.innerHTML = `
+      <div class="fph-top">
+        <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+          <img src="./icon.svg" style="width:28px;height:28px;border-radius:7px;" alt="FNL" />
+          <div>
+            <div style="font-weight:900;font-size:0.96rem;">FNL TV Pro Hub <span style="color:#E50914;">v4.0</span></div>
+            <div id="fnlProStatus" style="font-size:0.7rem;color:#9898AE;">Xtream VOD & Séries · Catch-Up Natif · Matchs · Sync Cloud</div>
+          </div>
+        </div>
+        <button class="fph-btn red" onclick="FnlProHub.close()">Fermer</button>
+      </div>
+      <div class="fph-tabs" id="fphMainTabs"></div>
+      <div style="padding:8px 14px 0;display:flex;gap:8px;align-items:center;">
+        <input id="fphSearch" class="fph-in" type="search" placeholder="Rechercher film, série, chaîne, année, match..." />
+      </div>
+      <div class="fph-body" id="fphBody"></div>
+    `;
+    document.body.appendChild(modal);
+
+    document.getElementById("fphSearch").oninput = (e) => {
+      st.query = e.target.value || "";
+      renderBody();
+    };
+  }
+
+  function renderTabs() {
+    const bar = document.getElementById("fphMainTabs");
+    if (!bar) return;
+    const tabs = [
+      ["VOD", `Films IPTV (${st.xtVod.length})`],
+      ["SERIES", `Séries IPTV (${st.xtSeries.length})`],
+      ["IPTV_LIVE", `Direct IPTV (${st.xtLive.length})`],
+      ["CATCHUP", "Catch-Up TV Natif"],
+      ["MATCHES", `Matchs Sports (${st.matches.length})`],
+      ["SYNC", "Xtream · Sync · Proxy"]
+    ];
+    bar.innerHTML = tabs.map(([id, lbl]) =>
+      `<button class="fph-pill ${st.tab === id ? "active" : ""}" onclick="FnlProHub.setTab('${id}')">${lbl}</button>`
+    ).join("");
+  }
+
+  function renderBody() {
+    renderTabs();
+    const body = document.getElementById("fphBody");
+    if (!body) return;
+    const q = st.query.trim().toLowerCase();
+
+    if (st.loadingMsg) {
+      body.innerHTML = `<div style="padding:24px;text-align:center;color:#F59E0B;font-weight:800;">${st.loadingMsg}</div>`;
+      return;
+    }
+
+    // --- 1. XTREAM + SYNC CLOUD + PROXY CLOUDFLARE ---
+    if (st.tab === "SYNC") {
+      const cfg = loadXtCfg() || {};
+      const pat = (window.BurraStore && BurraStore.getSyncCfg().token) || "";
+      const pUrl = (window.FnlWebPro && FnlWebPro.state.proxyUrl) || "";
+      body.innerHTML = `
+        <div style="background:#131520;border:1px solid rgba(255,255,255,0.09);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;">
+          <div style="font-weight:900;font-size:0.95rem;">Connexion Xtream Codes (Direct + Films VOD + Séries)</div>
+          <input id="fphXtName" class="fph-in" placeholder="Nom du serveur" value="${cfg.name || ""}" />
+          <input id="fphXtSrv" class="fph-in" placeholder="http://serveur.com:8080" value="${cfg.server || ""}" />
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <input id="fphXtUser" class="fph-in" placeholder="Identifiant" value="${cfg.user || ""}" />
+            <input id="fphXtPass" class="fph-in" type="password" placeholder="Mot de passe" value="${cfg.pass || ""}" />
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="fph-btn red" style="flex:1;" onclick="FnlProHub.connectXtream()">Connecter & Charger Xtream</button>
+            <button class="fph-btn" onclick="FnlProHub.disconnectXtream()">Déconnecter</button>
+          </div>
+        </div>
+
+        <div style="background:#131520;border:1px solid rgba(255,255,255,0.09);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;">
+          <div style="font-weight:900;font-size:0.95rem;">Proxy HLS Cloudflare & Sync Cloud GitHub (Multi-Appareils)</div>
+          <input id="fphProxyIn" class="fph-in" placeholder="https://fnltv-proxy.ton-compte.workers.dev (débloque HTTP/CORS)" value="${pUrl}" />
+          <input id="fphPatIn" class="fph-in" type="password" placeholder="Token GitHub PAT (SupperFredo/FNL-TV)" value="${pat}" />
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="fph-btn green" style="flex:1;" onclick="FnlProHub.saveSyncAndProxy()">Enregistrer Proxy & Token</button>
+            <button class="fph-btn" onclick="FnlProHub.pullCloudSync()">Synchroniser Favoris & Ordre</button>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    // --- 2. CATCH-UP TV NATIF (ZÉRO PAGE WEB !) ---
+    if (st.tab === "CATCHUP") {
+      if (!st.cuNativeReplays.length) loadCatchUpNativeReplays();
+      const countries = [["ALL", "Tous"], ["FR", "France"], ["BE", "Belgique"], ["CH", "Suisse"], ["PT", "Portugal"], ["ES", "Espagne"], ["EU", "Europe"], ["INT", "Monde"]];
+      const lives = CATCHUP_LIVES.filter(c =>
+        (st.cuCountry === "ALL" || c.country === st.cuCountry) &&
+        (!q || c.name.toLowerCase().includes(q) || c.cat.toLowerCase().includes(q))
+      );
+      const reps = st.cuNativeReplays.filter(r =>
+        (st.cuCountry === "ALL" || r.country === st.cuCountry) &&
+        (!q || r.name.toLowerCase().includes(q) || r.source.toLowerCase().includes(q))
+      );
+      body.innerHTML = `
+        <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;">
+          ${countries.map(([c, l]) => `<button class="fph-pill ${st.cuCountry === c ? "active" : ""}" onclick="FnlProHub.setCuCountry('${c}')">${l}</button>`).join("")}
+        </div>
+        <div style="font-weight:900;font-size:0.84rem;color:#86EFAC;">DIRECTS CATCH-UP TV HLS NATIFS (${lives.length}) — ZÉRO PAGE WEB</div>
+        ${lives.map((c, ci) => `
+          <div class="fph-row" onclick="FnlProHub.playCuLiveIdx(${ci})">
+            <span class="fph-pill green" style="padding:3px 8px;font-size:0.7rem;">${c.country}</span>
+            <div style="flex:1;min-width:0;">
+              <div style="font-weight:800;font-size:0.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${c.name}</div>
+              <div style="font-size:0.74rem;color:#9898AE;">${c.cat} · Lecture HLS directe</div>
+            </div>
+            <span style="color:#E50914;font-weight:900;font-size:0.82rem;">Lire</span>
+          </div>
+        `).join("")}
+        ${reps.length ? `<div style="font-weight:900;font-size:0.84rem;color:#F59E0B;margin-top:8px;">ÉMISSIONS REPLAY NATIVES API (${reps.length} · Play RTS & 3Cat)</div>` + reps.map((r, i) => `
+          <div class="fph-row" onclick="FnlProHub.playCatchUpReplay(${i})">
+            ${r.poster ? `<img src="${r.poster}" style="width:74px;height:44px;object-fit:cover;border-radius:7px;flex-shrink:0;" onerror="this.style.display='none'" />` : `<span class="fph-pill">${r.country}</span>`}
+            <div style="flex:1;min-width:0;">
+              <div style="font-weight:800;font-size:0.85rem;">${r.name}</div>
+              <div style="font-size:0.73rem;color:#9898AE;">${r.source}${r.desc ? " · " + r.desc : ""}</div>
+            </div>
+            <span style="color:#F59E0B;font-weight:900;font-size:0.8rem;">HD</span>
+          </div>
+        `).join("") : ""}
+      `;
+      st._renderedCuLives = lives;
+      st._renderedCuReplays = reps;
+      return;
+    }
+
+    // --- 3. MATCHS SPORTS (CHAÎNES FR + ÉTRANGÈRES + IPTV — JUSQU'À 16 LIENS !) ---
+    if (st.tab === "MATCHES") {
+      if (!st.matches.length) loadSportsMatches();
+      const list = st.matches.filter(m => !q || `${m.home || m.homeTeam || ""} ${m.away || m.awayTeam || ""} ${m.league || m.leagueName || ""}`.toLowerCase().includes(q));
+      if (!list.length) {
+        body.innerHTML = `<div style="padding:24px;text-align:center;color:#9898AE;">Aucun match chargé pour le moment. <button class="fph-btn" onclick="FnlProHub.reloadMatches()">Actualiser</button></div>`;
+        return;
+      }
+      body.innerHTML = list.slice(0, 60).map((m, idx) => {
+        const home = m.homeTeam || m.home || "Match";
+        const away = m.awayTeam || m.away || "";
+        const league = m.leagueName || m.league || "Sport";
+        const broadcasters = (m.broadcastNames || (m.channel ? [m.channel] : []));
+        // Chercher les vraies chaînes IPTV Xtream correspondantes (jusqu'à 12 liens!)
+        const iptvHits = st.xtLive.filter(ch => {
+          const ln = ch.name.toLowerCase();
+          return broadcasters.some(b => ln.includes(String(b).toLowerCase().split("/")[0].trim()));
+        }).slice(0, 12);
+        return `
+          <div style="background:#131520;border:1px solid rgba(255,255,255,0.1);border-radius:13px;padding:12px;display:flex;flex-direction:column;gap:6px;">
+            <div style="display:flex;justify-content:space-between;font-size:0.74rem;font-weight:900;">
+              <span style="color:#86EFAC;">${league}</span>
+              <span style="color:#F59E0B;">${m.time || m.statusText || ""}</span>
+            </div>
+            <div style="font-weight:900;font-size:0.95rem;">${home}${away ? " vs " + away : ""}</div>
+            ${broadcasters.length ? `<div style="font-size:0.74rem;color:#9898AE;">Diffuseurs : ${broadcasters.join(" · ")}</div>` : ""}
+            ${iptvHits.length ? `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:2px;">` + iptvHits.map(ch =>
+              `<button class="fph-pill green" onclick="FnlProHub.playDirectUrl('${ch.name.replace(/'/g, "\\'")}', '${ch.url}', 'IPTV Match · ${league}')">IPTV · ${ch.name.slice(0, 24)}</button>`
+            ).join("") + `</div>` : ""}
+          </div>
+        `;
+      }).join("");
+      return;
+    }
+
+    // --- 4. DIRECT IPTV XTREAM ---
+    if (st.tab === "IPTV_LIVE") {
+      if (!st.xtLive.length) {
+        body.innerHTML = `<div style="padding:28px;text-align:center;color:#9898AE;display:flex;flex-direction:column;gap:10px;align-items:center;"><div>Connecte ton compte Xtream Codes pour regarder tes chaînes IPTV en direct ici.</div><button class="fph-btn red" onclick="FnlProHub.setTab('SYNC')">Configurer Xtream Codes</button></div>`;
+        return;
+      }
+      const quickCats = ["ALL", "FR", "PT", "ES", "SPORT", ...st.xtLiveCats.slice(0, 20)];
+      const filtered = st.xtLive.filter(c => {
+        const cOk = st.liveCat === "ALL" ? true :
+          st.liveCat === "FR" ? /fr|france/i.test(c.name + " " + c.category) :
+          st.liveCat === "PT" ? /pt|portugal/i.test(c.name + " " + c.category) :
+          st.liveCat === "ES" ? /es|spain|esp/i.test(c.name + " " + c.category) :
+          st.liveCat === "SPORT" ? /sport|bein|canal\+|dazn|rmc|foot/i.test(c.name + " " + c.category) :
+          c.category === st.liveCat;
+        return cOk && (!q || c.name.toLowerCase().includes(q) || c.category.toLowerCase().includes(q));
+      }).slice(0, 120);
+
+      body.innerHTML = `
+        <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;">
+          ${quickCats.map(c => `<button class="fph-pill ${st.liveCat === c ? "active" : ""}" onclick="FnlProHub.setLiveCat('${c.replace(/'/g, "\\'")}')">${c === "ALL" ? "Toutes" : c}</button>`).join("")}
+        </div>
+        ${filtered.map((c, ci) => `
+          <div class="fph-row" onclick="FnlProHub.playLiveIdx(${ci})">
+            ${c.logo ? `<img src="${c.logo}" style="width:36px;height:36px;object-fit:contain;background:#fff;border-radius:7px;padding:2px;" onerror="this.style.display='none'" />` : ""}
+            <div style="flex:1;min-width:0;">
+              <div style="font-weight:800;font-size:0.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${c.name}</div>
+              <div style="font-size:0.73rem;color:#9898AE;">${c.category}</div>
+            </div>
+            <span style="color:#E50914;font-weight:900;font-size:0.8rem;">Direct</span>
+          </div>
+        `).join("")}
+      `;
+      st._renderedLive = filtered;
+      return;
+    }
+
+    // --- 5. SÉRIES IPTV (SAISONS & ÉPISODES) ---
+    if (st.tab === "SERIES") {
+      if (!st.xtSeries.length) {
+        body.innerHTML = `<div style="padding:28px;text-align:center;color:#9898AE;display:flex;flex-direction:column;gap:10px;align-items:center;"><div>Connecte ton compte Xtream Codes pour parcourir toutes tes Séries IPTV (Saisons & Épisodes).</div><button class="fph-btn red" onclick="FnlProHub.setTab('SYNC')">Configurer Xtream Codes</button></div>`;
+        return;
+      }
+      if (st.activeSeries) {
+        const ser = st.activeSeries;
+        const cfg = loadXtCfg();
+        const srv = (cfg && cfg.server || "").replace(/\/+$/, "");
+        const seasons = st.seriesData ? Object.keys(st.seriesData).sort((a, b) => Number(a) - Number(b)) : [];
+        const eps = (st.seriesData && st.seriesSeason && st.seriesData[st.seriesSeason]) || [];
+        body.innerHTML = `
+          <div style="display:flex;align-items:center;gap:8px;">
+            <button class="fph-btn" onclick="FnlProHub.closeSeries()">← Séries</button>
+            <div style="font-weight:900;font-size:0.96rem;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${ser.title}</div>
+          </div>
+          ${ser.plot ? `<div style="font-size:0.78rem;color:#B4B4C8;line-height:1.4;">${ser.plot}</div>` : ""}
+          <div style="display:flex;gap:6px;overflow-x:auto;">
+            ${seasons.map(sn => `<button class="fph-pill ${st.seriesSeason === sn ? "active" : ""}" onclick="FnlProHub.setSeriesSeason('${sn}')">Saison ${sn}</button>`).join("")}
+          </div>
+          ${!st.seriesData ? `<div style="padding:20px;text-align:center;color:#F59E0B;">Chargement des saisons & épisodes...</div>` :
+            eps.map((ep, ei) => {
+              const epNum = String(ep.episode_num || "").padStart(2, "0");
+              return `
+                <div class="fph-row" onclick="FnlProHub.playEpIdx(${ei})">
+                  <span class="fph-pill active" style="padding:3px 8px;font-size:0.72rem;">E${epNum}</span>
+                  <div style="flex:1;min-width:0;">
+                    <div style="font-weight:800;font-size:0.86rem;">${ep.title || ("Épisode " + epNum)}</div>
+                    ${ep.info && ep.info.plot ? `<div style="font-size:0.73rem;color:#9898AE;margin-top:2px;">${ep.info.plot.slice(0, 140)}</div>` : ""}
+                  </div>
+                  <span style="color:#E50914;font-weight:900;">Lire</span>
+                </div>`;
+            }).join("")}
+        `;
+        st._renderedEps = eps;
+        return;
+      }
+
+      const list = st.xtSeries.filter(s =>
+        (st.serCat === "ALL" || s.category === st.serCat) &&
+        matchYr(s.year, st.yearFilter) &&
+        (!q || s.title.toLowerCase().includes(q) || s.year.includes(q))
+      ).slice(0, 100);
+
+      body.innerHTML = `
+        <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;">
+          <button class="fph-pill ${st.serCat === "ALL" ? "active" : ""}" onclick="FnlProHub.setSerCat('ALL')">Toutes (${st.xtSeries.length})</button>
+          ${st.xtSeriesCats.slice(0, 22).map(c => `<button class="fph-pill ${st.serCat === c ? "active" : ""}" onclick="FnlProHub.setSerCat('${c.replace(/'/g, "\\'")}')">${c}</button>`).join("")}
+        </div>
+        <div class="fph-grid">
+          ${list.map((s, idx) => {
+            const rat = cleanRat(s.rating);
+            return `
+              <div class="fph-card" onclick="FnlProHub.openSeries(${idx})">
+                <div class="fph-poster">
+                  ${s.poster ? `<img src="${s.poster}" loading="lazy" alt="" onerror="this.style.display='none'" />` : ""}
+                  <span class="fph-b">SÉRIE</span>
+                  ${rat ? `<span class="fph-r">★ ${rat}</span>` : ""}
+                </div>
+                <div style="padding:7px 8px;">
+                  <div style="font-weight:800;font-size:0.78rem;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${s.title}</div>
+                  <div style="font-size:0.68rem;color:#9898AE;margin-top:2px;">${[s.year, s.category].filter(Boolean).join(" · ")}</div>
+                </div>
+              </div>`;
+          }).join("")}
+        </div>
+      `;
+      st._renderedSeries = list;
+      return;
+    }
+
+    // --- 6. FILMS VOD IPTV + FILTRES PRO (ANNÉE, NOTE, TRI, SURPRENDS-MOI, REPRISE) ---
+    if (!st.xtVod.length) {
+      body.innerHTML = `<div style="padding:28px;text-align:center;color:#9898AE;display:flex;flex-direction:column;gap:10px;align-items:center;"><div>Connecte ton compte Xtream Codes pour accéder à tous tes Films IPTV (avec Filtres Pro Année/Note/Tri et Reprise).</div><button class="fph-btn red" onclick="FnlProHub.setTab('SYNC')">Configurer Xtream Codes</button></div>`;
+      return;
+    }
+
+    const resumes = Object.values(loadResumeMap()).sort((a, b) => b.updatedAt - a.updatedAt).slice(0, 8);
+    const favSet = loadFavSet();
+    let list = st.xtVod.filter(m =>
+      (st.vodCat === "ALL" || (st.vodCat === "__FAV__" ? favSet.has(m.id) : m.category === st.vodCat)) &&
+      matchYr(m.year, st.yearFilter) &&
+      (st.minRating <= 0 || ratNum(m.rating) >= st.minRating) &&
+      (!q || m.title.toLowerCase().includes(q) || m.year.includes(q) || m.category.toLowerCase().includes(q))
+    );
+    if (st.sortMode === "YEAR_DESC") list = [...list].sort((a, b) => (parseInt(b.year, 10) || 0) - (parseInt(a.year, 10) || 0));
+    else if (st.sortMode === "RATING_DESC") list = [...list].sort((a, b) => ratNum(b.rating) - ratNum(a.rating));
+    else if (st.sortMode === "AZ") list = [...list].sort((a, b) => a.title.localeCompare(b.title));
+    const shown = list.slice(0, 100);
+    st._renderedVod = shown;
+    st._renderedResumes = resumes;
+
+    body.innerHTML = `
+      ${resumes.length ? `<div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;">` + resumes.map((r, ri) =>
+        `<div class="fph-row" style="min-width:210px;padding:7px 10px;" onclick="FnlProHub.playResumeIdx(${ri})">
+          ${r.poster ? `<img src="${r.poster}" style="width:30px;height:44px;object-fit:cover;border-radius:5px;" onerror="this.style.display='none'" />` : ""}
+          <div style="flex:1;min-width:0;"><div style="font-weight:800;font-size:0.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${r.title}</div><div style="font-size:0.7rem;color:#86EFAC;">Reprendre ${Math.floor(r.posSec / 60)} min</div></div>
+        </div>`
+      ).join("") + `</div>` : ""}
+
+      <div style="display:flex;gap:6px;overflow-x:auto;">
+        ${[["ALL", "Année : Toutes"], ["2026", "2026"], ["2025", "2025"], ["2024", "2024"], ["2020_2023", "2020-23"], ["OLD", "< 2020"]].map(([c, l]) =>
+          `<button class="fph-pill ${st.yearFilter === c ? "active" : ""}" onclick="FnlProHub.setYear('${c}')">${l}</button>`
+        ).join("")}
+      </div>
+      <div style="display:flex;gap:6px;overflow-x:auto;">
+        ${[[0, "Note : Toutes"], [6, "★ 6+"], [7, "★ 7+"], [8, "★ 8+"]].map(([v, l]) =>
+          `<button class="fph-pill ${st.minRating === v ? "active" : ""}" onclick="FnlProHub.setMinRat(${v})">${l}</button>`
+        ).join("")}
+        ${[["DEFAULT", "Défaut"], ["YEAR_DESC", "Année ↓"], ["RATING_DESC", "Note ↓"], ["AZ", "A→Z"]].map(([c, l]) =>
+          `<button class="fph-pill ${st.sortMode === c ? "green" : ""}" onclick="FnlProHub.setSort('${c}')">${l}</button>`
+        ).join("")}
+        <button class="fph-pill purple" onclick="FnlProHub.surpriseMe()">Surprends-moi</button>
+      </div>
+      <div style="display:flex;gap:6px;overflow-x:auto;">
+        <button class="fph-pill ${st.vodCat === "ALL" ? "active" : ""}" onclick="FnlProHub.setVodCat('ALL')">Tous (${list.length})</button>
+        <button class="fph-pill ${st.vodCat === "__FAV__" ? "active" : ""}" onclick="FnlProHub.setVodCat('__FAV__')">★ Favoris (${favSet.size})</button>
+        ${st.xtVodCats.slice(0, 20).map(c => `<button class="fph-pill ${st.vodCat === c ? "active" : ""}" onclick="FnlProHub.setVodCat('${c.replace(/'/g, "\\'")}')">${c}</button>`).join("")}
+      </div>
+      <div class="fph-grid">
+        ${shown.map((m, mi) => {
+          const rat = cleanRat(m.rating);
+          const isF = favSet.has(m.id);
+          return `
+            <div class="fph-card" onclick="FnlProHub.playVodIdx(${mi})">
+              <div class="fph-poster">
+                ${m.poster ? `<img src="${m.poster}" loading="lazy" alt="" onerror="this.style.display='none'" />` : ""}
+                <span class="fph-b">${m.ext.toUpperCase()}</span>
+                ${rat ? `<span class="fph-r">★ ${rat}</span>` : ""}
+                <button style="position:absolute;bottom:6px;right:6px;background:${isF ? "#E50914" : "rgba(5,5,8,0.8)"};color:#fff;border:0;border-radius:6px;width:24px;height:24px;font-weight:900;cursor:pointer;" onclick="event.stopPropagation(); FnlProHub.toggleFav('${m.id}')">${isF ? "★" : "+"}</button>
+              </div>
+              <div style="padding:7px 8px;">
+                <div style="font-weight:800;font-size:0.78rem;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${m.title}</div>
+                <div style="font-size:0.68rem;color:#9898AE;margin-top:2px;">${[m.year, m.category].filter(Boolean).join(" · ")}</div>
+              </div>
+            </div>`;
+        }).join("")}
+      </div>
+    `;
+  }
+
+  function openHub(initialTab) {
+    injectStylesAndDom();
+    if (initialTab) st.tab = initialTab;
+    document.getElementById("fnlProHubModal").classList.add("open");
+    renderBody();
+    const cfg = loadXtCfg();
+    if (cfg && !st.xtVod.length && !st.xtLive.length) loadXtream(cfg, false);
+    if (!st.matches.length) loadSportsMatches();
+  }
+
+  function closeHub() {
+    const m = document.getElementById("fnlProHubModal");
+    if (m) m.classList.remove("open");
+  }
+
+  window.FnlProHub = {
+    open: openHub,
+    close: closeHub,
+    setTab(t) { st.tab = t; st.activeSeries = null; renderBody(); },
+    setLiveCat(c) { st.liveCat = c; renderBody(); },
+    setVodCat(c) { st.vodCat = c; renderBody(); },
+    setSerCat(c) { st.serCat = c; renderBody(); },
+    setYear(y) { st.yearFilter = y; renderBody(); },
+    setMinRat(r) { st.minRating = r; renderBody(); },
+    setSort(s) { st.sortMode = s; renderBody(); },
+    setCuCountry(c) { st.cuCountry = c; renderBody(); },
+    toggleFav: toggleFavId,
+    reloadMatches: loadSportsMatches,
+    surpriseMe() {
+      const pool = st._renderedVod || [];
+      if (!pool.length) return;
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      playOnHostPlayer(pick.title, pick.url, [pick.year, pick.category].filter(Boolean).join(" · "), pick.id, pick.poster, false);
+    },
+    openSeries(idx) {
+      const s = (st._renderedSeries || [])[idx];
+      if (s) openSeriesDetail(s);
+    },
+    closeSeries() { st.activeSeries = null; renderBody(); },
+    setSeriesSeason(sn) { st.seriesSeason = sn; renderBody(); },
+    playDirectUrl(title, url, sub) { playOnHostPlayer(title, url, sub, null, "", false); },
+    playVod(title, url, sub, key, poster) { playOnHostPlayer(title, url, sub, key, poster, false); },
+    playCuLiveIdx(idx) {
+      const c = (st._renderedCuLives || [])[idx];
+      if (c) playOnHostPlayer(c.name, c.url, "Catch-Up Direct · " + c.country, null, "", false);
+    },
+    playLiveIdx(idx) {
+      const c = (st._renderedLive || [])[idx];
+      if (c) playOnHostPlayer(c.name, c.url, "IPTV · " + (c.category || "Direct"), null, c.logo || "", false);
+    },
+    playVodIdx(idx) {
+      const m = (st._renderedVod || [])[idx];
+      if (m) playOnHostPlayer(m.title, m.url, [m.year, m.category].filter(Boolean).join(" · "), m.id, m.poster || "", false);
+    },
+    playResumeIdx(idx) {
+      const r = (st._renderedResumes || [])[idx];
+      if (r) playOnHostPlayer(r.title, r.url, "Reprise", r.key, r.poster || "", false);
+    },
+    playEpIdx(idx) {
+      const ep = (st._renderedEps || [])[idx];
+      const ser = st.activeSeries;
+      const cfg = loadXtCfg();
+      if (!ep || !ser || !cfg) return;
+      const srv = cfg.server.replace(/\/+$/, "");
+      const ext = ep.container_extension || "mp4";
+      const epUrl = `${srv}/series/${cfg.user}/${cfg.pass}/${ep.id}.${ext}`;
+      const epNum = String(ep.episode_num || "").padStart(2, "0");
+      const lbl = `${ser.title} · S${String(st.seriesSeason).padStart(2, "0")}E${epNum}`;
+      playOnHostPlayer(lbl, epUrl, "Saison " + st.seriesSeason, "xtep_" + ep.id, ser.poster || "", false);
+    },
+    playCatchUpReplay(idx) {
+      const r = (st._renderedCuReplays || [])[idx];
+      if (r) playNativeCatchUpReplay(r);
+    },
+    async connectXtream() {
+      const cfg = {
+        name: (document.getElementById("fphXtName")?.value || "").trim() || "Mon IPTV",
+        server: (document.getElementById("fphXtSrv")?.value || "").trim().replace(/\/+$/, ""),
+        user: (document.getElementById("fphXtUser")?.value || "").trim(),
+        pass: (document.getElementById("fphXtPass")?.value || "").trim()
+      };
+      if (!cfg.server || !cfg.user || !cfg.pass) return notify("Remplis Serveur, Identifiant et Mot de passe");
+      localStorage.setItem(LS_XTREAM, JSON.stringify(cfg));
+      await loadXtream(cfg, true);
+      if (st.xtVod.length) { st.tab = "VOD"; renderBody(); }
+    },
+    disconnectXtream() {
+      localStorage.removeItem(LS_XTREAM);
+      st.xtLive = []; st.xtVod = []; st.xtSeries = [];
+      notify("Compte Xtream déconnecté");
+      renderBody();
+    },
+    saveSyncAndProxy() {
+      const pUrl = (document.getElementById("fphProxyIn")?.value || "").trim();
+      const pat = (document.getElementById("fphPatIn")?.value || "").trim();
+      if (window.FnlWebPro) FnlWebPro.saveConfig({ proxyUrl: pUrl });
+      if (window.BurraStore && pat) {
+        const sc = BurraStore.getSyncCfg(); sc.token = pat; BurraStore.saveSyncCfg(sc);
+      }
+      notify("Proxy Cloudflare & Token enregistrés !");
+    },
+    async pullCloudSync() {
+      if (!window.BurraStore) return notify("Module Sync non chargé");
+      try {
+        await BurraStore.pullSyncFromGitHub();
+        notify("Favoris & ordre synchronisés depuis GitHub !");
+        if (typeof window.refreshAll === "function") window.refreshAll();
+      } catch (e) {
+        notify("Erreur Sync : " + (e.message || ""));
+      }
+    }
+  };
+})();
