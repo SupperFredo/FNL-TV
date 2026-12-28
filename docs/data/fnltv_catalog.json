@@ -1,7 +1,7 @@
 {
   "app": "FNL TV",
   "version": "13.12.0",
-  "updated_at": "2026-12-28T01:19:10Z",
+  "updated_at": "2026-12-28T01:44:40Z",
   "epg_url": "https://www.tdtchannels.com/epg/TV.xml.gz",
   "epg_urls": {
     "ES": "https://www.tdtchannels.com/epg/TV.xml.gz",
@@ -9,13 +9,13 @@
     "FR": "https://epg.lat/files/fr.xml.gz"
   },
   "stats": {
-    "total_channels": 1753,
-    "verified_live_channels": 1463,
-    "works_in_france": 1697,
+    "total_channels": 1728,
+    "verified_live_channels": 1429,
+    "works_in_france": 1674,
     "es": 549,
-    "pt": 419,
-    "fr": 360,
-    "sport": 425
+    "pt": 417,
+    "fr": 340,
+    "sport": 422
   },
   "replays": [
     {
@@ -25,7 +25,7 @@
       "short_code": "EXT",
       "subtitle": "Replays TV & Infos Estrémadure",
       "url": "https://www.canalextremadura.es/a-la-carta/tv",
-      "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/canal-extremadura-es.png"
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=www.canalextremadura.es"
     },
     {
       "id": "rep_tvg",
@@ -106,7 +106,7 @@
       "short_code": "SIC",
       "subtitle": "Replays SIC, Notícias & Europa League",
       "url": "https://opto.sic.pt/",
-      "logo": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/SIC.pt.png"
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=opto.sic.pt"
     },
     {
       "id": "rep_tvi",
@@ -115,7 +115,7 @@
       "short_code": "TVI",
       "subtitle": "Directs & replays TVI / CNN Portugal",
       "url": "https://tviplayer.iol.pt/",
-      "logo": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/TVI.pt.png"
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=tviplayer.iol.pt"
     },
     {
       "id": "rep_porto",
@@ -1107,20 +1107,6 @@
       "embed_url": "https://www.youtube.com/embed/zk3blGlmc0Q?autoplay=1&playsinline=1"
     },
     {
-      "id": "rv_zwemsEZeYmY",
-      "video_id": "zwemsEZeYmY",
-      "stream_url": "",
-      "title": "NOELIA pelexa polos 54.900 euros | ATRÁPAME SE PODES",
-      "category": "ES",
-      "source_id": "rs_tvg",
-      "source_name": "TV Galicia (TVG)",
-      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/tvg-es.png",
-      "thumbnail": "https://i.ytimg.com/vi/zwemsEZeYmY/hqdefault.jpg",
-      "published_at": "2026-12-27 20:00",
-      "watch_url": "https://www.youtube.com/watch?v=zwemsEZeYmY",
-      "embed_url": "https://www.youtube.com/embed/zwemsEZeYmY?autoplay=1&playsinline=1"
-    },
-    {
       "id": "rv_x46P1ao3pgc",
       "video_id": "x46P1ao3pgc",
       "stream_url": "",
@@ -1133,6 +1119,20 @@
       "published_at": "2026-12-27 20:00",
       "watch_url": "https://www.youtube.com/watch?v=x46P1ao3pgc",
       "embed_url": "https://www.youtube.com/embed/x46P1ao3pgc?autoplay=1&playsinline=1"
+    },
+    {
+      "id": "rv_zwemsEZeYmY",
+      "video_id": "zwemsEZeYmY",
+      "stream_url": "",
+      "title": "NOELIA pelexa polos 54.900 euros | ATRÁPAME SE PODES",
+      "category": "ES",
+      "source_id": "rs_tvg",
+      "source_name": "TV Galicia (TVG)",
+      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/tvg-es.png",
+      "thumbnail": "https://i.ytimg.com/vi/zwemsEZeYmY/hqdefault.jpg",
+      "published_at": "2026-12-27 20:00",
+      "watch_url": "https://www.youtube.com/watch?v=zwemsEZeYmY",
+      "embed_url": "https://www.youtube.com/embed/zwemsEZeYmY?autoplay=1&playsinline=1"
     },
     {
       "id": "rv_ZArYOYcviBk",
@@ -1709,20 +1709,6 @@
       "embed_url": "https://www.youtube.com/embed/RDvqFM1WgPY?autoplay=1&playsinline=1"
     },
     {
-      "id": "rv_tPnbg3qfZHQ",
-      "video_id": "tPnbg3qfZHQ",
-      "stream_url": "",
-      "title": "One final push 😤",
-      "category": "COMBAT",
-      "source_id": "rs_daznb",
-      "source_name": "DAZN Boxing",
-      "source_logo": "https://www.google.com/s2/favicons?sz=128&domain=dazn.com",
-      "thumbnail": "https://i.ytimg.com/vi/tPnbg3qfZHQ/hqdefault.jpg",
-      "published_at": "2026-12-27 17:00",
-      "watch_url": "https://www.youtube.com/watch?v=tPnbg3qfZHQ",
-      "embed_url": "https://www.youtube.com/embed/tPnbg3qfZHQ?autoplay=1&playsinline=1"
-    },
-    {
       "id": "rv_jBEVxIoDSWM",
       "video_id": "jBEVxIoDSWM",
       "stream_url": "",
@@ -1735,6 +1721,20 @@
       "published_at": "2026-12-27 17:00",
       "watch_url": "https://www.youtube.com/watch?v=jBEVxIoDSWM",
       "embed_url": "https://www.youtube.com/embed/jBEVxIoDSWM?autoplay=1&playsinline=1"
+    },
+    {
+      "id": "rv_tPnbg3qfZHQ",
+      "video_id": "tPnbg3qfZHQ",
+      "stream_url": "",
+      "title": "One final push 😤",
+      "category": "COMBAT",
+      "source_id": "rs_daznb",
+      "source_name": "DAZN Boxing",
+      "source_logo": "https://www.google.com/s2/favicons?sz=128&domain=dazn.com",
+      "thumbnail": "https://i.ytimg.com/vi/tPnbg3qfZHQ/hqdefault.jpg",
+      "published_at": "2026-12-27 17:00",
+      "watch_url": "https://www.youtube.com/watch?v=tPnbg3qfZHQ",
+      "embed_url": "https://www.youtube.com/embed/tPnbg3qfZHQ?autoplay=1&playsinline=1"
     },
     {
       "id": "rv__lbIiZxisvc",
@@ -2591,20 +2591,6 @@
       "embed_url": "https://www.youtube.com/embed/9GMeL6G-mOc?autoplay=1&playsinline=1"
     },
     {
-      "id": "rv_HlGrfMl75hc",
-      "video_id": "HlGrfMl75hc",
-      "stream_url": "",
-      "title": "Szoboszlai's Hair Is OFF LIMITS 😂",
-      "category": "FOOT",
-      "source_id": "rs_pl",
-      "source_name": "Premier League",
-      "source_logo": "https://www.google.com/s2/favicons?sz=128&domain=premierleague.com",
-      "thumbnail": "https://i.ytimg.com/vi/HlGrfMl75hc/hqdefault.jpg",
-      "published_at": "2026-12-27 09:00",
-      "watch_url": "https://www.youtube.com/watch?v=HlGrfMl75hc",
-      "embed_url": "https://www.youtube.com/embed/HlGrfMl75hc?autoplay=1&playsinline=1"
-    },
-    {
       "id": "rv_cVi0y8frpq4",
       "video_id": "cVi0y8frpq4",
       "stream_url": "",
@@ -2619,18 +2605,18 @@
       "embed_url": "https://www.youtube.com/embed/cVi0y8frpq4?autoplay=1&playsinline=1"
     },
     {
-      "id": "rv_larlhC6Gnbg",
-      "video_id": "larlhC6Gnbg",
+      "id": "rv_HlGrfMl75hc",
+      "video_id": "HlGrfMl75hc",
       "stream_url": "",
-      "title": "Behind the scenes : Mirra Andreeva | Roland-Garros 2026",
-      "category": "TENNIS",
-      "source_id": "rs_rg",
-      "source_name": "Roland-Garros",
-      "source_logo": "https://www.google.com/s2/favicons?sz=128&domain=rolandgarros.com",
-      "thumbnail": "https://i.ytimg.com/vi/larlhC6Gnbg/hqdefault.jpg",
+      "title": "Szoboszlai's Hair Is OFF LIMITS 😂",
+      "category": "FOOT",
+      "source_id": "rs_pl",
+      "source_name": "Premier League",
+      "source_logo": "https://www.google.com/s2/favicons?sz=128&domain=premierleague.com",
+      "thumbnail": "https://i.ytimg.com/vi/HlGrfMl75hc/hqdefault.jpg",
       "published_at": "2026-12-27 09:00",
-      "watch_url": "https://www.youtube.com/watch?v=larlhC6Gnbg",
-      "embed_url": "https://www.youtube.com/embed/larlhC6Gnbg?autoplay=1&playsinline=1"
+      "watch_url": "https://www.youtube.com/watch?v=HlGrfMl75hc",
+      "embed_url": "https://www.youtube.com/embed/HlGrfMl75hc?autoplay=1&playsinline=1"
     },
     {
       "id": "rv_VpM_3gyPhfk",
@@ -2645,6 +2631,20 @@
       "published_at": "2026-12-27 09:00",
       "watch_url": "https://www.youtube.com/watch?v=VpM_3gyPhfk",
       "embed_url": "https://www.youtube.com/embed/VpM_3gyPhfk?autoplay=1&playsinline=1"
+    },
+    {
+      "id": "rv_larlhC6Gnbg",
+      "video_id": "larlhC6Gnbg",
+      "stream_url": "",
+      "title": "Behind the scenes : Mirra Andreeva | Roland-Garros 2026",
+      "category": "TENNIS",
+      "source_id": "rs_rg",
+      "source_name": "Roland-Garros",
+      "source_logo": "https://www.google.com/s2/favicons?sz=128&domain=rolandgarros.com",
+      "thumbnail": "https://i.ytimg.com/vi/larlhC6Gnbg/hqdefault.jpg",
+      "published_at": "2026-12-27 09:00",
+      "watch_url": "https://www.youtube.com/watch?v=larlhC6Gnbg",
+      "embed_url": "https://www.youtube.com/embed/larlhC6Gnbg?autoplay=1&playsinline=1"
     },
     {
       "id": "rv_pAf45B5py0A",
@@ -3095,20 +3095,6 @@
       "embed_url": "https://www.youtube.com/embed/S5teahM5vI0?autoplay=1&playsinline=1"
     },
     {
-      "id": "rv_JrtROBxg62w",
-      "video_id": "JrtROBxg62w",
-      "stream_url": "",
-      "title": "MotoGP HIGHLIGHTS 🏯 2026 Japanese GP",
-      "category": "F1",
-      "source_id": "rs_motogp",
-      "source_name": "MotoGP",
-      "source_logo": "https://www.google.com/s2/favicons?sz=128&domain=motogp.com",
-      "thumbnail": "https://i.ytimg.com/vi/JrtROBxg62w/hqdefault.jpg",
-      "published_at": "2026-12-26 15:00",
-      "watch_url": "https://www.youtube.com/watch?v=JrtROBxg62w",
-      "embed_url": "https://www.youtube.com/embed/JrtROBxg62w?autoplay=1&playsinline=1"
-    },
-    {
       "id": "rv_-alshl-fGt0",
       "video_id": "-alshl-fGt0",
       "stream_url": "",
@@ -3121,6 +3107,20 @@
       "published_at": "2026-12-26 15:00",
       "watch_url": "https://www.youtube.com/watch?v=-alshl-fGt0",
       "embed_url": "https://www.youtube.com/embed/-alshl-fGt0?autoplay=1&playsinline=1"
+    },
+    {
+      "id": "rv_JrtROBxg62w",
+      "video_id": "JrtROBxg62w",
+      "stream_url": "",
+      "title": "MotoGP HIGHLIGHTS 🏯 2026 Japanese GP",
+      "category": "F1",
+      "source_id": "rs_motogp",
+      "source_name": "MotoGP",
+      "source_logo": "https://www.google.com/s2/favicons?sz=128&domain=motogp.com",
+      "thumbnail": "https://i.ytimg.com/vi/JrtROBxg62w/hqdefault.jpg",
+      "published_at": "2026-12-26 15:00",
+      "watch_url": "https://www.youtube.com/watch?v=JrtROBxg62w",
+      "embed_url": "https://www.youtube.com/embed/JrtROBxg62w?autoplay=1&playsinline=1"
     },
     {
       "id": "rv_pleKuspcrag",
@@ -3753,20 +3753,6 @@
       "embed_url": "https://www.youtube.com/embed/HZzCum8j2D4?autoplay=1&playsinline=1"
     },
     {
-      "id": "rv_EI04SzRlF3A",
-      "video_id": "EI04SzRlF3A",
-      "stream_url": "",
-      "title": "Laurence Boccolini poussée à bout en plein tournage avec Billy Crawford !",
-      "category": "FR",
-      "source_id": "rs_w9",
-      "source_name": "W9",
-      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/w9-fr.png",
-      "thumbnail": "https://i.ytimg.com/vi/EI04SzRlF3A/hqdefault.jpg",
-      "published_at": "2026-12-25 08:00",
-      "watch_url": "https://www.youtube.com/watch?v=EI04SzRlF3A",
-      "embed_url": "https://www.youtube.com/embed/EI04SzRlF3A?autoplay=1&playsinline=1"
-    },
-    {
       "id": "rv_Bh2GpkdYk0M",
       "video_id": "Bh2GpkdYk0M",
       "stream_url": "",
@@ -3779,6 +3765,20 @@
       "published_at": "2026-12-25 08:00",
       "watch_url": "https://www.youtube.com/watch?v=Bh2GpkdYk0M",
       "embed_url": "https://www.youtube.com/embed/Bh2GpkdYk0M?autoplay=1&playsinline=1"
+    },
+    {
+      "id": "rv_EI04SzRlF3A",
+      "video_id": "EI04SzRlF3A",
+      "stream_url": "",
+      "title": "Laurence Boccolini poussée à bout en plein tournage avec Billy Crawford !",
+      "category": "FR",
+      "source_id": "rs_w9",
+      "source_name": "W9",
+      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/w9-fr.png",
+      "thumbnail": "https://i.ytimg.com/vi/EI04SzRlF3A/hqdefault.jpg",
+      "published_at": "2026-12-25 08:00",
+      "watch_url": "https://www.youtube.com/watch?v=EI04SzRlF3A",
+      "embed_url": "https://www.youtube.com/embed/EI04SzRlF3A?autoplay=1&playsinline=1"
     },
     {
       "id": "rv_EJIGMlkK4C0",
@@ -3907,20 +3907,6 @@
       "embed_url": "https://www.youtube.com/embed/66NgSM9fDp4?autoplay=1&playsinline=1"
     },
     {
-      "id": "rv_ZJcKiatwKLE",
-      "video_id": "ZJcKiatwKLE",
-      "stream_url": "",
-      "title": "Abandonou os estudos e foi para as obras. Hoje é um aluno de mérito em Astrofísica",
-      "category": "PT",
-      "source_id": "rs_tvi_main",
-      "source_name": "TVI / TVI Player",
-      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/portugal/tvi-pt.png",
-      "thumbnail": "https://i.ytimg.com/vi/ZJcKiatwKLE/hqdefault.jpg",
-      "published_at": "2026-12-24 17:00",
-      "watch_url": "https://www.youtube.com/watch?v=ZJcKiatwKLE",
-      "embed_url": "https://www.youtube.com/embed/ZJcKiatwKLE?autoplay=1&playsinline=1"
-    },
-    {
       "id": "rv_yLLulIz6vfo",
       "video_id": "yLLulIz6vfo",
       "stream_url": "",
@@ -3933,6 +3919,20 @@
       "published_at": "2026-12-24 17:00",
       "watch_url": "https://www.youtube.com/watch?v=yLLulIz6vfo",
       "embed_url": "https://www.youtube.com/embed/yLLulIz6vfo?autoplay=1&playsinline=1"
+    },
+    {
+      "id": "rv_ZJcKiatwKLE",
+      "video_id": "ZJcKiatwKLE",
+      "stream_url": "",
+      "title": "Abandonou os estudos e foi para as obras. Hoje é um aluno de mérito em Astrofísica",
+      "category": "PT",
+      "source_id": "rs_tvi_main",
+      "source_name": "TVI / TVI Player",
+      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/portugal/tvi-pt.png",
+      "thumbnail": "https://i.ytimg.com/vi/ZJcKiatwKLE/hqdefault.jpg",
+      "published_at": "2026-12-24 17:00",
+      "watch_url": "https://www.youtube.com/watch?v=ZJcKiatwKLE",
+      "embed_url": "https://www.youtube.com/embed/ZJcKiatwKLE?autoplay=1&playsinline=1"
     },
     {
       "id": "rv_kiqeGMYkM6w",
@@ -5024,7 +5024,7 @@
       "category": "⭐ Favoris FNL TV",
       "region": "Extremadura",
       "epg_id": "CanalExtremadura.es",
-      "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/canal-extremadura-es.png",
+      "logo": "https://graph.facebook.com/CanalExtremadura/picture?width=200&height=200",
       "web_player": "https://www.canalextremadura.es/directo-tv",
       "replay_url": "https://www.canalextremadura.es/a-la-carta/tv",
       "works_in_france": true,
@@ -5499,7 +5499,7 @@
       "category": "🇵🇹 Portugal — Direct FR",
       "region": "Portugal",
       "epg_id": "RTP2.pt",
-      "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/portugal/rtp-2-pt.png",
+      "logo": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/RTP2.pt.png",
       "web_player": "https://www.rtp.pt/play/direto/rtp2",
       "replay_url": "https://www.rtp.pt/play/canais/rtp2",
       "works_in_france": true,
@@ -5593,7 +5593,7 @@
       "category": "🇵🇹 Portugal — Direct FR",
       "region": "Portugal",
       "epg_id": "SIC.pt",
-      "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/portugal/sic-pt.png",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=opto.sic.pt",
       "web_player": "https://opto.sic.pt/stream-fullscreen",
       "replay_url": "https://opto.sic.pt/",
       "works_in_france": false,
@@ -5649,7 +5649,7 @@
       "category": "🇵🇹 Portugal — Direct FR",
       "region": "Portugal",
       "epg_id": "SICNoticias.pt",
-      "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/portugal/sic-noticias-pt.png",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=sicnoticias.pt",
       "web_player": "https://sicnoticias.pt/direto/",
       "replay_url": "https://sicnoticias.pt/programas/",
       "works_in_france": true,
@@ -5687,18 +5687,12 @@
       "category": "🇵🇹 Portugal — Direct FR",
       "region": "Portugal",
       "epg_id": "TVI.pt",
-      "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/portugal/tvi-pt.png",
+      "logo": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/TVIInternacional.pt.png",
       "web_player": "https://tviplayer.iol.pt/direto/TVI",
       "replay_url": "https://tviplayer.iol.pt/",
       "works_in_france": true,
       "geo_es": false,
       "streams": [
-        {
-          "url": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/M3U/TVI.m3u8",
-          "format": "hls",
-          "source": "M3UPT",
-          "verified": true
-        },
         {
           "url": "https://raw.githubusercontent.com/thomraider12/canaistvpt/main/m3u8s/tvi.m3u8",
           "format": "hls",
@@ -5706,10 +5700,16 @@
           "verified": true
         },
         {
+          "url": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/M3U/TVI.m3u8",
+          "format": "hls",
+          "source": "M3UPT",
+          "verified": false
+        },
+        {
           "url": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/M3U/TVI_Internacional.m3u8",
           "format": "hls",
           "source": "M3UPT",
-          "verified": true
+          "verified": false
         },
         {
           "url": "https://www.youtube.com/@TVI/live",
@@ -5750,12 +5750,6 @@
       "geo_es": false,
       "streams": [
         {
-          "url": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/M3U/CNN_Portugal.m3u8",
-          "format": "hls",
-          "source": "M3UPT",
-          "verified": true
-        },
-        {
           "url": "https://github.com/LITUATUI/M3UPT/raw/main/M3U/CNN_Portugal.m3u8",
           "format": "hls",
           "source": "Free-TV-PT",
@@ -5766,6 +5760,12 @@
           "format": "hls",
           "source": "IPTV-org-PT",
           "verified": true
+        },
+        {
+          "url": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/M3U/CNN_Portugal.m3u8",
+          "format": "hls",
+          "source": "M3UPT",
+          "verified": false
         },
         {
           "url": "https://www.youtube.com/@CNNPortugal/live",
@@ -5933,7 +5933,7 @@
       "category": "🇫🇷 France — TNT & Infos",
       "region": "France",
       "epg_id": "France2.fr",
-      "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/france-2-fr.png",
+      "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_FRANCE_24/images/LOGO_HD/image.png",
       "web_player": "https://www.france.tv/france-2/direct.html",
       "replay_url": "https://www.france.tv/france-2/",
       "works_in_france": true,
@@ -5973,13 +5973,7 @@
           "url": "https://raw.githubusercontent.com/schumijo/iptv/main/playlists/francetv/france2.m3u8",
           "format": "hls",
           "source": "Schumijo-FR",
-          "verified": true
-        },
-        {
-          "url": "https://raw.githubusercontent.com/schumijo/iptv/main/playlists/francetv/france24.m3u8",
-          "format": "hls",
-          "source": "Schumijo-FR",
-          "verified": true
+          "verified": false
         },
         {
           "url": "https://freem3u.xyz/api/live/play.m3u8?vid=10007",
@@ -5988,9 +5982,10 @@
           "verified": false
         },
         {
-          "url": "https://www.youtube.com/c/FRANCE24/live",
-          "format": "youtube",
-          "source": "Free-TV-FR"
+          "url": "https://raw.githubusercontent.com/schumijo/iptv/main/playlists/francetv/france24.m3u8",
+          "format": "hls",
+          "source": "Schumijo-FR",
+          "verified": false
         }
       ],
       "youtube": null,
@@ -6006,28 +6001,16 @@
       "category": "🇫🇷 France — TNT & Infos",
       "region": "France",
       "epg_id": "France3.fr",
-      "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/france-3-fr.png",
+      "logo": "https://i.ibb.co/C0KCQtV/fr3region.png",
       "web_player": "https://www.france.tv/france-3/direct.html",
       "replay_url": "https://www.france.tv/france-3/",
       "works_in_france": true,
       "geo_es": false,
       "streams": [
         {
-          "url": "http://89.187.185.76:8080/France3/index.m3u8",
-          "format": "hls",
-          "source": "Free-TV-FR",
-          "verified": true
-        },
-        {
           "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/france_3/live.livx/playlist.m3u8",
           "format": "hls",
           "source": "IPTV-org-FR",
-          "verified": true
-        },
-        {
-          "url": "https://raw.githubusercontent.com/schumijo/iptv/main/playlists/francetv/france3.m3u8",
-          "format": "hls",
-          "source": "Schumijo-FR",
           "verified": true
         },
         {
@@ -6037,9 +6020,99 @@
           "verified": true
         },
         {
+          "url": "https://raw.githubusercontent.com/schumijo/iptv/main/playlists/francetv/france3.m3u8",
+          "format": "hls",
+          "source": "Schumijo-FR",
+          "verified": false
+        },
+        {
+          "url": "https://raw.githubusercontent.com/ipstreet312/freeiptv/master/ressources/ftv/py/fpca.m3u8",
+          "format": "hls",
+          "source": "Schumijo-FR",
+          "verified": false
+        },
+        {
           "url": "http://5.180.164.197:8080/FRANCE3/index.m3u8",
           "format": "hls",
           "source": "IPTV-org-FR",
+          "verified": false
+        },
+        {
+          "url": "https://raw.githubusercontent.com/ipstreet312/freeiptv/master/ressources/ftv/py/flor.m3u8",
+          "format": "hls",
+          "source": "Schumijo-FR",
+          "verified": false
+        },
+        {
+          "url": "https://raw.githubusercontent.com/ipstreet312/freeiptv/master/ressources/ftv/py/fals.m3u8",
+          "format": "hls",
+          "source": "Schumijo-FR",
+          "verified": false
+        },
+        {
+          "url": "https://raw.githubusercontent.com/ipstreet312/freeiptv/master/ressources/ftv/py/faqt.m3u8",
+          "format": "hls",
+          "source": "Schumijo-FR",
+          "verified": false
+        },
+        {
+          "url": "https://raw.githubusercontent.com/ipstreet312/freeiptv/master/ressources/ftv/py/fauv.m3u8",
+          "format": "hls",
+          "source": "Schumijo-FR",
+          "verified": false
+        },
+        {
+          "url": "https://raw.githubusercontent.com/ipstreet312/freeiptv/master/ressources/ftv/py/fbog.m3u8",
+          "format": "hls",
+          "source": "Schumijo-FR",
+          "verified": false
+        },
+        {
+          "url": "https://raw.githubusercontent.com/ipstreet312/freeiptv/master/ressources/ftv/py/fcrs.m3u8",
+          "format": "hls",
+          "source": "Schumijo-FR",
+          "verified": false
+        },
+        {
+          "url": "https://raw.githubusercontent.com/ipstreet312/freeiptv/master/ressources/ftv/py/ffrc.m3u8",
+          "format": "hls",
+          "source": "Schumijo-FR",
+          "verified": false
+        },
+        {
+          "url": "https://raw.githubusercontent.com/ipstreet312/freeiptv/master/ressources/ftv/py/fhnr.m3u8",
+          "format": "hls",
+          "source": "Schumijo-FR",
+          "verified": false
+        },
+        {
+          "url": "https://raw.githubusercontent.com/ipstreet312/freeiptv/master/ressources/ftv/py/fldr.m3u8",
+          "format": "hls",
+          "source": "Schumijo-FR",
+          "verified": false
+        },
+        {
+          "url": "https://raw.githubusercontent.com/ipstreet312/freeiptv/master/ressources/ftv/py/fmpr.m3u8",
+          "format": "hls",
+          "source": "Schumijo-FR",
+          "verified": false
+        },
+        {
+          "url": "https://raw.githubusercontent.com/ipstreet312/freeiptv/master/ressources/ftv/py/fpdc.m3u8",
+          "format": "hls",
+          "source": "Schumijo-FR",
+          "verified": false
+        },
+        {
+          "url": "https://raw.githubusercontent.com/ipstreet312/freeiptv/master/ressources/ftv/py/fpra.m3u8",
+          "format": "hls",
+          "source": "Schumijo-FR",
+          "verified": false
+        },
+        {
+          "url": "https://raw.githubusercontent.com/ipstreet312/freeiptv/master/ressources/ftv/py/fnoa.m3u8",
+          "format": "hls",
+          "source": "Schumijo-FR",
           "verified": false
         }
       ],
@@ -6094,7 +6167,7 @@
       "category": "🇫🇷 France — TNT & Infos",
       "region": "France",
       "epg_id": "BFMTV.fr",
-      "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/bfm-tv-fr.png",
+      "logo": "https://static-cdn.tv.sfr.net/data/img/apps/chaines/logos/img300BFM2coul.png",
       "web_player": "https://www.bfmtv.com/en-direct/",
       "replay_url": "https://www.bfmtv.com/replay-emissions/",
       "works_in_france": true,
@@ -6107,21 +6180,9 @@
           "verified": true
         },
         {
-          "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_TV/index.m3u8?end=END&start=LIVE",
-          "format": "hls",
-          "source": "Free-TV-FR",
-          "verified": true
-        },
-        {
           "url": "https://n-5-2.eu.cdn-redge.media/livehls/oeu/mt/live/bfm_tv/live.livx/playlist.m3u8",
           "format": "hls",
           "source": "IPTV-org-FR",
-          "verified": true
-        },
-        {
-          "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_TV/index.m3u8?start=LIVE&end=END",
-          "format": "hls",
-          "source": "Schumijo-FR",
           "verified": true
         },
         {
@@ -6131,16 +6192,22 @@
           "verified": true
         },
         {
+          "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_TV/index.m3u8?start=LIVE&end=END",
+          "format": "hls",
+          "source": "Schumijo-FR",
+          "verified": false
+        },
+        {
           "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM2/index.m3u8?start=LIVE&end=END",
           "format": "hls",
           "source": "Schumijo-FR",
-          "verified": true
+          "verified": false
         },
         {
           "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_GRANDSREPORTAGES/index.m3u8?start=LIVE&end=END",
           "format": "hls",
           "source": "Schumijo-FR",
-          "verified": true
+          "verified": false
         },
         {
           "url": "https://www.youtube.com/@BFMTV/live",
@@ -6162,7 +6229,7 @@
       "category": "🇫🇷 France — TNT & Infos",
       "region": "France",
       "epg_id": "CNews.fr",
-      "logo": "https://i.imgur.com/UMRGAHx.png",
+      "logo": "https://i.imgur.com/sSNhk2g.png",
       "web_player": "https://www.cnews.fr/le-direct",
       "replay_url": "https://www.cnews.fr/replays",
       "works_in_france": true,
@@ -6172,12 +6239,6 @@
           "url": "https://raw.githubusercontent.com/Paradise-91/ParaTV/main/streams/canalplus/cnews-dm.m3u8",
           "format": "hls",
           "source": "IPTV-org-FR",
-          "verified": true
-        },
-        {
-          "url": "https://raw.githubusercontent.com/Paradise-91/ParaTV/refs/heads/main/streams/canalplus/cnews-clair-hd.m3u8",
-          "format": "hls",
-          "source": "Schumijo-FR",
           "verified": true
         },
         {
@@ -6196,6 +6257,12 @@
           "url": "https://viamotionhsi.netplus.ch/live/eds/itele/browser-HLS8/itele.m3u8",
           "format": "hls",
           "source": "FNL TV-Fallback",
+          "verified": false
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Paradise-91/ParaTV/refs/heads/main/streams/canalplus/cnews-clair-hd.m3u8",
+          "format": "hls",
+          "source": "Schumijo-FR",
           "verified": false
         },
         {
@@ -6275,7 +6342,7 @@
       "category": "🇫🇷 France — TNT & Infos",
       "region": "France",
       "epg_id": "M6.fr",
-      "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/m6-fr.png",
+      "logo": "https://i.imgur.com/7GVp3fW.png",
       "web_player": "https://www.m6plus.fr/m6/direct",
       "replay_url": "https://www.m6plus.fr/",
       "works_in_france": true,
@@ -6284,7 +6351,7 @@
         {
           "url": "http://99.27.51.147:8080/M6/index.m3u8",
           "format": "hls",
-          "source": "Free-TV-FR",
+          "source": "IPTV-org-FR",
           "verified": true
         },
         {
@@ -6307,7 +6374,7 @@
       "category": "Sport — Football & Coupes d'Europe",
       "region": "France · LDC · Premier League",
       "epg_id": "CanalPlusFoot.fr",
-      "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/canal-plus-foot-fr.png",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=www.canalplus.com",
       "web_player": "https://www.canalplus.com/chaines/canal-plus-foot/",
       "replay_url": "https://www.canalplus.com/sport/",
       "works_in_france": true,
@@ -6333,7 +6400,7 @@
       "category": "⚽ Foot Européen — Direct FR",
       "region": "France · Foot & Sport",
       "epg_id": "LEquipe.fr",
-      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/L%27%C3%89quipe_wordmark.svg/500px-L%27%C3%89quipe_wordmark.svg.png",
+      "logo": "https://i.imgur.com/t35zhM9.png",
       "web_player": "https://www.lequipe.fr/tv/",
       "replay_url": "https://www.lequipe.fr/tv/replay/",
       "works_in_france": true,
@@ -6350,6 +6417,18 @@
           "format": "hls",
           "source": "Schumijo-FR",
           "verified": true
+        },
+        {
+          "url": "https://raw.githubusercontent.com/schumijo/iptv/main/playlists/lequipe/lequipelive1.m3u8",
+          "format": "hls",
+          "source": "Schumijo-FR",
+          "verified": false
+        },
+        {
+          "url": "https://raw.githubusercontent.com/schumijo/iptv/main/playlists/lequipe/lequipelive8.m3u8",
+          "format": "hls",
+          "source": "Schumijo-FR",
+          "verified": false
         },
         {
           "url": "https://www.youtube.com/@lequipe/live",
@@ -6525,7 +6604,7 @@
       "category": "🏆 Ligue des Champions & Europa",
       "region": "Belgique · FR (Auto-VPN BE)",
       "epg_id": "RTLClub.be",
-      "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/belgium/rtl-club-be.png",
+      "logo": "https://i.ibb.co/WgNnchd/clubrtl.png",
       "web_player": "https://www.rtlplay.be/rtl-club/direct",
       "replay_url": "https://www.rtlplay.be/sport",
       "works_in_france": true,
@@ -6671,6 +6750,18 @@
           "verified": false
         },
         {
+          "url": "https://raw.githubusercontent.com/schumijo/iptv/main/playlists/lequipe/eurosport360-2.m3u8",
+          "format": "hls",
+          "source": "Schumijo-FR",
+          "verified": false
+        },
+        {
+          "url": "https://raw.githubusercontent.com/schumijo/iptv/main/playlists/lequipe/eurosport360-3.m3u8",
+          "format": "hls",
+          "source": "Schumijo-FR",
+          "verified": false
+        },
+        {
           "url": "https://www.youtube.com/@EurosportFrance/live",
           "format": "youtube",
           "source": "YouTube-Official",
@@ -6780,7 +6871,7 @@
       "category": "🇵🇹 Foot Portugais (Liga PT)",
       "region": "Portugal · Auto-VPN PT",
       "epg_id": "SIC.pt",
-      "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/portugal/sic-pt.png",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=opto.sic.pt",
       "web_player": "https://opto.sic.pt/stream-fullscreen",
       "replay_url": "https://www.rtp.pt/play/programas/desporto",
       "works_in_france": false,
@@ -6824,7 +6915,7 @@
       "category": "🏴󠁧󠁢󠁥󠁮󠁧󠁿 Foot Anglais (Premier League & FA Cup)",
       "region": "UK · Auto-VPN UK",
       "epg_id": "BBCOne.uk",
-      "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/bbc-one-uk.png",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=www.bbc.co.uk",
       "web_player": "https://www.bbc.co.uk/iplayer/live/bbcone",
       "replay_url": "https://www.bbc.co.uk/sport/football",
       "works_in_france": false,
@@ -7066,7 +7157,7 @@
       "category": "🏆 Ligue des Champions & Europa",
       "region": "Irlande · Auto-VPN IE",
       "epg_id": "RTE2.ie",
-      "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/ireland/rte-2-ie.png",
+      "logo": "https://graph.facebook.com/aragondeporte/picture?width=200&height=200",
       "web_player": "https://www.rte.ie/player/onnow/66546216066",
       "replay_url": "https://www.rte.ie/player/sport",
       "works_in_france": false,
@@ -7368,6 +7459,12 @@
           "verified": false
         },
         {
+          "url": "https://raw.githubusercontent.com/schumijo/iptv/main/playlists/dailymotion/sportenfrance.m3u8",
+          "format": "hls",
+          "source": "Schumijo-FR",
+          "verified": false
+        },
+        {
           "url": "https://www.youtube.com/@SportenFrance/live",
           "format": "youtube",
           "source": "YouTube-Official",
@@ -7387,7 +7484,7 @@
       "category": "⚽ Sport — Multisports & Directs",
       "region": "FR / International · Direct FR",
       "epg_id": "RedBullTV.us",
-      "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/international/red-bull-tv-int.png",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=redbull.com",
       "web_player": "https://www.redbull.com/fr-fr/live-events",
       "replay_url": "https://www.redbull.com/fr-fr/discover",
       "works_in_france": true,
@@ -7461,7 +7558,7 @@
       "category": "🇫🇷 France — TNT & Infos",
       "region": "France · TNT Direct",
       "epg_id": "France4.fr",
-      "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/france-4-fr.png",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=www.france.tv",
       "web_player": "https://www.france.tv/france-4/direct.html",
       "replay_url": "https://www.france.tv/france-4/direct.html",
       "works_in_france": true,
@@ -7478,12 +7575,6 @@
           "format": "hls",
           "source": "Schumijo-FR",
           "verified": true
-        },
-        {
-          "url": "http://176.65.146.100:8047/play/a074/index.m3u8",
-          "format": "hls",
-          "source": "Free-TV-FR",
-          "verified": false
         }
       ],
       "youtube": null,
@@ -7522,12 +7613,6 @@
           "format": "hls",
           "source": "Schumijo-FR",
           "verified": true
-        },
-        {
-          "url": "http://145.239.5.177/305/index.m3u8",
-          "format": "hls",
-          "source": "Free-TV-FR",
-          "verified": false
         }
       ],
       "youtube": null,
@@ -7560,11 +7645,6 @@
           "format": "hls",
           "source": "Schumijo-FR",
           "verified": true
-        },
-        {
-          "url": "https://www.youtube.com/c/franceinfo/live",
-          "format": "youtube",
-          "source": "Free-TV-FR"
         }
       ],
       "youtube": null,
@@ -7580,7 +7660,7 @@
       "category": "🇫🇷 France — TNT & Infos",
       "region": "France · TNT Direct",
       "epg_id": "W9.fr",
-      "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/w9-fr.png",
+      "logo": "https://i.imgur.com/reYeMuE.png",
       "web_player": "https://www.m6plus.fr/w9/direct",
       "replay_url": "https://www.m6plus.fr/w9/direct",
       "works_in_france": true,
@@ -7591,12 +7671,6 @@
           "format": "hls",
           "source": "IPTV-org-FR",
           "verified": true
-        },
-        {
-          "url": "http://145.239.5.177/331a/index.m3u8",
-          "format": "hls",
-          "source": "Free-TV-FR",
-          "verified": false
         },
         {
           "url": "https://viamotionhsi.netplus.ch/live/eds/w9/browser-HLS8/w9.m3u8",
@@ -7618,7 +7692,7 @@
       "category": "🇫🇷 France — TNT & Infos",
       "region": "France · TNT Direct",
       "epg_id": "TMC.fr",
-      "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/tmc-fr.png",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=www.tf1.fr",
       "web_player": "https://www.tf1.fr/tmc/direct",
       "replay_url": "https://www.tf1.fr/tmc/direct",
       "works_in_france": true,
@@ -7629,12 +7703,6 @@
           "format": "hls",
           "source": "IPTV-org-FR",
           "verified": true
-        },
-        {
-          "url": "http://151.80.18.177:86/TMC/index.m3u8",
-          "format": "hls",
-          "source": "Free-TV-FR",
-          "verified": false
         },
         {
           "url": "https://live-tmc-hls.cdn-0.diff.tf1.fr/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjaXAiOiIxNTkuMjYuMTA1LjM2IiwiY21jZCI6IiIsImV4cCI6MTc4MDc0ODI5OCwiZ2lkIjoiZTcyMDM4YzM1OTQ4NDA3NWI4MzhlMDY2OTViN2Q0OTYiLCJpYXQiOjE3ODA3MzM4OTgsImlzcyI6ImRlbGl2ZXJ5IiwibWF4YiI6MCwic3RlbSI6Ii9vdXQvdjEvNDRmY2IxYzc3NjI4NGYyZGE3YzExZWY5NDhkN2VmMzQvdG1jLWNtYWYiLCJzdWIiOiJlNzIwMzhjMzU5NDg0MDc1YjgzOGUwNjY5NWI3ZDQ5NiJ9.Vjef493kGPqYaBy-6_874seveaOl-RwXDoZc9aJeR0E/out/v1/44fcb1c776284f2da7c11ef948d7ef34/tmc-cmaf/index.m3u8",
@@ -7656,7 +7724,7 @@
       "category": "🇫🇷 France — TNT & Infos",
       "region": "France · TNT Direct",
       "epg_id": "TFX.fr",
-      "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/tfx-fr.png",
+      "logo": "https://i.imgur.com/d91GcVf.png",
       "web_player": "https://www.tf1.fr/tfx/direct",
       "replay_url": "https://www.tf1.fr/tfx/direct",
       "works_in_france": true,
@@ -7667,12 +7735,6 @@
           "format": "hls",
           "source": "IPTV-org-FR",
           "verified": true
-        },
-        {
-          "url": "http://145.239.5.177/315/index.m3u8",
-          "format": "hls",
-          "source": "Free-TV-FR",
-          "verified": false
         },
         {
           "url": "https://viamotionhsi.netplus.ch/live/eds/nt1/browser-HLS8/nt1.m3u8",
@@ -7726,12 +7788,6 @@
           "verified": true
         },
         {
-          "url": "http://145.239.5.177/314/index.m3u8",
-          "format": "hls",
-          "source": "Free-TV-FR",
-          "verified": false
-        },
-        {
           "url": "https://viamotionhsi.netplus.ch/live/eds/6ter/browser-HLS8/6ter.m3u8",
           "format": "hls",
           "source": "Schumijo-FR",
@@ -7751,7 +7807,7 @@
       "category": "🇫🇷 France — TNT & Infos",
       "region": "France · TNT Direct",
       "epg_id": "Gulli.fr",
-      "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/gulli-fr.png",
+      "logo": "https://i.imgur.com/kqYssbW.png",
       "web_player": "https://www.m6plus.fr/gulli/direct",
       "replay_url": "https://www.m6plus.fr/gulli/direct",
       "works_in_france": true,
@@ -7760,7 +7816,7 @@
         {
           "url": "http://99.27.51.147:8080/Gulli/index.m3u8",
           "format": "hls",
-          "source": "Free-TV-FR",
+          "source": "IPTV-org-FR",
           "verified": true
         },
         {
@@ -7800,12 +7856,6 @@
           "format": "hls",
           "source": "IPTV-org-FR",
           "verified": true
-        },
-        {
-          "url": "http://145.239.5.177/361/index.m3u8",
-          "format": "hls",
-          "source": "Free-TV-FR",
-          "verified": false
         }
       ],
       "youtube": null,
@@ -7821,7 +7871,7 @@
       "category": "🇫🇷 France — TNT & Infos",
       "region": "France · TNT Direct",
       "epg_id": "RMCStory.fr",
-      "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/rmc-story-fr.png",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=www.rmcbfmplay.com",
       "web_player": "https://www.rmcbfmplay.com/direct-tv/rmc-story",
       "replay_url": "https://www.rmcbfmplay.com/direct-tv/rmc-story",
       "works_in_france": true,
@@ -7853,7 +7903,7 @@
       "category": "🇫🇷 France — TNT & Infos",
       "region": "France · TNT Direct",
       "epg_id": "RMCDecouverte.fr",
-      "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/rmc-decouverte-fr.png",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=www.rmcbfmplay.com",
       "web_player": "https://www.rmcbfmplay.com/direct-tv/rmc-decouverte",
       "replay_url": "https://www.rmcbfmplay.com/direct-tv/rmc-decouverte",
       "works_in_france": true,
@@ -7885,7 +7935,7 @@
       "category": "🇫🇷 France — TNT & Infos",
       "region": "France · TNT Direct",
       "epg_id": "LCI.fr",
-      "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/lci-fr.png",
+      "logo": "https://i.imgur.com/DED8EXs.png",
       "web_player": "https://www.tf1info.fr/direct/",
       "replay_url": "https://www.tf1info.fr/direct/",
       "works_in_france": true,
@@ -7902,12 +7952,6 @@
           "format": "hls",
           "source": "Schumijo-FR",
           "verified": true
-        },
-        {
-          "url": "http://145.239.5.177/368/index.m3u8",
-          "format": "hls",
-          "source": "Free-TV-FR",
-          "verified": false
         },
         {
           "url": "http://151.80.18.177:86/LCI_HD/index.m3u8",
@@ -7945,7 +7989,7 @@
           "url": "https://raw.githubusercontent.com/schumijo/iptv/main/playlists/francetv/lcpps.m3u8",
           "format": "hls",
           "source": "Schumijo-FR",
-          "verified": true
+          "verified": false
         }
       ],
       "youtube": null,
@@ -7961,19 +8005,12 @@
       "category": "🇫🇷 France — TNT & Infos",
       "region": "France · TNT Direct",
       "epg_id": "Cherie25.fr",
-      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Ch%C3%A9rie_25_2015_logo.svg/500px-Ch%C3%A9rie_25_2015_logo.svg.png",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=www.nrj-play.fr",
       "web_player": "https://www.nrj-play.fr/cherie25/direct",
       "replay_url": "https://www.nrj-play.fr/cherie25/direct",
       "works_in_france": true,
       "geo_es": false,
-      "streams": [
-        {
-          "url": "http://145.239.5.177/333/index.m3u8",
-          "format": "hls",
-          "source": "Free-TV-FR",
-          "verified": false
-        }
-      ],
+      "streams": [],
       "youtube": null,
       "is_priority": true
     },
@@ -7987,7 +8024,7 @@
       "category": "Sports · Sans VPN",
       "region": "Portugal · Sans VPN",
       "epg_id": "SportTV2.pt",
-      "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/portugal/sport-tv-2-pt.png",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=www.sporttv.pt",
       "web_player": "https://www.sporttv.pt/multiscreen",
       "replay_url": "https://www.sporttv.pt/multiscreen",
       "works_in_france": true,
@@ -8025,7 +8062,7 @@
       "category": "Sports · Sans VPN",
       "region": "Portugal · Sans VPN",
       "epg_id": "SportTV4.pt",
-      "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/portugal/sport-tv-4-pt.png",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=www.sporttv.pt",
       "web_player": "https://www.sporttv.pt/multiscreen",
       "replay_url": "https://www.sporttv.pt/multiscreen",
       "works_in_france": true,
@@ -8044,7 +8081,7 @@
       "category": "Sports · Sans VPN",
       "region": "Portugal · Sans VPN",
       "epg_id": "SportTV5.pt",
-      "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/portugal/sport-tv-5-pt.png",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=www.sporttv.pt",
       "web_player": "https://www.sporttv.pt/multiscreen",
       "replay_url": "https://www.sporttv.pt/multiscreen",
       "works_in_france": true,
@@ -8229,7 +8266,7 @@
       "category": "Sports · Sans VPN",
       "region": "France · Sans VPN",
       "epg_id": "RMCSport2.fr",
-      "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/rmc-sport-2-fr.png",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=www.rmcsport.tv",
       "web_player": "https://www.rmcsport.tv/",
       "replay_url": "https://www.rmcsport.tv/",
       "works_in_france": true,
@@ -8286,7 +8323,7 @@
       "category": "Sports · Sans VPN",
       "region": "France · Sans VPN",
       "epg_id": "RMCSport5.fr",
-      "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/rmc-sport-live-5-fr.png",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=www.rmcsport.tv",
       "web_player": "https://www.rmcsport.tv/",
       "replay_url": "https://www.rmcsport.tv/",
       "works_in_france": true,
@@ -8368,7 +8405,7 @@
       "category": "Sports · Sans VPN",
       "region": "Allemagne · Sans VPN",
       "epg_id": "DasErste.de",
-      "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/das-erste-de.png",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=www.ardmediathek.de",
       "web_player": "https://www.ardmediathek.de/live",
       "replay_url": "https://www.ardmediathek.de/live",
       "works_in_france": true,
@@ -8419,7 +8456,7 @@
       "category": "Sports · Sans VPN",
       "region": "France · Sans VPN",
       "epg_id": "Eurosport2.fr",
-      "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/eurosport-2-fr.png",
+      "logo": "https://i.imgur.com/f56dHgR.png",
       "web_player": "https://www.eurosport.fr/",
       "replay_url": "https://www.eurosport.fr/",
       "works_in_france": true,
@@ -8671,6 +8708,12 @@
       "works_in_france": true,
       "geo_es": false,
       "streams": [
+        {
+          "url": "https://ztnr.rtve.es/ztnr/5473142.m3u8",
+          "format": "hls",
+          "source": "TDTChannels",
+          "verified": true
+        },
         {
           "url": "https://rtvelivestream.rtve.es/rtvesec/can/24h_can_main_dvr.m3u8",
           "format": "hls",
@@ -12705,12 +12748,6 @@
       "works_in_france": true,
       "geo_es": false,
       "streams": [
-        {
-          "url": "https://cl-2.backend.energeek.cl/bkp/egretroweb/index.m3u8?token=TDTCh4nnelsES",
-          "format": "hls",
-          "source": "TDTChannels",
-          "verified": true
-        },
         {
           "url": "https://cl-2.backend.energeek.cl/bkp/egretro/mobile/index.m3u8?token=TDTCh4nnelsES",
           "format": "hls",
@@ -32131,6 +32168,32 @@
       "is_priority": false
     },
     {
+      "id": "pt_trace_kitoko",
+      "rank": 999,
+      "country": "PT",
+      "required_vpn": null,
+      "name": "Trace Kitoko",
+      "short_code": "TK",
+      "category": "🇵🇹 Portugal — Direct FR",
+      "region": "TV",
+      "epg_id": "TraceKitoko.fr",
+      "logo": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/TraceKitoko.fr.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": true,
+      "geo_es": false,
+      "streams": [
+        {
+          "url": "https://channels.trace.plus/Traceprod/KITOKO_hd/index.m3u8",
+          "format": "hls",
+          "source": "M3UPT",
+          "verified": true
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
       "id": "pt_trace_latina",
       "rank": 999,
       "country": "PT",
@@ -32979,45 +33042,7 @@
       "geo_es": false,
       "streams": [
         {
-          "url": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/M3U/TVI_Ficcao.m3u8",
-          "format": "hls",
-          "source": "M3UPT",
-          "verified": true
-        },
-        {
           "url": "https://raw.githubusercontent.com/thomraider12/canaistvpt/main/m3u8s/tvificcao.m3u8",
-          "format": "hls",
-          "source": "IPTV-org-PT",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
-      "id": "pt_tvi_reality",
-      "rank": 999,
-      "country": "PT",
-      "required_vpn": null,
-      "name": "TVI Reality",
-      "short_code": "TR",
-      "category": "🇵🇹 Portugal — Direct FR",
-      "region": "TV",
-      "epg_id": "TVIReality.pt",
-      "logo": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/TVIReality.pt.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/M3U/TVI_Reality.m3u8",
-          "format": "hls",
-          "source": "M3UPT",
-          "verified": true
-        },
-        {
-          "url": "https://raw.githubusercontent.com/thomraider12/canaistvpt/main/m3u8s/tvireality.m3u8",
           "format": "hls",
           "source": "IPTV-org-PT",
           "verified": true
@@ -33047,12 +33072,6 @@
           "format": "hls",
           "source": "M3UPT",
           "verified": true
-        },
-        {
-          "url": "http://livevideo.infomaniak.com/streaming/livecast/tvm3/playlist.m3u8",
-          "format": "hls",
-          "source": "AutoMirror",
-          "verified": false
         },
         {
           "url": "https://cache1a.netplus.ch/tok_eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJleHAiOiIxNzY4MTg5NzQyIiwic2lwIjoiIiwicGF0aCI6Ii9saXZlL2Vkcy90dm0zL2Jyb3dzZXItSExTOC8iLCJzZXNzaW9uX2Nkbl9pZCI6IjNhZmJlZTIxMmU1NjUyODEiLCJzZXNzaW9uX2lkIjoiIiwiY2xpZW50X2lkIjoiIiwiZGV2aWNlX2lkIjoiIiwibWF4X3Nlc3Npb25zIjowLCJzZXNzaW9uX2R1cmF0aW9uIjowLCJ1cmwiOiJodHRwczovLzEwLjAuMjI5LjE5Iiwic2Vzc2lvbl90aW1lb3V0IjowLCJhdWQiOiI1MyIsInNvdXJjZXMiOls0OF19.N29uj_Xo3YmdQUboW5e45wx4lUey-utXtC6RpbbCGgJ8uCl2ngejd8tu_S-3tv7s02OtkHo4Rkf7mitOx_7lcA==/live/eds/tvm3/browser-HLS8/tvm3.m3u8",
@@ -33132,12 +33151,6 @@
       "works_in_france": true,
       "geo_es": false,
       "streams": [
-        {
-          "url": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/M3U/Vmais_TVI.m3u8",
-          "format": "hls",
-          "source": "M3UPT",
-          "verified": true
-        },
         {
           "url": "https://raw.githubusercontent.com/thomraider12/canaistvpt/main/m3u8s/vmaistvi.m3u8",
           "format": "hls",
@@ -33507,70 +33520,6 @@
           "format": "hls",
           "source": "M3UPT",
           "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
-      "id": "pt_rtp_2_drm_legacy",
-      "rank": 999,
-      "country": "PT",
-      "required_vpn": "PT",
-      "name": "RTP 2",
-      "short_code": "R2D",
-      "category": "🇵🇹 Portugal (Auto-VPN PT)",
-      "region": "DRM test",
-      "epg_id": "RTP2.pt",
-      "logo": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/RTP2.pt.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": false,
-      "geo_es": true,
-      "streams": [
-        {
-          "url": "https://streaming-live.rtp.pt/liverepeater/rtpClean2HD.smil/manifest.mpd",
-          "format": "dash",
-          "source": "M3UPT",
-          "verified": true
-        },
-        {
-          "url": "https://streaming-live.rtp.pt/liverepeater/rtp2HD.smil/playlist.m3u8",
-          "format": "hls",
-          "source": "AutoMirror",
-          "verified": false
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
-      "id": "pt_rtp_2_drm_obsolete",
-      "rank": 999,
-      "country": "PT",
-      "required_vpn": "PT",
-      "name": "RTP 2",
-      "short_code": "R2D",
-      "category": "🇵🇹 Portugal (Auto-VPN PT)",
-      "region": "DRM test",
-      "epg_id": "RTP2.pt",
-      "logo": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/RTP2.pt.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": false,
-      "geo_es": true,
-      "streams": [
-        {
-          "url": "https://streaming-live.rtp.pt/liverepeater/rtpClean2HD.smil/manifest.mpd",
-          "format": "dash",
-          "source": "M3UPT",
-          "verified": true
-        },
-        {
-          "url": "https://streaming-live.rtp.pt/liverepeater/rtp2HD.smil/playlist.m3u8",
-          "format": "hls",
-          "source": "AutoMirror",
-          "verified": false
         }
       ],
       "youtube": null,
@@ -34392,32 +34341,6 @@
       "is_priority": false
     },
     {
-      "id": "fr_air_connect_tv",
-      "rank": 999,
-      "country": "FR",
-      "required_vpn": null,
-      "name": "Air Connect TV",
-      "short_code": "ACT",
-      "category": "🇫🇷 France — TNT & Infos",
-      "region": "France",
-      "epg_id": "",
-      "logo": "onnectTV.f",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://tv.airconnectradio.com/live.m3u8",
-          "format": "hls",
-          "source": "Free-TV-FR",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
       "id": "fr_alerte_a_malibu",
       "rank": 999,
       "country": "FR",
@@ -34762,38 +34685,6 @@
       "is_priority": false
     },
     {
-      "id": "fr_bel_rtl",
-      "rank": 999,
-      "country": "FR",
-      "required_vpn": null,
-      "name": "BEL RTL",
-      "short_code": "BR",
-      "category": "🇫🇷 France — TNT & Infos",
-      "region": "Etrangère",
-      "epg_id": "BelRTLTV.be",
-      "logo": "https://i.ibb.co/NyHqX5R/belrtl.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://raw.githubusercontent.com/Paradise-91/ParaTV/main/streams/rtl/be/belrtl.m3u8",
-          "format": "hls",
-          "source": "Schumijo-FR",
-          "verified": true
-        },
-        {
-          "url": "https://bel-live-hls.akamaized.net/hls/live/2038650/BEL-Live-HLS/master.m3u8",
-          "format": "hls",
-          "source": "AutoMirror",
-          "verified": false
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
       "id": "fr_bfm_2",
       "rank": 999,
       "country": "FR",
@@ -34820,38 +34711,6 @@
       "is_priority": false
     },
     {
-      "id": "fr_bfm_alsace",
-      "rank": 999,
-      "country": "FR",
-      "required_vpn": null,
-      "name": "BFM Alsace",
-      "short_code": "BA",
-      "category": "🇫🇷 France — TNT & Infos",
-      "region": "General",
-      "epg_id": "BFMAlsace.fr@SD",
-      "logo": "https://i.imgur.com/iRsbEpg.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_ALSACE/index.m3u8?end=END&start=LIVE",
-          "format": "hls",
-          "source": "IPTV-org-FR",
-          "verified": true
-        },
-        {
-          "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_ALSACE/index.m3u8?start=LIVE&end=END",
-          "format": "hls",
-          "source": "Schumijo-FR",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
       "id": "fr_bfm_business",
       "rank": 999,
       "country": "FR",
@@ -34868,132 +34727,22 @@
       "geo_es": false,
       "streams": [
         {
+          "url": "https://jmp2.uk/stvp-FRBD4100006OC",
+          "format": "hls",
+          "source": "Schumijo-FR",
+          "verified": true
+        },
+        {
           "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_BUSINESS/index.m3u8?end=END&start=LIVE",
           "format": "hls",
           "source": "IPTV-org-FR",
-          "verified": true
+          "verified": false
         },
         {
           "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_BUSINESS/index.m3u8?start=LIVE&end=END",
           "format": "hls",
           "source": "Schumijo-FR",
-          "verified": true
-        },
-        {
-          "url": "https://jmp2.uk/stvp-FRBD4100006OC",
-          "format": "hls",
-          "source": "Schumijo-FR",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
-      "id": "fr_bfm_cote_d_azur",
-      "rank": 999,
-      "country": "FR",
-      "required_vpn": null,
-      "name": "BFM Cote d'Azur",
-      "short_code": "BCD",
-      "category": "🇫🇷 France — TNT & Infos",
-      "region": "News",
-      "epg_id": "BFMCotedAzur.fr@SD",
-      "logo": "https://i.imgur.com/iiVFvIw.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_NICECOTEDAZUR/index.m3u8?end=END&start=LIVE",
-          "format": "hls",
-          "source": "IPTV-org-FR",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
-      "id": "fr_bfm_dici_alpes_du_sud",
-      "rank": 999,
-      "country": "FR",
-      "required_vpn": null,
-      "name": "BFM DICI Alpes du Sud",
-      "short_code": "BDA",
-      "category": "🇫🇷 France — TNT & Infos",
-      "region": "News",
-      "epg_id": "BFMDICIAlpesduSud.fr@SD",
-      "logo": "https://i.imgur.com/bV77l68.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_DICI_ALPESDUSUD/index.m3u8?end=END&start=LIVE",
-          "format": "hls",
-          "source": "IPTV-org-FR",
-          "verified": true
-        },
-        {
-          "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_DICI_ALPESDUSUD/index.m3u8?start=LIVE&end=END",
-          "format": "hls",
-          "source": "Schumijo-FR",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
-      "id": "fr_bfm_dici_haute_provence",
-      "rank": 999,
-      "country": "FR",
-      "required_vpn": null,
-      "name": "BFM DICI HAUTE PROVENCE",
-      "short_code": "BDH",
-      "category": "🇫🇷 France — TNT & Infos",
-      "region": "Régionale",
-      "epg_id": "DiciTvProvence.fr",
-      "logo": "https://static-cdn.tv.sfr.net/data/img/apps/chaines/logos/img300BFMdiciHPcoul.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_DICI_HAUTEPROVENCE/index.m3u8?start=LIVE&end=END",
-          "format": "hls",
-          "source": "Schumijo-FR",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
-      "id": "fr_bfm_dici_haute_provence",
-      "rank": 999,
-      "country": "FR",
-      "required_vpn": null,
-      "name": "BFM DICI Haute-Provence",
-      "short_code": "BDH",
-      "category": "🇫🇷 France — TNT & Infos",
-      "region": "News",
-      "epg_id": "BFMDICIHauteProvence.fr@SD",
-      "logo": "https://i.imgur.com/bV77l68.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_DICI_HAUTEPROVENCE/index.m3u8?end=END&start=LIVE",
-          "format": "hls",
-          "source": "IPTV-org-FR",
-          "verified": true
+          "verified": false
         }
       ],
       "youtube": null,
@@ -35025,45 +34774,13 @@
           "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFMGRANDLILLE/index.m3u8?end=END&start=LIVE",
           "format": "hls",
           "source": "IPTV-org-FR",
-          "verified": true
+          "verified": false
         },
         {
           "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFMGRANDLILLE/index.m3u8?start=LIVE&end=END",
           "format": "hls",
           "source": "Schumijo-FR",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
-      "id": "fr_bfm_grand_littoral",
-      "rank": 999,
-      "country": "FR",
-      "required_vpn": null,
-      "name": "BFM Grand Littoral",
-      "short_code": "BGL",
-      "category": "🇫🇷 France — TNT & Infos",
-      "region": "News",
-      "epg_id": "BFMGrandLittoral.fr@SD",
-      "logo": "https://i.imgur.com/j7F9MwH.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFMGRANDLITTORAL/index.m3u8?end=END&start=LIVE",
-          "format": "hls",
-          "source": "IPTV-org-FR",
-          "verified": true
-        },
-        {
-          "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFMGRANDLITTORAL/index.m3u8?start=LIVE&end=END",
-          "format": "hls",
-          "source": "Schumijo-FR",
-          "verified": true
+          "verified": false
         }
       ],
       "youtube": null,
@@ -35115,278 +34832,6 @@
           "url": "https://jmp2.uk/stvp-FR300004J5",
           "format": "hls",
           "source": "Schumijo-FR",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
-      "id": "fr_bfm_lyon",
-      "rank": 999,
-      "country": "FR",
-      "required_vpn": null,
-      "name": "BFM Lyon",
-      "short_code": "BL",
-      "category": "🇫🇷 France — TNT & Infos",
-      "region": "News",
-      "epg_id": "BFMLyon.fr@SD",
-      "logo": "https://i.imgur.com/0uiiZRo.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_LYON/index.m3u8?end=END&start=LIVE",
-          "format": "hls",
-          "source": "IPTV-org-FR",
-          "verified": true
-        },
-        {
-          "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_LYON/index.m3u8?start=LIVE&end=END",
-          "format": "hls",
-          "source": "Schumijo-FR",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
-      "id": "fr_bfm_marseille",
-      "rank": 999,
-      "country": "FR",
-      "required_vpn": null,
-      "name": "BFM Marseille",
-      "short_code": "BM",
-      "category": "🇫🇷 France — TNT & Infos",
-      "region": "News",
-      "epg_id": "BFMMarseille.fr@SD",
-      "logo": "https://i.imgur.com/h7t0l6q.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_MARSEILLEPROV/index.m3u8?end=END&start=LIVE",
-          "format": "hls",
-          "source": "IPTV-org-FR",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
-      "id": "fr_bfm_marseille_provence",
-      "rank": 999,
-      "country": "FR",
-      "required_vpn": null,
-      "name": "BFM MARSEILLE PROVENCE",
-      "short_code": "BMP",
-      "category": "🇫🇷 France — TNT & Infos",
-      "region": "Régionale",
-      "epg_id": "ProvenceAzur.fr",
-      "logo": "https://static-cdn.tv.sfr.net/data/img/apps/chaines/logos/img300BFMmarseillecoul.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_MARSEILLEPROV/index.m3u8?start=LIVE&end=END",
-          "format": "hls",
-          "source": "Schumijo-FR",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
-      "id": "fr_bfm_nice_cote_d_azur",
-      "rank": 999,
-      "country": "FR",
-      "required_vpn": null,
-      "name": "BFM NICE COTE D'AZUR",
-      "short_code": "BNC",
-      "category": "🇫🇷 France — TNT & Infos",
-      "region": "Régionale",
-      "epg_id": "AzurTV.fr",
-      "logo": "https://static-cdn.tv.sfr.net/data/img/apps/chaines/logos/img300BFMnicecoul.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_NICECOTEDAZUR/index.m3u8?start=LIVE&end=END",
-          "format": "hls",
-          "source": "Schumijo-FR",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
-      "id": "fr_bfm_normandie",
-      "rank": 999,
-      "country": "FR",
-      "required_vpn": null,
-      "name": "BFM Normandie",
-      "short_code": "BN",
-      "category": "🇫🇷 France — TNT & Infos",
-      "region": "News",
-      "epg_id": "BFMNormandie.fr@SD",
-      "logo": "https://i.imgur.com/WWWQ44G.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_NORMANDIE/index.m3u8?end=END&start=LIVE",
-          "format": "hls",
-          "source": "IPTV-org-FR",
-          "verified": true
-        },
-        {
-          "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_NORMANDIE/index.m3u8?start=LIVE&end=END",
-          "format": "hls",
-          "source": "Schumijo-FR",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
-      "id": "fr_bfm_tech_co",
-      "rank": 999,
-      "country": "FR",
-      "required_vpn": null,
-      "name": "BFM Tech & Co",
-      "short_code": "BTC",
-      "category": "🇫🇷 France — TNT & Infos",
-      "region": "News;Science",
-      "epg_id": "BFMTechCo.fr@SD",
-      "logo": "https://i.imgur.com/FQ0FpXV.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_TECHANDCO/index.m3u8?end=END&start=LIVE",
-          "format": "hls",
-          "source": "IPTV-org-FR",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
-      "id": "fr_bfm_toulon_var",
-      "rank": 999,
-      "country": "FR",
-      "required_vpn": null,
-      "name": "BFM TOULON VAR",
-      "short_code": "BTV",
-      "category": "🇫🇷 France — TNT & Infos",
-      "region": "Régionale",
-      "epg_id": "VarAzur.fr",
-      "logo": "https://static-cdn.tv.sfr.net/data/img/apps/chaines/logos/img300BFMtouloncoul.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_TOULONVAR/index.m3u8?start=LIVE&end=END",
-          "format": "hls",
-          "source": "Schumijo-FR",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
-      "id": "fr_bfm_tv_2",
-      "rank": 999,
-      "country": "FR",
-      "required_vpn": null,
-      "name": "BFM TV 2",
-      "short_code": "BT2",
-      "category": "🇫🇷 France — TNT & Infos",
-      "region": "Informations Françaises",
-      "epg_id": "BFM2.fr",
-      "logo": "https://static-cdn.tv.sfr.net/data/img/apps/chaines/logos/img300BFM2coul.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM2/index.m3u8?start=LIVE&end=END",
-          "format": "hls",
-          "source": "Schumijo-FR",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
-      "id": "fr_bfm_tv_grands_reportages",
-      "rank": 999,
-      "country": "FR",
-      "required_vpn": null,
-      "name": "BFM TV GRANDS REPORTAGES",
-      "short_code": "BTG",
-      "category": "🇫🇷 France — TNT & Infos",
-      "region": "Informations Françaises",
-      "epg_id": "BFMGrandsReportages.fr",
-      "logo": "https://static-cdn.tv.sfr.net/data/img/apps/chaines/logos/img300BFMGRANDSREPORTAGEScoul.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_GRANDSREPORTAGES/index.m3u8?start=LIVE&end=END",
-          "format": "hls",
-          "source": "Schumijo-FR",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
-      "id": "fr_bfm_var",
-      "rank": 999,
-      "country": "FR",
-      "required_vpn": null,
-      "name": "BFM Var",
-      "short_code": "BV",
-      "category": "🇫🇷 France — TNT & Infos",
-      "region": "News",
-      "epg_id": "BFMVar.fr@SD",
-      "logo": "https://i.imgur.com/vp1oVj3.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_TOULONVAR/index.m3u8?end=END&start=LIVE",
-          "format": "hls",
-          "source": "IPTV-org-FR",
           "verified": true
         }
       ],
@@ -35920,32 +35365,6 @@
       "is_priority": false
     },
     {
-      "id": "fr_cgtn_francais",
-      "rank": 999,
-      "country": "FR",
-      "required_vpn": null,
-      "name": "CGTN Français",
-      "short_code": "CFA",
-      "category": "🇫🇷 France — TNT & Infos",
-      "region": "France",
-      "epg_id": "CGTNFrench.cn",
-      "logo": "https://i.imgur.com/fMsJYzl.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://news.cgtn.com/resource/live/french/cgtn-f.m3u8",
-          "format": "hls",
-          "source": "Free-TV-FR",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
       "id": "fr_charlotte_aux_fraises",
       "rank": 999,
       "country": "FR",
@@ -36419,12 +35838,6 @@
           "url": "https://raw.githubusercontent.com/Paradise-91/ParaTV/main/streams/canalplus/cnews-prime-dm.m3u8",
           "format": "hls",
           "source": "IPTV-org-FR",
-          "verified": true
-        },
-        {
-          "url": "https://raw.githubusercontent.com/Paradise-91/ParaTV/refs/heads/main/streams/canalplus/cnewsprime-clair-hd.m3u8",
-          "format": "hls",
-          "source": "Schumijo-FR",
           "verified": true
         }
       ],
@@ -37094,32 +36507,6 @@
       "is_priority": false
     },
     {
-      "id": "fr_europe_1_tv",
-      "rank": 999,
-      "country": "FR",
-      "required_vpn": null,
-      "name": "Europe 1 TV",
-      "short_code": "E1T",
-      "category": "🇫🇷 France — TNT & Infos",
-      "region": "News",
-      "epg_id": "Europe1TV.fr@HD",
-      "logo": "https://i.ibb.co/rGqB5FcH/Europe1-TV.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://raw.githubusercontent.com/Paradise-91/ParaTV/main/streams/misc/europe-1-tv-dm.m3u8",
-          "format": "hls",
-          "source": "IPTV-org-FR",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
       "id": "fr_evandis_gospel_tv",
       "rank": 999,
       "country": "FR",
@@ -37536,84 +36923,6 @@
       "is_priority": false
     },
     {
-      "id": "fr_france_tv_docs",
-      "rank": 999,
-      "country": "FR",
-      "required_vpn": null,
-      "name": "FRANCE TV DOCS",
-      "short_code": "FTD",
-      "category": "🇫🇷 France — TNT & Infos",
-      "region": "Découverte",
-      "epg_id": "FranceTVDocs.fr",
-      "logo": "https://i.ibb.co/kJjHW61/frdocs.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://raw.githubusercontent.com/schumijo/iptv/main/playlists/francetv/docs.m3u8",
-          "format": "hls",
-          "source": "Schumijo-FR",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
-      "id": "fr_france_tv_maternelles",
-      "rank": 999,
-      "country": "FR",
-      "required_vpn": null,
-      "name": "FRANCE TV MATERNELLES",
-      "short_code": "FTM",
-      "category": "🇫🇷 France — TNT & Infos",
-      "region": "Découverte",
-      "epg_id": "",
-      "logo": "",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://raw.githubusercontent.com/schumijo/iptv/main/playlists/francetv/maternelles.m3u8",
-          "format": "hls",
-          "source": "Schumijo-FR",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
-      "id": "fr_france_tv_series",
-      "rank": 999,
-      "country": "FR",
-      "required_vpn": null,
-      "name": "FRANCE TV SÉRIES",
-      "short_code": "FTS",
-      "category": "🇫🇷 France — TNT & Infos",
-      "region": "Séries et Divertissements",
-      "epg_id": "FranceTVSeries.fr",
-      "logo": "https://i.ibb.co/9rmSGqP/frsr.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://raw.githubusercontent.com/schumijo/iptv/main/playlists/francetv/series.m3u8",
-          "format": "hls",
-          "source": "Schumijo-FR",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
       "id": "fr_frequence_novelas",
       "rank": 999,
       "country": "FR",
@@ -37798,11 +37107,11 @@
       "rank": 999,
       "country": "FR",
       "required_vpn": null,
-      "name": "Handicap TV",
+      "name": "HANDICAP TV",
       "short_code": "HT",
       "category": "🇫🇷 France — TNT & Infos",
-      "region": "France",
-      "epg_id": "HandicapTV.fr",
+      "region": "Lifestyle",
+      "epg_id": "HANDICAPTV.fr@SD",
       "logo": "https://i.imgur.com/vXbAeD0.png",
       "web_player": "",
       "replay_url": "",
@@ -37812,7 +37121,7 @@
         {
           "url": "https://srv.webtvmanager.fr:3697/stream/play.m3u8",
           "format": "hls",
-          "source": "Free-TV-FR",
+          "source": "IPTV-org-FR",
           "verified": true
         }
       ],
@@ -37941,58 +37250,6 @@
       "streams": [
         {
           "url": "https://jmp2.uk/stvp-FRAJ38000061J",
-          "format": "hls",
-          "source": "Schumijo-FR",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
-      "id": "fr_iltv",
-      "rank": 999,
-      "country": "FR",
-      "required_vpn": null,
-      "name": "ILTV",
-      "short_code": "ILTV",
-      "category": "🇫🇷 France — TNT & Infos",
-      "region": "Undefined",
-      "epg_id": "ILTV.fr@SD",
-      "logo": "https://i.imgur.com/fVhrJHK.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://live.creacast.com/iltv/smil:iltv.smil/playlist.m3u8",
-          "format": "hls",
-          "source": "IPTV-org-FR",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
-      "id": "fr_ina",
-      "rank": 999,
-      "country": "FR",
-      "required_vpn": null,
-      "name": "INA",
-      "short_code": "INA",
-      "category": "🇫🇷 France — TNT & Infos",
-      "region": "Style de vie/Pratique",
-      "epg_id": "",
-      "logo": "",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://raw.githubusercontent.com/schumijo/iptv/main/playlists/francetv/ina.m3u8",
           "format": "hls",
           "source": "Schumijo-FR",
           "verified": true
@@ -39073,32 +38330,6 @@
           "url": "http://tv.mondeduloisir.fr:1935/tixtv/smil:web.smil/playlist.m3u8",
           "format": "hls",
           "source": "IPTV-org-FR",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
-      "id": "fr_mieux_tv",
-      "rank": 999,
-      "country": "FR",
-      "required_vpn": null,
-      "name": "MIEUX TV",
-      "short_code": "MT",
-      "category": "🇫🇷 France — TNT & Infos",
-      "region": "Style de vie/Pratique",
-      "epg_id": "",
-      "logo": "https://freebox.cdn.scw.iliad.fr/large_thumbnail_COULEUR_edd99e7eee.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://raw.githubusercontent.com/schumijo/iptv/main/playlists/francetv/mieux.m3u8",
-          "format": "hls",
-          "source": "Schumijo-FR",
           "verified": true
         }
       ],
@@ -41200,32 +40431,6 @@
       "is_priority": false
     },
     {
-      "id": "fr_sqool_tv",
-      "rank": 999,
-      "country": "FR",
-      "required_vpn": null,
-      "name": "SQOOL TV",
-      "short_code": "ST",
-      "category": "🇫🇷 France — TNT & Infos",
-      "region": "Style de vie/Pratique",
-      "epg_id": "",
-      "logo": "https://freebox.cdn.scw.iliad.fr/large_LOGO_BLEU_1_f23d42510b.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://raw.githubusercontent.com/pinkisso/mored/refs/heads/main/res/ytbe/sqool.m3u8",
-          "format": "hls",
-          "source": "Schumijo-FR",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
       "id": "fr_storm_vibes",
       "rank": 999,
       "country": "FR",
@@ -41304,32 +40509,6 @@
       "is_priority": false
     },
     {
-      "id": "fr_t18",
-      "rank": 999,
-      "country": "FR",
-      "required_vpn": null,
-      "name": "T18",
-      "short_code": "T18",
-      "category": "🇫🇷 France — TNT & Infos",
-      "region": "General",
-      "epg_id": "T18.fr@HD",
-      "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/t18-fr.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://raw.githubusercontent.com/Paradise-91/ParaTV/main/streams/t18/t18-dm.m3u8",
-          "format": "hls",
-          "source": "IPTV-org-FR",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
       "id": "fr_tebeo_tv_576i",
       "rank": 999,
       "country": "FR",
@@ -41373,32 +40552,6 @@
       "streams": [
         {
           "url": "https://jmp2.uk/stvp-FRBD4100010ZZ",
-          "format": "hls",
-          "source": "Schumijo-FR",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
-      "id": "fr_tech_co",
-      "rank": 999,
-      "country": "FR",
-      "required_vpn": null,
-      "name": "TECH&CO",
-      "short_code": "TC",
-      "category": "🇫🇷 France — TNT & Infos",
-      "region": "Style de vie/Pratique",
-      "epg_id": "01TV.fr",
-      "logo": "https://freebox.cdn.scw.iliad.fr/medium_logo_TECH_and_Co_fondblanc_freebox_1000x1000_dbcd77195a.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_TECHANDCO/index.m3u8?start=LIVE&end=END",
           "format": "hls",
           "source": "Schumijo-FR",
           "verified": true
@@ -41759,9 +40912,9 @@
       "name": "TV Alsace",
       "short_code": "TA",
       "category": "🇫🇷 France — TNT & Infos",
-      "region": "France",
-      "epg_id": "TVAlsace.fr",
-      "logo": "https://i.imgur.com/zaJDEOv.png",
+      "region": "General",
+      "epg_id": "TVAlsace.fr@HD",
+      "logo": "https://academie.kasumay.international/ico/radioalsace.png",
       "web_player": "",
       "replay_url": "",
       "works_in_france": true,
@@ -41770,33 +40923,7 @@
         {
           "url": "https://tvs.kasumay.international/hls/radioalsace.m3u8",
           "format": "hls",
-          "source": "Free-TV-FR",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
-      "id": "fr_tv_alsace_international",
-      "rank": 999,
-      "country": "FR",
-      "required_vpn": null,
-      "name": "TV Alsace International",
-      "short_code": "TAI",
-      "category": "🇫🇷 France — TNT & Infos",
-      "region": "France",
-      "epg_id": "TVAlsaceInternational.fr",
-      "logo": "https://i.imgur.com/Xk7g2bW.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://tvs.kasumay.international/hls/radioalsaceintl.m3u8",
-          "format": "hls",
-          "source": "Free-TV-FR",
+          "source": "IPTV-org-FR",
           "verified": true
         }
       ],
@@ -41863,9 +40990,9 @@
       "name": "TV Mulhouse",
       "short_code": "TM",
       "category": "🇫🇷 France — TNT & Infos",
-      "region": "France",
-      "epg_id": "TVMulhouse.fr",
-      "logo": "https://i.imgur.com/4esQG8H.png",
+      "region": "General",
+      "epg_id": "TVMulhouse.fr@HD",
+      "logo": "https://academie.kasumay.international/ico/radiomulhouse.png",
       "web_player": "",
       "replay_url": "",
       "works_in_france": true,
@@ -41874,7 +41001,7 @@
         {
           "url": "https://tvs.kasumay.international/hls/radiomulhouse.m3u8",
           "format": "hls",
-          "source": "Free-TV-FR",
+          "source": "IPTV-org-FR",
           "verified": true
         }
       ],
@@ -41889,9 +41016,9 @@
       "name": "TV5 Monde Info",
       "short_code": "TMI",
       "category": "🇫🇷 France — TNT & Infos",
-      "region": "France",
-      "epg_id": "TV5MondeInfo.fr",
-      "logo": "https://i.imgur.com/NcysrWH.png",
+      "region": "Actualités",
+      "epg_id": "FR1800005X0",
+      "logo": "https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR1800005X0_20251013T054015SQUARE.png",
       "web_player": "",
       "replay_url": "",
       "works_in_france": true,
@@ -41902,12 +41029,6 @@
           "format": "hls",
           "source": "Schumijo-FR",
           "verified": true
-        },
-        {
-          "url": "https://ott.tv5monde.com/Content/HLS/Live/channel(info)/index.m3u8",
-          "format": "hls",
-          "source": "Free-TV-FR",
-          "verified": false
         }
       ],
       "youtube": null,
@@ -42458,131 +41579,6 @@
       "is_priority": false
     },
     {
-      "id": "fr_africanews_y",
-      "rank": 999,
-      "country": "FR",
-      "required_vpn": null,
-      "name": "Africanews Ⓨ",
-      "short_code": "AFRI",
-      "category": "🇫🇷 France — TNT & Infos",
-      "region": "France",
-      "epg_id": "Africanews.cg",
-      "logo": "https://i.imgur.com/xocvePC.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://www.youtube.com/c/Africanewsfr/live",
-          "format": "youtube",
-          "source": "Free-TV-FR"
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
-      "id": "fr_euronews_francais_y",
-      "rank": 999,
-      "country": "FR",
-      "required_vpn": null,
-      "name": "Euronews Français Ⓨ",
-      "short_code": "EFA",
-      "category": "🇫🇷 France — TNT & Infos",
-      "region": "France",
-      "epg_id": "EuronewsFrench.fr",
-      "logo": "https://i.imgur.com/3Lr5iAj.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://www.youtube.com/euronewsfr/live",
-          "format": "youtube",
-          "source": "Free-TV-FR"
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
-      "id": "fr_france_24_y",
-      "rank": 999,
-      "country": "FR",
-      "required_vpn": null,
-      "name": "France 24 Ⓨ",
-      "short_code": "F2",
-      "category": "🇫🇷 France — TNT & Infos",
-      "region": "France",
-      "epg_id": "France24French.fr",
-      "logo": "https://i.imgur.com/61MSiq9.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://www.youtube.com/c/FRANCE24/live",
-          "format": "youtube",
-          "source": "Free-TV-FR"
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
-      "id": "fr_franceinfo_y",
-      "rank": 999,
-      "country": "FR",
-      "required_vpn": null,
-      "name": "franceinfo: Ⓨ",
-      "short_code": "FRAN",
-      "category": "🇫🇷 France — TNT & Infos",
-      "region": "France",
-      "epg_id": "Franceinfo.fr",
-      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Franceinfo.svg/500px-Franceinfo.svg.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://www.youtube.com/c/franceinfo/live",
-          "format": "youtube",
-          "source": "Free-TV-FR"
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
-      "id": "fr_l_equipe_y",
-      "rank": 999,
-      "country": "FR",
-      "required_vpn": null,
-      "name": "L'Équipe Ⓨ",
-      "short_code": "LQ",
-      "category": "🇫🇷 France — TNT & Infos",
-      "region": "France",
-      "epg_id": "LEquipe.fr",
-      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/L%27%C3%89quipe_wordmark.svg/500px-L%27%C3%89quipe_wordmark.svg.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://www.youtube.com/@lequipe/live",
-          "format": "youtube",
-          "source": "Free-TV-FR"
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
       "id": "fr_al_jazeera",
       "rank": 999,
       "country": "FR",
@@ -42602,38 +41598,6 @@
           "url": "https://jmp2.uk/stvp-FR23000013B",
           "format": "hls",
           "source": "Schumijo-FR",
-          "verified": false
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
-      "id": "fr_arte_g",
-      "rank": 999,
-      "country": "FR",
-      "required_vpn": null,
-      "name": "Arte Ⓖ",
-      "short_code": "ARTE",
-      "category": "🇫🇷 France — TNT & Infos",
-      "region": "France",
-      "epg_id": "ARTEFrench.fr",
-      "logo": "https://api-cdn.arte.tv/img/v2/image/j4EoSJjX26uySVWdmt3EmS/1920x1080",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://artesimulcast.akamaized.net/hls/live/2031003/artelive_fr/index.m3u8",
-          "format": "hls",
-          "source": "Free-TV-FR",
-          "verified": false
-        },
-        {
-          "url": "https://artesimulcast.akamaized.net/hls/live/2030993/artelive_de/index.m3u8",
-          "format": "hls",
-          "source": "AutoMirror",
           "verified": false
         }
       ],
@@ -42693,6 +41657,452 @@
       "is_priority": false
     },
     {
+      "id": "fr_bfm_alsace",
+      "rank": 999,
+      "country": "FR",
+      "required_vpn": null,
+      "name": "BFM Alsace",
+      "short_code": "BA",
+      "category": "🇫🇷 France — TNT & Infos",
+      "region": "General",
+      "epg_id": "BFMAlsace.fr@SD",
+      "logo": "https://i.imgur.com/iRsbEpg.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": true,
+      "geo_es": false,
+      "streams": [
+        {
+          "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_ALSACE/index.m3u8?end=END&start=LIVE",
+          "format": "hls",
+          "source": "IPTV-org-FR",
+          "verified": false
+        },
+        {
+          "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_ALSACE/index.m3u8?start=LIVE&end=END",
+          "format": "hls",
+          "source": "Schumijo-FR",
+          "verified": false
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
+      "id": "fr_bfm_cote_d_azur",
+      "rank": 999,
+      "country": "FR",
+      "required_vpn": null,
+      "name": "BFM Cote d'Azur",
+      "short_code": "BCD",
+      "category": "🇫🇷 France — TNT & Infos",
+      "region": "News",
+      "epg_id": "BFMCotedAzur.fr@SD",
+      "logo": "https://i.imgur.com/iiVFvIw.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": true,
+      "geo_es": false,
+      "streams": [
+        {
+          "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_NICECOTEDAZUR/index.m3u8?end=END&start=LIVE",
+          "format": "hls",
+          "source": "IPTV-org-FR",
+          "verified": false
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
+      "id": "fr_bfm_dici_alpes_du_sud",
+      "rank": 999,
+      "country": "FR",
+      "required_vpn": null,
+      "name": "BFM DICI Alpes du Sud",
+      "short_code": "BDA",
+      "category": "🇫🇷 France — TNT & Infos",
+      "region": "News",
+      "epg_id": "BFMDICIAlpesduSud.fr@SD",
+      "logo": "https://i.imgur.com/bV77l68.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": true,
+      "geo_es": false,
+      "streams": [
+        {
+          "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_DICI_ALPESDUSUD/index.m3u8?end=END&start=LIVE",
+          "format": "hls",
+          "source": "IPTV-org-FR",
+          "verified": false
+        },
+        {
+          "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_DICI_ALPESDUSUD/index.m3u8?start=LIVE&end=END",
+          "format": "hls",
+          "source": "Schumijo-FR",
+          "verified": false
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
+      "id": "fr_bfm_dici_haute_provence",
+      "rank": 999,
+      "country": "FR",
+      "required_vpn": null,
+      "name": "BFM DICI HAUTE PROVENCE",
+      "short_code": "BDH",
+      "category": "🇫🇷 France — TNT & Infos",
+      "region": "Régionale",
+      "epg_id": "DiciTvProvence.fr",
+      "logo": "https://static-cdn.tv.sfr.net/data/img/apps/chaines/logos/img300BFMdiciHPcoul.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": true,
+      "geo_es": false,
+      "streams": [
+        {
+          "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_DICI_HAUTEPROVENCE/index.m3u8?start=LIVE&end=END",
+          "format": "hls",
+          "source": "Schumijo-FR",
+          "verified": false
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
+      "id": "fr_bfm_dici_haute_provence",
+      "rank": 999,
+      "country": "FR",
+      "required_vpn": null,
+      "name": "BFM DICI Haute-Provence",
+      "short_code": "BDH",
+      "category": "🇫🇷 France — TNT & Infos",
+      "region": "News",
+      "epg_id": "BFMDICIHauteProvence.fr@SD",
+      "logo": "https://i.imgur.com/bV77l68.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": true,
+      "geo_es": false,
+      "streams": [
+        {
+          "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_DICI_HAUTEPROVENCE/index.m3u8?end=END&start=LIVE",
+          "format": "hls",
+          "source": "IPTV-org-FR",
+          "verified": false
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
+      "id": "fr_bfm_grand_littoral",
+      "rank": 999,
+      "country": "FR",
+      "required_vpn": null,
+      "name": "BFM Grand Littoral",
+      "short_code": "BGL",
+      "category": "🇫🇷 France — TNT & Infos",
+      "region": "News",
+      "epg_id": "BFMGrandLittoral.fr@SD",
+      "logo": "https://i.imgur.com/j7F9MwH.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": true,
+      "geo_es": false,
+      "streams": [
+        {
+          "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFMGRANDLITTORAL/index.m3u8?end=END&start=LIVE",
+          "format": "hls",
+          "source": "IPTV-org-FR",
+          "verified": false
+        },
+        {
+          "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFMGRANDLITTORAL/index.m3u8?start=LIVE&end=END",
+          "format": "hls",
+          "source": "Schumijo-FR",
+          "verified": false
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
+      "id": "fr_bfm_lyon",
+      "rank": 999,
+      "country": "FR",
+      "required_vpn": null,
+      "name": "BFM Lyon",
+      "short_code": "BL",
+      "category": "🇫🇷 France — TNT & Infos",
+      "region": "News",
+      "epg_id": "BFMLyon.fr@SD",
+      "logo": "https://i.imgur.com/0uiiZRo.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": true,
+      "geo_es": false,
+      "streams": [
+        {
+          "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_LYON/index.m3u8?end=END&start=LIVE",
+          "format": "hls",
+          "source": "IPTV-org-FR",
+          "verified": false
+        },
+        {
+          "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_LYON/index.m3u8?start=LIVE&end=END",
+          "format": "hls",
+          "source": "Schumijo-FR",
+          "verified": false
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
+      "id": "fr_bfm_marseille",
+      "rank": 999,
+      "country": "FR",
+      "required_vpn": null,
+      "name": "BFM Marseille",
+      "short_code": "BM",
+      "category": "🇫🇷 France — TNT & Infos",
+      "region": "News",
+      "epg_id": "BFMMarseille.fr@SD",
+      "logo": "https://i.imgur.com/h7t0l6q.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": true,
+      "geo_es": false,
+      "streams": [
+        {
+          "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_MARSEILLEPROV/index.m3u8?end=END&start=LIVE",
+          "format": "hls",
+          "source": "IPTV-org-FR",
+          "verified": false
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
+      "id": "fr_bfm_marseille_provence",
+      "rank": 999,
+      "country": "FR",
+      "required_vpn": null,
+      "name": "BFM MARSEILLE PROVENCE",
+      "short_code": "BMP",
+      "category": "🇫🇷 France — TNT & Infos",
+      "region": "Régionale",
+      "epg_id": "ProvenceAzur.fr",
+      "logo": "https://static-cdn.tv.sfr.net/data/img/apps/chaines/logos/img300BFMmarseillecoul.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": true,
+      "geo_es": false,
+      "streams": [
+        {
+          "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_MARSEILLEPROV/index.m3u8?start=LIVE&end=END",
+          "format": "hls",
+          "source": "Schumijo-FR",
+          "verified": false
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
+      "id": "fr_bfm_nice_cote_d_azur",
+      "rank": 999,
+      "country": "FR",
+      "required_vpn": null,
+      "name": "BFM NICE COTE D'AZUR",
+      "short_code": "BNC",
+      "category": "🇫🇷 France — TNT & Infos",
+      "region": "Régionale",
+      "epg_id": "AzurTV.fr",
+      "logo": "https://static-cdn.tv.sfr.net/data/img/apps/chaines/logos/img300BFMnicecoul.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": true,
+      "geo_es": false,
+      "streams": [
+        {
+          "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_NICECOTEDAZUR/index.m3u8?start=LIVE&end=END",
+          "format": "hls",
+          "source": "Schumijo-FR",
+          "verified": false
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
+      "id": "fr_bfm_normandie",
+      "rank": 999,
+      "country": "FR",
+      "required_vpn": null,
+      "name": "BFM Normandie",
+      "short_code": "BN",
+      "category": "🇫🇷 France — TNT & Infos",
+      "region": "News",
+      "epg_id": "BFMNormandie.fr@SD",
+      "logo": "https://i.imgur.com/WWWQ44G.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": true,
+      "geo_es": false,
+      "streams": [
+        {
+          "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_NORMANDIE/index.m3u8?end=END&start=LIVE",
+          "format": "hls",
+          "source": "IPTV-org-FR",
+          "verified": false
+        },
+        {
+          "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_NORMANDIE/index.m3u8?start=LIVE&end=END",
+          "format": "hls",
+          "source": "Schumijo-FR",
+          "verified": false
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
+      "id": "fr_bfm_tech_co",
+      "rank": 999,
+      "country": "FR",
+      "required_vpn": null,
+      "name": "BFM Tech & Co",
+      "short_code": "BTC",
+      "category": "🇫🇷 France — TNT & Infos",
+      "region": "News;Science",
+      "epg_id": "BFMTechCo.fr@SD",
+      "logo": "https://i.imgur.com/FQ0FpXV.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": true,
+      "geo_es": false,
+      "streams": [
+        {
+          "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_TECHANDCO/index.m3u8?end=END&start=LIVE",
+          "format": "hls",
+          "source": "IPTV-org-FR",
+          "verified": false
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
+      "id": "fr_bfm_toulon_var",
+      "rank": 999,
+      "country": "FR",
+      "required_vpn": null,
+      "name": "BFM TOULON VAR",
+      "short_code": "BTV",
+      "category": "🇫🇷 France — TNT & Infos",
+      "region": "Régionale",
+      "epg_id": "VarAzur.fr",
+      "logo": "https://static-cdn.tv.sfr.net/data/img/apps/chaines/logos/img300BFMtouloncoul.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": true,
+      "geo_es": false,
+      "streams": [
+        {
+          "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_TOULONVAR/index.m3u8?start=LIVE&end=END",
+          "format": "hls",
+          "source": "Schumijo-FR",
+          "verified": false
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
+      "id": "fr_bfm_tv_2",
+      "rank": 999,
+      "country": "FR",
+      "required_vpn": null,
+      "name": "BFM TV 2",
+      "short_code": "BT2",
+      "category": "🇫🇷 France — TNT & Infos",
+      "region": "Informations Françaises",
+      "epg_id": "BFM2.fr",
+      "logo": "https://static-cdn.tv.sfr.net/data/img/apps/chaines/logos/img300BFM2coul.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": true,
+      "geo_es": false,
+      "streams": [
+        {
+          "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM2/index.m3u8?start=LIVE&end=END",
+          "format": "hls",
+          "source": "Schumijo-FR",
+          "verified": false
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
+      "id": "fr_bfm_tv_grands_reportages",
+      "rank": 999,
+      "country": "FR",
+      "required_vpn": null,
+      "name": "BFM TV GRANDS REPORTAGES",
+      "short_code": "BTG",
+      "category": "🇫🇷 France — TNT & Infos",
+      "region": "Informations Françaises",
+      "epg_id": "BFMGrandsReportages.fr",
+      "logo": "https://static-cdn.tv.sfr.net/data/img/apps/chaines/logos/img300BFMGRANDSREPORTAGEScoul.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": true,
+      "geo_es": false,
+      "streams": [
+        {
+          "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_GRANDSREPORTAGES/index.m3u8?start=LIVE&end=END",
+          "format": "hls",
+          "source": "Schumijo-FR",
+          "verified": false
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
+      "id": "fr_bfm_var",
+      "rank": 999,
+      "country": "FR",
+      "required_vpn": null,
+      "name": "BFM Var",
+      "short_code": "BV",
+      "category": "🇫🇷 France — TNT & Infos",
+      "region": "News",
+      "epg_id": "BFMVar.fr@SD",
+      "logo": "https://i.imgur.com/vp1oVj3.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": true,
+      "geo_es": false,
+      "streams": [
+        {
+          "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_TOULONVAR/index.m3u8?end=END&start=LIVE",
+          "format": "hls",
+          "source": "IPTV-org-FR",
+          "verified": false
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
       "id": "fr_btl_tv_netherlands",
       "rank": 999,
       "country": "FR",
@@ -42710,6 +42120,32 @@
       "streams": [
         {
           "url": "https://cdn.liveplustv.com/v1/live/btl-tv/master.m3u8",
+          "format": "hls",
+          "source": "IPTV-org-FR",
+          "verified": false
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
+      "id": "fr_iltv",
+      "rank": 999,
+      "country": "FR",
+      "required_vpn": null,
+      "name": "ILTV",
+      "short_code": "ILTV",
+      "category": "🇫🇷 France — TNT & Infos",
+      "region": "Undefined",
+      "epg_id": "ILTV.fr@SD",
+      "logo": "https://i.imgur.com/fVhrJHK.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": true,
+      "geo_es": false,
+      "streams": [
+        {
+          "url": "https://live.creacast.com/iltv/smil:iltv.smil/playlist.m3u8",
           "format": "hls",
           "source": "IPTV-org-FR",
           "verified": false
@@ -42797,6 +42233,32 @@
       "is_priority": false
     },
     {
+      "id": "fr_moselle_tv",
+      "rank": 999,
+      "country": "FR",
+      "required_vpn": null,
+      "name": "Moselle TV",
+      "short_code": "MT",
+      "category": "🇫🇷 France — TNT & Infos",
+      "region": "General",
+      "epg_id": "MoselleTV.fr@SD",
+      "logo": "https://i.imgur.com/hrm5QnU.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": true,
+      "geo_es": false,
+      "streams": [
+        {
+          "url": "https://live.creacast.com/mirabelletv/smil:mirabelletv.smil/playlist.m3u8",
+          "format": "hls",
+          "source": "IPTV-org-FR",
+          "verified": false
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
       "id": "fr_moviesphere",
       "rank": 999,
       "country": "FR",
@@ -42816,32 +42278,6 @@
           "url": "https://jmp2.uk/stvp-FR42000023H",
           "format": "hls",
           "source": "Schumijo-FR",
-          "verified": false
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
-      "id": "fr_rmc_life_ex_cherie_25",
-      "rank": 999,
-      "country": "FR",
-      "required_vpn": null,
-      "name": "RMC Life",
-      "short_code": "RLE",
-      "category": "🇫🇷 France — TNT & Infos",
-      "region": "France",
-      "epg_id": "RMCLife.fr",
-      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Ch%C3%A9rie_25_2015_logo.svg/500px-Ch%C3%A9rie_25_2015_logo.svg.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "http://145.239.5.177/333/index.m3u8",
-          "format": "hls",
-          "source": "Free-TV-FR",
           "verified": false
         }
       ],
@@ -42875,6 +42311,32 @@
       "is_priority": false
     },
     {
+      "id": "fr_tech_co",
+      "rank": 999,
+      "country": "FR",
+      "required_vpn": null,
+      "name": "TECH&CO",
+      "short_code": "TC",
+      "category": "🇫🇷 France — TNT & Infos",
+      "region": "Style de vie/Pratique",
+      "epg_id": "01TV.fr",
+      "logo": "https://freebox.cdn.scw.iliad.fr/medium_logo_TECH_and_Co_fondblanc_freebox_1000x1000_dbcd77195a.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": true,
+      "geo_es": false,
+      "streams": [
+        {
+          "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_TECHANDCO/index.m3u8?start=LIVE&end=END",
+          "format": "hls",
+          "source": "Schumijo-FR",
+          "verified": false
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
       "id": "fr_tivi5_monde",
       "rank": 999,
       "country": "FR",
@@ -42894,58 +42356,6 @@
           "url": "https://ott.tv5monde.com/Content/HLS/Live/channel(tivi5)/variant.m3u8",
           "format": "hls",
           "source": "IPTV-org-FR",
-          "verified": false
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
-      "id": "fr_tv5_monde_europe",
-      "rank": 999,
-      "country": "FR",
-      "required_vpn": null,
-      "name": "TV5 Monde Europe",
-      "short_code": "TME",
-      "category": "🇫🇷 France — TNT & Infos",
-      "region": "France",
-      "epg_id": "TV5MondeEurope.fr",
-      "logo": "https://i.imgur.com/uPmwTo9.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://ott.tv5monde.com/Content/HLS/Live/channel(europe)/index.m3u8",
-          "format": "hls",
-          "source": "Free-TV-FR",
-          "verified": false
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
-      "id": "fr_tv5_monde_fbs",
-      "rank": 999,
-      "country": "FR",
-      "required_vpn": null,
-      "name": "TV5 Monde FBS",
-      "short_code": "TMF",
-      "category": "🇫🇷 France — TNT & Infos",
-      "region": "France",
-      "epg_id": "TV5MondeFranceBelgiumSwitzerland.fr",
-      "logo": "https://i.imgur.com/uPmwTo9.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://ott.tv5monde.com/Content/HLS/Live/channel(fbs)/index.m3u8",
-          "format": "hls",
-          "source": "Free-TV-FR",
           "verified": false
         }
       ],
@@ -44888,58 +44298,6 @@
       "streams": [
         {
           "url": "https://raw.githubusercontent.com/schumijo/iptv/main/playlists/equidia/equidia-racing7.m3u8",
-          "format": "hls",
-          "source": "Schumijo-FR",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
-      "id": "sport_equidia_racing_8",
-      "rank": 999,
-      "country": "SPORT",
-      "required_vpn": null,
-      "name": "EQUIDIA RACING 8",
-      "short_code": "ER8",
-      "category": "⚽ Sport",
-      "region": "Sport Multiplex",
-      "epg_id": "EquidiaRacing8.fr",
-      "logo": "",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://raw.githubusercontent.com/schumijo/iptv/main/playlists/equidia/equidia-racing8.m3u8",
-          "format": "hls",
-          "source": "Schumijo-FR",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
-      "id": "sport_equidia_racing_galop",
-      "rank": 999,
-      "country": "SPORT",
-      "required_vpn": null,
-      "name": "EQUIDIA RACING GALOP",
-      "short_code": "ERG",
-      "category": "⚽ Sport",
-      "region": "Sport Multiplex",
-      "epg_id": "EquidiaRacingGalop.fr",
-      "logo": "",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://raw.githubusercontent.com/schumijo/iptv/main/playlists/equidia/equidia-racinggalop.m3u8",
           "format": "hls",
           "source": "Schumijo-FR",
           "verified": true
@@ -47243,32 +46601,6 @@
       "is_priority": false
     },
     {
-      "id": "sport_lazio_style_channel_hd",
-      "rank": 999,
-      "country": "SPORT",
-      "required_vpn": null,
-      "name": "Lazio Style Channel HD",
-      "short_code": "LSC",
-      "category": "⚽ Sport",
-      "region": "Sports",
-      "epg_id": "LazioStyleChannel.it@HD",
-      "logo": "https://i.imgur.com/vDB8HFq.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://distribution.sportitalialive.it/origin/laziostyle_abr/playlist.m3u8",
-          "format": "hls",
-          "source": "IPTV-org-Sport",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
       "id": "sport_m_sports",
       "rank": 999,
       "country": "SPORT",
@@ -47988,6 +47320,32 @@
       "streams": [
         {
           "url": "https://partneta.cdn.mgmlcdn.com/omsport/smil:omsport.stream.smil/chunklist.m3u8",
+          "format": "hls",
+          "source": "IPTV-org-Sport",
+          "verified": true
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
+      "id": "sport_on_golf",
+      "rank": 999,
+      "country": "SPORT",
+      "required_vpn": null,
+      "name": "ON Golf",
+      "short_code": "OG",
+      "category": "⚽ Sport",
+      "region": "Sports",
+      "epg_id": "ONGolf.vn@SD",
+      "logo": "https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/refs/heads/master/ON%20Golf.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": true,
+      "geo_es": false,
+      "streams": [
+        {
+          "url": "https://vmttv.dpdns.org/tv360?id=vtvcab-23-golf-channel",
           "format": "hls",
           "source": "IPTV-org-Sport",
           "verified": true
@@ -50363,12 +49721,6 @@
       "geo_es": false,
       "streams": [
         {
-          "url": "https://raw.githubusercontent.com/Paradise-91/ParaTV/refs/heads/main/streams/lequipe/tennis-channel-dm.m3u8",
-          "format": "hls",
-          "source": "Schumijo-FR",
-          "verified": true
-        },
-        {
           "url": "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg01444-tennischannelth-tennischannelnl-samsungnl/playlist.m3u8",
           "format": "hls",
           "source": "IPTV-org-Sport",
@@ -50482,8 +49834,8 @@
       "name": "TF1",
       "short_code": "TF1",
       "category": "⚽ Sport",
-      "region": "France",
-      "epg_id": "TF1.fr",
+      "region": "Entertainment",
+      "epg_id": "TF1.fr@SD",
       "logo": "https://i.imgur.com/QxHt9NC.png",
       "web_player": "",
       "replay_url": "",
@@ -52572,32 +51924,6 @@
       "streams": [
         {
           "url": "https://kwtsplta.cdn.mangomolo.com/spl/smil:spl.stream.smil/chunklist.m3u8",
-          "format": "hls",
-          "source": "IPTV-org-Sport",
-          "verified": false
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
-      "id": "sport_on_sports_hd",
-      "rank": 999,
-      "country": "SPORT",
-      "required_vpn": null,
-      "name": "ON Sports HD",
-      "short_code": "OSH",
-      "category": "⚽ Sport",
-      "region": "Sports",
-      "epg_id": "ONSports.vn@HD",
-      "logo": "https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/refs/heads/master/ON%20Sports.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "http://antm.dynu.net:14285/rtp/232.84.1.208:9222",
           "format": "hls",
           "source": "IPTV-org-Sport",
           "verified": false
