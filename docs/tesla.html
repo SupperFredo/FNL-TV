@@ -458,6 +458,32 @@
     let iptvSeriesCats = [];
     let iptvVodCatFilter = "ALL";
     let iptvVodYearFilter = "ALL";
+    let iptvVodMinRat = 0;
+    let iptvVodSort = "DEFAULT";
+    let teslaCuReplays = [];
+    const TESLA_OPEN_CATCHUP_LIVES = [
+      { id: "tcu_arte_fr", name: "ARTE Français · Direct HD", country: "FR", category: "Catch-Up · Culture & Cinéma", streams: [{ url: "https://artesimulcast.akamaized.net/hls/live/2031003/artelive_fr/master_v720.m3u8", format: "hls", source: "ARTE" }], is_iptv: true, works_in_france: true },
+      { id: "tcu_f24_fr", name: "France 24 Français · Direct", country: "FR", category: "Catch-Up · Info 24/7", streams: [{ url: "https://live.france24.com/hls/live/2037179-b/F24_FR_HI_HLS/master_5000.m3u8", format: "hls", source: "F24" }], is_iptv: true, works_in_france: true },
+      { id: "tcu_euro_fr", name: "Euronews Français · Direct", country: "FR", category: "Catch-Up · Europe", streams: [{ url: "https://euronews-euronews-french-1-fr.samsung.wurl.tv/playlist.m3u8", format: "hls", source: "Euronews" }], is_iptv: true, works_in_france: true },
+      { id: "tcu_lcp", name: "LCP Assemblée Nationale", country: "FR", category: "Catch-Up · TNT 13", streams: [{ url: "https://lcp.akamaized.net/hls/live/2033790/lcp/master.m3u8", format: "hls", source: "LCP" }], is_iptv: true, works_in_france: true },
+      { id: "tcu_ps", name: "Public Sénat · Direct", country: "FR", category: "Catch-Up · TNT 13", streams: [{ url: "https://publicsenat.akamaized.net/hls/live/2033791/publicsenat/master.m3u8", format: "hls", source: "Public Sénat" }], is_iptv: true, works_in_france: true },
+      { id: "tcu_sportfr", name: "Sport en France · Direct HD", country: "FR", category: "Catch-Up · Sports FR", streams: [{ url: "https://sp1564435593.guided.ss-omtrdc.net/hls/sportenfrance.m3u8", format: "hls", source: "CNOSF" }], is_iptv: true, works_in_france: true },
+      { id: "tcu_bfmbiz", name: "BFM Business · Direct", country: "FR", category: "Catch-Up · Éco", streams: [{ url: "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_BUSINESS/index.m3u8?start=LIVE&end=END", format: "hls", source: "BFM" }], is_iptv: true, works_in_france: true },
+      { id: "tcu_bfmals", name: "BFM Alsace · Grand Est", country: "FR", category: "Catch-Up · Régions", streams: [{ url: "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_ALSACE/index.m3u8?start=LIVE&end=END", format: "hls", source: "BFM" }], is_iptv: true, works_in_france: true },
+      { id: "tcu_bfmpar", name: "BFM Paris Île-de-France", country: "FR", category: "Catch-Up · Régions", streams: [{ url: "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_PARIS/index.m3u8?start=LIVE&end=END", format: "hls", source: "BFM" }], is_iptv: true, works_in_france: true },
+      { id: "tcu_kto", name: "KTO TV · Direct", country: "FR", category: "Catch-Up · Culture", streams: [{ url: "https://live-kto.akamaized.net/hls/live/2033284/KTO/master.m3u8", format: "hls", source: "KTO" }], is_iptv: true, works_in_france: true },
+      { id: "tcu_bx1", name: "BX1 Bruxelles · Direct", country: "BE", category: "Catch-Up · Belgique", streams: [{ url: "https://59959724487e3.streamlock.net/stream/live/playlist.m3u8", format: "hls", source: "BX1" }], is_iptv: true, works_in_france: true },
+      { id: "tcu_leman", name: "Léman Bleu Genève · Direct", country: "CH", category: "Catch-Up · Suisse", streams: [{ url: "https://lemanbleu-live.hls.adaptive.level3.net/live/lemanbleu/master.m3u8", format: "hls", source: "Léman Bleu" }], is_iptv: true, works_in_france: true },
+      { id: "tcu_artv", name: "ARTV Parlamento · Portugal", country: "PT", category: "Catch-Up · Portugal", streams: [{ url: "https://playout172.livextend.cloud/liveiframe/_definst_/liveartvabr/playlist.m3u8", format: "hls", source: "ARTV" }], is_iptv: true, works_in_france: true },
+      { id: "tcu_tv3", name: "TV3 · 3Cat Catalunya HD", country: "ES", category: "Catch-Up · Espagne", streams: [{ url: "https://directes-tv-int.3catdirectes.cat/live-origin/tv3-hls/master.m3u8", format: "hls", source: "3Cat" }], is_iptv: true, works_in_france: true },
+      { id: "tcu_esport3", name: "Esport3 · 3Cat Sport HD", country: "ES", category: "Catch-Up · Sport ES", streams: [{ url: "https://directes-tv-int.3catdirectes.cat/live-origin/esport3-hls/master.m3u8", format: "hls", source: "3Cat" }], is_iptv: true, works_in_france: true },
+      { id: "tcu_zdf", name: "ZDF · Direct HD (DE)", country: "EU", category: "Catch-Up · Allemagne", streams: [{ url: "https://zdf-hls-15.akamaized.net/hls/live/2016498/de/high/master.m3u8", format: "hls", source: "ZDF" }], is_iptv: true, works_in_france: true },
+      { id: "tcu_ard", name: "ARD Das Erste · Direct HD", country: "EU", category: "Catch-Up · Allemagne", streams: [{ url: "https://mcdn.daserste.de/daserste/de/master.m3u8", format: "hls", source: "ARD" }], is_iptv: true, works_in_france: true },
+      { id: "tcu_3sat", name: "3sat · Direct HD", country: "EU", category: "Catch-Up · DACH", streams: [{ url: "https://zdf-hls-18.akamaized.net/hls/live/2016501/dach/high/master.m3u8", format: "hls", source: "3sat" }], is_iptv: true, works_in_france: true },
+      { id: "tcu_dw", name: "DW News · Direct HD", country: "INT", category: "Catch-Up · Monde", streams: [{ url: "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8", format: "hls", source: "DW" }], is_iptv: true, works_in_france: true },
+      { id: "tcu_nhk", name: "NHK World Japan · Direct HD", country: "INT", category: "Catch-Up · Monde", streams: [{ url: "https://nhkwlive-ojp.akamaized.net/hls/live/2003459/nhkwlive-ojp-en/index.m3u8", format: "hls", source: "NHK" }], is_iptv: true, works_in_france: true },
+      { id: "tcu_redbull", name: "Red Bull TV · Direct HD", country: "INT", category: "Catch-Up · Sports Extrêmes", streams: [{ url: "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8", format: "hls", source: "Red Bull" }], is_iptv: true, works_in_france: true }
+    ];
     let iptvLiveCatFilter = "ALL";
     let iptvSeriesCatFilter = "ALL";
 
@@ -888,7 +914,7 @@
           { id: "ALL", label: tr.all || "Tout" },
           { id: "FAV", label: `★ Favoris (${favCount})` },
           { id: "FR", label: "FR" }, { id: "PT", label: "PT" }, { id: "ES", label: "ES" },
-          { id: "SPORT", label: "Sports" }, { id: "CUSTOM", label: "Perso" }, { id: "REPLAY", label: "Replays" }
+          { id: "SPORT", label: "Sports" }, { id: "CATCHUP", label: "Catch-Up HLS" }, { id: "CUSTOM", label: "Perso" }, { id: "REPLAY", label: "Replays" }
         ].forEach(t => addPill(t.label, tab === t.id, () => { tab = t.id; renderPills(); renderList(); }));
       } else if (activeMode === "IPTV_LIVE") {
         addPill("+ Config IPTV", false, () => openIptvModal(), "green");
@@ -900,6 +926,15 @@
         if (resumes > 0) addPill(`En cours (${resumes})`, iptvVodCatFilter === "__RESUME__", () => { iptvVodCatFilter = "__RESUME__"; renderPills(); renderList(); });
         addPill(`Tous (${iptvVodMovies.length})`, iptvVodCatFilter === "ALL", () => { iptvVodCatFilter = "ALL"; renderPills(); renderList(); });
         ["2026", "2025", "2024"].forEach(yr => addPill(yr, iptvVodYearFilter === yr, () => { iptvVodYearFilter = (iptvVodYearFilter === yr ? "ALL" : yr); renderPills(); renderList(); }));
+        addPill(iptvVodMinRat === 7 ? "★ 7+ ON" : "★ 7+", iptvVodMinRat === 7, () => { iptvVodMinRat = (iptvVodMinRat === 7 ? 0 : 7); renderPills(); renderList(); });
+        addPill(iptvVodSort === "YEAR" ? "Tri : Année" : iptvVodSort === "RATING" ? "Tri : Note" : "Tri : Défaut", iptvVodSort !== "DEFAULT", () => {
+          iptvVodSort = iptvVodSort === "DEFAULT" ? "YEAR" : iptvVodSort === "YEAR" ? "RATING" : "DEFAULT";
+          renderPills(); renderList();
+        }, "green");
+        addPill("Surprends-moi", false, () => {
+          const pool = iptvVodMovies.filter(m => (iptvVodCatFilter === "ALL" || m.category === iptvVodCatFilter) && (iptvVodYearFilter === "ALL" || m.year === iptvVodYearFilter));
+          if (pool.length) openVodItem(pool[Math.floor(Math.random() * pool.length)]);
+        });
         iptvVodCats.slice(0, 18).forEach(cat => addPill(cat, iptvVodCatFilter === cat, () => { iptvVodCatFilter = cat; renderPills(); renderList(); }));
       } else if (activeMode === "SERIES") {
         addPill("+ Config IPTV", false, () => openIptvModal(), "green");
@@ -957,12 +992,16 @@
         }
         const grid = document.createElement("div");
         grid.className = "vod-grid";
-        iptvVodMovies.filter(m => {
+        let vodFiltered = iptvVodMovies.filter(m => {
           if (iptvVodCatFilter !== "ALL" && m.category !== iptvVodCatFilter) return false;
           if (iptvVodYearFilter !== "ALL" && m.year !== iptvVodYearFilter) return false;
+          if (iptvVodMinRat > 0 && (parseFloat(String(m.rating || "0").replace(",", ".")) || 0) < iptvVodMinRat) return false;
           if (q && !(m.title.toLowerCase().includes(q) || (m.year || "").includes(q) || (m.category || "").toLowerCase().includes(q))) return false;
           return true;
-        }).slice(0, 80).forEach(m => {
+        });
+        if (iptvVodSort === "YEAR") vodFiltered = [...vodFiltered].sort((a, b) => (parseInt(b.year, 10) || 0) - (parseInt(a.year, 10) || 0));
+        else if (iptvVodSort === "RATING") vodFiltered = [...vodFiltered].sort((a, b) => (parseFloat(String(b.rating || "0").replace(",", ".")) || 0) - (parseFloat(String(a.rating || "0").replace(",", ".")) || 0));
+        vodFiltered.slice(0, 80).forEach(m => {
           const card = document.createElement("div");
           card.className = "vod-card";
           card.onclick = () => openVodItem(m);
@@ -1011,6 +1050,18 @@
             else showToast(`Chaîne suggérée : ${m.channel || "Voir Sports"}`);
           };
           d.innerHTML = `<div class="num-pill" style="min-width:46px;">${m.time || "LIVE"}</div><div class="ch-info"><div class="ch-name">${m.home || m.title || "Match"} ${m.away ? "vs " + m.away : ""}</div><div class="ch-meta">${[m.league, m.channel].filter(Boolean).join(" · ")}</div></div>`;
+          el.appendChild(d);
+        });
+        return;
+      }
+
+      if (tab === "CATCHUP") {
+        TESLA_OPEN_CATCHUP_LIVES.filter(c => !q || c.name.toLowerCase().includes(q) || c.category.toLowerCase().includes(q) || c.country.toLowerCase().includes(q)).forEach(ch => {
+          const isPlaying = (currentA && currentA.id === ch.id) || (dualMode && currentB && currentB.id === ch.id);
+          const d = document.createElement("div");
+          d.className = "ch-item" + (isPlaying ? " active" : "");
+          d.onclick = () => openChannel(ch);
+          d.innerHTML = `<div class="num-pill" style="background:#0E7A45;">${ch.country}</div><div class="ch-info"><div class="ch-name">${ch.name}</div><div class="ch-meta">${ch.category} · HLS Ouvert</div></div>`;
           el.appendChild(d);
         });
         return;

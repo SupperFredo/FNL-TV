@@ -1,8 +1,57 @@
 {
   "source": "https://streamtest.in/logs",
-  "updated_at": "2026-12-28T13:29:56.787191+00:00",
-  "count": 51,
+  "updated_at": "2026-12-28T14:16:02.352298+00:00",
+  "count": 44,
   "channels": [
+    {
+      "name": "test pro sieben tizen (dash2)",
+      "url": "https://dash2.antik.sk/live/test_pro_sieben_tizen/playlist.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=dash2.antik.sk"
+    },
+    {
+      "name": "italia2 (59d7d6f47d7fc)",
+      "url": "https://59d7d6f47d7fc.streamlock.net/italia2/italia2/playlist.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=59d7d6f47d7fc.streamlock.net"
+    },
+    {
+      "name": "RaiPremium (d3k8wzt41aflvx)",
+      "url": "https://d3k8wzt41aflvx.cloudfront.net/RaiPremium/Live.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=d3k8wzt41aflvx.cloudfront.net"
+    },
+    {
+      "name": "realtime (102)",
+      "url": "http://102.129.186.182:81/realtime/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "rsi1 (102)",
+      "url": "http://102.129.186.182:81/rsi1/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "TVNHD (15)",
+      "url": "http://15.204.246.24:8080/TVNHD/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "15cf99af5de54063fdabfefe66ad (shd-gcp-li",
+      "url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-1/15cf99af5de54063fdabfefe66adc075/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=shd-gcp-live.edgenextcdn.net"
+    },
     {
       "name": "live (sxcce)",
       "url": "https://sxcce.dpdns.org/live/34474.m3u8",
@@ -244,104 +293,6 @@
     {
       "name": "streamhd.ts (51)",
       "url": "http://51.77.216.96:53097/new/vesti_reg/chita_hd/streamhd.ts",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "streamhd.ts (51)",
-      "url": "http://51.77.216.96:53097/new/vesti_reg/tambov_hd/streamhd.ts",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "streamsd.ts (51)",
-      "url": "http://51.77.216.96:53097/new/vesti_reg/kursk_sd/streamsd.ts",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "beIN Sports 1 (edge02)",
-      "url": "http://edge02.cdn.omxx.net/live/tr/tr/unit/beIN_Sports_1/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=edge02.cdn.omxx.net"
-    },
-    {
-      "name": "NovaTV (176)",
-      "url": "http://176.61.157.250/NovaTV/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "m3u8 (45)",
-      "url": "http://45.84.187.173:86/m3u8/webbtv_web.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "ant1 hd (edge02)",
-      "url": "http://edge02.cdn.omxx.net/live/gr/gr/unit/ant1_hd/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=edge02.cdn.omxx.net"
-    },
-    {
-      "name": "live.livx (n-2-2)",
-      "url": "https://n-2-2.eu.cdn-redge.media/livehls/oeu/mt/live/tv_breizh/live.livx/playlist.m3u8?bitrate=5192000&audioId=1&videoId=4",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=n-2-2.eu.cdn-redge.media"
-    },
-    {
-      "name": "ytv (tvsen6)",
-      "url": "https://tvsen6.aynaott.com/ytv/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=tvsen6.aynaott.com"
-    },
-    {
-      "name": "Ah3tLAfA (tvsen3)",
-      "url": "https://tvsen3.aynaott.com/Ah3tLAfA/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=tvsen3.aynaott.com"
-    },
-    {
-      "name": "UC6a8nsf (tvsen3)",
-      "url": "https://tvsen3.aynaott.com/UC6a8nsf/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=tvsen3.aynaott.com"
-    },
-    {
-      "name": "sdgavberybaebyA (tvsen6)",
-      "url": "https://tvsen6.aynaott.com/sdgavberybaebyA/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=tvsen6.aynaott.com"
-    },
-    {
-      "name": "disney (tvsen5)",
-      "url": "https://tvsen5.aynaott.com/disney/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=tvsen5.aynaott.com"
-    },
-    {
-      "name": "27604387 (restream-live)",
-      "url": "http://restream-live.realiptv.to:8080/live/19742329/27604387/2476.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=restream-live.realiptv.to:8080"
-    },
-    {
-      "name": "content (103)",
-      "url": "http://103.147.63.106:8181/hls/content/star_sports_1_hd.m3u8",
       "resolution": "",
       "category": "INT",
       "logo": ""

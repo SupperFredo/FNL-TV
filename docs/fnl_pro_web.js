@@ -15,18 +15,31 @@
     { id: "wcu_sport_fr", name: "Sport en France · Direct HD", country: "FR", cat: "Sports CNOSF", url: "https://sp1564435593.guided.ss-omtrdc.net/hls/sportenfrance.m3u8" },
     { id: "wcu_bfm_biz", name: "BFM Business · Direct", country: "FR", cat: "Économie & Marchés", url: "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_BUSINESS/index.m3u8?start=LIVE&end=END" },
     { id: "wcu_bfm_paris", name: "BFM Paris Île-de-France", country: "FR", cat: "Info Régionale", url: "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_PARIS/index.m3u8?start=LIVE&end=END" },
-    { id: "wcu_bfm_alsace", name: "BFM Alsace · Grand Est", country: "FR", cat: "Info Régionale", url: "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_ALSACE/index.m3u8?start=LIVE&end=END" },
+    { id: "wcu_bfm_lyon", name: "BFM Lyon · Direct", country: "FR", cat: "Info Régionale Lyon", url: "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_LYON/index.m3u8?start=LIVE&end=END" },
+    { id: "wcu_bfm_lille", name: "BFM Grand Lille · Direct", country: "FR", cat: "Info Régionale Nord", url: "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_GRANDLILLE/index.m3u8?start=LIVE&end=END" },
+    { id: "wcu_bfm_mars", name: "BFM Marseille Provence", country: "FR", cat: "Info Régionale Provence", url: "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_MARSEILLE/index.m3u8?start=LIVE&end=END" },
+    { id: "wcu_bfm_alsace", name: "BFM Alsace · Grand Est", country: "FR", cat: "Info Régionale Grand Est", url: "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_ALSACE/index.m3u8?start=LIVE&end=END" },
     { id: "wcu_kto", name: "KTO TV · Direct", country: "FR", cat: "Documentaires & Culture", url: "https://live-kto.akamaized.net/hls/live/2033284/KTO/master.m3u8" },
+    { id: "wcu_afr_fr", name: "Africanews Français · Direct", country: "FR", cat: "Actualités Afrique 24/7", url: "https://cdn-euronews.akamaized.net/live/eds/africanews-fr/25050/index.m3u8" },
     { id: "wcu_bx1", name: "BX1 Bruxelles · Direct", country: "BE", cat: "TV Bruxelloise", url: "https://59959724487e3.streamlock.net/stream/live/playlist.m3u8" },
     { id: "wcu_leman", name: "Léman Bleu Genève · Direct", country: "CH", cat: "Suisse Romande", url: "https://lemanbleu-live.hls.adaptive.level3.net/live/lemanbleu/master.m3u8" },
     { id: "wcu_artv", name: "ARTV Parlamento · Portugal", country: "PT", cat: "Portugal Direct", url: "https://playout172.livextend.cloud/liveiframe/_definst_/liveartvabr/playlist.m3u8" },
+    { id: "wcu_kuriakos", name: "Kuriakos TV · Portugal HD", country: "PT", cat: "Portugal Direct HD", url: "https://w2.manasat.com/ktv/smil:ktv.smil/playlist.m3u8" },
     { id: "wcu_tv3", name: "TV3 · 3Cat Catalunya Direct", country: "ES", cat: "Généraliste HD", url: "https://directes-tv-int.3catdirectes.cat/live-origin/tv3-hls/master.m3u8" },
+    { id: "wcu_324", name: "3/24 · 3Cat Info Direct", country: "ES", cat: "Actualités 24/7", url: "https://directes-tv-int.3catdirectes.cat/live-origin/tv324-hls/master.m3u8" },
     { id: "wcu_esport3", name: "Esport3 · 3Cat Sport Direct", country: "ES", cat: "Sports Catalunya", url: "https://directes-tv-int.3catdirectes.cat/live-origin/esport3-hls/master.m3u8" },
     { id: "wcu_zdf", name: "ZDF · Direct HD (Allemagne)", country: "EU", cat: "Sports & Docs DE", url: "https://zdf-hls-15.akamaized.net/hls/live/2016498/de/high/master.m3u8" },
+    { id: "wcu_zdfneo", name: "ZDFneo · Direct HD", country: "EU", cat: "Séries & Docs DE", url: "https://zdf-hls-16.akamaized.net/hls/live/2016499/de/high/master.m3u8" },
+    { id: "wcu_zdfinfo", name: "ZDFinfo · Direct HD", country: "EU", cat: "Docs Histoire & Science", url: "https://zdf-hls-17.akamaized.net/hls/live/2016500/de/high/master.m3u8" },
     { id: "wcu_ard", name: "ARD Das Erste · Direct HD", country: "EU", cat: "Sports & Info DE", url: "https://mcdn.daserste.de/daserste/de/master.m3u8" },
     { id: "wcu_3sat", name: "3sat · Direct HD", country: "EU", cat: "Culture DACH", url: "https://zdf-hls-18.akamaized.net/hls/live/2016501/dach/high/master.m3u8" },
+    { id: "wcu_phoenix", name: "Phoenix · Direct HD", country: "EU", cat: "Docs & Débats DE", url: "https://zdf-hls-19.akamaized.net/hls/live/2016502/de/high/master.m3u8" },
+    { id: "wcu_arte_de", name: "ARTE Deutsch · Direct HD", country: "EU", cat: "Culture & Cinéma DE", url: "https://artesimulcast.akamaized.net/hls/live/2030993/artelive_de/master_v720.m3u8" },
+    { id: "wcu_f24_en", name: "France 24 English · Direct", country: "INT", cat: "World News EN", url: "https://live.france24.com/hls/live/2037218-b/F24_EN_HI_HLS/master_5000.m3u8" },
+    { id: "wcu_f24_es", name: "France 24 Español · Direct", country: "INT", cat: "Noticias Mundo ES", url: "https://live.france24.com/hls/live/2037220-b/F24_ES_HI_HLS/master_5000.m3u8" },
     { id: "wcu_dw", name: "DW News · Direct HD", country: "INT", cat: "World News", url: "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8" },
     { id: "wcu_nhk", name: "NHK World Japan · Direct HD", country: "INT", cat: "Docs & Info Japon", url: "https://nhkwlive-ojp.akamaized.net/hls/live/2003459/nhkwlive-ojp-en/index.m3u8" },
+    { id: "wcu_aje", name: "Al Jazeera English · Direct", country: "INT", cat: "World News & Docs", url: "https://live-hls-web-aje.getaj.net/AJE/index.m3u8" },
     { id: "wcu_redbull", name: "Red Bull TV · Direct HD", country: "INT", cat: "Sports Extrêmes · F1 · Rallye", url: "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8" }
   ];
 
@@ -47,6 +60,8 @@
     query: "",
     cuCountry: "ALL",
     cuNativeReplays: [],
+    publicM3uDirects: [],
+    cuLoadedProxyState: null,
     matches: [],
     activeSeries: null,
     seriesData: null,
@@ -307,9 +322,12 @@
   }
 
   async function loadCatchUpNativeReplays() {
-    if (st.cuNativeReplays.length) return;
+    const hasProxy = Boolean(window.FnlWebPro && FnlWebPro.hasProxy && FnlWebPro.hasProxy());
+    if (st.cuNativeReplays.length && st.cuLoadedProxyState === hasProxy) return;
+    st.cuLoadedProxyState = hasProxy;
     const out = [];
-    // 1. Play RTS (API publique SRG SSR JSON, compatible CORS!)
+
+    // 1. Play RTS (API publique SRG SSR JSON — 100 % compatible navigateur sans proxy)
     try {
       const rtsRaw = await fetchSmart("https://il.srgssr.ch/integrationlayer/2.0/rts/mediaList/video/latestEpisodes.json?pageSize=20");
       const arr = (JSON.parse(rtsRaw).mediaList || []);
@@ -323,7 +341,8 @@
         });
       });
     } catch (_) {}
-    // 2. 3Cat TV3 Catalunya (API CCMA JSON)
+
+    // 2. 3Cat TV3 Catalunya (API CCMA JSON — compatible navigateur)
     try {
       const cRaw = await fetchSmart("https://api.ccma.cat/videos?version=2.0&items_pagina=18&ordre=-data_emissio");
       const items = (JSON.parse(cRaw)?.resposta?.items?.item) || [];
@@ -338,7 +357,80 @@
         });
       });
     } catch (_) {}
+
+    // 3. Si le Proxy Cloudflare Worker est configuré : débloquer aussi ARTE.tv FR HD, france.tv et RTVE Play !
+    if (hasProxy) {
+      try {
+        const arteRaw = await fetchSmart("https://www.arte.tv/api/rproxy/emac/v4/fr/web/pages/HOME");
+        const zones = (JSON.parse(arteRaw)?.value?.zones) || [];
+        const seenA = new Set();
+        zones.forEach(z => {
+          ((z.content && z.content.data) || []).forEach(o => {
+            if (seenA.size >= 16 || !o.programId || !o.title || (o.kind && o.kind.isCollection) || seenA.has(o.programId)) return;
+            if (o.duration && o.duration > 0 && o.duration < 240) return;
+            seenA.add(o.programId);
+            out.push({
+              id: "wcu_arte_" + o.programId, country: "FR", source: "ARTE.tv FR HD",
+              name: o.subtitle && o.subtitle.length < 40 ? `${o.title} — ${o.subtitle}` : o.title,
+              poster: ((o.mainImage && o.mainImage.url) || "").replace("__SIZE__", "400x225"),
+              desc: (o.shortDescription || "").slice(0, 120),
+              resolveType: "ARTE", resolveArg: o.programId
+            });
+          });
+        });
+      } catch (_) {}
+
+      try {
+        const rtveRaw = await fetchSmart("https://www.rtve.es/api/videos.json?size=16");
+        const rItems = (JSON.parse(rtveRaw)?.page?.items) || [];
+        rItems.forEach(o => {
+          if (!o.id || (!o.longTitle && !o.shortTitle)) return;
+          out.push({
+            id: "wcu_rtve_" + o.id, country: "ES", source: "RTVE Play Natif",
+            name: o.longTitle || o.shortTitle,
+            poster: o.thumbnail || "", desc: String(o.description || "").replace(/<[^>]+>/g, " ").slice(0, 120),
+            resolveType: "RTVE", resolveArg: String(o.id)
+          });
+        });
+      } catch (_) {}
+    }
+
     st.cuNativeReplays = out;
+    renderBody();
+  }
+
+  async function loadPublicM3uDirectsWeb() {
+    if (st.publicM3uDirects.length) return;
+    const sources = [
+      ["https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_france.m3u8", "FR"],
+      ["https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_belgium.m3u8", "BE"],
+      ["https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_switzerland.m3u8", "CH"],
+      ["https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_portugal.m3u8", "PT"],
+      ["https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_spain.m3u8", "ES"]
+    ];
+    const built = [];
+    const seen = new Set(CATCHUP_LIVES.map(x => x.url));
+    for (const [u, cc] of sources) {
+      try {
+        const txt = await fetchSmart(u);
+        let pName = "";
+        let countCc = 0;
+        for (const raw of txt.split(/\r?\n/)) {
+          const ln = raw.trim();
+          if (ln.startsWith("#EXTINF")) pName = ln.split(",").slice(1).join(",").trim();
+          else if (ln.startsWith("https://") && ln.includes(".m3u8") && pName && countCc < 14) {
+            const cleanU = ln.split("|")[0].trim();
+            if (!seen.has(cleanU)) {
+              seen.add(cleanU);
+              built.push({ id: "wpub_" + built.length, name: pName, country: cc, cat: "Direct Public M3U · " + cc, url: cleanU });
+              countCc++;
+            }
+            pName = "";
+          }
+        }
+      } catch (_) {}
+    }
+    st.publicM3uDirects = built;
     renderBody();
   }
 
@@ -352,6 +444,15 @@
         if (m) mediaUrl = m[0];
       } else if (item.resolveType === "CCMA") {
         const raw = await fetchSmart(`https://dinamics.ccma.cat/pvideo/media.jsp?media=video&version=0s&idint=${item.resolveArg}`);
+        const clean = raw.replace(/\\\//g, "/");
+        const m = clean.match(/https?:\/\/[^"'\s\\]+\.m3u8[^"'\s\\]*/) || clean.match(/https?:\/\/[^"'\s\\]+\.mp4[^"'\s\\]*/);
+        if (m) mediaUrl = m[0];
+      } else if (item.resolveType === "ARTE") {
+        const raw = await fetchSmart(`https://api.arte.tv/api/player/v2/config/fr/${item.resolveArg}`);
+        const m = raw.replace(/\\\//g, "/").match(/https?:\/\/[^"'\s\\]+\.m3u8[^"'\s\\]*/);
+        if (m) mediaUrl = m[0];
+      } else if (item.resolveType === "RTVE") {
+        const raw = await fetchSmart(`https://api-ztnr.rtve.es/api/videos/${item.resolveArg}/videos.json`);
         const clean = raw.replace(/\\\//g, "/");
         const m = clean.match(/https?:\/\/[^"'\s\\]+\.m3u8[^"'\s\\]*/) || clean.match(/https?:\/\/[^"'\s\\]+\.mp4[^"'\s\\]*/);
         if (m) mediaUrl = m[0];
@@ -414,7 +515,7 @@
         <div style="display:flex;align-items:center;gap:8px;min-width:0;">
           <img src="./icon.svg" style="width:28px;height:28px;border-radius:7px;" alt="FNL" />
           <div>
-            <div style="font-weight:900;font-size:0.96rem;">FNL TV Pro Hub <span style="color:#E50914;">v4.0</span></div>
+            <div style="font-weight:900;font-size:0.96rem;">FNL TV Pro Hub <span style="color:#E50914;">v4.3</span></div>
             <div id="fnlProStatus" style="font-size:0.7rem;color:#9898AE;">Xtream VOD & Séries · Catch-Up Natif · Matchs · Sync Cloud</div>
           </div>
         </div>
@@ -494,11 +595,13 @@
       return;
     }
 
-    // --- 2. CATCH-UP TV NATIF (ZÉRO PAGE WEB !) ---
+    // --- 2. CATCH-UP TV WEB-COMPATIBLE (DIRECTS HLS OUVERTS + M3U PUBLICS + API SANS DRM) ---
     if (st.tab === "CATCHUP") {
-      if (!st.cuNativeReplays.length) loadCatchUpNativeReplays();
+      loadCatchUpNativeReplays();
+      const hasP = Boolean(window.FnlWebPro && FnlWebPro.hasProxy && FnlWebPro.hasProxy());
       const countries = [["ALL", "Tous"], ["FR", "France"], ["BE", "Belgique"], ["CH", "Suisse"], ["PT", "Portugal"], ["ES", "Espagne"], ["EU", "Europe"], ["INT", "Monde"]];
-      const lives = CATCHUP_LIVES.filter(c =>
+      const allLives = [...CATCHUP_LIVES, ...st.publicM3uDirects];
+      const lives = allLives.filter(c =>
         (st.cuCountry === "ALL" || c.country === st.cuCountry) &&
         (!q || c.name.toLowerCase().includes(q) || c.cat.toLowerCase().includes(q))
       );
@@ -510,7 +613,11 @@
         <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;">
           ${countries.map(([c, l]) => `<button class="fph-pill ${st.cuCountry === c ? "active" : ""}" onclick="FnlProHub.setCuCountry('${c}')">${l}</button>`).join("")}
         </div>
-        <div style="font-weight:900;font-size:0.84rem;color:#86EFAC;">DIRECTS CATCH-UP TV HLS NATIFS (${lives.length}) — ZÉRO PAGE WEB</div>
+        <div style="background:#131520;border:1px solid rgba(255,255,255,0.09);border-radius:10px;padding:9px 11px;font-size:0.75rem;color:#B4B4C8;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <span>${hasP ? "Proxy Cloudflare actif : Directs HLS + Play RTS + 3Cat + ARTE HD + RTVE débloqués." : "Mode direct navigateur : Directs HLS ouverts + Play RTS + 3Cat (ajoute un Proxy Cloudflare dans Sync pour débloquer ARTE HD & RTVE)."}</span>
+          <button class="fph-pill green" onclick="FnlProHub.loadPublicDirects()">${st.publicM3uDirects.length ? "M3U Publics (" + st.publicM3uDirects.length + ")" : "+ Charger Directs Publics M3U"}</button>
+        </div>
+        <div style="font-weight:900;font-size:0.84rem;color:#86EFAC;">DIRECTS CATCH-UP TV HLS OUVERTS (${lives.length})</div>
         ${lives.map((c, ci) => `
           <div class="fph-row" onclick="FnlProHub.playCuLiveIdx(${ci})">
             <span class="fph-pill green" style="padding:3px 8px;font-size:0.7rem;">${c.country}</span>
@@ -778,6 +885,7 @@
     setCuCountry(c) { st.cuCountry = c; renderBody(); },
     toggleFav: toggleFavId,
     reloadMatches: loadSportsMatches,
+    loadPublicDirects: loadPublicM3uDirectsWeb,
     surpriseMe() {
       const pool = st._renderedVod || [];
       if (!pool.length) return;

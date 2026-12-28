@@ -1,4 +1,4 @@
-## FNL TV v{{VERSION}} (Édition Complète Étapes 1 + 2 + 3) — Vrai Catch-Up TV Kodi 100 % Natif (Zéro Page Web) · Filtre IPTV &amp; Guide 120 FPS · Matchs Monde (16 Chaînes) · iOS &amp; Web Pro Hub (Xtream VOD/Séries)
+## FNL TV v{{VERSION}} (Édition Finale Consolidée — Étapes 1 + 2 + 3) — Catch-Up TV Kodi 3 Niveaux · Fix Crash ARTE Direct HLS · 60+ Directs Catch-Up &amp; vStream · Parité Tesla / iOS / Web
 
 ### Quelle édition choisir ?
 
@@ -7,19 +7,14 @@
 | **Mode de compilation** | Release AOT signé (3×–5× plus rapide) | Release AOT signé (ultra-léger TV) |
 | **Poids de l'APK** | ~{{FULL_MB}} Mo | ~{{LIGHT_MB}} Mo |
 | **Appareils conseillés** | Smartphones, Pliables &amp; Sony / Google TV | TV Hisense (907 Mo RAM), Mi Box &amp; Android 9 |
-| **Vrai Catch-Up TV &amp; More 100 % Natif Kodi (Zéro redirection page web !)** | Oui | Oui |
-| **Filtre IPTV dédié Direct + Guide TV &amp; Matchs Sports 120 FPS (jusqu'à 16 chaînes FR/Étrangères/IPTV)** | Oui | Oui |
-| **Recherche Mondiale (IPTV-org/Sports) + Flux de secours vérifiés &amp; provisoires (Sport TV PT, RMC, beIN)** | Oui | Oui |
-| **iOS PWA (`ios.html`), Web (`index.html`) &amp; Tesla 15" (`tesla.html`) avec Xtream Codes, VOD, Séries &amp; Catch-Up Natif** | Oui | Oui |
+| **Fix crash ARTE Direct HLS (lecteur Live TV) + Journal crash persistant (`fnltv_last_crash.txt`)** | Oui | Oui |
+| **Vrai Catch-Up TV Kodi à 3 niveaux (Chaînes → 65+ Émissions → Épisodes complets sans page web)** | Oui | Oui |
+| **60+ Directs Catch-Up (TNT complète FR, BE, CH, PT, ES, EU, Monde) + Directs TV vStream (`freebox.py`)** | Oui | Oui |
+| **Filtre IPTV dédié Direct + Guide TV &amp; Matchs Sports 120 FPS (16 chaînes/match) + Recherche Mondiale** | Oui | Oui |
+| **Tesla 15" (`tesla.html`), iOS (`ios.html`) &amp; Web (`index.html`) — Xtream VOD/Séries, Filtres Pro &amp; Catch-Up HLS ouverts** | Oui | Oui |
 | **Packs IA hors ligne (ML Kit + Piper/Kokoro + ASR Whisper)** | Oui | Non |
 
-### Tout ce qui est inclus dans FNL TV v{{VERSION}}
-- **Vrai Catch-Up TV &amp; More comme sur Kodi (zéro page web — `CatchUpTvEngine.kt`)** :
-  - Navigation en dossiers par chaînes (`france.tv` France 2/3/5/Slash via API officielle `yatta` + `k7.ftven.fr`, `ARTE.tv` Cinéma/Docs/Séries via `emac` + `api.arte.tv`, `Play RTS/SRF/RSI` via `il.srgssr.ch`, `RTVE Play` via `rtve.es/api`, `3Cat TV3` via `api.ccma.cat`, `RTP Play` via extracteur HLS natif, `ARD Mediathek`, replays natifs TF1/M6/Canal+/BFM/Extremadura/TVG/Canal Sur, et `vStream TV, Docs &amp; Animés`).
-  - Plus de 35 Directs Catch-Up HLS natifs indépendants (zéro copie de notre onglet Direct) avec cache disque instantané 0 ms.
-- **Performance 120 FPS partout (`Direct`, `Guide TV`, `Matchs Sports`, `Ciné`, `Catch-Up TV`)** :
-  - Filtrage et tri déplacés sur `Dispatchers.Default` avec pré-indexation, `HashSet` $O(1)$, fenêtrage progressif automatique, downsampling GPU des jaquettes et focus Android TV instantané (sans `.scale()`).
-- **Filtre `IPTV` dédié dans Direct + Guide Matchs Sports Monde (16 chaînes/match) + Recherche Mondiale** :
-  - Pilule `IPTV` avec sous-catégories (`Toutes`, `FR`, `PT`, `ES`, `Sports` + catégories Xtream/M3U), chaînes étrangères + IPTV dans Matchs Sports, recherche mondiale 1-clic et liens provisoires Sport TV PT / RMC Sport / beIN Sports / Canal+ / DAZN.
-- **Refonte iOS (`docs/ios.html`) &amp; Web (`docs/index.html`) avec `FnlProHub` (`docs/fnl_pro_web.js`)** :
-  - **Xtream Codes complet** (Direct IPTV, Films VOD avec jaquettes/reprise, Séries avec Saisons &amp; Épisodes), **Filtres Pro** (Année, Note, Tri, *Surprends-moi*), **Catch-Up TV Natif HLS** (Directs + Play RTS + 3Cat sans page web), **Matchs Sports** reliés à l'IPTV et **Sync Cloud GitHub** sur iPhone, iPad et navigateur Web.
+### Synthèse des 3 étapes incluses dans v{{VERSION}}
+- **Étape 1 (Stabilité, Directs Catch-Up &amp; Directs vStream)** : routage de tous les Directs Catch-Up et vStream vers le lecteur Live TV persistant `TripleEnginePlayer` (fini le crash ARTE Direct HLS), garde `isCurrentMediaItemLive` dans `ProVodExoPlayer`, journal de crash persistant, 60+ Directs Catch-Up (TF1, M6, France 2/3/4/5, TNT complète, BE/CH/PT/ES/EU/Monde) et extraction des **Directs TV vStream (`sites/freebox.py`)** accessibles dans **Ciné → vStream → Directs TV** et **Replay → Catch-Up → Directs vStream**.
+- **Étape 2 (Vrai Catch-Up TV Kodi à 3 niveaux + Recherche d'émissions)** : navigation **Chaînes → Émissions → Épisodes complets** sans page web sur **M6+** (*L'Amour est dans le pré*, *Capital*, *Zone Interdite*, *Top Chef*, *Pékin Express*…), **TF1+** (*Familles Nombreuses XXL*, *Koh-Lanta*, *Star Academy*, *Quotidien*…), **france.tv**, **ARTE**, **RMC/BFM**, **Canal+**, **Play RTS/SRF/RSI**, **RTP Play**, **RTVE**, **3Cat** et **ARD**, avec enrichissement parallèle sans DRM via **vStream** et recherche globale d'émissions en 1 clic.
+- **Étape 3 (Parité propre Tesla 15", iOS &amp; Web sans boutons morts)** : **Filtres Pro VOD** (Note 7+, Tri Année/Note, *Surprends-moi*) et onglet **`Catch-Up HLS`** (21+ directs HLS ouverts) dans `docs/tesla.html` ; 34+ directs HLS ouverts, chargeur 1-clic de **Directs Publics M3U** et APIs Catch-Up web-compatibles (**Play RTS**, **3Cat**, plus **ARTE HD** et **RTVE** auto-débloqués si le Proxy Cloudflare Worker est configuré) dans `docs/fnl_pro_web.js` pour `ios.html` et `index.html`.

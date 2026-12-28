@@ -5,7 +5,7 @@
 <h1>FNL TV — IPTV, Ciné &amp; Séries, TV, Mobile, iOS &amp; Tesla Theater</h1>
 
 <p>
-  <img src="https://img.shields.io/badge/VERSION-4.0.1%20PRO%20IPTV%20%26%20THEATER-E50914?style=for-the-badge&labelColor=4A4A52" alt="Version 4.0.1 Pro IPTV &amp; Theater" />
+  <img src="https://img.shields.io/badge/VERSION-4.3.0%20PRO%20IPTV%20%26%20THEATER-E50914?style=for-the-badge&labelColor=4A4A52" alt="Version 4.3.0 Pro IPTV &amp; Theater" />
   <img src="https://img.shields.io/badge/RELEASE%20AOT-Z%C3%89RO%20LAG%20%26%204K%20FLUIDE-16A34A?style=for-the-badge&labelColor=4A4A52" alt="Release AOT Zéro Lag" />
   <img src="https://img.shields.io/badge/LANGUES-FRAN%C3%87AIS%20%7C%20PORTUGU%C3%8AS%20%7C%20ESPA%C3%91OL-111119?style=for-the-badge&labelColor=4A4A52" alt="Langues Français Português Español" />
   <img src="https://img.shields.io/badge/CI%2FCD-1%20%C3%89TAPE%20AUTONOME-E50914?style=for-the-badge&labelColor=4A4A52" alt="CI/CD 1 Étape Autonome" />
@@ -232,7 +232,9 @@ L'interface dédiée **`docs/tesla.html`** est optimisée pour l'écran tactile 
 | **Direct TV &amp; IPTV (M3U / Xtream)** | Oui | Oui | Oui | Oui | Oui |
 | **Ciné &amp; Séries IPTV (VOD / Séries)** | Oui | Oui | Oui | Oui | Oui |
 | **Mode Theater Plein Écran &amp; Multi-Vue** | PiP | Plein écran | PiP | Plein écran | Theater + 2 Flux |
-| **vStream Natif (DoH + Sniffer + Referer)** | Oui | Oui | Non* | Non* | Non* |
+| **Catch-Up TV Kodi 3 Niveaux (M6+, TF1+, france.tv, ARTE, RTS, RTVE, 3Cat, RTP, ARD)** | Oui (100 % natif) | Oui (100 % natif) | Directs HLS + RTS/3Cat* | Directs HLS + RTS/3Cat* | Directs HLS ouverts* |
+| **Directs TV vStream (`freebox.py` + TNT)** | Oui | Oui | M3U publics | M3U publics | M3U publics |
+| **vStream Films &amp; Séries (DoH + Sniffer + Referer)** | Oui | Oui | Non* | Non* | Non* |
 | **Fichiers Locaux &amp; Hors ligne** | Oui | Oui | Non | Non | Non |
 | **Chromecast Universel / AirPlay** | Cast | Récepteur | AirPlay | Cast | Web |
 | **Synchronisation Cloud (Favoris &amp; Reprise)** | Oui | Oui | Oui | Oui | Oui |
