@@ -1,4 +1,4 @@
-const CACHE = "fnltv-pwa-v360";
+const CACHE = "fnltv-pwa-v361";
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll([
     "./", "./ios.html", "./index.html", "./tesla.html",

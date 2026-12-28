@@ -1,8 +1,29 @@
 {
   "source": "https://streamtest.in/logs",
-  "updated_at": "2026-12-28T03:59:31.778311+00:00",
-  "count": 45,
+  "updated_at": "2026-12-28T04:14:01.534543+00:00",
+  "count": 42,
   "channels": [
+    {
+      "name": "rtlnitro.mpd (viamotionhsi)",
+      "url": "https://viamotionhsi.netplus.ch/live/eds/rtlnitro/browser-dash/rtlnitro.mpd",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=viamotionhsi.netplus.ch"
+    },
+    {
+      "name": "ant1 hd (edge02)",
+      "url": "http://edge02.cdn.omxx.net/live/gr/gr/unit/ant1_hd/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=edge02.cdn.omxx.net"
+    },
+    {
+      "name": "VOX (23)",
+      "url": "http://23.88.66.93/VOX/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
     {
       "name": "jednotka (213)",
       "url": "https://213.81.133.133/jednotka/index.m3u8",
@@ -144,13 +165,6 @@
       "logo": ""
     },
     {
-      "name": "ant1 hd (edge02)",
-      "url": "http://edge02.cdn.omxx.net/live/gr/gr/unit/ant1_hd/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=edge02.cdn.omxx.net"
-    },
-    {
       "name": "a08e (45)",
       "url": "http://45.4.92.118:9090/play/a08e/index.m3u8",
       "resolution": "",
@@ -268,41 +282,6 @@
       "resolution": "",
       "category": "INT",
       "logo": "https://www.google.com/s2/favicons?sz=128&domain=edge01.cdn.omxx.net"
-    },
-    {
-      "name": "a02p (45)",
-      "url": "http://45.238.54.249:8000/play/a02p/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "EUROPAEUROPA HD (170)",
-      "url": "http://170.238.200.200/EUROPAEUROPA_HD/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "tvn (170)",
-      "url": "http://170.238.200.200/tvn/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "euronews (170)",
-      "url": "http://170.238.200.200/euronews/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "ELGOURMET HD (170)",
-      "url": "http://170.238.200.200/ELGOURMET_HD/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
     },
     {
       "name": "example.com (example)",
