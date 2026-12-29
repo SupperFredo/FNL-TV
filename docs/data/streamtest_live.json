@@ -1,8 +1,57 @@
 {
   "source": "https://streamtest.in/logs",
-  "updated_at": "2026-12-29T16:09:23.969063+00:00",
-  "count": 37,
+  "updated_at": "2026-12-29T17:09:26.992103+00:00",
+  "count": 39,
   "channels": [
+    {
+      "name": "a0fu (166)",
+      "url": "http://166.1.68.99:8000/play/a0fu/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "a0pi (166)",
+      "url": "http://166.1.68.99:8000/play/a0pi/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "a0pr (166)",
+      "url": "http://166.1.68.99:8000/play/a0pr/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "a03t (166)",
+      "url": "http://166.1.68.99:8000/play/a03t/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "a03u (166)",
+      "url": "http://166.1.68.99:8000/play/a03u/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "a0jr (166)",
+      "url": "http://166.1.68.99:8000/play/a0jr/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "a0h6 (166)",
+      "url": "http://166.1.68.99:8000/play/a0h6/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
     {
       "name": "stream (247wlive)",
       "url": "http://247wlive.foxweather.com/stream/index.m3u8",
@@ -212,41 +261,6 @@
       "resolution": "",
       "category": "INT",
       "logo": ""
-    },
-    {
-      "name": "a061 (168)",
-      "url": "http://168.228.44.241:9997/play/a061/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "RTLDE (79)",
-      "url": "http://79.127.207.193/RTLDE/playlist.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "discoveryfamily (tvsen5)",
-      "url": "https://tvsen5.aynaott.com/discoveryfamily/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=tvsen5.aynaott.com"
-    },
-    {
-      "name": "SBT%20HD%2B%20TV (live)",
-      "url": "https://live.lixe.net/hls/g6/SBT%20HD%2B%20TV/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=live.lixe.net"
-    },
-    {
-      "name": "tlc (edge02)",
-      "url": "http://edge02.cdn.omxx.net/live/en/us/unit/tlc/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=edge02.cdn.omxx.net"
     },
     {
       "name": "example.com (example)",
