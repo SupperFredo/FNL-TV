@@ -1,6 +1,6 @@
 {
     "version": 2,
-    "updated_at": "2026-12-29T11:52:13Z",
+    "updated_at": "2026-12-29T12:18:50Z",
     "custom_channels": [],
     "channel_overrides": {},
     "custom_order": [],
@@ -21,7 +21,7 @@
             "device_name": "Xiaomi 2308CPXD0C",
             "profile_name": "Principal",
             "device_type": "Mobile",
-            "last_seen_at": "2026-12-29T11:52:13Z",
+            "last_seen_at": "2026-12-29T12:18:50Z",
             "custom_channels": [],
             "channel_overrides": {},
             "custom_order": [
@@ -3144,8 +3144,23 @@
                     "added_at": 1798417346283
                 }
             ],
-            "cine_watchlist": [],
-            "iptv_favorites": [],
+            "cine_watchlist": [
+                "iptvm_vod_xt_1798394164508_1490667"
+            ],
+            "iptv_favorites": [
+                {
+                    "id": "iptvm_vod_xt_1798394164508_1490667",
+                    "title": "|FR| Mon beau-père, ma belle-fille et moi (2026)",
+                    "type": "movie",
+                    "poster_url": "https://image.tmdb.org/t/p/w600_and_h900_bestv2/tAJeM7WTjgkvGeCH8zjIA7kFlHW.jpg",
+                    "year": "2026",
+                    "rating": "6.9",
+                    "stream_url": "http://608608.biz/movie/zkGtfXdnHygpNzu/sVRy21bW5pDEdVk/1490667.mkv",
+                    "category": "FR| NOUVEAUTÉS",
+                    "source_name": "FR · IPTV",
+                    "added_at": 1798546729208
+                }
+            ],
             "last_channel_id": "",
             "last_channel_name": ""
         }
