@@ -1,266 +1,224 @@
 {
   "source": "https://streamtest.in/logs",
-  "updated_at": "2026-12-29T17:09:26.992103+00:00",
-  "count": 39,
+  "updated_at": "2026-12-29T23:03:02.113763+00:00",
+  "count": 33,
   "channels": [
     {
-      "name": "a0fu (166)",
-      "url": "http://166.1.68.99:8000/play/a0fu/index.m3u8",
+      "name": "live.livx (r)",
+      "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/music_il/live.livx/playlist.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=r.il.cdn-redge.media"
+    },
+    {
+      "name": "HBO (41)",
+      "url": "http://41.205.93.154/HBO/index.m3u8",
       "resolution": "",
       "category": "INT",
       "logo": ""
     },
     {
-      "name": "a0pi (166)",
-      "url": "http://166.1.68.99:8000/play/a0pi/index.m3u8",
+      "name": "200 (stream)",
+      "url": "http://stream.server.com/channel/200/playlist.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=stream.server.com"
+    },
+    {
+      "name": "ch4teendoc (ch14)",
+      "url": "http://ch14.tv/live/ch4teendoc/playlist.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=ch14.tv"
+    },
+    {
+      "name": "ch4teenclip (ch14)",
+      "url": "http://ch14.tv/live/ch4teenclip/playlist.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=ch14.tv"
+    },
+    {
+      "name": "ch4teen1 (ch14)",
+      "url": "http://ch14.tv/live/ch4teen1/playlist.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=ch14.tv"
+    },
+    {
+      "name": "ch4teenlive4 (ch14)",
+      "url": "http://ch14.tv/live/ch4teenlive4/playlist.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=ch14.tv"
+    },
+    {
+      "name": "ch4teenlive6 (ch14)",
+      "url": "http://ch14.tv/live/ch4teenlive6/playlist.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=ch14.tv"
+    },
+    {
+      "name": "ch4teenquran (ch14)",
+      "url": "http://ch14.tv/live/ch4teenquran/playlist.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=ch14.tv"
+    },
+    {
+      "name": "ch4teenlive3 (ch14)",
+      "url": "http://ch14.tv/live/ch4teenlive3/playlist.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=ch14.tv"
+    },
+    {
+      "name": "ch4teenlive2 (ch14)",
+      "url": "http://ch14.tv/live/ch4teenlive2/playlist.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=ch14.tv"
+    },
+    {
+      "name": "ch4teenkids (ch14)",
+      "url": "http://ch14.tv/live/ch4teenkids/playlist.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=ch14.tv"
+    },
+    {
+      "name": "ch4teenlive5 (ch14)",
+      "url": "http://ch14.tv/live/ch4teenlive5/playlist.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=ch14.tv"
+    },
+    {
+      "name": "ch4teenpromo (ch14)",
+      "url": "https://ch14.tv/live/ch4teenpromo/playlist.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=ch14.tv"
+    },
+    {
+      "name": "ch4teenlive1 (ch14)",
+      "url": "http://ch14.tv/live/ch4teenlive1/playlist.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=ch14.tv"
+    },
+    {
+      "name": "5net (ch14)",
+      "url": "https://ch14.tv/live/5net/abbassia.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=ch14.tv"
+    },
+    {
+      "name": "5net (ch14)",
+      "url": "https://ch14.tv/live/5net/almenbar.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=ch14.tv"
+    },
+    {
+      "name": "5net (ch14)",
+      "url": "https://ch14.tv/live/5net/alminberalhussini.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=ch14.tv"
+    },
+    {
+      "name": "632089.ts (restream-live)",
+      "url": "http://restream-live.realiptv.to:8080/live/Aoil3858/3859321845/632089.ts",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=restream-live.realiptv.to:8080"
+    },
+    {
+      "name": "a0or (181)",
+      "url": "http://181.79.84.78:9003/play/a0or/index.m3u8",
       "resolution": "",
       "category": "INT",
       "logo": ""
     },
     {
-      "name": "a0pr (166)",
-      "url": "http://166.1.68.99:8000/play/a0pr/index.m3u8",
+      "name": "a0oo (181)",
+      "url": "http://181.79.84.78:9003/play/a0oo/index.m3u8",
       "resolution": "",
       "category": "INT",
       "logo": ""
     },
     {
-      "name": "a03t (166)",
-      "url": "http://166.1.68.99:8000/play/a03t/index.m3u8",
+      "name": "a0lv (181)",
+      "url": "http://181.79.84.78:9003/play/a0lv/index.m3u8",
       "resolution": "",
       "category": "INT",
       "logo": ""
     },
     {
-      "name": "a03u (166)",
-      "url": "http://166.1.68.99:8000/play/a03u/index.m3u8",
+      "name": "a0o8 (181)",
+      "url": "http://181.79.84.78:9003/play/a0o8/index.m3u8",
       "resolution": "",
       "category": "INT",
       "logo": ""
     },
     {
-      "name": "a0jr (166)",
-      "url": "http://166.1.68.99:8000/play/a0jr/index.m3u8",
+      "name": "a04i (181)",
+      "url": "http://181.78.85.250:8000/play/a04i/index.m3u8",
       "resolution": "",
       "category": "INT",
       "logo": ""
     },
     {
-      "name": "a0h6 (166)",
-      "url": "http://166.1.68.99:8000/play/a0h6/index.m3u8",
+      "name": "a01a (181)",
+      "url": "http://181.78.85.250:8000/play/a01a/index.m3u8",
       "resolution": "",
       "category": "INT",
       "logo": ""
     },
     {
-      "name": "stream (247wlive)",
-      "url": "http://247wlive.foxweather.com/stream/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=247wlive.foxweather.com"
-    },
-    {
-      "name": "noslate (turnerlive)",
-      "url": "https://turnerlive.warnermediacdn.com/hls/live/2023183/aseast/noslate/VIDEO_1_5128000.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=turnerlive.warnermediacdn.com"
-    },
-    {
-      "name": "slate (turnerlive)",
-      "url": "http://turnerlive.warnermediacdn.com/hls/live/2023178/truwest/slate/VIDEO_0_3564000.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=turnerlive.warnermediacdn.com"
-    },
-    {
-      "name": "noslate (turnerlive)",
-      "url": "http://turnerlive.warnermediacdn.com/hls/live/2023186/tcmeast/noslate/VIDEO_1_5128000.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=turnerlive.warnermediacdn.com"
-    },
-    {
-      "name": "slate (turnerlive)",
-      "url": "http://turnerlive.warnermediacdn.com/hls/live/2023170/tntwest/slate/VIDEO_0_3564000.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=turnerlive.warnermediacdn.com"
-    },
-    {
-      "name": "slate (turnerlive)",
-      "url": "http://turnerlive.warnermediacdn.com/hls/live/2023172/tbseast/slate/VIDEO_0_3564000.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=turnerlive.warnermediacdn.com"
-    },
-    {
-      "name": "slate (turnerlive)",
-      "url": "http://turnerlive.warnermediacdn.com/hls/live/2023174/tbswest/slate/VIDEO_0_3564000.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=turnerlive.warnermediacdn.com"
-    },
-    {
-      "name": "slate (turnerlive)",
-      "url": "http://turnerlive.warnermediacdn.com/hls/live/2023168/tnteast/slate/VIDEO_0_3564000.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=turnerlive.warnermediacdn.com"
-    },
-    {
-      "name": "slate (turnerlive)",
-      "url": "http://turnerlive.warnermediacdn.com/hls/live/2023176/trueast/slate/VIDEO_0_3564000.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=turnerlive.warnermediacdn.com"
-    },
-    {
-      "name": "noslate (turnerlive)",
-      "url": "https://turnerlive.warnermediacdn.com/hls/live/2023187/tcmwest/noslate/VIDEO_1_5128000.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=turnerlive.warnermediacdn.com"
-    },
-    {
-      "name": "perviy kanal sng (fs)",
-      "url": "https://fs.uplink.kz/perviy_kanal_sng/mono.m3u8?token=onlinetv",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=fs.uplink.kz"
-    },
-    {
-      "name": "USA COMEDY CENTRAL (23)",
-      "url": "http://23.237.104.27:8080/USA_COMEDY_CENTRAL/index.m3u8",
+      "name": "a01w (181)",
+      "url": "http://181.79.82.171:1180/play/a01w/index.m3u8",
       "resolution": "",
       "category": "INT",
       "logo": ""
     },
     {
-      "name": "a0i1 (45)",
-      "url": "http://45.166.93.156:9999/play/a0i1/index.m3u8",
+      "name": "a02b (181)",
+      "url": "http://181.79.82.171:1180/play/a02b/index.m3u8",
       "resolution": "",
       "category": "INT",
       "logo": ""
     },
     {
-      "name": "tv (80)",
-      "url": "http://80.96.109.140/tv?url=http://qwerty8520.online:2052/live/36341517935564/12327974282674/676988.ts",
+      "name": "a0db (181)",
+      "url": "http://181.78.211.244:8005/play/a0db/index.m3u8",
       "resolution": "",
       "category": "INT",
       "logo": ""
     },
     {
-      "name": "galaxyprem (proxy-v)",
-      "url": "https://proxy-v.rctiplus.id/live/web/galaxyprem/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=proxy-v.rctiplus.id"
-    },
-    {
-      "name": "a04u (45)",
-      "url": "http://45.228.233.222:8000/play/a04u/index.m3u8",
+      "name": "a0ap (181)",
+      "url": "http://181.78.211.244:8005/play/a0ap/index.m3u8",
       "resolution": "",
       "category": "INT",
       "logo": ""
     },
     {
-      "name": "live (vt-ei5polts)",
-      "url": "https://vt-ei5polts.sportcdn.live/live/live-1-4558710-0.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=vt-ei5polts.sportcdn.live"
-    },
-    {
-      "name": "axn (dsgtq5sngxkde)",
-      "url": "https://dsgtq5sngxkde.cloudfront.net/axn/1024.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=dsgtq5sngxkde.cloudfront.net"
-    },
-    {
-      "name": "a04x (45)",
-      "url": "http://45.228.233.222:8000/play/a04x/index.m3u8",
+      "name": "a0ar (181)",
+      "url": "http://181.78.211.244:8005/play/a0ar/index.m3u8",
       "resolution": "",
       "category": "INT",
       "logo": ""
     },
     {
-      "name": "a04v (45)",
-      "url": "http://45.228.233.222:8000/play/a04v/index.m3u8",
+      "name": "81599.ts (acaidopt)",
+      "url": "http://acaidopt.org:80/3llohwk4g9/kwf099q30o/81599.ts",
       "resolution": "",
       "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "a04y (45)",
-      "url": "http://45.228.233.222:8000/play/a04y/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "a04t (45)",
-      "url": "http://45.228.233.222:8000/play/a04t/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "a04z (45)",
-      "url": "http://45.228.233.222:8000/play/a04z/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "a0gv (45)",
-      "url": "http://45.228.233.222:8000/play/a0gv/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "beIN Sports 1 (edge02)",
-      "url": "http://edge02.cdn.omxx.net/live/tr/tr/unit/beIN_Sports_1/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=edge02.cdn.omxx.net"
-    },
-    {
-      "name": "a01u (177)",
-      "url": "http://177.10.184.60:8002/play/a01u/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "a078 (190)",
-      "url": "http://190.61.37.125:8000/play/a078/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "a00x (45)",
-      "url": "http://45.5.118.136:8888/play/a00x/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "a05g (168)",
-      "url": "http://168.228.44.241:9997/play/a05g/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "a076 (168)",
-      "url": "http://168.228.44.241:9997/play/a076/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=acaidopt.org:80"
     },
     {
       "name": "example.com (example)",
