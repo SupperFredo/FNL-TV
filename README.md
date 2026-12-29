@@ -1,15 +1,17 @@
 <div align="center">
 
-<img src="docs/icon-512.png" alt="Logo FNL TV" width="128" height="128" />
+<img src="docs/icon-512.png" alt="Logo FNL TV" width="136" height="136" />
 
 # FNL TV
 
-**Centre Multimédia Natif Multi-Écrans — Direct TV, Freebox LibVLC, IPTV, Replays 100 % Natifs, Résumés Foot, vStream, Moteur BurraTube v7.0.2 & Contrôle Vocal IA**
+**Centre Multimédia Natif Multi-Écrans — Direct TV, Freebox LibVLC, OQEE D-Pad TV, IPTV, Replays 100 % Natifs, Résumés Foot, vStream, Moteur BurraTube v7.0.2 & Contrôle Vocal IA**
 
 [![Version](https://img.shields.io/badge/Version-5.5.2%20(build%2078)-E50914?style=for-the-badge)](RELEASE_NOTES.md)
-[![Plateformes](https://img.shields.io/badge/Plateformes-Android%20%7C%20Android%20TV%20%7C%20Tesla%2015%22%20%7C%20iOS%20%7C%20Web-111827?style=for-the-badge)](#2-éditions-et-plateformes-supportées)
-[![Moteurs](https://img.shields.io/badge/Moteurs-ExoPlayer%20%7C%20LibVLC%203.6.5%20%7C%20BurraTube%20v7.0.2-1F2937?style=for-the-badge)](#1-présentation-générale)
-[![Éditions](https://img.shields.io/badge/APK-Ultime%20%26%20Light-0F766E?style=for-the-badge)](#11-installation-et-déploiement)
+[![Télécharger APK Ultime](https://img.shields.io/badge/APK%20Ultime-T%C3%A9l%C3%A9charger-0F766E?style=for-the-badge)](https://github.com/SupperFredo/FNL-TV/releases/latest/download/FNLTV-latest.apk)
+[![Télécharger APK Light](https://img.shields.io/badge/APK%20Light-T%C3%A9l%C3%A9charger-1D4ED8?style=for-the-badge)](https://github.com/SupperFredo/FNL-TV/releases/latest/download/FNLTV-light-latest.apk)
+[![Tesla 15"](https://img.shields.io/badge/Tesla%2015%22-Ouvrir-111827?style=for-the-badge)](https://supperfredo.github.io/FNL-TV/tesla.html)
+[![iOS PWA](https://img.shields.io/badge/iOS%20PWA-Ouvrir-111827?style=for-the-badge)](https://supperfredo.github.io/FNL-TV/ios.html)
+[![Web Desktop](https://img.shields.io/badge/Web%20Desktop-Ouvrir-111827?style=for-the-badge)](https://supperfredo.github.io/FNL-TV/)
 
 </div>
 
@@ -17,197 +19,272 @@
 
 ## Table des matières
 
-1. [Présentation générale](#1-présentation-générale)
-2. [Éditions et plateformes supportées](#2-éditions-et-plateformes-supportées)
-3. [Direct TV, Freebox, OQEE et TNT internationale](#3-direct-tv-freebox-oqee-et-tnt-internationale)
-4. [Moteur BurraTube v7.0.2 intégral (YouTube, Lives et VOD)](#4-moteur-burratube-v702-intégral-youtube-lives-et-vod)
-5. [Replays 100 % natifs et Résumés Foot sans publicité](#5-replays-100--natifs-et-résumés-foot-sans-publicité)
-6. [Cinéma, Séries, IPTV et vStream](#6-cinéma-séries-iptv-et-vstream)
-7. [Contrôle vocal total et traduction IA en direct](#7-contrôle-vocal-total-et-traduction-ia-en-direct)
-8. [Versions Tesla 15", iOS, Web et Cloudflare Worker v5.3](#8-versions-tesla-15-ios-web-et-cloudflare-worker-v53)
-9. [Synchronisation multi-appareils, Hub Dumps et mises à jour OTA](#9-synchronisation-multi-appareils-hub-dumps-et-mises-à-jour-ota)
-10. [Architecture technique du dépôt](#10-architecture-technique-du-dépôt)
-11. [Installation et déploiement](#11-installation-et-déploiement)
-12. [Dépannage rapide](#12-dépannage-rapide)
+1. [Accès directs et téléchargements](#acces-directs-et-telechargements)
+2. [Présentation générale et architecture des moteurs](#presentation-generale-et-architecture-des-moteurs)
+3. [Direct TV, Freebox LibVLC, OQEE et TNT internationale](#direct-tv-freebox-libvlc-oqee-et-tnt-internationale)
+4. [Moteur BurraTube v7.0.2 intégral (YouTube, Lives et VOD)](#moteur-burratube-v702-integral)
+5. [Replays 100 % natifs et Résumés Foot sans publicité](#replays-natifs-et-resumes-foot)
+6. [Cinéma, Séries, IPTV Xtream/M3U, vStream et Hors-ligne](#cinema-series-iptv-vstream-et-hors-ligne)
+7. [Contrôle vocal total et Traduction / Doublage IA en direct](#controle-vocal-et-traduction-ia)
+8. [Guide télécommande Android TV (D-Pad)](#guide-telecommande-android-tv)
+9. [Versions Tesla 15", iOS, Web et Cloudflare Worker v5.3](#versions-tesla-ios-web-et-cloudflare-worker)
+10. [Synchronisation multi-appareils, Hub Dumps et mises à jour OTA](#synchronisation-dumps-et-ota)
+11. [Architecture complète du dépôt](#architecture-complete-du-depot)
+12. [Déploiement, compilation GitHub Actions et dépôt privé](#deploiement-et-depot-prive)
+13. [Dépannage détaillé](#depannage-detaille)
 
 ---
 
-## 1. Présentation générale
+<a id="acces-directs-et-telechargements"></a>
+## 1. Accès directs et téléchargements
 
-**FNL TV** est un centre multimédia autonome conçu pour réunir, dans une seule interface sombre (*Racing Red*) adaptée au tactile comme à la télécommande D-Pad Android TV, l'ensemble des usages TV, Replay, Cinéma, Sport et YouTube sans publicité.
-
-L'application repose sur **trois moteurs de lecture natifs complémentaires** pour garantir une fluidité à **60 FPS** sans aucune redirection vers des applications externes :
-
-| Moteur | Technologie | Rôle dans FNL TV |
+| Plateforme / Édition | Lien direct | Appareils cibles et particularités |
 | :--- | :--- | :--- |
-| **Lecteur Principal** | Media3 ExoPlayer (décodage matériel) | Direct HLS/DASH, IPTV Xtream/M3U, VOD, Lives YouTube et Replays extraits par BurraTube. |
-| **Lecteur Multiposte** | LibVLC `3.6.5` (natif intégré) | Décodage matériel des 522 flux **RTSP Freebox** (MPEG-2 TS + audio MP2 `audio/mpeg-L2` / AC3) avec bascule auto UDP vers TCP. |
-| **Navigateur TV DRM** | `TvCursorWebBrowser` (Widevine DRM-Safe) | Accès intégré aux portails protégés (**OQEE / Free TV**, TF1+, M6+) avec navigation télécommande **D-Pad TV** et contrôles vidéo. |
+| **Android & Android TV (Ultime)** | [Télécharger FNLTV-latest.apk](https://github.com/SupperFredo/FNL-TV/releases/latest/download/FNLTV-latest.apk) | Smartphones, tablettes, Sony Google TV, Nvidia Shield. Inclut le moteur IA hors-ligne **Sherpa-ONNX** complet. |
+| **Android TV faible RAM (Light)** | [Télécharger FNLTV-light-latest.apk](https://github.com/SupperFredo/FNL-TV/releases/latest/download/FNLTV-light-latest.apk) | Box et téléviseurs à mémoire limitée. Allégé des modèles IA lourds, conserve 100 % des chaînes, LibVLC, Replays et BurraTube. |
+| **Tesla 15" (Navigateur embarqué)** | [Ouvrir FNL TV Tesla](https://supperfredo.github.io/FNL-TV/tesla.html) | Interface dédiée grand écran 15", mot de passe IPTV en clair, chargement Xtream séquentiel anti-saturation RAM. |
+| **iOS / iPadOS (PWA Safari)** | [Ouvrir FNL TV iOS](https://supperfredo.github.io/FNL-TV/ios.html) | Application web installable sur l'écran d'accueil avec moteur multi-relais pour playlists M3U et IPTV. |
+| **Web Desktop (PC / Mac)** | [Ouvrir FNL TV Web](https://supperfredo.github.io/FNL-TV/) | Accès direct depuis tout navigateur moderne. |
+| **Proxy Cloudflare Worker v5.3** | [Voir cloudflare_hls_proxy.js](docs/cloudflare_hls_proxy.js) | Script Worker à déployer sur Cloudflare pour débloquer IPTV Xtream, M3U et HLS sur Tesla, iOS et Web. |
+| **Toutes les Releases & Notes** | [Releases GitHub](https://github.com/SupperFredo/FNL-TV/releases) · [RELEASE_NOTES.md](RELEASE_NOTES.md) | Historique complet des versions et suivi des builds dans [GitHub Actions](https://github.com/SupperFredo/FNL-TV/actions). |
 
 ---
 
-## 2. Éditions et plateformes supportées
+<a id="presentation-generale-et-architecture-des-moteurs"></a>
+## 2. Présentation générale et architecture des moteurs
 
-| Support | Livrable | Caractéristiques |
+**FNL TV** est un centre multimédia autonome conçu pour unifier dans une seule interface sombre (*Racing Red*) — fluide au tactile comme à la télécommande Android TV — le Direct TV, la Freebox, l'IPTV, les Replays officiels, les Résumés Foot, le Cinéma/Séries (vStream & VOD) et YouTube sans publicité.
+
+L'application combine **quatre moteurs spécialisés** pour éviter toute redirection vers des applications tierces :
+
+| Moteur | Technologie | Rôle précis |
 | :--- | :--- | :--- |
-| **Android & Android TV (Ultime)** | `FNLTV-latest.apk` (`full`) | Smartphones, tablettes et Android TV performantes (Sony, Shield, Google TV). Inclut le moteur IA hors-ligne **Sherpa-ONNX** complet. |
-| **Android TV faible RAM (Light)** | `FNLTV-light-latest.apk` (`light`) | Box et téléviseurs à mémoire limitée. Allégé des modèles IA lourds tout en conservant 100 % des chaînes, Replays, LibVLC et BurraTube. |
-| **Tesla 15" (Navigateur embarqué)** | `docs/tesla.html` | Interface dédiée grand écran 15", saisie mot de passe IPTV en clair, chargement Xtream séquentiel anti-saturation RAM. |
-| **iOS / iPadOS (PWA Safari)** | `docs/ios.html` | Web App installable sur l'écran d'accueil avec moteur multi-relais pour playlists M3U et IPTV. |
-| **Web Desktop** | `docs/index.html` | Accès direct depuis tout navigateur PC ou Mac. |
+| **Lecteur Principal Live & VOD** | Media3 ExoPlayer (`TripleEnginePlayer`) | Décodage matériel 60 FPS pour HLS (`.m3u8`), DASH (`.mpd`), MP4, IPTV Xtream/M3U, Lives YouTube, Résumés Foot et Replays natifs. |
+| **Lecteur Multiposte RTSP** | LibVLC `3.6.5` (`LibVlcRtspPlayer`) | Décodage matériel natif des **522 flux RTSP Freebox** (MPEG-2 TS + pistes audio MP2 `audio/mpeg-L2` / AC3) avec bascule automatique UDP vers TCP. |
+| **Extracteur YouTube & Replays** | BurraTube v7.0.2 (`YouTubeNativeStreamExtractor`) | Extraction 4-Tiers (WebView capture + HTML cookies + InnerTube 5 clients) alimentant directement ExoPlayer sans publicité avec SponsorBlock natif. |
+| **Navigateur TV DRM-Safe** | `TvCursorWebBrowser` | Accès Widevine intégré aux portails protégés (**OQEE / Free TV**, TF1+, M6+) avec mode télécommande **D-Pad TV** (focus tuile par tuile). |
 
 ---
 
-## 3. Direct TV, Freebox, OQEE et TNT internationale
+<a id="direct-tv-freebox-libvlc-oqee-et-tnt-internationale"></a>
+## 3. Direct TV, Freebox LibVLC, OQEE et TNT internationale
 
 ### Freebox Multiposte 100 % natif (522 chaînes sans compte)
-- **Détection locale automatique** du serveur `mafreebox.freebox.fr` sur le réseau Wi-Fi de la Freebox.
-- **Lecture native LibVLC (`LibVlcRtspPlayer`)** : prise en charge native des flux `rtsp://mafreebox.freebox.fr` sans compte Freebox et sans lecteur externe, avec bascule automatique **UDP vers TCP** après 6,5 secondes si le réseau filtre l'UDP.
-- **Logos HD universels (`ChannelLogoResolver`)** : attribution automatique des logos officiels HD sur les 522 chaînes Freebox, incluant toutes les déclinaisons *France 3 Régions* et *BFM Régions*.
+- **Détection réseau locale automatique** : repère automatiquement `mafreebox.freebox.fr` sur le Wi-Fi de la Freebox (testé sur Freebox Server Mini, Pop, Delta, Ultra) et charge la playlist Multiposte complète.
+- **Décodage matériel LibVLC (`org.videolan.android:libvlc-all:3.6.5`)** : lit directement les flux `rtsp://mafreebox.freebox.fr` sans compte Freebox et sans lecteur externe. Si le réseau local filtre l'UDP, le lecteur bascule automatiquement en **TCP au bout de 6,5 secondes**.
+- **Logos HD universels (`ChannelLogoResolver`)** : la playlist Freebox ne contenant aucun attribut `tvg-logo`, FNL TV résout et applique automatiquement les logos officiels HD sur les 522 chaînes (incluant toutes les déclinaisons *France 3 Régions*, *BFM Régions*, chaînes info, sport et cinéma).
 
-### Pont automatique IPTV (`IPTV`)
-- Les chaînes exclues par Free du Multiposte non chiffré (**TF1, M6, W9, TMC, TFX, 6ter, Gulli, CSTAR, Chérie 25, TF1 Séries Films, LCI**) ainsi que les chaînes sportives (**Sport TV 1–6, RMC Sport, beIN SPORTS 1–3, Canal+ Foot, DAZN**) basculent automatiquement en **Source #1 IPTV** (ExoPlayer natif) dès qu'un compte Xtream ou une playlist M3U est connecté.
+### Pont automatique IPTV 100 % natif
+- Free exclut contractuellement certains groupes du Multiposte RTSP non chiffré. Dès qu'un compte **Xtream Codes** ou une playlist **M3U** est connecté, FNL TV injecte automatiquement un flux natif en **Source #1 IPTV** (ExoPlayer) sur :
+  - **TNT FR exclue du Multiposte** : TF1, M6, W9, TMC, TFX, 6ter, Gulli, CSTAR, Chérie 25, TF1 Séries Films, LCI.
+  - **Bouquets Sports** : Sport TV 1 à 6, RMC Sport, beIN SPORTS 1 à 3, Canal+ Foot, DAZN.
+- Résultat : à la maison, la TNT publique passe en **Freebox LibVLC HD** et TF1/M6/Sport basculent automatiquement en **IPTV natif** sans quitter le lecteur principal.
 
 ### OQEE / Free TV intégré et mode télécommande `D-Pad TV`
-- **Suppression du mur Play Store** : mode Desktop Chrome forcé automatiquement sur `oqee.tv` et `tv.free.fr` (y compris sur smartphone) avec spoof `DOCUMENT_START_SCRIPT` complet (`navigator.userAgentData`, `platform`, `maxTouchPoints`).
-- **Exclusion DNS / AdBlock** : les domaines `oqee.tv`, `oqee.net`, `tv.free.fr`, `auth.free.fr` et `subscribe.free.fr` sont exclus du tunnel `DNS ON` (DoH) pour éliminer les erreurs `api_internal_error` lors de l'authentification Freebox.
-- **Compte optionnel** : mémorisation et auto-remplissage disponibles dans **Réglages > Comptes Diffuseurs**.
-- **Navigation `D-Pad TV` sur Android TV** : activée par défaut sur OQEE, les flèches sautent directement de tuile en tuile avec halo de focus haute visibilité (blanc + rouge), bascule automatique en mode Clavier sur les champs de saisie, contrôles vidéo (**Play/Pause**, **-15 s / +15 s**, **Gauche/Droite/OK** en plein écran) et touche **Menu** pour alterner entre `D-Pad TV`, `Souris` et `Clavier`.
+- **Suppression du mur Play Store** : `oqee.tv` et `tv.free.fr` forcent automatiquement le **Mode PC (Desktop Chrome)** même sur smartphone, couplé à un spoof `DOCUMENT_START_SCRIPT` complet (`navigator.platform = Win32`, `maxTouchPoints = 0`, `navigator.userAgentData.mobile = false` avec `getHighEntropyValues()` et `toJSON()`).
+- **Correction `api_internal_error`** : les domaines `oqee.tv`, `oqee.net`, `tv.free.fr`, `auth.free.fr`, `subscribe.free.fr` et `free.fr` sont automatiquement classés **DRM-Safe** et exclus du tunnel `DNS ON` (DoH) et du bloqueur réseau pour préserver les redirections OAuth et les cookies de session.
+- **Compte optionnel** : mémorisation et auto-remplissage des identifiants Freebox dans **Réglages > Comptes Diffuseurs**.
+- **Mode `D-Pad TV` natif** : activé par défaut sur Android TV dans OQEE, les flèches sautent de tuile en tuile avec halo blanc/rouge haute visibilité et centrage automatique ; les champs de saisie basculent automatiquement en mode Clavier.
 
-### TNT internationale
-- **France (FR)** : Freebox LibVLC + flux publics vérifiés + pont IPTV.
-- **Portugal (PT)** : intégration complète **`LITUATUI/M3UPT`** avec chaînes nationales, régionales et sportives.
-- **Espagne (ES)** : intégration complète **`TDTChannels`** (`tv.m3u8`, `tv.json`, EPG `TV.xml.gz`) et `Free-TV` avec dédoublonnage et fusion des flux.
+### TNT internationale complète
+- **France (FR)** : Freebox Multiposte (522 chaînes), flux publics vérifiés et pont IPTV.
+- **Portugal (PT)** : intégration complète de **`LITUATUI/M3UPT`** (chaînes nationales, régionales, info et sport) + raccourci 1-clic dans le gestionnaire M3U.
+- **Espagne (ES)** : intégration complète de **`TDTChannels`** (`tv.m3u8`, `tv.json`, EPG `TV.xml.gz`) et `Free-TV` avec dédoublonnage, fusion multi-sources et bouton 1-clic dans l'onglet `ES`.
 
 ---
 
+<a id="moteur-burratube-v702-integral"></a>
 ## 4. Moteur BurraTube v7.0.2 intégral (YouTube, Lives et VOD)
 
-Le moteur **BurraTube v7.0.2** est intégré de manière unifiée pour **YouTube Sans Pub**, les **Lives YouTube du Direct TV**, les **Résumés Foot** et tous les **Replays `yt_vid://`**.
+Le moteur **BurraTube v7.0.2** unifie la lecture de **YouTube Sans Pub**, des **Lives YouTube du Direct TV**, des **Résumés Foot** et de tous les **Replays `yt_vid://`**.
 
-- **Extracteur 4-Tiers (`YouTubeNativeStreamExtractor`)** :
-  - **Tier 0** : capture directe des manifestes HLS/DASH depuis la session WebView active.
-  - **Tier 1 & Tier 2** : extraction HTML `m.youtube.com` et `www.youtube.com` avec cookies de session et cookie européen `SOCS`.
-  - **Tier 3** : cascade InnerTube 5 clients (**`IOS 20.10.4`**, **`ANDROID_VR 1.65.10`**, **`TVHTML5_SIMPLY_EMBEDDED_PLAYER 2.0`**, `ANDROID`, `WEB_EMBED`) avec transmission du **User-Agent exact à ExoPlayer** et **secours automatique HLS vers DASH**.
-- **Optimisation Android TV (`YouTubeTvScreen`, `YouTubeAdFreeEngine`)** :
-  - User-Agent Android TV **`Cobalt/26 Starboard/17`** (`com.google.android.youtube.tv/6.36.300`) avec bascule automatique en UA Mobile propre sur `accounts.google.com`.
-  - Injection précoce **`DOCUMENT_START_SCRIPT` à `t = 0 ms`** (`androidx.webkit:webkit:1.12.1`) : déblocage 1080p/4K sans déformation du viewport, bouclier PiP / arrière-plan, garde codecs SDR 8-bit anti-écran-noir (**`Sans AV1`**, **`H.264 Strict`**, **`30 FPS Max`**).
-  - Filtre AdBlock réseau renvoyant un JSON propre `"{}"` sur les endpoints publicitaires.
-  - **Mode `BurraTube 60 FPS`** activable en un clic pour rediriger la lecture vers `ProVodExoPlayer` (décodage matériel 60 FPS).
-- **SponsorBlock natif et Return YouTube Dislike** : saut automatique des segments *Sponsor, Intro, Outro, Auto-promo, Rappel abonnement* directement dans `ProVodExoPlayer`.
-- **Lives YouTube enrichis** : la lecture des directs YouTube dans `HlsDashExoPlayer` débloque la **Traduction IA**, le **Doublage Vocal**, le **Boost Audio**, le **Cast** et l'**Enregistrement**.
+### Cascade d'extraction 4-Tiers (`YouTubeNativeStreamExtractor`)
+1. **Tier 0 (Capture session WebView)** : réutilise instantanément les manifestes HLS/DASH interceptés pendant la navigation.
+2. **Tier 1 (`m.youtube.com` + cookies)** : extraction HTML mobile avec cookies de session actifs et cookie de consentement européen `SOCS`.
+3. **Tier 2 (`www.youtube.com` + cookies)** : extraction HTML desktop avec cookies et `SOCS`.
+4. **Tier 3 (InnerTube 5 clients v7.0.2)** : cascade **`IOS 20.10.4`** -> **`ANDROID_VR 1.65.10`** -> **`TVHTML5_SIMPLY_EMBEDDED_PLAYER 2.0`** -> **`ANDROID`** -> **`WEB_EMBEDDED_PLAYER`**.
+- **Transmission stricte du User-Agent** : le User-Agent exact du client ayant réussi l'extraction est transmis à ExoPlayer pour éviter les erreurs HTTP 403.
+- **Secours automatique HLS vers DASH** : si un manifeste HLS échoue, ExoPlayer bascule automatiquement sur le flux DASH correspondant.
+
+### Optimisations Android TV & YouTube Sans Pub
+- **User-Agent TV authentique** : **`Cobalt/26 Starboard/17`** (`com.google.android.youtube.tv/6.36.300`) pour débloquer l'interface TV fluide et les flux 1080p60/4K60, avec bascule automatique en UA Mobile propre sur `accounts.google.com` pour la connexion Google.
+- **Injection précoce à `t = 0 ms` (`DOCUMENT_START_SCRIPT`)** : via `androidx.webkit:webkit:1.12.1`, injecté avant le chargement du JavaScript YouTube :
+  - **Déblocage 1080p / 4K** sur Android TV sans déformer le viewport.
+  - **Bouclier PiP et arrière-plan** empêchant YouTube de mettre la vidéo en pause lors du changement de focus ou d'écran éteint.
+  - **Garde codecs SDR 8-bit anti-écran-noir** réglable dans les paramètres YouTube : **`Sans AV1`** (bloque l'AV1 logiciel), **`H.264 Strict`** (force le décodage matériel H.264) et **`30 FPS Max`** (pour TV à faible puissance).
+- **AdBlock réseau JSON propre** : renvoie un JSON vide `"{}"` sur les endpoints publicitaires (`/get_midroll_info`, `ad_break`, `/api/stats/ads`) au lieu d'une erreur réseau, évitant les plantages silencieux du lecteur.
+- **Pilule `BurraTube 60 FPS`** : activable en 1 clic dans la barre YouTube pour ouvrir toute vidéo directement dans `ProVodExoPlayer` (60 FPS matériel) puis revenir sur la grille au bouton Retour.
+- **SponsorBlock natif & Return YouTube Dislike** : saut automatique des segments *Sponsor, Intro, Outro, Auto-promo, Rappel abo* directement dans `ProVodExoPlayer` avec notification discrète, et affichage du compteur de dislikes.
+- **Lives YouTube enrichis** : les chaînes Direct TV en source YouTube passent dans `HlsDashExoPlayer`, débloquant la **Traduction IA**, le **Doublage Vocal**, le **Boost Audio**, le **Cast** et l'**Enregistrement**.
 
 ---
 
+<a id="replays-natifs-et-resumes-foot"></a>
 ## 5. Replays 100 % natifs et Résumés Foot sans publicité
 
-### Onglet dédié `Résumés Foot`
-- **Compétitions en français** : *Tous*, *Ligue des Champions (UCL)*, *Europa League (UEL)*, *Premier League (PL)*, *Mondial / Euro / Ligue des Nations (Équipe de France)* et *Ligue 1 & France*.
-- **Filtrage strict par fraîcheur** : sélecteur **`48h`**, **`7 jours`**, **`14 jours`** (par défaut) ou **`30 jours`**, tri chronologique décroissant, exclusion stricte des Shorts, jeux vidéo et autres sports.
-- **Sources officielles** : flux Atom RSS français (*Canal+ Sport/Foot, beIN SPORTS FR, RMC Sport, TF1/Téléfoot, FFF, L'Équipe, DAZN FR*) complétés par une recherche YouTube filtrée *Cette semaine* en français. Lecture **sans publicité** en ExoPlayer 60 FPS.
+### Onglet dédié `Résumés Foot` (Français, Récents uniquement & Sans Pub)
+- **Compétitions filtrables** : `Tous`, `Ligue des Champions (UCL)`, `Europa League & Conférence (UEL)`, `Premier League (PL)`, `Mondial · Euro · Nations` (Équipe de France, Coupe du Monde, Euro, Ligue des Nations) et `Ligue 1 & France`.
+- **Fraîcheur garantie** : sélecteur de période **`48h`**, **`7 jours`**, **`14 jours`** (par défaut) et **`30 jours`** basé sur la date réelle de publication, tri chronologique du plus récent au plus ancien (*Il y a 2h, Hier, Il y a 3j*).
+- **Sources officielles FR** : combine les flux Atom RSS de *Canal+ Sport FR, Canal+ Foot, beIN SPORTS France, RMC Sport, TF1/Téléfoot, Équipe de France FFF, L'Équipe, Ligue 1, DAZN FR* avec une recherche YouTube filtrée *Cette semaine* en français.
+- **Filtrage strict** : exclut automatiquement les Shorts, jeux vidéo (EA FC / FIFA / eFootball), pronostics et autres sports (rugby, F1, MotoGP, NBA, UFC, tennis, cyclisme, NHL). Lecture directe en **ExoPlayer 60 FPS sans pub**.
 
-### Catch-Up TV et Freebox Replay natifs
-- **APIs natives réparées (`CatchUpTvEngine`)** : `france.tv` (taxonomies complètes + secours HTML), `TF1+` (Next.js RSC + liens directs), `M6+` (multi-services `6play/m6/w9/6ter/gulli`), `ARTE`, `Play RTS`, `RTVE`, `3Cat`, `RTP`.
-- **Garantie anti-`(0)` sans publicité** : complétion automatique par des replays officiels français natifs dès qu'une API renvoie moins de 6 épisodes.
-- **Freebox Replay natif (`FreeboxReplayCatalog`, `FreeboxReplayScreen`)** : 55 services avec vrais logos HD, aucune redirection vers des apps externes, et 6 dossiers natifs supplémentaires (*LCP / Public Sénat, Info, INA / TV5MONDE Docs, Jeunesse, Sport, RTBF Auvio*).
-- **Grilles TV zéro lag** : suppression des animations `.scale()`, miniatures Coil downsamplées `280×158` en `RGB_565` sur Android TV.
+### Catch-Up TV et Freebox Replay 100 % natifs
+- **Endpoints natifs réparés (`CatchUpTvEngine`)** :
+  - **`france.tv`** : chemin complet de taxonomie (`/taxonomies/<chaine>_<slug>/contents`) + secours HTML `/toutes-les-videos/` + extraction `si_id`, `video_id` et `factory_id`.
+  - **`TF1+`** : extraction Next.js App Router (RSC) + liens vidéo directs `/videos/...-<id>.html` + nettoyage du titre pour la recherche complémentaire.
+  - **`M6+`** : en-tête `x-customer-name: m6web` et interrogation multi-services (`6play`, `m6`, `w9`, `6ter`, `gulli`).
+  - **Internationaux** : ARTE HD, Play RTS, RTVE, 3Cat, RTP Play.
+- **Garantie anti-`(0)`** : dès qu'une API officielle renvoie moins de 6 épisodes, le moteur complète automatiquement avec des replays français officiels natifs (`yt_vid://`, hors Shorts) lus sans publicité dans ExoPlayer.
+- **Freebox Replay natif (`FreeboxReplayCatalog`, `FreeboxReplayScreen`)** : 55 services avec **vrais logos HD**, zéro redirection vers des applications externes, et 6 dossiers natifs ajoutés (*LCP / Public Sénat, France 24 / Euronews / BFM Business, INA / TV5MONDE Docs, Okoo / Gulli Jeunesse, Sport en France / Eurosport, RTBF Auvio*).
+- **Fluidité Android TV** : suppression des animations `.scale()` et `.focusable()` redondants, miniatures Coil downsamplées `280×158` en `RGB_565`.
 
 ---
 
-## 6. Cinéma, Séries, IPTV et vStream
+<a id="cinema-series-iptv-vstream-et-hors-ligne"></a>
+## 6. Cinéma, Séries, IPTV Xtream/M3U, vStream et Hors-ligne
 
-- **IPTV Xtream Codes & M3U (`GlobalIptvUniverseEngine`)** : gestion multi-comptes Live TV, Films VOD et Séries, recherche globale, favoris synchronisés sur chaque affiche et sous-filtre `Favoris` dans le Live.
+- **IPTV Xtream Codes & M3U (`GlobalIptvUniverseEngine`)** : gestion multi-comptes (Direct TV, Films VOD, Séries), recherche unifiée, bouton Favoris sur chaque affiche, sous-filtre `Favoris` dans le Live et synchronisation multi-appareils.
 - **vStream intégré (`KodiPluginEngine`)** :
-  - **Films & Séries** : scraping multi-sites FR actifs (*Coflix, Cpasmieux, French-stream, WiFlix...*) avec découverte automatique des catégories réelles.
-  - **Directs TV vStream** : flux HTTPS vérifiés et bouquets maintenus (*Free-TV, TDTChannels, M3UPT*) affichés sur plaque logo HD dédiée.
-  - **Replays TV vStream** : onglet dédié branché sur les catégories `DOCS`, `ANIMATION` et `SERIES`.
-- **Médias locaux et hors-ligne** : lecture de fichiers locaux (`LocalMediaEngine`) et téléchargement de replays pour lecture sans connexion (`OfflineReplayManager`).
+  - **Films & Séries** : scraping multi-sites FR actifs (*Coflix, Cpasmieux, French-stream, WiFlix...*) avec découverte dynamique des URLs de catégories réelles (`ACTION`, `SERIES`, `ANIMATION`, `DOCS`, `HORROR`, `THRILLER`...).
+  - **Directs TV vStream** : remplacement de l'ancien script obsolète par un bouquet de flux HTTPS vérifiés et les listes maintenues (*Free-TV, TDTChannels, M3UPT*) affichés sur plaque logo HD dédiée.
+  - **Replays TV vStream** : pilule dédiée à côté de `Directs TV` dans **Ciné > vStream**, branchée sur les catégories `DOCS`, `ANIMATION` et `SERIES`.
+- **Médias locaux et téléchargements hors-ligne** : lecture des vidéos stockées sur l'appareil (`LocalMediaEngine`) et gestionnaire de téléchargement de replays hors-ligne (`OfflineReplayManager`).
 
 ---
 
-## 7. Contrôle vocal total et traduction IA en direct
+<a id="controle-vocal-et-traduction-ia"></a>
+## 7. Contrôle vocal total et Traduction / Doublage IA en direct
 
 ### Contrôle vocal total (Moteur local 0 ms + Routeur Gemini IA)
-- **Moteur local instantané (fonctionne sans clé API)** :
-  - *Zapping et lecteur* : « Mets TF1 », « Chaîne 6 », « Chaîne suivante / précédente », « Source suivante », « Format / Zoom », « Boost audio », « Veille 30 minutes », « Enregistre 60 minutes », « Mise à jour ».
-  - *Organisation des chaînes* : « Mets TF1 en position 1 », « Échange la 2 et la 5 », « Ajoute aux favoris », « Retire des favoris ».
-  - *Navigation et synchro* : « Ouvre Résumés Foot / Replay / Ciné / Guide / Réglages », « Synchronise », « Envoie mon appareil ».
-- **Routeur Gemini IA multi-actions** : si une clé API Gemini est renseignée dans les réglages, interprète les phrases naturelles et exécute plusieurs actions en chaîne (*« Mets Canal+ Foot en 2, ajoute-la aux favoris et synchronise »*) avec gestion Anti-429.
+Accessible depuis l'accueil, le lecteur Live et la télécommande Android TV (avec saisie texte directe disponible sur mobile).
+
+| Catégorie | Exemples de commandes locales (0 ms, sans clé API) |
+| :--- | :--- |
+| **Zapping & lecteur** | « Mets TF1 », « Chaîne 6 », « Chaîne suivante / précédente », « Dernière chaîne », « Source suivante », « Lien de secours », « Format / Zoom », « Boost audio », « Veille 30 minutes », « Enregistre 60 minutes », « Ferme » |
+| **Ordre & favoris** | « Mets TF1 en position 1 », « Monte Sport TV 1 en haut », « Échange la 2 et la 5 », « Ajoute aux favoris », « Retire TF1 des favoris » |
+| **Navigation & système** | « Ouvre Direct / Guide / Matchs Sports / Ciné / Replay / Résumés Foot / IPTV / YouTube / Réglages », « Cherche [titre] dans Ciné / Replay », « Synchronise », « Envoie mon appareil », « Mise à jour » |
+| **Multi-actions Gemini IA** | *(Avec clé API Gemini)* : « Mets Canal+ Foot en numéro 2, ajoute-la aux favoris et synchronise » (exécution en chaîne avec rotation multi-clés et Anti-429). |
 
 ### Traduction et doublage vocal en direct
-- **Capture audio PCM temps réel** (`LiveAudioTapProcessor`) directement depuis ExoPlayer.
-- **Traduction et doublage** via Gemini Live, TTS Android neuronal HD ou moteur hors-ligne **Sherpa-ONNX** (Édition Ultime), avec atténuation automatique du volume original (*ducking*).
+- **Capture audio PCM temps réel** (`LiveAudioTapProcessor`) directement depuis le pipeline audio ExoPlayer.
+- **Moteurs vocaux** : Gemini Live Interpreter, TTS Android neuronal HD local, ou moteur hors-ligne **Sherpa-ONNX** (Édition Ultime : packs VITS / Kokoro) avec atténuation automatique du son original (*ducking*).
 
 ---
 
-## 8. Versions Tesla 15", iOS, Web et Cloudflare Worker v5.3
+<a id="guide-telecommande-android-tv"></a>
+## 8. Guide télécommande Android TV (D-Pad)
 
-- **Chargement Xtream séquentiel en 4 étapes** : authentification et détection automatique du port HTTPS (`server_info.https_port`) -> Direct TV en priorité -> Films VOD -> Séries en arrière-plan. Élimine les erreurs `0 chaînes`, les rejets `429` et la saturation mémoire sur Tesla.
-- **Secours automatique `get.php`** : bascule sur `get.php?type=m3u_plus&output=m3u8` si l'API JSON est vide, et accepte le collage direct d'une URL `get.php`.
-- **Mot de passe IPTV en clair** : champ visible (`type="text"`) sur Tesla et Web/iOS pour vérifier la saisie sans erreur.
-- **Cloudflare Worker Proxy v5.3 (`docs/cloudflare_hls_proxy.js`)** :
-  - Envoie `User-Agent: VLC/3.0.20` aux serveurs Xtream/IPTV.
-  - Transmet l'en-tête `Range` pour l'avance rapide dans les films VOD.
-  - Réécrit uniquement les vrais manifests HLS (`#EXT-X-`) sans corrompre les playlists M3U.
-- **Dépôt privé compatible** : publiable gratuitement via **Cloudflare Pages** (dossier `docs/`) tout en conservant le dépôt GitHub en privé.
-
----
-
-## 9. Synchronisation multi-appareils, Hub Dumps et mises à jour OTA
-
-- **Synchronisation sélective (`GitHubSyncManager`)** : synchronise l'ordre des chaînes Direct (`custom_order` horodaté), les favoris Direct / IPTV / Ciné, les profils et les liaisons d'appareils entre Android, Android TV, Tesla, iOS et Web.
-- **Hub Dumps Multi-Appareils (`docs/data/device_dumps.json`)** :
-  - Journal de crash persistant (`UncaughtExceptionHandler` vers `last_crash.txt`).
-  - Jusqu'à **16 dumps** conservés (2 par appareil, commit `sync:` ne déclenchant aucun build APK) avec badge **`CRASH`** automatique.
-  - Consultation sur Mobile et TV via 2 onglets (**`Cet appareil`** / **`Tous appareils`**) : Ouvrir, Copier, Partager en `.txt` ou Supprimer.
-- **Mises à jour automatiques OTA (`AppUpdater`)** :
-  - Vérification et téléchargement automatiques en arrière-plan au démarrage (dépôt public ou privé via PAT, sélection automatique Ultime / Light).
-  - **Zéro interruption pendant la lecture** : l'APK reste prêt en cache avec un badge discret.
-  - **100 % désactivable** dans **Réglages** (2 interrupteurs dédiés + bouton *Plus tard*).
+| Contexte | Touches télécommande | Action |
+| :--- | :--- | :--- |
+| **Grilles & menus FNL TV** | Flèches + OK | Navigation haute visibilité (bordure blanche `2.5 dp`, fond contrasté, sans `.scale()`). |
+| **Lecteur Live / VOD** | Haut / Bas ou CH+ / CH- | Zapping chaîne précédente / suivante ou ouverture de la liste des chaînes. |
+| **OQEE / Free TV (Mode `D-Pad TV`)** | Flèches + OK | Saut direct de tuile en tuile (halo blanc + rouge) et lancement de la chaîne. |
+| **OQEE / Free TV (Champs login)** | OK sur un champ texte | Bascule automatique en mode **Clavier** pour ouvrir le clavier Android TV. |
+| **OQEE / Free TV (Lecture vidéo)** | Play/Pause, Rewind, Fast-Forward | Lecture/pause, recul -15 s et avance +15 s (en plein écran : OK = Play/Pause, Gauche/Droite = ±10 s). |
+| **OQEE / Free TV (Changement mode)** | Touche **Menu** | Alterne instantanément entre **`D-Pad TV`**, **`Souris`** (curseur virtuel) et **`Clavier`**. |
 
 ---
 
-## 10. Architecture technique du dépôt
+<a id="versions-tesla-ios-web-et-cloudflare-worker"></a>
+## 9. Versions Tesla 15", iOS, Web et Cloudflare Worker v5.3
+
+### Améliorations IPTV Tesla, iOS & Web
+- **Chargement Xtream séquentiel en 4 étapes** :
+  1. Authentification `player_api.php` + détection automatique du port HTTPS (`server_info.https_port`) et affichage clair des erreurs éventuelles.
+  2. Chargement du **Direct TV en priorité** (avec secours automatique `get.php?type=m3u_plus&output=m3u8` si l'API JSON renvoie 0 chaîne).
+  3. Chargement des **Films VOD** puis des **Séries** en arrière-plan avec plafonds mémoire adaptés au navigateur Chromium Tesla.
+- **Mot de passe en clair** : les champs mot de passe IPTV sur Tesla (`#xtPass`) et Web/iOS (`#fphXtPass`) sont affichés en clair (`type="text"`).
+- **Collage direct `get.php`** : accepte une URL `get.php` complète directement dans le champ Serveur.
+
+### Cloudflare Worker Proxy v5.3 ([docs/cloudflare_hls_proxy.js](docs/cloudflare_hls_proxy.js))
+- Envoie `User-Agent: VLC/3.0.20` sur les requêtes Xtream/IPTV pour éviter les rejets anti-navigateur.
+- Transmet l'en-tête HTTP `Range` pour permettre l'avance rapide dans les films VOD.
+- Réécrit uniquement les vrais manifests HLS (`#EXT-X-`) sans corrompre les playlists M3U de chaînes.
+- Branché sur Tesla, Web et les playlists M3U d'`ios.html`.
+
+### Matrice de compatibilité (APK Android vs Navigateurs + Cloudflare)
+
+| Module | Android / Android TV (APK) | Tesla 15" / iOS / Web + Cloudflare |
+| :--- | :---: | :---: |
+| **Direct TV FNL-TV & M3U publics** (TDTChannels, M3UPT, Free-TV) | 100 % natif | Oui, partout |
+| **IPTV Xtream Codes & M3U** (Live, VOD, Séries) | 100 % natif | Oui, partout *(selon filtrage IP fournisseur)* |
+| **Catch-Up sans DRM** (ARTE, RTS, 3Cat, RTVE, france.tv) | 100 % natif | Oui, partout |
+| **Sync Multi-Appareils, Favoris, Guide & Matchs** | 100 % natif | Oui, partout |
+| **vStream Films & Séries** (hébergeurs liés à l'IP + anti-bot) | 100 % natif | Non (nécessite relais résidentiel) |
+| **Freebox 522 chaînes RTSP** (`mafreebox.freebox.fr`) | 100 % natif (Wi-Fi Freebox) | Non (protocole RTSP local) |
+
+---
+
+<a id="synchronisation-dumps-et-ota"></a>
+## 10. Synchronisation multi-appareils, Hub Dumps et mises à jour OTA
+
+### Synchronisation multi-appareils sélective (`GitHubSyncManager`)
+- Synchronise via GitHub (dépôt public ou privé avec PAT) : l'ordre personnalisé des chaînes Direct (`custom_order` horodaté), les favoris Direct, les favoris **IPTV** (Live, Films, Séries), les favoris **Ciné** et les profils liés entre Android, Android TV, Tesla, iOS et Web.
+
+### Hub Dumps Multi-Appareils (`docs/data/device_dumps.json`)
+- **Journal de crash persistant** : un `UncaughtExceptionHandler` enregistre automatiquement toute erreur fatale dans `last_crash.txt` (avec les 25 derniers événements) et l'inclut en tête du dump suivant.
+- **Stockage non destructif** : conserve jusqu'à **16 dumps** (2 par appareil, identifiés par Nom, Profil, Modèle, Version, Date/Heure et badge **`CRASH`**) avec commit préfixé `sync:` ne déclenchant aucune compilation APK.
+- **Consultation Mobile & TV** : dans **Réglages > Dump Logs & Diagnostic**, deux onglets (**`Cet appareil`** et **`Tous appareils`**) permettent d'**Ouvrir**, **Copier**, **Partager en `.txt`** (`fnltv_dump_<appareil>.txt`) ou **Supprimer** le dump de n'importe quel appareil.
+
+### Mises à jour automatiques OTA (`AppUpdater`)
+- Vérifie automatiquement les nouvelles releases GitHub au démarrage (dépôt public ou privé via PAT, détection automatique de l'édition **Ultime** ou **Light**) et télécharge l'APK en arrière-plan.
+- **Zéro interruption** : si une vidéo est en cours de lecture, la fenêtre de mise à jour ne s'ouvre pas par-dessus ; l'APK reste prêt avec un badge discret en haut de l'écran.
+- **100 % désactivable** : deux interrupteurs dédiés dans **Réglages** (*Mise à jour auto au démarrage* et *Téléchargement & installation auto*) + bouton *Plus tard* mémorisant la version ignorée.
+
+---
+
+<a id="architecture-complete-du-depot"></a>
+## 11. Architecture complète du dépôt
 
 ```text
 FNL-TV/
 ├── android/
 │   └── app/src/
-│       ├── full/java/com/fnltv/app/ai/     # Moteur IA hors-ligne Sherpa-ONNX (Ultime)
-│       ├── light/java/com/fnltv/app/ai/    # Stubs légers sans modèles IA (Light)
+│       ├── full/java/com/fnltv/app/ai/     # Moteur IA hors-ligne Sherpa-ONNX (Édition Ultime)
+│       ├── light/java/com/fnltv/app/ai/    # Stubs légers sans modèles IA (Édition Light)
 │       └── main/java/com/fnltv/app/
-│           ├── accounts/                   # Comptes diffuseurs (TF1+, M6+, OQEE/Free TV)
-│           ├── adblock/                    # AdBlockEngine & règles DRM-Safe
-│           ├── ai/                         # BurraAiEngine, GeminiLive, LiveVoiceDubber, Diagnostics
-│           ├── cast/                       # CastManager & serveur HTTP local
-│           ├── data/                       # Catalog, CatchUpTv, FootHighlights, Freebox, IPTV, vStream, Logos
-│           ├── player/                     # TripleEnginePlayer, LibVlcRtspPlayer, TvCursorWebBrowser
-│           ├── sync/                       # GitHubSyncManager (Sync multi-appareils & Hub Dumps)
-│           ├── ui/                         # Interface Jetpack Compose (BurraApp, ViewModel, Cine, Replay, Foot)
+│           ├── accounts/                   # BroadcasterAccountsManager (TF1+, M6+, OQEE/Free TV)
+│           ├── adblock/                    # AdBlockEngine (règles réseau, JSON propre, DRM-Safe)
+│           ├── ai/                         # BurraAiEngine, GeminiLiveInterpreter, LiveVoiceDubber, Diagnostics
+│           ├── cast/                       # CastManager & LocalCastHttpServer
+│           ├── data/                       # Catalog, CatchUpTv, ChannelLogoResolver, FootHighlights, Freebox, IPTV, vStream
+│           ├── offline/                    # OfflineReplayManager (téléchargements hors-ligne)
+│           ├── player/                     # TripleEnginePlayer, LibVlcRtspPlayer, TvCursorWebBrowser, LiveStreamResolver
+│           ├── sync/                       # GitHubSyncManager (Sync sélective & Hub Dumps multi-appareils)
+│           ├── ui/                         # Jetpack Compose (BurraApp, BurraViewModel, CineSeries, FootHighlights, FreeboxReplay)
 │           ├── update/                     # AppUpdater (Mises à jour OTA GitHub)
-│           └── youtube/                    # Moteur BurraTube v7.0.2 (4-Tiers, Cobalt TV, AdFree)
-├── core/                                   # Scripts Python & JSON de génération du catalogue
-└── docs/                                   # Web (index.html), Tesla (tesla.html), iOS (ios.html) & Worker v5.3
+│           └── youtube/                    # BurraTube v7.0.2 (YouTubeNativeStreamExtractor, YouTubeAdFreeEngine, YouTubeTvScreen)
+├── core/                                   # Scripts Python & catalogues JSON prioritaires
+└── docs/                                   # index.html, tesla.html, ios.html, fnl_pro_web.js, fnl_sync.js, cloudflare_hls_proxy.js
 ```
 
 ---
 
-## 11. Installation et déploiement
+<a id="deploiement-et-depot-prive"></a>
+## 12. Déploiement, compilation GitHub Actions et dépôt privé
 
-1. Déposer l'archive **`latest.zip`** à la racine du dépôt GitHub **`SupperFredo/FNL-TV`** (ne pas modifier `.github/workflows/build-apk.yml`).
-2. Le workflow **`Build Dual RELEASE APKs`** compile automatiquement les deux éditions signées :
-   - **`FNLTV-latest.apk`** (Édition Ultime — Mobile & Android TV).
-   - **`FNLTV-light-latest.apk`** (Édition Light — Android TV faible RAM).
-3. Les interfaces web (`docs/tesla.html`, `docs/ios.html`, `docs/index.html`) sont mises à jour automatiquement.
-4. *(Pour Tesla / iOS / Web)* : copier le contenu de `docs/cloudflare_hls_proxy.js` dans un **Cloudflare Worker**, déployer et vérifier la réponse `FNL-TV Proxy v5.3 OK`.
+### Compilation automatique des APK
+1. Déposer uniquement l'archive **`latest.zip`** à la racine de **`SupperFredo/FNL-TV`** (sans modifier `.github/workflows/build-apk.yml`).
+2. Le workflow **`Build Dual RELEASE APKs`** compile automatiquement `FNLTV-latest.apk` (Ultime) et `FNLTV-light-latest.apk` (Light), puis publie la release et met à jour les pages web `docs/`.
+
+### Déploiement du Proxy Cloudflare Worker v5.3
+1. Copier le contenu de [docs/cloudflare_hls_proxy.js](docs/cloudflare_hls_proxy.js).
+2. Créer ou ouvrir un Worker sur `dash.cloudflare.com`, coller le code et cliquer sur **Deploy**.
+3. Ouvrir l'URL du Worker pour vérifier la réponse **`FNL-TV Proxy v5.3 OK`**, puis coller cette URL dans **Sync** sur Tesla / iOS / Web.
+
+### Utilisation avec un dépôt GitHub privé
+- **APK & Mises à jour OTA** : renseigner le token GitHub (PAT) dans **Réglages > Sync** pour activer la synchro, les dumps multi-appareils et les mises à jour automatiques sur dépôt privé.
+- **Pages Web / Tesla / iOS** : connecter le dépôt privé à **Cloudflare Pages** (gratuit) en pointant le répertoire de sortie sur `docs/`.
 
 ---
 
-## 12. Dépannage rapide
+<a id="depannage-detaille"></a>
+## 13. Dépannage détaillé
 
-| Symptôme | Cause et solution |
-| :--- | :--- |
-| **Les chaînes `mafreebox.freebox.fr` ne chargent pas** | Le Multiposte RTSP fonctionne uniquement sur le réseau **Wi-Fi local de la Freebox** (pas en 4G/5G). |
-| **TF1 / M6 absentes de `mafreebox.freebox.fr`** | Free exclut ces chaînes du Multiposte libre (hors antenne TNT branchée sur le Player). Connecter un compte **IPTV** pour le pont natif automatique, ou utiliser **OQEE / Free TV** intégré. |
-| **IPTV affiche `0 chaînes` sur Tesla** | Vérifier que le **Cloudflare Worker v5.3** est déployé et configuré dans **Sync**, puis vérifier le mot de passe en clair dans **Config IPTV** (ou coller directement l'URL `get.php`). |
-| **Accueil YouTube vide dans FNL TV** | Les cookies sont isolés des autres applications : cliquer sur **Connexion** dans la barre YouTube pour retrouver ses abonnements. |
+| Symptôme | Cause identifiée | Solution |
+| :--- | :--- | :--- |
+| **Les chaînes `mafreebox.freebox.fr` ne démarrent pas** | Le Multiposte RTSP Freebox est accessible uniquement sur le réseau local de la box. | Connecter l'appareil au **Wi-Fi de la Freebox** (pas en 4G/5G). LibVLC bascule automatiquement en TCP après 6,5 s si l'UDP est filtré. |
+| **TF1 / M6 absentes de `mafreebox.freebox.fr`** | Free exclut ces chaînes du Multiposte libre (hors antenne TNT râteau branchée sur le Player). | Connecter un compte **IPTV** pour activer le pont natif automatique en Source #1, ou utiliser **OQEE / Free TV** intégré. |
+| **IPTV affiche `0 chaînes` sur Tesla** | Blocage Mixed-Content/CORS ou ancien Worker Cloudflare. | Déployer le **Cloudflare Worker v5.3** ([docs/cloudflare_hls_proxy.js](docs/cloudflare_hls_proxy.js)), vérifier le mot de passe en clair dans **Config IPTV**, ou coller directement l'URL `get.php`. |
+| **Accueil YouTube vide dans FNL TV** | Les cookies WebView sont isolés des autres applications. | Cliquer sur **Connexion** dans la barre YouTube pour retrouver ses abonnements et recommandations. |
+| **Erreur sur un menu OQEE Android TV** | Certains boutons web spécifiques nécessitent un clic précis. | Appuyer sur la touche **Menu** de la télécommande pour passer du mode `D-Pad TV` au mode `Souris` (curseur virtuel). |
