@@ -56,9 +56,83 @@
   function wrapUrl(url, force = false) {
     if (!url || !/^https?:\/\//i.test(url)) return url;
     const base = cleanProxyBase(state.proxyUrl);
-    if (!base || url.startsWith(base)) return url;
+    if (!base || url.startsWith(base) || url.includes("?url=http")) return url;
     if (!(force || state.forceProxy || state.aiEnabled || (location.protocol === "https:" && url.startsWith("http://")))) return url;
     return `${base}/?url=${encodeURIComponent(url)}`;
+  }
+
+  async function fetchWithTimeout(u, ms = 18000) {
+    const ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), ms) : null;
+    try {
+      const r = await fetch(u, ctrl ? { signal: ctrl.signal } : undefined);
+      return r;
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
+  async function fetchSmartText(url, opts = {}) {
+    const timeoutMs = opts.timeoutMs || 20000;
+    const base = cleanProxyBase(state.proxyUrl);
+    const isHttpsPage = location.protocol === "https:";
+    const isHttpTarget = /^http:\/\//i.test(url);
+    const attempts = [];
+
+    if (base) {
+      attempts.push({ u: `${base}/?url=${encodeURIComponent(url)}`, via: "Cloudflare Worker" });
+    }
+    if (!isHttpsPage || !isHttpTarget) {
+      attempts.push({ u: url, via: "Direct" });
+    }
+    if (isHttpTarget) {
+      const httpsAlt = url.replace(/^http:\/\//i, "https://").replace(/:80\//, "/");
+      if (httpsAlt !== url) attempts.push({ u: httpsAlt, via: "Direct HTTPS" });
+    }
+    attempts.push({ u: `https://corsproxy.io/?url=${encodeURIComponent(url)}`, via: "Relais CORS #1" });
+    attempts.push({ u: `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`, via: "Relais CORS #2" });
+    attempts.push({ u: `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(url)}`, via: "Relais CORS #3" });
+
+    let lastErr = "";
+    for (const att of attempts) {
+      try {
+        const r = await fetchWithTimeout(att.u, timeoutMs);
+        if (r && r.ok) {
+          const text = await r.text();
+          if (text && text.trim().length > 0 && !/^\s*<!doctype html/i.test(text) && !text.startsWith("Proxy error:")) {
+            return { ok: true, text, via: att.via, status: r.status };
+          }
+          lastErr = `${att.via}: réponse vide/HTML (HTTP ${r.status})`;
+        } else if (r) {
+          lastErr = `${att.via}: HTTP ${r.status}`;
+        }
+      } catch (e) {
+        lastErr = `${att.via}: ${e && e.name === "AbortError" ? "timeout" : (e && e.message) || "bloqué CORS/HTTP"}`;
+      }
+    }
+    return {
+      ok: false, text: "", via: "", status: 0,
+      error: base
+        ? `Serveur inaccessible via Worker (${lastErr}). Vérifie l'URL serveur/port ou mets à jour le Worker v5.3.`
+        : `Serveur HTTP/CORS bloqué par le navigateur (${lastErr}). Configure ton Proxy Cloudflare Worker gratuit dans Sync !`
+    };
+  }
+
+  function parseXtreamFromInput(serverRaw, userRaw, passRaw) {
+    let srv = (serverRaw || "").trim();
+    let user = (userRaw || "").trim();
+    let pass = (passRaw || "").trim();
+    if (!srv) return { server: "", user, pass };
+    if (!/^https?:\/\//i.test(srv)) srv = "http://" + srv;
+    try {
+      const u = new URL(srv);
+      if (u.searchParams.get("username") && !user) user = u.searchParams.get("username").trim();
+      if (u.searchParams.get("password") && !pass) pass = u.searchParams.get("password").trim();
+      srv = `${u.protocol}//${u.host}`;
+    } catch (_) {
+      srv = srv.replace(/\/+$/, "");
+    }
+    return { server: srv.replace(/\/+$/, ""), user, pass };
   }
 
   function saveConfig(patch) {
@@ -367,5 +441,5 @@
     const bg = ensureAiModal(); refreshModalUi(); bg.style.display = "flex";
   }
 
-  window.FnlWebPro = { PRESETS, state, wrapUrl, hasProxy, saveConfig, scanModels, testKey, toggleAi, stopAi, openAiModal, copyWorkerCode, onChange(fn) { state.onStateChange = fn; emit(); } };
+  window.FnlWebPro = { PRESETS, state, wrapUrl, hasProxy, fetchSmartText, parseXtreamFromInput, saveConfig, scanModels, testKey, toggleAi, stopAi, openAiModal, copyWorkerCode, onChange(fn) { state.onStateChange = fn; emit(); } };
 })();

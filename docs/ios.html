@@ -1446,7 +1446,15 @@ function removeUserM3u(idx) {
 async function loadUserM3us() {
   let acc = [];
   for (const pl of savedM3us) {
-    try { const r = await fetch(pl.url); if (r.ok) acc = acc.concat(parseM3U(await r.text(), "CUSTOM", pl.name)); } catch {}
+    try {
+      if (window.FnlWebPro && typeof FnlWebPro.fetchSmartText === "function") {
+        const res = await FnlWebPro.fetchSmartText(pl.url, { timeoutMs: 22000 });
+        if (res.ok) acc = acc.concat(parseM3U(res.text, "CUSTOM", pl.name));
+      } else {
+        const r = await fetch(pl.url);
+        if (r.ok) acc = acc.concat(parseM3U(await r.text(), "CUSTOM", pl.name));
+      }
+    } catch (_) {}
   }
   userM3uChannels = acc; renderAll();
 }

@@ -108,16 +108,15 @@
     return url;
   }
 
-  async function fetchSmart(url) {
-    const hasP = window.FnlWebPro && FnlWebPro.hasProxy && FnlWebPro.hasProxy();
-    const list = hasP ? [FnlWebPro.wrapUrl(url, true), url] : [url];
-    for (const u of list) {
-      try {
-        const r = await fetch(u);
-        if (r.ok) return await r.text();
-      } catch (_) {}
+  async function fetchSmart(url, timeoutMs = 22000) {
+    if (window.FnlWebPro && typeof FnlWebPro.fetchSmartText === "function") {
+      const res = await FnlWebPro.fetchSmartText(url, { timeoutMs });
+      if (res.ok) return res.text;
+      throw new Error(res.error || "CORS/HTTP bloqué — configure ton Proxy Cloudflare dans Sync");
     }
-    throw new Error("CORS/HTTP bloqué — configure ton Proxy Cloudflare dans Sync");
+    const r = await fetch(url);
+    if (r.ok) return await r.text();
+    throw new Error("HTTP " + r.status);
   }
 
   function notify(msg) {
@@ -289,74 +288,134 @@
 
   async function loadXtream(cfg, showToastMsg) {
     if (!cfg || !cfg.server || !cfg.user || !cfg.pass) return;
-    st.loadingMsg = "Connexion Xtream Codes...";
+    const srv = String(cfg.server).trim().replace(/\/+$/, "");
+    st.loadingMsg = "1/4 · Authentification Xtream sur " + srv + "...";
     renderBody();
     try {
-      const base = `${cfg.server.replace(/\/+$/, "")}/player_api.php?username=${encodeURIComponent(cfg.user)}&password=${encodeURIComponent(cfg.pass)}`;
-      const [lcR, lR, vcR, vR, scR, sR] = await Promise.all([
-        fetchSmart(`${base}&action=get_live_categories`).catch(() => "[]"),
-        fetchSmart(`${base}&action=get_live_streams`).catch(() => "[]"),
-        fetchSmart(`${base}&action=get_vod_categories`).catch(() => "[]"),
-        fetchSmart(`${base}&action=get_vod_streams`).catch(() => "[]"),
-        fetchSmart(`${base}&action=get_series_categories`).catch(() => "[]"),
-        fetchSmart(`${base}&action=get_series`).catch(() => "[]")
-      ]);
+      const base = `${srv}/player_api.php?username=${encodeURIComponent(cfg.user)}&password=${encodeURIComponent(cfg.pass)}`;
+      let streamSrv = srv;
+
+      const authTxt = await fetchSmart(base, 14000);
+      try {
+        const authObj = JSON.parse(authTxt);
+        if (authObj && authObj.user_info && String(authObj.user_info.auth) === "0") {
+          throw new Error("Identifiant ou mot de passe Xtream refusé");
+        }
+        if (authObj && authObj.user_info && String(authObj.user_info.status || "").toLowerCase() === "expired") {
+          throw new Error("Abonnement Xtream expiré");
+        }
+        const si = authObj && authObj.server_info;
+        if (si && si.url && si.https_port && srv.startsWith("http://") && !(window.FnlWebPro && FnlWebPro.hasProxy())) {
+          const hp = String(si.https_port).trim();
+          if (hp && hp !== "0") streamSrv = hp === "443" ? `https://${si.url}` : `https://${si.url}:${hp}`;
+        }
+      } catch (pe) {
+        if (pe && pe.message && (pe.message.includes("refusé") || pe.message.includes("expiré"))) throw pe;
+      }
+
       const mkMap = (txt) => {
         const m = {};
-        try { JSON.parse(txt).forEach(x => { if (x.category_id && x.category_name) m[x.category_id] = x.category_name; }); } catch (_) {}
+        try {
+          const arr = JSON.parse(txt);
+          if (Array.isArray(arr)) arr.forEach(x => { if (x && x.category_id && x.category_name) m[x.category_id] = x.category_name; });
+        } catch (_) {}
         return m;
       };
-      const lcM = mkMap(lcR), vcM = mkMap(vcR), scM = mkMap(scR);
-      const srv = cfg.server.replace(/\/+$/, "");
 
+      st.loadingMsg = "2/4 · Chargement des chaînes Live IPTV...";
+      renderBody();
+      const lcM = mkMap(await fetchSmart(`${base}&action=get_live_categories`, 16000).catch(() => "[]"));
       st.xtLive = [];
       try {
-        JSON.parse(lR).forEach(x => {
-          if (!x.stream_id || !x.name) return;
-          st.xtLive.push({
-            id: `xtl_${x.stream_id}`, name: x.name, logo: x.stream_icon || "",
-            category: lcM[x.category_id] || cfg.name || "IPTV",
-            url: `${srv}/live/${cfg.user}/${cfg.pass}/${x.stream_id}.m3u8`
+        const arr = JSON.parse(await fetchSmart(`${base}&action=get_live_streams`, 28000));
+        if (Array.isArray(arr)) {
+          arr.slice(0, 7500).forEach(x => {
+            if (!x || !x.stream_id || !x.name) return;
+            st.xtLive.push({
+              id: `xtl_${x.stream_id}`, name: x.name, logo: x.stream_icon || "",
+              category: lcM[x.category_id] || cfg.name || "IPTV",
+              url: `${streamSrv}/live/${cfg.user}/${cfg.pass}/${x.stream_id}.m3u8`
+            });
           });
-        });
+        }
       } catch (_) {}
 
+      if (!st.xtLive.length) {
+        st.loadingMsg = "2/4 · Secours playlist M3U Xtream (get.php)...";
+        renderBody();
+        try {
+          const m3uTxt = await fetchSmart(`${srv}/get.php?username=${encodeURIComponent(cfg.user)}&password=${encodeURIComponent(cfg.pass)}&type=m3u_plus&output=m3u8`, 28000);
+          let pName = "", pLogo = "", pGrp = "";
+          for (const raw of m3uTxt.split(/\r?\n/)) {
+            const ln = raw.trim();
+            if (ln.startsWith("#EXTINF")) {
+              pLogo = (ln.match(/tvg-logo="([^"]*)"/i) || [])[1] || "";
+              pGrp = (ln.match(/group-title="([^"]*)"/i) || [])[1] || cfg.name || "IPTV";
+              pName = ln.split(",").slice(1).join(",").trim();
+            } else if (/^https?:\/\//i.test(ln) && pName && st.xtLive.length < 7500) {
+              const cu = ln.split("|")[0].trim();
+              st.xtLive.push({ id: "xtm_" + st.xtLive.length, name: pName, logo: pLogo, category: pGrp, url: cu });
+              pName = "";
+            }
+          }
+        } catch (_) {}
+      }
+
+      if (!st.xtLive.length) {
+        const hasP = Boolean(window.FnlWebPro && FnlWebPro.hasProxy && FnlWebPro.hasProxy());
+        st.loadingMsg = hasP
+          ? "0 chaîne renvoyée par le serveur Xtream (vérifie tes identifiants ou déploie le Worker v5.3)."
+          : "0 chaîne chargée (CORS/HTTP bloqué). Configure ton Proxy Cloudflare Worker gratuit dans Sync !";
+        renderBody();
+        if (showToastMsg) notify(st.loadingMsg);
+        return;
+      }
+
+      st.loadingMsg = `Direct prêt (${st.xtLive.length} chaînes) · Chargement Films & Séries...`;
+      if (showToastMsg) { notify(`${st.xtLive.length} chaînes IPTV chargées !`); st.tab = "IPTV_LIVE"; }
+      renderTabs(); renderBody();
+
+      const vcM = mkMap(await fetchSmart(`${base}&action=get_vod_categories`, 16000).catch(() => "[]"));
       st.xtVod = [];
       try {
-        JSON.parse(vR).forEach(x => {
-          if (!x.stream_id || !x.name) return;
-          const ext = (x.container_extension || "mp4").trim();
-          st.xtVod.push({
-            id: `xtv_${x.stream_id}`, title: x.name, poster: x.stream_icon || "",
-            rating: x.rating || "", ext, year: safeYear(x.name, x.releasedate || x.year || ""),
-            category: vcM[x.category_id] || "Films",
-            url: `${srv}/movie/${cfg.user}/${cfg.pass}/${x.stream_id}.${ext}`
+        const arr = JSON.parse(await fetchSmart(`${base}&action=get_vod_streams`, 30000));
+        if (Array.isArray(arr)) {
+          arr.slice(0, 6000).forEach(x => {
+            if (!x || !x.stream_id || !x.name) return;
+            const ext = (x.container_extension || "mp4").trim();
+            st.xtVod.push({
+              id: `xtv_${x.stream_id}`, title: x.name, poster: x.stream_icon || "",
+              rating: x.rating || "", ext, year: safeYear(x.name, x.releasedate || x.year || ""),
+              category: vcM[x.category_id] || "Films",
+              url: `${streamSrv}/movie/${cfg.user}/${cfg.pass}/${x.stream_id}.${ext}`
+            });
           });
-        });
+        }
       } catch (_) {}
 
+      const scM = mkMap(await fetchSmart(`${base}&action=get_series_categories`, 16000).catch(() => "[]"));
       st.xtSeries = [];
       try {
-        JSON.parse(sR).forEach(x => {
-          if (!x.series_id || !x.name) return;
-          st.xtSeries.push({
-            id: `xts_${x.series_id}`, seriesId: x.series_id, title: x.name,
-            poster: x.cover || "", rating: x.rating || "", plot: x.plot || "",
-            year: safeYear(x.name, x.releaseDate || ""),
-            category: scM[x.category_id] || "Séries"
+        const arr = JSON.parse(await fetchSmart(`${base}&action=get_series`, 28000));
+        if (Array.isArray(arr)) {
+          arr.slice(0, 4000).forEach(x => {
+            if (!x || !x.series_id || !x.name) return;
+            st.xtSeries.push({
+              id: `xts_${x.series_id}`, seriesId: x.series_id, title: x.name,
+              poster: x.cover || "", rating: x.rating || "", plot: x.plot || "",
+              year: safeYear(x.name, x.releaseDate || ""),
+              category: scM[x.category_id] || "Séries", cfg: { ...cfg, server: streamSrv }
+            });
           });
-        });
+        }
       } catch (_) {}
 
-      st.xtLiveCats = [...new Set(st.xtLive.map(x => x.category))].filter(Boolean);
-      st.xtVodCats = [...new Set(st.xtVod.map(x => x.category))].filter(Boolean);
-      st.xtSeriesCats = [...new Set(st.xtSeries.map(x => x.category))].filter(Boolean);
       st.loadingMsg = "";
-      if (showToastMsg) notify(`Xtream connecté : ${st.xtLive.length} chaînes · ${st.xtVod.length} films · ${st.xtSeries.length} séries`);
-      renderBody();
+      if (showToastMsg) notify(`Xtream prêt : ${st.xtLive.length} chaînes · ${st.xtVod.length} films · ${st.xtSeries.length} séries`);
+      renderTabs(); renderBody();
     } catch (e) {
-      st.loadingMsg = "";
-      if (showToastMsg) notify("Erreur Xtream : " + (e.message || "CORS/HTTP"));
+      st.loadingMsg = "Erreur Xtream : " + (e.message || "CORS/HTTP");
+      if (showToastMsg) notify(st.loadingMsg);
       renderBody();
     }
   }
@@ -577,7 +636,7 @@
         <div style="display:flex;align-items:center;gap:8px;min-width:0;">
           <img src="./icon.svg" style="width:28px;height:28px;border-radius:7px;" alt="FNL" />
           <div>
-            <div style="font-weight:900;font-size:0.96rem;">FNL TV Pro Hub <span style="color:#E50914;">v4.8</span></div>
+            <div style="font-weight:900;font-size:0.96rem;">FNL TV Pro Hub <span style="color:#E50914;">v5.3</span></div>
             <div id="fnlProStatus" style="font-size:0.7rem;color:#9898AE;">Xtream VOD & Séries · Catch-Up Natif · Matchs · Sync Cloud</div>
           </div>
         </div>
@@ -636,7 +695,7 @@
           <input id="fphXtSrv" class="fph-in" placeholder="http://serveur.com:8080" value="${cfg.server || ""}" />
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
             <input id="fphXtUser" class="fph-in" placeholder="Identifiant" value="${cfg.user || ""}" />
-            <input id="fphXtPass" class="fph-in" type="password" placeholder="Mot de passe" value="${cfg.pass || ""}" />
+            <input id="fphXtPass" class="fph-in" type="text" autocomplete="off" spellcheck="false" placeholder="Mot de passe (en clair)" value="${cfg.pass || ""}" />
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button class="fph-btn red" style="flex:1;" onclick="FnlProHub.connectXtream()">Connecter & Charger Xtream</button>
@@ -999,16 +1058,22 @@
       if (r) playNativeCatchUpReplay(r);
     },
     async connectXtream() {
-      const cfg = {
-        name: (document.getElementById("fphXtName")?.value || "").trim() || "Mon IPTV",
-        server: (document.getElementById("fphXtSrv")?.value || "").trim().replace(/\/+$/, ""),
-        user: (document.getElementById("fphXtUser")?.value || "").trim(),
-        pass: (document.getElementById("fphXtPass")?.value || "").trim()
-      };
-      if (!cfg.server || !cfg.user || !cfg.pass) return notify("Remplis Serveur, Identifiant et Mot de passe");
+      const name = (document.getElementById("fphXtName")?.value || "").trim() || "Mon IPTV";
+      const parsedIn = (window.FnlWebPro && FnlWebPro.parseXtreamFromInput)
+        ? FnlWebPro.parseXtreamFromInput(
+            document.getElementById("fphXtSrv")?.value || "",
+            document.getElementById("fphXtUser")?.value || "",
+            document.getElementById("fphXtPass")?.value || ""
+          )
+        : {
+            server: (document.getElementById("fphXtSrv")?.value || "").trim().replace(/\/+$/, ""),
+            user: (document.getElementById("fphXtUser")?.value || "").trim(),
+            pass: (document.getElementById("fphXtPass")?.value || "").trim()
+          };
+      if (!parsedIn.server || !parsedIn.user || !parsedIn.pass) return notify("Remplis Serveur, Identifiant et Mot de passe (ou colle ton lien get.php)");
+      const cfg = { name, server: parsedIn.server, user: parsedIn.user, pass: parsedIn.pass };
       localStorage.setItem(LS_XTREAM, JSON.stringify(cfg));
       await loadXtream(cfg, true);
-      if (st.xtVod.length) { st.tab = "VOD"; renderBody(); }
     },
     disconnectXtream() {
       localStorage.removeItem(LS_XTREAM);

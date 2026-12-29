@@ -320,7 +320,7 @@
         <input id="xtServer" placeholder="URL Serveur (ex: http://serveur.com:8080)" />
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
           <input id="xtUser" placeholder="Identifiant" />
-          <input id="xtPass" type="password" placeholder="Mot de passe" />
+          <input id="xtPass" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Mot de passe (en clair)" />
         </div>
         <div style="display:flex;gap:8px;">
           <button class="btn red" style="flex:1;justify-content:center;" onclick="saveAndLoadXtream()">Connecter &amp; Charger Xtream</button>
@@ -546,16 +546,15 @@
       return url;
     }
 
-    async function fetchSmartText(url) {
-      const useProxy = window.FnlWebPro && FnlWebPro.hasProxy && FnlWebPro.hasProxy();
-      const candidates = useProxy ? [FnlWebPro.wrapUrl(url, true), url] : [url];
-      for (const u of candidates) {
-        try {
-          const r = await fetch(u);
-          if (r.ok) return await r.text();
-        } catch (_) {}
+    async function fetchSmartText(url, timeoutMs = 22000) {
+      if (window.FnlWebPro && typeof FnlWebPro.fetchSmartText === "function") {
+        const res = await FnlWebPro.fetchSmartText(url, { timeoutMs });
+        if (res.ok) return res.text;
+        throw new Error(res.error || "Serveur inaccessible (CORS/HTTP)");
       }
-      throw new Error("Serveur inaccessible (configure le Proxy Cloudflare pour HTTP/CORS)");
+      const r = await fetch(url);
+      if (r.ok) return await r.text();
+      throw new Error("HTTP " + r.status);
     }
 
     // MODE THEATER TESLA (1-CLIC PLEIN ÉCRAN SANS BARRE D'ADRESSE!)
@@ -979,7 +978,8 @@
 
       if (activeMode === "IPTV_LIVE") {
         if (!iptvLiveChannels.length) {
-          el.innerHTML = `<div class="empty-box"><div>Aucune chaîne IPTV chargée sur Tesla.</div><button class="btn red" onclick="openIptvModal()">Connecter Xtream Codes ou M3U</button></div>`;
+          const hasSavedXt = Boolean(loadXtreamCfg());
+          el.innerHTML = `<div class="empty-box"><div>${hasSavedXt ? "Compte Xtream enregistré mais 0 chaîne chargée (vérifie Proxy Cloudflare dans Sync)." : "Aucune chaîne IPTV chargée sur Tesla."}</div><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;"><button class="btn red" onclick="openIptvModal()">Configurer Xtream / M3U</button>${hasSavedXt ? `<button class="btn green" onclick="loadXtreamAccount(loadXtreamCfg(), true)">Réessayer</button>` : ""}</div></div>`;
           return;
         }
         const liveFavSet = new Set(userSync.favorites || []);
@@ -1189,11 +1189,24 @@
 
     async function saveAndLoadXtream() {
       const name = document.getElementById("xtName").value.trim() || "Mon IPTV";
-      const server = document.getElementById("xtServer").value.trim().replace(/\/+$/, "");
-      const user = document.getElementById("xtUser").value.trim();
-      const pass = document.getElementById("xtPass").value.trim();
-      if (!server || !user || !pass) return showToast("Remplis Serveur, Identifiant et Mot de passe");
-      const cfg = { name, server, user, pass };
+      const parsedIn = (window.FnlWebPro && FnlWebPro.parseXtreamFromInput)
+        ? FnlWebPro.parseXtreamFromInput(
+            document.getElementById("xtServer").value,
+            document.getElementById("xtUser").value,
+            document.getElementById("xtPass").value
+          )
+        : {
+            server: document.getElementById("xtServer").value.trim().replace(/\/+$/, ""),
+            user: document.getElementById("xtUser").value.trim(),
+            pass: document.getElementById("xtPass").value.trim()
+          };
+      if (!parsedIn.server || !parsedIn.user || !parsedIn.pass) {
+        return showToast("Remplis Serveur, Identifiant et Mot de passe (ou colle ton lien get.php)");
+      }
+      document.getElementById("xtServer").value = parsedIn.server;
+      document.getElementById("xtUser").value = parsedIn.user;
+      document.getElementById("xtPass").value = parsedIn.pass;
+      const cfg = { name, server: parsedIn.server, user: parsedIn.user, pass: parsedIn.pass };
       localStorage.setItem(LS_XTREAM, JSON.stringify(cfg));
       await loadXtreamAccount(cfg, true);
     }
@@ -1208,83 +1221,144 @@
 
     async function loadXtreamAccount(cfg, showFeedback = false) {
       const stEl = document.getElementById("xtStatus");
-      if (stEl) stEl.textContent = "Connexion au serveur Xtream...";
+      const setSt = (m) => { if (stEl) stEl.textContent = m; };
+      const srv = (cfg.server || "").trim().replace(/\/+$/, "");
+      if (!srv || !cfg.user || !cfg.pass) return;
+      setSt("1/4 · Authentification sur " + srv + "...");
       try {
-        const base = `${cfg.server}/player_api.php?username=${encodeURIComponent(cfg.user)}&password=${encodeURIComponent(cfg.pass)}`;
-        const [liveCatRaw, liveRaw, vodCatRaw, vodRaw, serCatRaw, serRaw] = await Promise.all([
-          fetchSmartText(`${base}&action=get_live_categories`).catch(() => "[]"),
-          fetchSmartText(`${base}&action=get_live_streams`).catch(() => "[]"),
-          fetchSmartText(`${base}&action=get_vod_categories`).catch(() => "[]"),
-          fetchSmartText(`${base}&action=get_vod_streams`).catch(() => "[]"),
-          fetchSmartText(`${base}&action=get_series_categories`).catch(() => "[]"),
-          fetchSmartText(`${base}&action=get_series`).catch(() => "[]")
-        ]);
+        const base = `${srv}/player_api.php?username=${encodeURIComponent(cfg.user)}&password=${encodeURIComponent(cfg.pass)}`;
+        let streamSrv = srv;
+
+        const authTxt = await fetchSmartText(base, 14000);
+        try {
+          const authObj = JSON.parse(authTxt);
+          if (authObj && authObj.user_info && String(authObj.user_info.auth) === "0") {
+            throw new Error("Identifiant ou mot de passe Xtream refusé par le serveur");
+          }
+          if (authObj && authObj.user_info && String(authObj.user_info.status || "").toLowerCase() === "expired") {
+            throw new Error("Abonnement Xtream expiré");
+          }
+          const si = authObj && authObj.server_info;
+          if (si && si.url && si.https_port && srv.startsWith("http://") && !(window.FnlWebPro && FnlWebPro.hasProxy())) {
+            const hp = String(si.https_port).trim();
+            if (hp && hp !== "0") streamSrv = hp === "443" ? `https://${si.url}` : `https://${si.url}:${hp}`;
+          }
+        } catch (parseErr) {
+          if (parseErr && parseErr.message && (parseErr.message.includes("refusé") || parseErr.message.includes("expiré"))) throw parseErr;
+        }
+
         const mapCats = (raw) => {
           const m = {};
-          try { JSON.parse(raw).forEach(c => { if (c.category_id && c.category_name) m[c.category_id] = c.category_name; }); } catch (_) {}
+          try {
+            const arr = JSON.parse(raw);
+            if (Array.isArray(arr)) arr.forEach(c => { if (c && c.category_id && c.category_name) m[c.category_id] = c.category_name; });
+          } catch (_) {}
           return m;
         };
-        const lcMap = mapCats(liveCatRaw), vcMap = mapCats(vodCatRaw), scMap = mapCats(serCatRaw);
 
+        setSt("2/4 · Chargement des chaînes IPTV Live...");
+        const liveCatRaw = await fetchSmartText(`${base}&action=get_live_categories`, 16000).catch(() => "[]");
+        const lcMap = mapCats(liveCatRaw);
         const xtLive = [];
         try {
-          JSON.parse(liveRaw).forEach(s => {
-            if (!s.stream_id || !s.name) return;
-            const cat = lcMap[s.category_id] || cfg.name;
-            xtLive.push({
-              id: `xtl_${s.stream_id}`, name: s.name, category: cat, logo: s.stream_icon || "",
-              is_iptv: true, is_xtream: true, country: "IPTV", works_in_france: true,
-              streams: [{ url: `${cfg.server}/live/${cfg.user}/${cfg.pass}/${s.stream_id}.m3u8`, format: "hls", source: cfg.name }]
+          const liveRaw = await fetchSmartText(`${base}&action=get_live_streams`, 28000);
+          const arr = JSON.parse(liveRaw);
+          if (Array.isArray(arr)) {
+            arr.slice(0, 7500).forEach(s => {
+              if (!s || !s.stream_id || !s.name) return;
+              const cat = lcMap[s.category_id] || cfg.name || "IPTV";
+              xtLive.push({
+                id: `xtl_${s.stream_id}`, name: s.name, category: cat, logo: s.stream_icon || "",
+                is_iptv: true, is_xtream: true, country: "IPTV", works_in_france: true,
+                streams: [
+                  { url: `${streamSrv}/live/${cfg.user}/${cfg.pass}/${s.stream_id}.m3u8`, format: "hls", source: cfg.name },
+                  ...(streamSrv !== srv ? [{ url: `${srv}/live/${cfg.user}/${cfg.pass}/${s.stream_id}.m3u8`, format: "hls", source: cfg.name + " HTTP" }] : [])
+                ]
+              });
             });
-          });
+          }
         } catch (_) {}
 
-        const xtVod = [];
-        try {
-          JSON.parse(vodRaw).forEach(m => {
-            if (!m.stream_id || !m.name) return;
-            const ext = (m.container_extension || "mp4").trim();
-            xtVod.push({
-              id: `xtv_${m.stream_id}`, title: m.name,
-              streamUrl: `${cfg.server}/movie/${cfg.user}/${cfg.pass}/${m.stream_id}.${ext}`,
-              poster: m.stream_icon || "", rating: m.rating || "", ext,
-              year: safeReleaseYear(m.name, m.releasedate || m.year || ""),
-              category: vcMap[m.category_id] || "Films"
-            });
-          });
-        } catch (_) {}
+        if (!xtLive.length) {
+          setSt("2/4 · Secours playlist M3U Xtream (get.php)...");
+          try {
+            const m3uUrl = `${srv}/get.php?username=${encodeURIComponent(cfg.user)}&password=${encodeURIComponent(cfg.pass)}&type=m3u_plus&output=m3u8`;
+            const m3uRaw = await fetchSmartText(m3uUrl, 28000);
+            const parsedM3u = parseM3uText(m3uRaw, cfg.name || "IPTV").slice(0, 7500);
+            parsedM3u.forEach(c => { c.is_xtream = true; xtLive.push(c); });
+          } catch (_) {}
+        }
 
-        const xtSer = [];
-        try {
-          JSON.parse(serRaw).forEach(s => {
-            if (!s.series_id || !s.name) return;
-            xtSer.push({
-              id: `xts_${s.series_id}`, seriesId: s.series_id, title: s.name,
-              poster: s.cover || "", rating: s.rating || "", plot: s.plot || "",
-              year: safeReleaseYear(s.name, s.releaseDate || ""),
-              category: scMap[s.category_id] || "Séries", cfg
-            });
-          });
-        } catch (_) {}
+        if (!xtLive.length) {
+          const hasP = Boolean(window.FnlWebPro && FnlWebPro.hasProxy && FnlWebPro.hasProxy());
+          const errMsg = hasP
+            ? "0 chaîne renvoyée par le serveur Xtream (vérifie tes identifiants ou déploie le Worker v5.3 avec User-Agent VLC)."
+            : "0 chaîne chargée : ton serveur IPTV bloque HTTP/CORS sur Tesla. Renseigne ton Proxy Cloudflare Worker gratuit dans Sync !";
+          setSt(errMsg);
+          if (showFeedback) showToast(errMsg);
+          return;
+        }
 
         iptvLiveChannels = [...xtLive, ...iptvLiveChannels.filter(c => !c.is_xtream)];
-        iptvVodMovies = xtVod;
-        iptvSeriesList = xtSer;
         iptvLiveCats = [...new Set(iptvLiveChannels.map(c => c.category))].filter(Boolean);
+        setSt(`Direct prêt : ${xtLive.length} chaînes · Chargement Films & Séries...`);
+        renderPills(); renderList();
+        if (showFeedback) {
+          showToast(`${xtLive.length} chaînes IPTV chargées ! (Films & Séries en arrière-plan...)`);
+          document.getElementById("iptvModal").classList.remove("open");
+          setActiveMode("IPTV_LIVE");
+        }
+
+        const vodCatRaw = await fetchSmartText(`${base}&action=get_vod_categories`, 16000).catch(() => "[]");
+        const vcMap = mapCats(vodCatRaw);
+        const xtVod = [];
+        try {
+          const vodRaw = await fetchSmartText(`${base}&action=get_vod_streams`, 30000);
+          const arr = JSON.parse(vodRaw);
+          if (Array.isArray(arr)) {
+            arr.slice(0, 6000).forEach(m => {
+              if (!m || !m.stream_id || !m.name) return;
+              const ext = (m.container_extension || "mp4").trim();
+              xtVod.push({
+                id: `xtv_${m.stream_id}`, title: m.name,
+                streamUrl: `${streamSrv}/movie/${cfg.user}/${cfg.pass}/${m.stream_id}.${ext}`,
+                poster: m.stream_icon || "", rating: m.rating || "", ext,
+                year: safeReleaseYear(m.name, m.releasedate || m.year || ""),
+                category: vcMap[m.category_id] || "Films"
+              });
+            });
+          }
+        } catch (_) {}
+        iptvVodMovies = xtVod;
         iptvVodCats = [...new Set(iptvVodMovies.map(m => m.category))].filter(Boolean);
+
+        const serCatRaw = await fetchSmartText(`${base}&action=get_series_categories`, 16000).catch(() => "[]");
+        const scMap = mapCats(serCatRaw);
+        const xtSer = [];
+        try {
+          const serRaw = await fetchSmartText(`${base}&action=get_series`, 28000);
+          const arr = JSON.parse(serRaw);
+          if (Array.isArray(arr)) {
+            arr.slice(0, 4000).forEach(s => {
+              if (!s || !s.series_id || !s.name) return;
+              xtSer.push({
+                id: `xts_${s.series_id}`, seriesId: s.series_id, title: s.name,
+                poster: s.cover || "", rating: s.rating || "", plot: s.plot || "",
+                year: safeReleaseYear(s.name, s.releaseDate || ""),
+                category: scMap[s.category_id] || "Séries", cfg: { ...cfg, server: streamSrv }
+              });
+            });
+          }
+        } catch (_) {}
+        iptvSeriesList = xtSer;
         iptvSeriesCats = [...new Set(iptvSeriesList.map(s => s.category))].filter(Boolean);
 
         const summary = `Connecté : ${xtLive.length} chaînes · ${xtVod.length} films · ${xtSer.length} séries`;
-        if (stEl) stEl.textContent = summary;
-        if (showFeedback) {
-          showToast(summary);
-          document.getElementById("iptvModal").classList.remove("open");
-          if (xtLive.length) setActiveMode("IPTV_LIVE");
-        }
+        setSt(summary);
         renderPills(); renderList();
       } catch (err) {
         const msg = "Erreur Xtream : " + (err.message || "CORS/HTTP — configure le Proxy Cloudflare Worker");
-        if (stEl) stEl.textContent = msg;
+        setSt(msg);
         if (showFeedback) showToast(msg);
       }
     }
@@ -1354,12 +1428,13 @@
           const grp = (ln.match(/group-title="([^"]+)"/i) || [])[1] || sourceName;
           const name = ln.split(",").slice(1).join(",").trim() || "Chaîne IPTV";
           cur = { name, logo, category: grp };
-        } else if (ln.startsWith("http") && cur) {
+        } else if (/^https?:\/\//i.test(ln) && cur) {
+          const cleanUrl = ln.split("|")[0].trim();
           out.push({
-            id: `m3u_${Math.abs((cur.name + ln).split("").reduce((a, b) => ((a << 5) - a + b.charCodeAt(0)) | 0, 0))}`,
+            id: `m3u_${Math.abs((cur.name + cleanUrl).split("").reduce((a, b) => ((a << 5) - a + b.charCodeAt(0)) | 0, 0))}`,
             name: cur.name, logo: cur.logo, category: cur.category,
             is_iptv: true, is_xtream: false, country: "IPTV", works_in_france: true,
-            streams: [{ url: ln, format: ln.includes(".mp4") ? "mp4" : "hls", source: sourceName }]
+            streams: [{ url: cleanUrl, format: cleanUrl.includes(".mp4") ? "mp4" : "hls", source: sourceName }]
           });
           cur = null;
         }
