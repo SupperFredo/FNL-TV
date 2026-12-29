@@ -1,8 +1,99 @@
 {
   "source": "https://streamtest.in/logs",
-  "updated_at": "2026-12-29T12:47:13.126500+00:00",
-  "count": 43,
+  "updated_at": "2026-12-29T14:16:37.814404+00:00",
+  "count": 39,
   "channels": [
+    {
+      "name": "a0i1 (45)",
+      "url": "http://45.166.93.156:9999/play/a0i1/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "tv (80)",
+      "url": "http://80.96.109.140/tv?url=http://qwerty8520.online:2052/live/36341517935564/12327974282674/676988.ts",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "galaxyprem (proxy-v)",
+      "url": "https://proxy-v.rctiplus.id/live/web/galaxyprem/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=proxy-v.rctiplus.id"
+    },
+    {
+      "name": "a04u (45)",
+      "url": "http://45.228.233.222:8000/play/a04u/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "live (vt-ei5polts)",
+      "url": "https://vt-ei5polts.sportcdn.live/live/live-1-4558710-0.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=vt-ei5polts.sportcdn.live"
+    },
+    {
+      "name": "axn (dsgtq5sngxkde)",
+      "url": "https://dsgtq5sngxkde.cloudfront.net/axn/1024.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=dsgtq5sngxkde.cloudfront.net"
+    },
+    {
+      "name": "a04x (45)",
+      "url": "http://45.228.233.222:8000/play/a04x/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "a04v (45)",
+      "url": "http://45.228.233.222:8000/play/a04v/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "a04y (45)",
+      "url": "http://45.228.233.222:8000/play/a04y/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "a04t (45)",
+      "url": "http://45.228.233.222:8000/play/a04t/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "a04z (45)",
+      "url": "http://45.228.233.222:8000/play/a04z/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "a0gv (45)",
+      "url": "http://45.228.233.222:8000/play/a0gv/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "beIN Sports 1 (edge02)",
+      "url": "http://edge02.cdn.omxx.net/live/tr/tr/unit/beIN_Sports_1/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=edge02.cdn.omxx.net"
+    },
     {
       "name": "a01u (177)",
       "url": "http://177.10.184.60:8002/play/a01u/index.m3u8",
@@ -170,125 +261,6 @@
       "resolution": "",
       "category": "INT",
       "logo": ""
-    },
-    {
-      "name": "usa network (edge02)",
-      "url": "http://edge02.cdn.omxx.net/live/en/us/unit/usa_network/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=edge02.cdn.omxx.net"
-    },
-    {
-      "name": "USA FX (23)",
-      "url": "http://23.237.104.27:8080/USA_FX/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "meltem tv (edge03)",
-      "url": "http://edge03.cdn.omxx.net/live/tr/tr/unit/meltem_tv/playlist.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=edge03.cdn.omxx.net"
-    },
-    {
-      "name": "meltem tv (edge02)",
-      "url": "http://edge02.cdn.omxx.net/live/tr/tr/unit/meltem_tv/playlist.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=edge02.cdn.omxx.net"
-    },
-    {
-      "name": "dazn 1 fhd (edge02)",
-      "url": "http://edge02.cdn.omxx.net/live/es/es/unit/dazn_1_fhd/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=edge02.cdn.omxx.net"
-    },
-    {
-      "name": "7 (94)",
-      "url": "http://94.130.33.171:8089/7/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "production LiveChannel 6215 (3315fc3e727",
-      "url": "https://3315fc3e7276420f895e19cf807dbee1.mediatailor.eu-west-1.amazonaws.com/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-LiveChannel-6215/master.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=3315fc3e7276420f895e19cf807dbee1.mediatailor.eu-west-1.amazonaws.com"
-    },
-    {
-      "name": "production LiveChannel 6203 (e3207568b72",
-      "url": "https://e3207568b726401995c25670faaf32e4.mediatailor.eu-west-1.amazonaws.com/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-LiveChannel-6203/master.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=e3207568b726401995c25670faaf32e4.mediatailor.eu-west-1.amazonaws.com"
-    },
-    {
-      "name": "production LiveChannel 6205 (b0d59c8c989",
-      "url": "https://b0d59c8c98974e708e5ccb9a27cdfdfc.mediatailor.eu-west-1.amazonaws.com/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-LiveChannel-6205/master.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=b0d59c8c98974e708e5ccb9a27cdfdfc.mediatailor.eu-west-1.amazonaws.com"
-    },
-    {
-      "name": "rakuten family 8 nl.samsung. (rakuten-fa",
-      "url": "https://rakuten-family-8-nl.samsung.wurl.tv/3000.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=rakuten-family-8-nl.samsung.wurl.tv"
-    },
-    {
-      "name": "rakuten family 14 pt.samsung (rakuten-fa",
-      "url": "http://rakuten-family-14-pt.samsung.wurl.tv/1200.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=rakuten-family-14-pt.samsung.wurl.tv"
-    },
-    {
-      "name": "rakuten family 6 eu.rakuten. (rakuten-fa",
-      "url": "https://rakuten-family-6-eu.rakuten.wurl.tv/playlist.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=rakuten-family-6-eu.rakuten.wurl.tv"
-    },
-    {
-      "name": "rakuten family 12 fi.samsung (rakuten-fa",
-      "url": "https://rakuten-family-12-fi.samsung.wurl.tv/playlist.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=rakuten-family-12-fi.samsung.wurl.tv"
-    },
-    {
-      "name": "30a tv.com (30a-tv)",
-      "url": "https://30a-tv.com/loomer.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=30a-tv.com"
-    },
-    {
-      "name": "AMC (vegafibratv)",
-      "url": "http://vegafibratv.com:8085/AMC/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=vegafibratv.com:8085"
-    },
-    {
-      "name": "TV ONE (143)",
-      "url": "http://143.244.60.30/TV_ONE/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "BET EAST (gpuserver3)",
-      "url": "https://gpuserver3.tier1streams.com/BET_EAST/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=gpuserver3.tier1streams.com"
     },
     {
       "name": "example.com (example)",
