@@ -63,6 +63,7 @@
     publicM3uDirects: [],
     cuLoadedProxyState: null,
     matches: [],
+    directCatalog: [],
     activeSeries: null,
     seriesData: null,
     seriesSeason: null,
@@ -590,6 +591,15 @@
 
   async function loadSportsMatches() {
     try {
+      if (!st.directCatalog.length) {
+        try {
+          const rc = await fetch("./data/fnltv_catalog.json");
+          if (rc.ok) {
+            const dc = await rc.json();
+            st.directCatalog = (dc.channels || []).filter(c => !c.is_adult && ((c.streams && c.streams.length) || c.web_player));
+          }
+        } catch (_) {}
+      }
       const r = await fetch("./data/sports_schedule.json?t=" + Date.now());
       if (r.ok) {
         const d = await r.json();
@@ -782,11 +792,25 @@
         const away = m.awayTeam || m.away || "";
         const league = m.leagueName || m.league || "Sport";
         const broadcasters = (m.broadcastNames || (m.channel ? [m.channel] : []));
+        const bToks = broadcasters.map(b => String(b).toLowerCase().split("/")[0].trim()).filter(b => b.length >= 3);
+        const directHits = st.directCatalog.filter(ch => {
+          const ln = String(ch.name || "").toLowerCase();
+          return bToks.some(b => ln.includes(b));
+        }).slice(0, 8);
         const iptvHits = st.xtLive.filter(ch => {
           const ln = ch.name.toLowerCase();
-          return broadcasters.some(b => ln.includes(String(b).toLowerCase().split("/")[0].trim()));
-        }).slice(0, 12);
+          return bToks.some(b => ln.includes(b));
+        }).slice(0, 10);
         const cleanCh = (n) => String(n || "").replace(/^\|[A-Za-z0-9\s-]+\|\s*/, "").replace(/\b(UHD|4K|FHD|HD|HEVC|H265|RAW|VIP)\b/gi, "").replace(/\s+/g, " ").trim().slice(0, 18);
+        const directBtns = directHits.map(ch => {
+          const u = (ch.streams && ch.streams[0] && ch.streams[0].url) ? ch.streams[0].url : (ch.web_player || "");
+          if (!u) return "";
+          return `<button class="fph-pill green" style="padding:2px 6px;font-size:0.65rem;border-radius:6px;" onclick="FnlProHub.playDirectUrl('${String(ch.name).replace(/'/g, "\\'")}', '${u.replace(/'/g, "\\'")}', 'Direct Match · ${league}')">▶ ${cleanCh(ch.name)}</button>`;
+        }).filter(Boolean);
+        const iptvBtns = iptvHits.map(ch =>
+          `<button class="fph-pill" style="padding:2px 6px;font-size:0.65rem;border-radius:6px;background:#312E81;border-color:#818CF8;color:#fff;" onclick="FnlProHub.playDirectUrl('${ch.name.replace(/'/g, "\\'")}', '${ch.url}', 'IPTV Match · ${league}')">▶ IPTV ${cleanCh(ch.name)}</button>`
+        );
+        const allBtns = [...directBtns, ...iptvBtns];
         return `
           <div style="background:#131520;border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:4px;">
             <div style="display:flex;justify-content:space-between;font-size:0.66rem;font-weight:900;">
@@ -795,9 +819,7 @@
             </div>
             <div style="font-weight:900;font-size:0.84rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${home}${away ? " vs " + away : ""}</div>
             ${broadcasters.length ? `<div style="font-size:0.66rem;color:#9898AE;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${broadcasters.join(" · ")}</div>` : ""}
-            ${iptvHits.length ? `<div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:1px;">` + iptvHits.map(ch =>
-              `<button class="fph-pill green" style="padding:2px 6px;font-size:0.65rem;border-radius:6px;" onclick="FnlProHub.playDirectUrl('${ch.name.replace(/'/g, "\\'")}', '${ch.url}', 'IPTV Match · ${league}')">▶ ${cleanCh(ch.name)}</button>`
-            ).join("") + `</div>` : ""}
+            ${allBtns.length ? `<div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:1px;">` + allBtns.join("") + `</div>` : ""}
           </div>
         `;
       }).join("") + `</div>`;
