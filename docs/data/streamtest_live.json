@@ -1,8 +1,78 @@
 {
   "source": "https://streamtest.in/logs",
-  "updated_at": "2026-12-29T15:58:55.674713+00:00",
-  "count": 27,
+  "updated_at": "2026-12-29T16:09:23.969063+00:00",
+  "count": 37,
   "channels": [
+    {
+      "name": "stream (247wlive)",
+      "url": "http://247wlive.foxweather.com/stream/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=247wlive.foxweather.com"
+    },
+    {
+      "name": "noslate (turnerlive)",
+      "url": "https://turnerlive.warnermediacdn.com/hls/live/2023183/aseast/noslate/VIDEO_1_5128000.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=turnerlive.warnermediacdn.com"
+    },
+    {
+      "name": "slate (turnerlive)",
+      "url": "http://turnerlive.warnermediacdn.com/hls/live/2023178/truwest/slate/VIDEO_0_3564000.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=turnerlive.warnermediacdn.com"
+    },
+    {
+      "name": "noslate (turnerlive)",
+      "url": "http://turnerlive.warnermediacdn.com/hls/live/2023186/tcmeast/noslate/VIDEO_1_5128000.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=turnerlive.warnermediacdn.com"
+    },
+    {
+      "name": "slate (turnerlive)",
+      "url": "http://turnerlive.warnermediacdn.com/hls/live/2023170/tntwest/slate/VIDEO_0_3564000.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=turnerlive.warnermediacdn.com"
+    },
+    {
+      "name": "slate (turnerlive)",
+      "url": "http://turnerlive.warnermediacdn.com/hls/live/2023172/tbseast/slate/VIDEO_0_3564000.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=turnerlive.warnermediacdn.com"
+    },
+    {
+      "name": "slate (turnerlive)",
+      "url": "http://turnerlive.warnermediacdn.com/hls/live/2023174/tbswest/slate/VIDEO_0_3564000.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=turnerlive.warnermediacdn.com"
+    },
+    {
+      "name": "slate (turnerlive)",
+      "url": "http://turnerlive.warnermediacdn.com/hls/live/2023168/tnteast/slate/VIDEO_0_3564000.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=turnerlive.warnermediacdn.com"
+    },
+    {
+      "name": "slate (turnerlive)",
+      "url": "http://turnerlive.warnermediacdn.com/hls/live/2023176/trueast/slate/VIDEO_0_3564000.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=turnerlive.warnermediacdn.com"
+    },
+    {
+      "name": "noslate (turnerlive)",
+      "url": "https://turnerlive.warnermediacdn.com/hls/live/2023187/tcmwest/noslate/VIDEO_1_5128000.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=turnerlive.warnermediacdn.com"
+    },
     {
       "name": "perviy kanal sng (fs)",
       "url": "https://fs.uplink.kz/perviy_kanal_sng/mono.m3u8?token=onlinetv",
