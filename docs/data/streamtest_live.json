@@ -1,8 +1,15 @@
 {
   "source": "https://streamtest.in/logs",
-  "updated_at": "2026-12-29T07:17:28.815929+00:00",
+  "updated_at": "2026-12-29T07:29:24.106191+00:00",
   "count": 55,
   "channels": [
+    {
+      "name": "hbo 3 hd (185)",
+      "url": "http://185.227.34.179:8080/hbo-3-hd/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
     {
       "name": "usa network (edge02)",
       "url": "http://edge02.cdn.omxx.net/live/en/us/unit/usa_network/index.m3u8",
@@ -363,13 +370,6 @@
     {
       "name": "USA ABC (23)",
       "url": "http://23.237.104.27:8080/USA_ABC/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "USA NBC (23)",
-      "url": "http://23.237.104.27:8080/USA_NBC/index.m3u8",
       "resolution": "",
       "category": "INT",
       "logo": ""
