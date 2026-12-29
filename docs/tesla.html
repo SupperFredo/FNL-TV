@@ -696,7 +696,9 @@
     function playYtSlot(idx, embed) {
       stopSlot(idx);
       yts[idx].style.display = "block";
-      yts[idx].src = embed;
+      const sep = embed.includes("?") ? "&" : "?";
+      const unmutedUrl = embed.includes("mute=") ? embed.replace(/mute=1/g, "mute=0") : `${embed}${sep}mute=0`;
+      yts[idx].src = unmutedUrl;
     }
 
     // SAUVEGARDE REPRISE DE LECTURE VOD (LOCALE + SYNC MULTI-APPAREILS)
@@ -1090,7 +1092,8 @@
             if (target) { setActiveMode("LIVE"); openChannel(target); }
             else showToast(`Chaîne suggérée : ${m.channel || "Voir Sports"}`);
           };
-          d.innerHTML = `<div class="num-pill" style="min-width:46px;">${m.time || "LIVE"}</div><div class="ch-info"><div class="ch-name">${m.home || m.title || "Match"} ${m.away ? "vs " + m.away : ""}</div><div class="ch-meta">${[m.league, m.channel].filter(Boolean).join(" · ")}</div></div>`;
+          d.style.padding = "6px 9px";
+          d.innerHTML = `<div class="num-pill" style="min-width:40px;font-size:0.68rem;padding:3px 5px;">${m.time || "LIVE"}</div><div class="ch-info"><div class="ch-name" style="font-size:0.82rem;">${m.home || m.title || "Match"} ${m.away ? "vs " + m.away : ""}</div><div class="ch-meta" style="font-size:0.68rem;">${[m.league, m.channel].filter(Boolean).join(" · ")}</div></div>`;
           el.appendChild(d);
         });
         return;
@@ -1117,7 +1120,7 @@
             const slot = dualMode ? activeSlot : 0;
             activeVodMeta = null;
             if (v.stream_url && v.stream_url.startsWith("http")) playMediaSlot(slot, v.stream_url);
-            else playYtSlot(slot, v.embed_url || `https://www.youtube.com/embed/${v.video_id}?autoplay=1&playsinline=1`);
+            else playYtSlot(slot, v.embed_url || `https://www.youtube.com/embed/${v.video_id}?autoplay=1&mute=0&playsinline=1`);
             badges[slot].textContent = `Replay · ${v.source_name}`;
             document.getElementById("nowTitle").textContent = v.title;
             document.getElementById("nowSub").textContent = `${v.source_name} · Lecture intégrée Tesla`;
@@ -1538,7 +1541,7 @@
       if (ytU) {
         const m = ytU.match(/[?&]v=([a-zA-Z0-9_-]{11})/) || ytU.match(/youtu\.be\/([a-zA-Z0-9_-]{11})/);
         const vidId = m ? m[1] : null;
-        ytObj = { video_id: vidId, watch_url: ytU, embed_url: vidId ? `https://www.youtube.com/embed/${vidId}?autoplay=1&playsinline=1` : null };
+        ytObj = { video_id: vidId, watch_url: ytU, embed_url: vidId ? `https://www.youtube.com/embed/${vidId}?autoplay=1&mute=0&playsinline=1` : null };
         streams.push({ url: ytU, format: "youtube", source: "Tesla-YT", verified: true });
       }
       userSync.custom_channels = [{ id, rank: 1, country, name, short_code: name.slice(0, 4).toUpperCase(), category: `Perso (${country})`, region: country, logo, works_in_france: true, streams, youtube: ytObj }, ...(userSync.custom_channels || [])];

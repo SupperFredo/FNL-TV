@@ -395,7 +395,7 @@
             } else {
               stopPlayers();
               ytFrame.style.display = "block";
-              ytFrame.src = v.embed_url || `https://www.youtube.com/embed/${v.video_id}?autoplay=1&playsinline=1`;
+              ytFrame.src = v.embed_url || `https://www.youtube.com/embed/${v.video_id}?autoplay=1&mute=0&playsinline=1`;
               statusPill.textContent = `REPLAY 100% INTÉGRÉ · ${v.category}`;
             }
             nowTitle.textContent = v.title;
@@ -493,7 +493,7 @@
       if (yt) {
         const m = yt.match(/[?&]v=([a-zA-Z0-9_-]{11})/) || yt.match(/youtu\.be\/([a-zA-Z0-9_-]{11})/);
         const vid = m ? m[1] : null;
-        ytObj = { video_id: vid, watch_url: yt, embed_url: vid ? `https://www.youtube.com/embed/${vid}?autoplay=1&playsinline=1` : yt, is_live: true };
+        ytObj = { video_id: vid, watch_url: yt, embed_url: vid ? `https://www.youtube.com/embed/${vid}?autoplay=1&mute=0&playsinline=1` : yt, is_live: true };
         streams.push({ url: yt, format: "youtube", source: "Custom-YT", verified: true });
       }
 

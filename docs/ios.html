@@ -1257,16 +1257,16 @@ async function openMatchesIos(silent = false) {
   }
   grid.innerHTML = allM.slice(0, 60).map(m => {
     const dt = new Date(m.start_millis).toLocaleString("fr-FR", { weekday:"short", day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit" });
-    const bList = (m.broadcast_names || []).slice(0, 4).map(b =>
-      `<button class="pbtn active-src" style="padding:4px 8px;font-size:0.7rem" onclick="jumpToChannelName('${b.replace(/'/g,"\\'")}')">${b}</button>`
+    const bList = (m.broadcast_names || []).slice(0, 6).map(b =>
+      `<button class="pbtn active-src" style="padding:2px 6px;font-size:0.63rem;border-radius:6px" onclick="jumpToChannelName('${b.replace(/'/g,"\\'")}')">▶ ${b}</button>`
     ).join("");
-    return `<div class="card" style="cursor:default">
-      <div style="display:flex;justify-content:space-between;font-size:0.68rem;font-weight:800">
+    return `<div class="card" style="cursor:default;padding:8px 9px;gap:4px">
+      <div style="display:flex;justify-content:space-between;font-size:0.64rem;font-weight:800">
         <span style="color:var(--green)">${m.league_name}</span>
         <span style="color:${m.is_live ? "var(--red)" : "var(--amber)"}">${m.is_live ? "EN DIRECT" : dt}</span>
       </div>
-      <div style="font-weight:900;font-size:0.9rem">${m.home_team} <span style="color:var(--muted)">vs</span> ${m.away_team}</div>
-      <div style="display:flex;flex-wrap:wrap;gap:5px">${bList}</div>
+      <div style="font-weight:900;font-size:0.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${m.home_team} <span style="color:var(--muted)">vs</span> ${m.away_team}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:4px">${bList}</div>
     </div>`;
   }).join("");
 }

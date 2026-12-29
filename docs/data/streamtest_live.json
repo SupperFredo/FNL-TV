@@ -1,8 +1,36 @@
 {
   "source": "https://streamtest.in/logs",
-  "updated_at": "2026-12-29T12:08:35.273363+00:00",
-  "count": 39,
+  "updated_at": "2026-12-29T12:39:35.509927+00:00",
+  "count": 43,
   "channels": [
+    {
+      "name": "a00x (45)",
+      "url": "http://45.5.118.136:8888/play/a00x/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "a05g (168)",
+      "url": "http://168.228.44.241:9997/play/a05g/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "a076 (168)",
+      "url": "http://168.228.44.241:9997/play/a076/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "a061 (168)",
+      "url": "http://168.228.44.241:9997/play/a061/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
     {
       "name": "RTLDE (79)",
       "url": "http://79.127.207.193/RTLDE/playlist.m3u8",

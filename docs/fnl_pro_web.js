@@ -777,30 +777,30 @@
         body.innerHTML = `<div style="padding:24px;text-align:center;color:#9898AE;">Aucun match chargé pour le moment. <button class="fph-btn" onclick="FnlProHub.reloadMatches()">Actualiser</button></div>`;
         return;
       }
-      body.innerHTML = list.slice(0, 60).map((m, idx) => {
+      body.innerHTML = `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:7px;">` + list.slice(0, 72).map((m, idx) => {
         const home = m.homeTeam || m.home || "Match";
         const away = m.awayTeam || m.away || "";
         const league = m.leagueName || m.league || "Sport";
         const broadcasters = (m.broadcastNames || (m.channel ? [m.channel] : []));
-        // Chercher les vraies chaînes IPTV Xtream correspondantes (jusqu'à 12 liens!)
         const iptvHits = st.xtLive.filter(ch => {
           const ln = ch.name.toLowerCase();
           return broadcasters.some(b => ln.includes(String(b).toLowerCase().split("/")[0].trim()));
         }).slice(0, 12);
+        const cleanCh = (n) => String(n || "").replace(/^\|[A-Za-z0-9\s-]+\|\s*/, "").replace(/\b(UHD|4K|FHD|HD|HEVC|H265|RAW|VIP)\b/gi, "").replace(/\s+/g, " ").trim().slice(0, 18);
         return `
-          <div style="background:#131520;border:1px solid rgba(255,255,255,0.1);border-radius:13px;padding:12px;display:flex;flex-direction:column;gap:6px;">
-            <div style="display:flex;justify-content:space-between;font-size:0.74rem;font-weight:900;">
-              <span style="color:#86EFAC;">${league}</span>
-              <span style="color:#F59E0B;">${m.time || m.statusText || ""}</span>
+          <div style="background:#131520;border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:4px;">
+            <div style="display:flex;justify-content:space-between;font-size:0.66rem;font-weight:900;">
+              <span style="color:#86EFAC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${league}</span>
+              <span style="color:#F59E0B;white-space:nowrap;margin-left:6px;">${m.time || m.statusText || ""}</span>
             </div>
-            <div style="font-weight:900;font-size:0.95rem;">${home}${away ? " vs " + away : ""}</div>
-            ${broadcasters.length ? `<div style="font-size:0.74rem;color:#9898AE;">Diffuseurs : ${broadcasters.join(" · ")}</div>` : ""}
-            ${iptvHits.length ? `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:2px;">` + iptvHits.map(ch =>
-              `<button class="fph-pill green" onclick="FnlProHub.playDirectUrl('${ch.name.replace(/'/g, "\\'")}', '${ch.url}', 'IPTV Match · ${league}')">IPTV · ${ch.name.slice(0, 24)}</button>`
+            <div style="font-weight:900;font-size:0.84rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${home}${away ? " vs " + away : ""}</div>
+            ${broadcasters.length ? `<div style="font-size:0.66rem;color:#9898AE;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${broadcasters.join(" · ")}</div>` : ""}
+            ${iptvHits.length ? `<div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:1px;">` + iptvHits.map(ch =>
+              `<button class="fph-pill green" style="padding:2px 6px;font-size:0.65rem;border-radius:6px;" onclick="FnlProHub.playDirectUrl('${ch.name.replace(/'/g, "\\'")}', '${ch.url}', 'IPTV Match · ${league}')">▶ ${cleanCh(ch.name)}</button>`
             ).join("") + `</div>` : ""}
           </div>
         `;
-      }).join("");
+      }).join("") + `</div>`;
       return;
     }
 
