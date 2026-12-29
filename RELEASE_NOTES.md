@@ -1,4 +1,4 @@
-## FNL TV v{{VERSION}} — Fix IPTV Tesla / iOS / Web (Mot de passe en clair + Xtream Séquentiel + Worker v5.3) · Replays &amp; Résumés Foot 60 FPS « Façon BurraTube » sur Android TV
+## FNL TV v{{VERSION}} — Vrai Moteur BurraTube v7.0.2 Intégral (4-Tiers + Cobalt TV + `t=0ms` + Écran Éteint) · Fix OQEE/Free TV (Zéro Page Play Store + Télécommande TV) · Pont Natif IPTV TF1/M6
 
 ### Quelle édition choisir ?
 
@@ -7,18 +7,17 @@
 | **Mode de compilation** | Release AOT signé (3×–5× plus rapide) | Release AOT signé (ultra-léger TV) |
 | **Poids estimé de l'APK** | ~{{FULL_MB}} Mo | ~{{LIGHT_MB}} Mo |
 | **Appareils conseillés** | Smartphones, Pliables &amp; Sony / Google TV | TV Hisense (907 Mo RAM), Mi Box &amp; Android 9 |
-| **Résumés Foot &amp; Replays « Façon BurraTube » (ExoPlayer Matériel 60 FPS + Grilles TV zéro lag `RGB_565`)** | Oui | Oui |
-| **Fix IPTV Tesla, iOS &amp; Web (Xtream séquentiel, secours `get.php`, mot de passe en clair, Worker v5.3)** | Oui | Oui |
-| **LibVLC Natif Freebox 522 chaînes + Logos HD + Catch-Up/Freebox Replay 100 % Natif + Sync Multi-Appareils** | Oui | Oui |
+| **Vrai Moteur BurraTube v7.0.2 (Extracteur 4-Tiers + Cobalt TV + Early Codec Guard `t=0ms` + SponsorBlock + Arrière-plan)** | Oui | Oui |
+| **Fix OQEE / Free TV (Mode PC auto + Spoof `DOCUMENT_START_SCRIPT` + Souris D-Pad &amp; touches Play/Pause/Avance télécommande TV)** | Oui | Oui |
+| **Freebox 522 chaînes LibVLC + Pont Auto IPTV sur TF1/M6/W9/TMC/TFX/6ter/Gulli/Sport TV** | Oui | Oui |
 | **Packs IA hors ligne (ML Kit + Piper/Kokoro + ASR Whisper)** | Oui | Non |
 
 ### Nouveautés v{{VERSION}}
-- **IPTV Tesla, iOS &amp; Web réparé (`docs/tesla.html`, `docs/fnl_pro_web.js`, `docs/fnl_ai_web.js`, `docs/ios.html`, `docs/cloudflare_hls_proxy.js`)** :
-  - **Mot de passe affiché en clair** dans le formulaire IPTV sur Tesla (`#xtPass`) et Web/iOS (`#fphXtPass`).
-  - **Chargement Xtream séquentiel en 4 étapes** : authentification + détection `https_port` → Direct TV en premier (fini les 6 appels simultanés / 429 / OOM) → Films VOD → Séries en arrière-plan, avec **secours automatique `get.php?type=m3u_plus&output=m3u8`** et collage direct d'un lien `get.php`.
-  - **Cloudflare Worker Proxy v5.3** : `User-Agent: VLC/3.0.20` pour Xtream/IPTV, transmission de l'en-tête `Range` pour avancer dans la VOD, et réécriture limitée aux vrais manifests HLS `#EXT-X-` (ne corrompt plus les playlists M3U).
-  - **Relais CORS multi-secours** dans `FnlWebPro.fetchSmartText`, branché aussi sur les playlists M3U de **`docs/ios.html`**.
-- **Replays &amp; Résumés Foot 60 FPS « Façon BurraTube » sur Android TV (`YouTubeNativeStreamExtractor.kt`, `BurraViewModel.kt`, `TripleEnginePlayer.kt`, `BurraApp.kt`, `FootHighlightsScreen.kt`)** :
-  - **Extraction native InnerTube (`IOS` / `ANDROID_VR` / `ANDROID`)** : extrait en ~350 ms le flux direct **HLS `.m3u8` / MP4 H.264 sans pub** pour lecture matérielle 60 FPS dans **`ProVodExoPlayer`** (zéro WebView, bascule auto transparente si indisponible).
-  - **Secours WebView optimisé toutes Android TV** : blocage AV1/VP9 (force H.264 matériel) sur toutes les versions d'Android TV, `LAYER_TYPE_HARDWARE` et contrôle anti-pub 4× plus léger.
-  - **Grilles Replay zéro lag** : suppression de `animateFloatAsState` / `.scale()` / `.focusable()` redondants et remplacement de `SubcomposeAsyncImage` par `AsyncImage` downsamplé `280×158` en `RGB_565` sur Android TV.
+- **Vrai Moteur BurraTube v7.0.2 porté depuis `BurraTube.zip` (`YouTubeNativeStreamExtractor.kt`, `YouTubeAdFreeEngine.kt`, `YouTubeTvScreen.kt`, `TripleEnginePlayer.kt`)** :
+  - **Extracteur 4-Tiers** : **Tier 0** (manifestes HLS/DASH capturés en temps réel de la session WebView) → **Tier 1** (`m.youtube.com` + cookies + EU `SOCS`) → **Tier 2** (`www.youtube.com` + cookies + `SOCS`) → **Tier 3** (InnerTube v7.0.2 : **`IOS 20.10.4`**, **`ANDROID_VR 1.65.10`**, **`TVHTML5_SIMPLY_EMBEDDED_PLAYER 2.0`**, `ANDROID`, `WEB_EMBED`) avec **User-Agent exact transmis à ExoPlayer** et **secours auto HLS → DASH**.
+  - **Vrai User-Agent Android TV `Cobalt/26 Starboard/17`** + bascule auto en UA Mobile propre sur `accounts.google.com`.
+  - **Vrai `buildEarlyCodecGuardScript` à `t = 0 ms` (`DOCUMENT_START_SCRIPT`)** : bouclier PiP &amp; **lecture écran éteint**, déblocage 1080p/4K Android TV sans déformer l'écran, garde codecs anti-écran-noir SDR 8-bit (`Sans AV1` / `H.264 Strict` / `30 FPS Max` réglables dans YouTube) et réponses JSON `"{}"` dans le filtre AdBlock.
+- **Fix OQEE / Free TV + Télécommande TV + Pont Natif TF1/M6 (`TvCursorWebBrowser.kt`, `TripleEnginePlayer.kt`, `BroadcasterAccountsManager.kt`, `GlobalIptvUniverseEngine.kt`)** :
+  - **Fin du mur « Télécharger Free TV sur Play Store »** : `oqee.tv` et `tv.free.fr` basculent automatiquement en **Mode PC (Desktop Chrome)** même sur mobile avec spoof `DOCUMENT_START_SCRIPT` (`platform = Win32`, `maxTouchPoints = 0`, `userAgentData.mobile = false`), + compte **OQEE / Free TV** disponible dans **Réglages → Comptes Diffuseurs**.
+  - **Compatible télécommande Android TV** : souris virtuelle D-Pad activée par défaut (`Flèches` = déplacer + scroll auto aux bords, `OK` = cliquer, `Menu` = basculer curseur/focus), + nouvelles touches **Play/Pause**, **Rembobiner (-15 s)**, **Avance rapide (+15 s)** et contrôles D-Pad en plein écran sur le lecteur HTML5 OQEE.
+  - **Pont automatique 100 % Natif étendu** : **TF1, M6, W9, TMC, TFX, 6ter, Gulli, CSTAR, Chérie 25, TF1 Séries Films et LCI** basculent automatiquement en **Source #1 `IPTV ★`** (ExoPlayer natif) dès qu'un compte Xtream/M3U est connecté.

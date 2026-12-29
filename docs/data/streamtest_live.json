@@ -1,8 +1,57 @@
 {
   "source": "https://streamtest.in/logs",
-  "updated_at": "2026-12-29T05:32:32.983371+00:00",
-  "count": 66,
+  "updated_at": "2026-12-29T07:17:28.815929+00:00",
+  "count": 55,
   "channels": [
+    {
+      "name": "usa network (edge02)",
+      "url": "http://edge02.cdn.omxx.net/live/en/us/unit/usa_network/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=edge02.cdn.omxx.net"
+    },
+    {
+      "name": "USA FX (23)",
+      "url": "http://23.237.104.27:8080/USA_FX/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "meltem tv (edge03)",
+      "url": "http://edge03.cdn.omxx.net/live/tr/tr/unit/meltem_tv/playlist.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=edge03.cdn.omxx.net"
+    },
+    {
+      "name": "meltem tv (edge02)",
+      "url": "http://edge02.cdn.omxx.net/live/tr/tr/unit/meltem_tv/playlist.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=edge02.cdn.omxx.net"
+    },
+    {
+      "name": "tlc (edge02)",
+      "url": "http://edge02.cdn.omxx.net/live/en/us/unit/tlc/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=edge02.cdn.omxx.net"
+    },
+    {
+      "name": "dazn 1 fhd (edge02)",
+      "url": "http://edge02.cdn.omxx.net/live/es/es/unit/dazn_1_fhd/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=edge02.cdn.omxx.net"
+    },
+    {
+      "name": "7 (94)",
+      "url": "http://94.130.33.171:8089/7/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
     {
       "name": "production LiveChannel 6215 (3315fc3e727",
       "url": "https://3315fc3e7276420f895e19cf807dbee1.mediatailor.eu-west-1.amazonaws.com/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-LiveChannel-6215/master.m3u8",
@@ -321,132 +370,6 @@
     {
       "name": "USA NBC (23)",
       "url": "http://23.237.104.27:8080/USA_NBC/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "99 (94)",
-      "url": "http://94.130.33.171:8089/99/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "90 (94)",
-      "url": "http://94.130.33.171:8089/90/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "91 (94)",
-      "url": "http://94.130.33.171:8089/91/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "96 (94)",
-      "url": "http://94.130.33.171:8089/96/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "95 (94)",
-      "url": "http://94.130.33.171:8089/95/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "92 (94)",
-      "url": "http://94.130.33.171:8089/92/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "94 (94)",
-      "url": "http://94.130.33.171:8089/94/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "93 (94)",
-      "url": "http://94.130.33.171:8089/93/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "97 (94)",
-      "url": "http://94.130.33.171:8089/97/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "98 (94)",
-      "url": "http://94.130.33.171:8089/98/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "82 (94)",
-      "url": "http://94.130.33.171:8089/82/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "88 (94)",
-      "url": "http://94.130.33.171:8089/88/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "89 (94)",
-      "url": "http://94.130.33.171:8089/89/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "83 (94)",
-      "url": "http://94.130.33.171:8089/83/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "84 (94)",
-      "url": "http://94.130.33.171:8089/84/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "86 (94)",
-      "url": "http://94.130.33.171:8089/86/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "81 (94)",
-      "url": "http://94.130.33.171:8089/81/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "80 (94)",
-      "url": "http://94.130.33.171:8089/80/index.m3u8",
       "resolution": "",
       "category": "INT",
       "logo": ""
