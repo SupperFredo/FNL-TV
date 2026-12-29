@@ -1,23 +1,9 @@
-## FNL TV v{{VERSION}} — Vrai Moteur BurraTube v7.0.2 Intégral (4-Tiers + Cobalt TV + `t=0ms` + Écran Éteint) · Fix OQEE/Free TV (Zéro Page Play Store + Télécommande TV) · Pont Natif IPTV TF1/M6
+## FNL TV v{{VERSION}} — Fix OQEE / Free TV (`api_internal_error` résolu) · Navigation Télécommande `D-Pad TV` Façon App Officielle · Moteur BurraTube v7.0.2 Intégral
 
-### Quelle édition choisir ?
-
-| Caractéristique | Édition Ultime Release (`FNLTV-latest.apk`) | Édition Light Release (`FNLTV-light-latest.apk`) |
-| :--- | :---: | :---: |
-| **Mode de compilation** | Release AOT signé (3×–5× plus rapide) | Release AOT signé (ultra-léger TV) |
-| **Poids estimé de l'APK** | ~{{FULL_MB}} Mo | ~{{LIGHT_MB}} Mo |
-| **Appareils conseillés** | Smartphones, Pliables &amp; Sony / Google TV | TV Hisense (907 Mo RAM), Mi Box &amp; Android 9 |
-| **Vrai Moteur BurraTube v7.0.2 (Extracteur 4-Tiers + Cobalt TV + Early Codec Guard `t=0ms` + SponsorBlock + Arrière-plan)** | Oui | Oui |
-| **Fix OQEE / Free TV (Mode PC auto + Spoof `DOCUMENT_START_SCRIPT` + Souris D-Pad &amp; touches Play/Pause/Avance télécommande TV)** | Oui | Oui |
-| **Freebox 522 chaînes LibVLC + Pont Auto IPTV sur TF1/M6/W9/TMC/TFX/6ter/Gulli/Sport TV** | Oui | Oui |
-| **Packs IA hors ligne (ML Kit + Piper/Kokoro + ASR Whisper)** | Oui | Non |
-
-### Nouveautés v{{VERSION}}
-- **Vrai Moteur BurraTube v7.0.2 porté depuis `BurraTube.zip` (`YouTubeNativeStreamExtractor.kt`, `YouTubeAdFreeEngine.kt`, `YouTubeTvScreen.kt`, `TripleEnginePlayer.kt`)** :
-  - **Extracteur 4-Tiers** : **Tier 0** (manifestes HLS/DASH capturés en temps réel de la session WebView) → **Tier 1** (`m.youtube.com` + cookies + EU `SOCS`) → **Tier 2** (`www.youtube.com` + cookies + `SOCS`) → **Tier 3** (InnerTube v7.0.2 : **`IOS 20.10.4`**, **`ANDROID_VR 1.65.10`**, **`TVHTML5_SIMPLY_EMBEDDED_PLAYER 2.0`**, `ANDROID`, `WEB_EMBED`) avec **User-Agent exact transmis à ExoPlayer** et **secours auto HLS → DASH**.
-  - **Vrai User-Agent Android TV `Cobalt/26 Starboard/17`** + bascule auto en UA Mobile propre sur `accounts.google.com`.
-  - **Vrai `buildEarlyCodecGuardScript` à `t = 0 ms` (`DOCUMENT_START_SCRIPT`)** : bouclier PiP &amp; **lecture écran éteint**, déblocage 1080p/4K Android TV sans déformer l'écran, garde codecs anti-écran-noir SDR 8-bit (`Sans AV1` / `H.264 Strict` / `30 FPS Max` réglables dans YouTube) et réponses JSON `"{}"` dans le filtre AdBlock.
-- **Fix OQEE / Free TV + Télécommande TV + Pont Natif TF1/M6 (`TvCursorWebBrowser.kt`, `TripleEnginePlayer.kt`, `BroadcasterAccountsManager.kt`, `GlobalIptvUniverseEngine.kt`)** :
-  - **Fin du mur « Télécharger Free TV sur Play Store »** : `oqee.tv` et `tv.free.fr` basculent automatiquement en **Mode PC (Desktop Chrome)** même sur mobile avec spoof `DOCUMENT_START_SCRIPT` (`platform = Win32`, `maxTouchPoints = 0`, `userAgentData.mobile = false`), + compte **OQEE / Free TV** disponible dans **Réglages → Comptes Diffuseurs**.
-  - **Compatible télécommande Android TV** : souris virtuelle D-Pad activée par défaut (`Flèches` = déplacer + scroll auto aux bords, `OK` = cliquer, `Menu` = basculer curseur/focus), + nouvelles touches **Play/Pause**, **Rembobiner (-15 s)**, **Avance rapide (+15 s)** et contrôles D-Pad en plein écran sur le lecteur HTML5 OQEE.
-  - **Pont automatique 100 % Natif étendu** : **TF1, M6, W9, TMC, TFX, 6ter, Gulli, CSTAR, Chérie 25, TF1 Séries Films et LCI** basculent automatiquement en **Source #1 `IPTV ★`** (ExoPlayer natif) dès qu'un compte Xtream/M3U est connecté.
+### Correctifs v{{VERSION}} (cumule toute la v5.5.0 / v5.5.1)
+- **Correction définitive de `Erreur interne au serveur (api_internal_error)` sur OQEE / Free TV (`AdBlockEngine.kt`, `TvCursorWebBrowser.kt`)** :
+  - Ajout de **`oqee.tv`**, **`oqee.net`**, **`tv.free.fr`**, **`auth.free.fr`**, **`subscribe.free.fr`** et **`free.fr`** dans la liste officielle des plateformes **DRM-Safe** : le tunnel **`DNS ON` (DoH)** qui cassait les redirections OAuth et les appels API Free TV est désormais automatiquement désactivé sur OQEE / Free TV, et aucune requête API/auth Free n'est bloquée ou altérée.
+  - Spoof `navigator.userAgentData` complété avec **`getHighEntropyValues()`** et **`toJSON()`** (évite tout crash JS dans le client TRAX / Free TV 2026) et désactivation du nettoyage cosmétique générique sur OQEE.
+- **Navigation Télécommande `D-Pad TV` façon App Officielle (`TvCursorWebBrowser.kt`)** :
+  - Nouveau mode **`D-Pad TV`** activé par défaut sur Android TV pour OQEE / Free TV et les portails officiels : les **flèches** sautent directement de **tuile en tuile / chaîne en chaîne / bouton en bouton** avec un halo de focus haute visibilité (blanc + rouge racing) et centrage automatique, **OK** lance l'élément (ou bascule en mode Clavier sur un champ identifiant/mot de passe), **Play/Pause / -15 s / +15 s** pilotent la vidéo et **Menu** bascule entre `D-Pad TV`, `Souris` et `Clavier`.
+- **Inclut tout le moteur BurraTube v7.0.2** (Extracteur 4-Tiers + UA Cobalt TV + Early Codec Guard `t=0ms` + SponsorBlock + Return Dislike + Arrière-plan) et le **Pont Auto IPTV 100 % Natif** sur **TF1, M6, W9, TMC, TFX, 6ter, Gulli, CSTAR, Chérie 25, LCI et Sport TV 1–6**.

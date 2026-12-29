@@ -1,8 +1,106 @@
 {
   "source": "https://streamtest.in/logs",
-  "updated_at": "2026-12-29T07:29:24.106191+00:00",
-  "count": 55,
+  "updated_at": "2026-12-29T10:53:29.971004+00:00",
+  "count": 36,
   "channels": [
+    {
+      "name": "tlc (edge02)",
+      "url": "http://edge02.cdn.omxx.net/live/en/us/unit/tlc/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=edge02.cdn.omxx.net"
+    },
+    {
+      "name": "109153.ts (abc123)",
+      "url": "http://abc123.ovh:7355/live/PR2350069528526/3347067069942/109153.ts?Billybob.is.a.GIRL.MAGNET!",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=abc123.ovh:7355"
+    },
+    {
+      "name": "109146.ts (abc123)",
+      "url": "http://abc123.ovh:7355/live/PR2350069528526/3347067069942/109146.ts?Billybob.is.a.GIRL.MAGNET!",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=abc123.ovh:7355"
+    },
+    {
+      "name": "109148.ts (abc123)",
+      "url": "http://abc123.ovh:7355/live/PR2350069528526/3347067069942/109148.ts?Billybob.is.a.GIRL.MAGNET!",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=abc123.ovh:7355"
+    },
+    {
+      "name": "109144.ts (abc123)",
+      "url": "http://abc123.ovh:7355/live/PR2350069528526/3347067069942/109144.ts?Billybob.is.a.GIRL.MAGNET!",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=abc123.ovh:7355"
+    },
+    {
+      "name": "109145.ts (abc123)",
+      "url": "http://abc123.ovh:7355/live/PR2350069528526/3347067069942/109145.ts?Billybob.is.a.GIRL.MAGNET!",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=abc123.ovh:7355"
+    },
+    {
+      "name": "109152.ts (abc123)",
+      "url": "http://abc123.ovh:7355/live/PR2350069528526/3347067069942/109152.ts?Billybob.is.a.GIRL.MAGNET!",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=abc123.ovh:7355"
+    },
+    {
+      "name": "109149.ts (abc123)",
+      "url": "http://abc123.ovh:7355/live/PR2350069528526/3347067069942/109149.ts?Billybob.is.a.GIRL.MAGNET!",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=abc123.ovh:7355"
+    },
+    {
+      "name": "109147.ts (abc123)",
+      "url": "http://abc123.ovh:7355/live/PR2350069528526/3347067069942/109147.ts?Billybob.is.a.GIRL.MAGNET!",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=abc123.ovh:7355"
+    },
+    {
+      "name": "109151.ts (abc123)",
+      "url": "http://abc123.ovh:7355/live/PR2350069528526/3347067069942/109151.ts?Billybob.is.a.GIRL.MAGNET!",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=abc123.ovh:7355"
+    },
+    {
+      "name": "109154.ts (abc123)",
+      "url": "http://abc123.ovh:7355/live/PR2350069528526/3347067069942/109154.ts?Billybob.is.a.GIRL.MAGNET!",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=abc123.ovh:7355"
+    },
+    {
+      "name": "a0aq (89)",
+      "url": "http://89.117.149.124:8000/play/a0aq/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": ""
+    },
+    {
+      "name": "LVW8379 rIq6ZYiIiA (cdn)",
+      "url": "https://cdn.live.br1.jmvstream.com/w/LVW-8379/LVW8379_rIq6ZYiIiA/playlist.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=cdn.live.br1.jmvstream.com"
+    },
+    {
+      "name": "LVW10801 Xvg4R0u57n (cdn)",
+      "url": "https://cdn.live.br1.jmvstream.com/w/LVW-10801/LVW10801_Xvg4R0u57n/playlist.m3u8",
+      "resolution": "1080p",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=cdn.live.br1.jmvstream.com"
+    },
     {
       "name": "hbo 3 hd (185)",
       "url": "http://185.227.34.179:8080/hbo-3-hd/index.m3u8",
@@ -34,13 +132,6 @@
     {
       "name": "meltem tv (edge02)",
       "url": "http://edge02.cdn.omxx.net/live/tr/tr/unit/meltem_tv/playlist.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=edge02.cdn.omxx.net"
-    },
-    {
-      "name": "tlc (edge02)",
-      "url": "http://edge02.cdn.omxx.net/live/en/us/unit/tlc/index.m3u8",
       "resolution": "",
       "category": "INT",
       "logo": "https://www.google.com/s2/favicons?sz=128&domain=edge02.cdn.omxx.net"
@@ -149,230 +240,6 @@
       "resolution": "",
       "category": "INT",
       "logo": "https://www.google.com/s2/favicons?sz=128&domain=edge02.cdn.omxx.net"
-    },
-    {
-      "name": "109149.ts (abc123)",
-      "url": "http://abc123.ovh:7355/live/PR2350069528526/3347067069942/109149.ts?Billybob.is.a.GIRL.MAGNET!",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=abc123.ovh:7355"
-    },
-    {
-      "name": "109145.ts (abc123)",
-      "url": "http://abc123.ovh:7355/live/PR2350069528526/3347067069942/109145.ts?Billybob.is.a.GIRL.MAGNET!",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=abc123.ovh:7355"
-    },
-    {
-      "name": "109148.ts (abc123)",
-      "url": "http://abc123.ovh:7355/live/PR2350069528526/3347067069942/109148.ts?Billybob.is.a.GIRL.MAGNET!",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=abc123.ovh:7355"
-    },
-    {
-      "name": "109144.ts (abc123)",
-      "url": "http://abc123.ovh:7355/live/PR2350069528526/3347067069942/109144.ts?Billybob.is.a.GIRL.MAGNET!",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=abc123.ovh:7355"
-    },
-    {
-      "name": "109151.ts (abc123)",
-      "url": "http://abc123.ovh:7355/live/PR2350069528526/3347067069942/109151.ts?Billybob.is.a.GIRL.MAGNET!",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=abc123.ovh:7355"
-    },
-    {
-      "name": "109153.ts (abc123)",
-      "url": "http://abc123.ovh:7355/live/PR2350069528526/3347067069942/109153.ts?Billybob.is.a.GIRL.MAGNET!",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=abc123.ovh:7355"
-    },
-    {
-      "name": "109154.ts (abc123)",
-      "url": "http://abc123.ovh:7355/live/PR2350069528526/3347067069942/109154.ts?Billybob.is.a.GIRL.MAGNET!",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=abc123.ovh:7355"
-    },
-    {
-      "name": "109152.ts (abc123)",
-      "url": "http://abc123.ovh:7355/live/PR2350069528526/3347067069942/109152.ts?Billybob.is.a.GIRL.MAGNET!",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=abc123.ovh:7355"
-    },
-    {
-      "name": "109147.ts (abc123)",
-      "url": "http://abc123.ovh:7355/live/PR2350069528526/3347067069942/109147.ts?Billybob.is.a.GIRL.MAGNET!",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=abc123.ovh:7355"
-    },
-    {
-      "name": "109146.ts (abc123)",
-      "url": "http://abc123.ovh:7355/live/PR2350069528526/3347067069942/109146.ts?Billybob.is.a.GIRL.MAGNET!",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=abc123.ovh:7355"
-    },
-    {
-      "name": "CINE MEXICANO (streaming)",
-      "url": "https://streaming.onnethn.com/CINE_MEXICANO/playlist.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=streaming.onnethn.com"
-    },
-    {
-      "name": "TUDN HD (streaming)",
-      "url": "https://streaming.onnethn.com/TUDN_HD/playlist.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=streaming.onnethn.com"
-    },
-    {
-      "name": "TELESUR (streaming)",
-      "url": "https://streaming.onnethn.com/TELESUR/playlist.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=streaming.onnethn.com"
-    },
-    {
-      "name": "MULTIPREMIER (streaming)",
-      "url": "https://streaming.onnethn.com/MULTIPREMIER/playlist.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=streaming.onnethn.com"
-    },
-    {
-      "name": "streamhd.ts (51)",
-      "url": "http://51.77.216.96:53097/new/vesti_reg/nalchik_hd/streamhd.ts",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "109153.ts (pro)",
-      "url": "http://pro.prince4k.com:7355/live/PR9168495075586/9732864368631/109153.ts?Billybobs.shit.dont.stink!",
-      "resolution": "4K",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=pro.prince4k.com:7355"
-    },
-    {
-      "name": "109144.ts (pro)",
-      "url": "http://pro.prince4k.com:7355/live/PR9168495075586/9732864368631/109144.ts?Billybobs.shit.dont.stink!",
-      "resolution": "4K",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=pro.prince4k.com:7355"
-    },
-    {
-      "name": "109149.ts (pro)",
-      "url": "http://pro.prince4k.com:7355/live/PR9168495075586/9732864368631/109149.ts?Billybobs.shit.dont.stink!",
-      "resolution": "4K",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=pro.prince4k.com:7355"
-    },
-    {
-      "name": "109146.ts (pro)",
-      "url": "http://pro.prince4k.com:7355/live/PR9168495075586/9732864368631/109146.ts?Billybobs.shit.dont.stink!",
-      "resolution": "4K",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=pro.prince4k.com:7355"
-    },
-    {
-      "name": "109145.ts (pro)",
-      "url": "http://pro.prince4k.com:7355/live/PR9168495075586/9732864368631/109145.ts?Billybobs.shit.dont.stink!",
-      "resolution": "4K",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=pro.prince4k.com:7355"
-    },
-    {
-      "name": "109148.ts (pro)",
-      "url": "http://pro.prince4k.com:7355/live/PR9168495075586/9732864368631/109148.ts?Billybobs.shit.dont.stink!",
-      "resolution": "4K",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=pro.prince4k.com:7355"
-    },
-    {
-      "name": "109152.ts (pro)",
-      "url": "http://pro.prince4k.com:7355/live/PR9168495075586/9732864368631/109152.ts?Billybobs.shit.dont.stink!",
-      "resolution": "4K",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=pro.prince4k.com:7355"
-    },
-    {
-      "name": "109147.ts (pro)",
-      "url": "http://pro.prince4k.com:7355/live/PR9168495075586/9732864368631/109147.ts?Billybobs.shit.dont.stink!",
-      "resolution": "4K",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=pro.prince4k.com:7355"
-    },
-    {
-      "name": "109154.ts (pro)",
-      "url": "http://pro.prince4k.com:7355/live/PR9168495075586/9732864368631/109154.ts?Billybobs.shit.dont.stink!",
-      "resolution": "4K",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=pro.prince4k.com:7355"
-    },
-    {
-      "name": "109151.ts (pro)",
-      "url": "http://pro.prince4k.com:7355/live/PR9168495075586/9732864368631/109151.ts?Billybobs.shit.dont.stink!",
-      "resolution": "4K",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=pro.prince4k.com:7355"
-    },
-    {
-      "name": "a080 (138)",
-      "url": "http://138.59.177.78:9999/play/a080/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "a082 (138)",
-      "url": "http://138.59.177.78:9999/play/a082/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "a0gk (138)",
-      "url": "http://138.59.177.78:9999/play/a0gk/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "a081 (138)",
-      "url": "http://138.59.177.78:9999/play/a081/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "a0gj (138)",
-      "url": "http://138.59.177.78:9999/play/a0gj/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "USA FOX (23)",
-      "url": "http://23.237.104.27:8080/USA_FOX/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
-    },
-    {
-      "name": "USA ABC (23)",
-      "url": "http://23.237.104.27:8080/USA_ABC/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": ""
     },
     {
       "name": "example.com (example)",

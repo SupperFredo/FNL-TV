@@ -732,7 +732,7 @@ const BurraStore = {
 
 /* FNL-TV v4.7.0 — Cross-Device Resume (watch_progress + device_name) + Auto-Dismiss What's New */
 (function () {
-  const FNL_WEB_VER = "5.5.1";
+  const FNL_WEB_VER = "5.5.2";
   window.FnlCrossDevice = {
     getProgressList() {
       try {
