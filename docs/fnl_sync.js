@@ -660,11 +660,11 @@ const BurraStore = {
     const hidden = new Set(syncData.hidden_ids || []);
     const overrides = syncData.channel_overrides || {};
     const customList = syncData.custom_channels || [];
+    const H = this.ChannelHierarchy;
 
     const base = (baseCatalog.channels || []).filter(c => !hidden.has(c.id)).map(c => {
       const ov = overrides[c.id];
-      if (!ov) return c;
-      return {
+      const merged = !ov ? { ...c } : {
         ...c,
         name: ov.name || c.name,
         country: ov.country || c.country,
@@ -677,19 +677,19 @@ const BurraStore = {
         works_in_france: ov.works_in_france !== undefined ? ov.works_in_france : c.works_in_france,
         streams: (ov.streams && ov.streams.length) ? ov.streams : c.streams
       };
+      if (H && H.resolveOfficialDirectWebUrl) {
+        merged.web_player = H.resolveOfficialDirectWebUrl(merged.name, merged.web_player || "");
+      }
+      return merged;
     });
     const baseIds = new Set(base.map(c => c.id));
     const extras = customList.filter(c => !baseIds.has(c.id) && !hidden.has(c.id));
     let combined = [...extras, ...base];
 
+    const favs = syncData.favorites || [];
     const order = syncData.custom_order || [];
-    if (order.length) {
-      const map = new Map(combined.map(c => [c.id, c]));
-      const ordered = [];
-      const seen = new Set();
-      order.forEach(id => { if (map.has(id) && !seen.has(id)) { ordered.push(map.get(id)); seen.add(id); } });
-      combined.forEach(c => { if (!seen.has(c.id)) ordered.push(c); });
-      combined = ordered;
+    if (H && H.sortChannelsStrict) {
+      combined = H.sortChannelsStrict(combined, favs, order);
     }
     return combined.map((c, idx) => ({ ...c, _num: idx + 1 }));
   },
@@ -732,7 +732,7 @@ const BurraStore = {
 
 /* FNL-TV v4.7.0 — Cross-Device Resume (watch_progress + device_name) + Auto-Dismiss What's New */
 (function () {
-  const FNL_WEB_VER = "5.7.3";
+  const FNL_WEB_VER = "5.8.0";
   window.FnlCrossDevice = {
     getProgressList() {
       try {
@@ -795,4 +795,493 @@ const BurraStore = {
     }
   };
   window.addEventListener("DOMContentLoaded", () => { setTimeout(() => { try { window.FnlCrossDevice.showWhatsNewOnce(); } catch (_) {} }, 1200); });
+})();
+
+
+/* ============================================================================
+ * FNL TV v5.8.0 — Hiérarchie Stricte des Chaînes (Web / iOS / Tesla)
+ *   Tier 0 = Nationales uniquement (TOUT EN HAUT)
+ *   Tier 1 = Thématiques non régionales
+ *   Tier 2 = Régionales FR / ES / PT / Monde (EN BAS)
+ *   Tier 3 = Flux des Plages & Webcams (TOUT EN BAS)
+ * ============================================================================ */
+(function () {
+  if (typeof window === "undefined" || !window.BurraStore) return;
+
+  const QUALITY_NOISE_RE = /\b(uhd|4k|fhd|hd|sd|hevc|h265|h264|raw|vip|backup|direct|live|tnt|national|nationale|fr|es|pt|int|internacional|sat|tv)\b/g;
+  const BEACH_TOKENS = [
+    "plage", "playa", "praia", "beach", "webcam", "web cam", "live cam", "livecam",
+    "camera", "surfcam", "surf cam", "viewsurf", "earthcam", "feratel", "skylinewebcam",
+    "meteo cam", "ski cam", "neige cam", "port cam", "marina cam", "bord de mer",
+    "promenade des anglais", "costa cam", "litoral cam", "puerto cam", "bay cam",
+    "beach cam", "harbor cam", "ocean cam", "sea cam", "(cam)", "[cam]"
+  ];
+  const BEACH_WORD_RE = /\b(cam|cams|plages|playas|praias|beaches|webcams)\b/;
+  const REGIONAL_FR_TOKENS = [
+    "bfm lyon", "bfm marseille", "bfm paris", "bfm lille", "bfm grand lille",
+    "bfm littoral", "bfm grand littoral", "bfm alsace", "bfm dici", "bfm nice",
+    "bfm toulon", "bfm var", "bfm normandie", "bfm cote d azur", "bfm cote dazur",
+    "tv mulhouse", "moselle tv", "mirabelle tv", "alsace 20", "alsace20", "viavosges",
+    "vosges tv", "canal 32", "weo", "tebeo", "tebesud", "tvr ", "tvr35", "tv7 bordeaux",
+    "telenantes", "tl7", "la chaine normande", "tv tours", "8 mont-blanc", "8 mont blanc",
+    "tv8 mont-blanc", "tv8 mont blanc", "telegrenoble", "azur tv", "viaoccitanie",
+    "vialmtv", "viamatele", "viagrandparis", "via93", "idf1", "bip tv", "tvpi",
+    "lmtv", "matele", "maritima", "telesambre", "viastella", "corse viastella",
+    "la 1ere", "guadeloupe 1ere", "martinique 1ere", "reunion 1ere", "guyane 1ere",
+    "mayotte 1ere", "polynesie 1ere", "nouvelle-caledonie", "saint-pierre", "wallis",
+    "outre-mer", "outremer", "france 3 noa", "canal local", "tv locale"
+  ];
+  const FR_REGION_WORDS = [
+    "lorraine", "alsace", "champagne", "ardenne", "bretagne", "aquitaine", "corse",
+    "auvergne", "rhone", "alpes", "paca", "provence", "cote d azur", "occitanie",
+    "normandie", "nord", "pas-de-calais", "picardie", "hauts-de-france", "hauts de france",
+    "centre-val", "pays de la loire", "poitou", "charentes", "limousin", "bourgogne",
+    "franche-comte", "franche comte", "midi-pyrenees", "midi pyrenees", "languedoc",
+    "roussillon", "paris ile-de-france", "ile-de-france", "ile de france", "noa",
+    "euskadi", "pays basque", "savoie", "vosges", "moselle", "mulhouse", "strasbourg",
+    "metz", "nancy", "lyon", "marseille", "bordeaux", "toulouse", "nantes", "rennes",
+    "lille", "nice", "toulon", "grenoble", "dijon", "rouen", "caen", "orleans",
+    "tours", "poitiers", "limoges", "clermont", "besancon", "reims", "amiens",
+    "montpellier", "perpignan", "ajaccio", "bastia"
+  ];
+  const REGIONAL_ES_TOKENS = [
+    "extremadura", "canal extremadura", "tv galicia", "tvg", "andalucia tv",
+    "canal sur", "telemadrid", "laotra", "la otra", "aragon tv", "tv3", "3/24", "324",
+    "3cat", "esport3", "sx3", "super3", "etb", "a punt", "apunt", "cmm",
+    "castilla-la mancha", "castilla la mancha", "rtpa", "tpa ", "tv canarias",
+    "television canaria", "ib3", "7rm", "la 7 murcia", "la 7 cyl", "cyltv",
+    "la 8 ", "navarra tv", "popular tv", "beteve", "8tv", "8 cadiz", "onda cadiz",
+    "levante tv", "canal malaga", "101tv", "huelva", "sevilla", "cordoba", "granada",
+    "almeria", "jaen", "jerez", "murcia", "valencia", "alicante", "castellon",
+    "asturias", "cantabria", "rioja", "baleares", "mallorca", "menorca", "ibiza",
+    "tenerife", "mirame", "lancelot", "galicia", "cataluna", "catalunya", "pais vasco",
+    "euskadi", "andalucia", "aragon", "canarias", "comarcal", "municipal", "autonomica",
+    "autonomicas", "teletoledo", "televigo", "teleelx", "telebilbao", "canal 4 "
+  ];
+  const REGIONAL_PT_TOKENS = [
+    "rtp acores", "rtp madeira", "porto canal", "beira baixa", "alentejo",
+    "algarve", "minho", "acores", "madeira", "regiao", "canal local"
+  ];
+  const NATIONAL_TOKENS = [
+    "tf1", "france 2", "france2", "france 4", "france4", "france 5", "france5",
+    "canal+", "canal plus", "m6", "arte", "c8", "w9", "tmc", "tfx", "nrj 12", "nrj12",
+    "lcp", "public senat", "bfm tv", "bfmtv", "bfm business", "cnews", "cstar", "gulli",
+    "tf1 series", "lequipe", "l equipe", "la chaine l equipe", "6ter", "rmc story",
+    "rmc decouverte", "cherie 25", "cherie25", "lci", "franceinfo", "france info",
+    "france 24", "france24", "euronews", "tv5monde", "tv5 monde", "bein sports",
+    "bein sport", "rmc sport", "dazn", "eurosport", "infosport", "paris premiere",
+    "teva", "rtl9", "ab1", "t18", "novo19", "ocs", "cine+", "paramount", "tcm",
+    "la 1", "la1", "la 2", "la2", "antena 3", "antena3", "cuatro", "telecinco",
+    "lasexta", "la sexta", "canal 24 horas", "24 horas", "tve 24h", "teledeporte",
+    "tdp", "clan", "neox", "nova", "mega", "atreseries", "fdf", "energy", "divinity",
+    "bemad", "boing", "dmax", "dkiss", "trece", "ten ", "gol play", "real madrid tv",
+    "movistar", "laliga tv", "vamos", "rtve",
+    "rtp 1", "rtp1", "rtp 2", "rtp2", "rtp 3", "rtp3", "rtp internacional",
+    "rtp memoria", "rtp africa", "sic", "sic noticias", "sic mulher", "sic radical",
+    "tvi", "cnn portugal", "cmtv", "now", "sport tv", "sporttv", "eleven", "canal 11",
+    "btv", "benfica tv", "sporting tv", "a bola tv",
+    "nhl", "nba tv", "nfl", "sky sports", "tnt sports", "bbc one", "bbc two", "itv1",
+    "itv 1", "rai 1", "rai 2", "rai 3", "ard", "zdf", "rts 1", "rts 2", "rtbf",
+    "rtl club", "rte 2", "uefa", "fifa+", "red bull tv", "tva sports", "rds",
+    "sport en france", "prosieben"
+  ];
+
+  function norm(s) {
+    return String(s || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .replace(/['’]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function cleanTitle(s) {
+    return norm(String(s || "").replace(/\([^)]*\)/g, "").replace(/\[[^\]]*\]/g, "").replace(/^\s*(?:\|[^|]{1,12}\|\s*)+/, ""));
+  }
+
+  function isKnownNational(nameN) {
+    if (nameN === "france 3" || nameN === "france3" || nameN === "france 3 hd" || nameN === "france 3 fhd" || nameN === "france 3 national") return true;
+    return NATIONAL_TOKENS.some(tok => {
+      const t = tok.trim();
+      return nameN === t || nameN.startsWith(t + " ") || nameN.startsWith(t + "-") || nameN.includes(" " + t + " ") || nameN.endsWith(" " + t);
+    });
+  }
+
+  function isBeachOrWebcam(ch) {
+    const blob = norm(`${ch.name || ""} ${ch.category || ""} ${ch.region || ""}`);
+    if (BEACH_TOKENS.some(t => blob.includes(t))) return true;
+    if (BEACH_WORD_RE.test(blob) && !blob.includes("cameroun") && !blob.includes("cameroon")) return true;
+    return false;
+  }
+
+  function isRegionalOrLocal(ch) {
+    const nameN = cleanTitle(ch.name || "");
+    const catN = norm(ch.category || "");
+    const regN = norm(ch.region || "");
+    if (nameN.includes("real madrid")) return false;
+
+    if (nameN.startsWith("france 3") || nameN.startsWith("france3") || nameN.startsWith("fr3")) {
+      const rest = nameN.replace(/^(france 3|france3|fr3)/, "").replace(QUALITY_NOISE_RE, " ").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+      return rest.length > 0;
+    }
+    if (nameN.startsWith("bfm ")) {
+      const rest = nameN.slice(4).trim();
+      if (!(rest.startsWith("tv") || rest.startsWith("business") || rest === "hd" || rest === "fhd" || rest === "4k")) return true;
+    }
+    if (REGIONAL_FR_TOKENS.some(t => nameN.includes(t))) return true;
+    if (REGIONAL_ES_TOKENS.some(t => nameN.includes(t))) return true;
+    if (REGIONAL_PT_TOKENS.some(t => nameN.includes(t))) return true;
+    if (catN.includes("regional") || catN.includes("autonom") || catN.includes("local") || catN.includes("proximit")) return true;
+    if (regN && (REGIONAL_ES_TOKENS.some(t => regN.includes(t)) || REGIONAL_PT_TOKENS.some(t => regN.includes(t)) || FR_REGION_WORDS.some(t => regN.includes(t)))) {
+      if (!isKnownNational(nameN)) return true;
+    }
+    if (!isKnownNational(nameN) && FR_REGION_WORDS.some(w => new RegExp("\\b" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b").test(nameN))) {
+      return true;
+    }
+    return false;
+  }
+
+  function placementTier(ch) {
+    if (isBeachOrWebcam(ch)) return 3;
+    if (isRegionalOrLocal(ch)) return 2;
+    if (isKnownNational(cleanTitle(ch.name || ""))) return 0;
+    return 1;
+  }
+
+  function isDirectTvNonIptv(ch) {
+    const c = String(ch.country || "").toUpperCase();
+    const tag = String(ch.source_tag || ch.sourceTag || "").toUpperCase();
+    const isAd = !!(ch.is_adult || ch.isAdult || c === "ADULT");
+    const isIptv = tag === "XTREAM" || tag === "M3U" || tag.startsWith("M3U:");
+    const isFast = c === "FAST" || tag === "FAST";
+    return !isAd && !isIptv && !isFast;
+  }
+
+  function countryBucket(ch) {
+    const c = String(ch.country || "").toUpperCase();
+    if (c === "FR" || c === "FREEBOX") return 1;
+    if (c === "PT") return 2;
+    if (c === "ES") return 3;
+    if (c === "SPORT" || c === "FOOT" || c === "NHL") return 4;
+    if (c === "FAST") return 5;
+    return 6;
+  }
+
+  function nationalOrderWithinCountry(ch) {
+    const id = String(ch.id || "").toLowerCase();
+    const n = cleanTitle(ch.name || "");
+    const c = String(ch.country || "").toUpperCase();
+    const r = Number(ch.rank || 999);
+    if (c === "FR" || c === "FREEBOX") {
+      if (id === "tf1_fr" || n === "tf1" || (n.startsWith("tf1 ") && !n.includes("series"))) return 1;
+      if (id === "france_2" || n === "france 2" || n.startsWith("france 2 ")) return 2;
+      if (id === "france_3" || n === "france 3" || n === "france 3 hd" || n === "france 3 national") return 3;
+      if (n === "canal+" || n === "canal plus" || (n.startsWith("canal+ ") && !n.includes("foot") && !n.includes("sport"))) return 4;
+      if (id === "france_5" || n === "france 5" || n.startsWith("france 5 ")) return 5;
+      if (id === "m6_fr" || n === "m6" || (n.startsWith("m6 ") && !n.includes("music"))) return 6;
+      if (id === "arte_fr" || n.startsWith("arte")) return 7;
+      if (id === "w9_fr" || n === "w9" || n.startsWith("w9 ")) return 9;
+      if (id === "tmc_fr" || n === "tmc" || n.startsWith("tmc ")) return 10;
+      if (id === "tfx_fr" || n === "tfx" || n.startsWith("tfx ")) return 11;
+      if (id === "lcp_fr" || n.startsWith("lcp") || n.startsWith("public senat")) return 13;
+      if (id === "france_4" || n === "france 4" || n.startsWith("france 4 ")) return 14;
+      if (id === "bfmtv_fr" || n === "bfm tv" || n === "bfmtv") return 15;
+      if (id === "cnews_fr" || n.startsWith("cnews")) return 16;
+      if (id === "cstar_fr" || n.startsWith("cstar")) return 17;
+      if (id === "gulli_fr" || n.startsWith("gulli")) return 18;
+      if (id === "tf1_series_fr" || n.includes("tf1 series")) return 20;
+      if (id === "foot_lequipe" || id === "lequipe_fr" || n.includes("lequipe") || n.includes("l equipe")) return 21;
+      if (id === "6ter_fr" || n.startsWith("6ter")) return 22;
+      if (id === "rmc_story_fr" || n.includes("rmc story")) return 23;
+      if (id === "rmc_decouverte_fr" || n.includes("rmc decouverte")) return 24;
+      if (id === "cherie25_fr" || n.includes("cherie 25") || n.includes("cherie25")) return 25;
+      if (id === "lci_fr" || n === "lci" || n.startsWith("lci ")) return 26;
+      if (id === "franceinfo_fr" || n.includes("franceinfo") || n.includes("france info")) return 27;
+      if (id === "france24_fr" || n.includes("france 24") || n.includes("france24")) return 28;
+      return 100 + r;
+    }
+    if (c === "ES") {
+      if (id === "la1_rtve_es" || n === "la 1" || n.startsWith("la 1 ")) return 1;
+      if (n === "la 2" || n.startsWith("la 2 ")) return 2;
+      if (n.startsWith("antena 3")) return 3;
+      if (n === "cuatro" || n.startsWith("cuatro ")) return 4;
+      if (n.startsWith("telecinco")) return 5;
+      if (n.startsWith("lasexta") || n.startsWith("la sexta")) return 6;
+      if (id === "tve_24h" || n.includes("24 horas")) return 7;
+      if (id === "sport_teledeporte_es" || n.startsWith("teledeporte") || n === "tdp") return 8;
+      if (id === "foot_gol_play_es" || n.startsWith("gol play")) return 9;
+      if (id === "foot_rmtv_es" || n.includes("real madrid")) return 10;
+      return 100 + r;
+    }
+    if (c === "PT") {
+      if (id === "rtp_1" || n === "rtp 1" || n === "rtp1") return 1;
+      if (id === "rtp_2" || n === "rtp 2" || n === "rtp2") return 2;
+      if (id === "sic_pt" || n === "sic") return 3;
+      if (id === "tvi_pt" || n === "tvi") return 4;
+      if (id === "rtp_3" || n === "rtp 3" || n === "rtp3") return 5;
+      if (id === "sic_noticias" || n.includes("sic noticias")) return 6;
+      if (id === "cnn_portugal" || n.includes("cnn portugal")) return 7;
+      if (id === "rtp_internacional" || n.includes("rtp internacional")) return 8;
+      if (n.startsWith("cmtv")) return 9;
+      return 100 + r;
+    }
+    return r;
+  }
+
+  function resolveOfficialDirectWebUrl(channelName, currentWebUrl) {
+    const n = cleanTitle(channelName || "");
+    const cur = String(currentWebUrl || "").trim();
+    if (n === "tf1" || (n.startsWith("tf1 ") && !n.includes("series"))) return "https://www.tf1.fr/tf1/direct";
+    if (n === "tmc" || n.startsWith("tmc ")) return "https://www.tf1.fr/tmc/direct";
+    if (n === "tfx" || n.startsWith("tfx ")) return "https://www.tf1.fr/tfx/direct";
+    if (n.includes("tf1 series")) return "https://www.tf1.fr/tf1-series-films/direct";
+    if (n === "lci" || n.startsWith("lci ")) return "https://www.tf1.fr/lci/direct";
+    if (n === "m6" || (n.startsWith("m6 ") && !n.includes("music"))) return "https://www.m6plus.fr/m6/direct";
+    if (n === "w9" || n.startsWith("w9 ")) return "https://www.m6plus.fr/w9/direct";
+    if (n === "6ter" || n.startsWith("6ter ")) return "https://www.m6plus.fr/6ter/direct";
+    if (n === "gulli" || n.startsWith("gulli ")) return "https://www.m6plus.fr/gulli/direct";
+    if (n === "france 2" || n.startsWith("france 2 ")) return "https://www.france.tv/france-2/direct.html";
+    if (n === "france 3" || n === "france 3 hd" || n === "france 3 national") return "https://www.france.tv/france-3/direct.html";
+    if (n === "france 4" || n.startsWith("france 4 ")) return "https://www.france.tv/france-4/direct.html";
+    if (n === "france 5" || n.startsWith("france 5 ")) return "https://www.france.tv/france-5/direct.html";
+    if (n.includes("franceinfo") || n.includes("france info")) return "https://www.france.tv/franceinfo/direct.html";
+    if (n.startsWith("arte")) return "https://www.arte.tv/fr/direct/";
+    return cur;
+  }
+
+  function sortChannelsStrict(list, favList, customOrderList) {
+    const arr = Array.isArray(list) ? [...list] : [];
+    const byId = new Map(arr.map(c => [c.id, c]));
+    const defaultSorted = [...arr].sort((a, b) =>
+      placementTier(a) - placementTier(b) ||
+      countryBucket(a) - countryBucket(b) ||
+      nationalOrderWithinCountry(a) - nationalOrderWithinCountry(b) ||
+      String(a.name || "").localeCompare(String(b.name || ""), "fr")
+    );
+    const out = [];
+    const seen = new Set();
+    const favArr = Array.isArray(favList) ? favList : Array.from(favList || []);
+    const ordArr = Array.isArray(customOrderList) ? customOrderList : [];
+    for (const id of favArr) {
+      const ch = byId.get(id);
+      if (ch && placementTier(ch) <= 1 && !seen.has(id)) { out.push(ch); seen.add(id); }
+    }
+    for (const id of ordArr) {
+      const ch = byId.get(id);
+      if (ch && placementTier(ch) <= 1 && !seen.has(id)) { out.push(ch); seen.add(id); }
+    }
+    for (const ch of defaultSorted) {
+      if (placementTier(ch) <= 1 && !seen.has(ch.id)) { out.push(ch); seen.add(ch.id); }
+    }
+    for (const ch of defaultSorted) {
+      if (!seen.has(ch.id)) { out.push(ch); seen.add(ch.id); }
+    }
+    return out;
+  }
+
+  window.BurraStore.ChannelHierarchy = {
+    isBeachOrWebcam,
+    isRegionalOrLocal,
+    placementTier,
+    isDirectTvNonIptv,
+    nationalOrderWithinCountry,
+    resolveOfficialDirectWebUrl,
+    sortChannelsStrict
+  };
+
+  /* ==========================================================================
+   * FNL TV v5.8.0 — Sélecteur Sortie Audio HP / Bluetooth / Auto / Manuel / AirPlay
+   *   - Chrome / Edge / Desktop / Android Web / Tesla Chromium : `setSinkId()` + `selectAudioOutput()`
+   *   - Safari iPhone / iPad : Sélecteur natif AirPlay / Bluetooth (`webkitShowPlaybackTargetPicker()`)
+   * ========================================================================== */
+  const LS_AUDIO_SINK = "fnltv_web_audio_sink_v1";
+  const AudioOutput = {
+    getSaved() {
+      try { return JSON.parse(localStorage.getItem(LS_AUDIO_SINK) || '{"mode":"auto","sinkId":"","label":"Auto (Système)"}'); }
+      catch (_) { return { mode: "auto", sinkId: "", label: "Auto (Système)" }; }
+    },
+    save(cfg) {
+      try { localStorage.setItem(LS_AUDIO_SINK, JSON.stringify(cfg)); } catch (_) {}
+    },
+    getVideoElements() {
+      return Array.from(document.querySelectorAll("video"));
+    },
+    async applyToVideos(sinkId) {
+      const vids = this.getVideoElements();
+      let applied = 0;
+      for (const v of vids) {
+        if (typeof v.setSinkId === "function") {
+          try {
+            await v.setSinkId(sinkId || "");
+            applied++;
+          } catch (_) {}
+        }
+      }
+      return applied;
+    },
+    async applySavedToAll() {
+      const cfg = this.getSaved();
+      if (cfg.mode === "manual" && cfg.sinkId) {
+        await this.applyToVideos(cfg.sinkId);
+      }
+    },
+    async listOutputDevices() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return [];
+      try {
+        const all = await navigator.mediaDevices.enumerateDevices();
+        return all.filter(d => d.kind === "audiooutput");
+      } catch (_) { return []; }
+    },
+    ensureModalDom() {
+      if (document.getElementById("fnlWebAudioModal")) return;
+      const st = document.createElement("style");
+      st.textContent = `
+        #fnlWebAudioModal{position:fixed;inset:0;z-index:9998;background:rgba(4,4,8,0.82);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#F5F5FA;}
+        #fnlWebAudioModal.open{display:flex;}
+        .fwa-card{width:100%;max-width:440px;background:#12131E;border:1px solid rgba(255,255,255,0.14);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;max-height:84vh;overflow:auto;}
+        .fwa-head{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+        .fwa-title{font-weight:900;font-size:1rem;color:#fff;}
+        .fwa-badge{background:#E50914;color:#fff;font-size:0.7rem;font-weight:800;padding:3px 8px;border-radius:999px;}
+        .fwa-row{display:flex;gap:8px;flex-wrap:wrap;}
+        .fwa-btn{flex:1;min-width:110px;border:1px solid rgba(255,255,255,0.14);background:#1C1E2E;color:#fff;border-radius:10px;padding:9px 10px;font-weight:800;font-size:0.78rem;cursor:pointer;text-align:center;}
+        .fwa-btn.active{background:#E50914;border-color:#FF3846;}
+        .fwa-btn.green{background:#0E7A45;border-color:#16A34A;}
+        .fwa-btn.blue{background:#1D4ED8;border-color:#3B82F6;}
+        .fwa-dev{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#0C0D16;border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:9px 11px;cursor:pointer;font-size:0.8rem;font-weight:700;color:#fff;text-align:left;}
+        .fwa-dev.active{border-color:#E50914;background:#26121A;}
+        .fwa-note{font-size:0.72rem;color:#9898AE;line-height:1.4;}
+      `;
+      document.head.appendChild(st);
+      const wrap = document.createElement("div");
+      wrap.id = "fnlWebAudioModal";
+      wrap.innerHTML = `
+        <div class="fwa-card">
+          <div class="fwa-head">
+            <div class="fwa-title">Sortie Audio (HP / Bluetooth)</div>
+            <span class="fwa-badge" id="fwaActiveBadge">Auto</span>
+          </div>
+          <div class="fwa-note" id="fwaDesc">Choisis si le son sort en Automatique ou sur un périphérique précis (Haut-parleur, Bluetooth, Casque, HDMI).</div>
+          <div class="fwa-row">
+            <button class="fwa-btn" id="fwaAutoBtn">Auto (Système)</button>
+            <button class="fwa-btn blue" id="fwaPickBtn">Choisir HP / BT</button>
+          </div>
+          <div class="fwa-row" id="fwaAirPlayRow" style="display:none;">
+            <button class="fwa-btn green" id="fwaAirPlayBtn">Sélecteur AirPlay / Bluetooth iOS</button>
+          </div>
+          <div style="font-weight:800;font-size:0.78rem;margin-top:2px;">Sorties détectées :</div>
+          <div id="fwaDevList" style="display:flex;flex-direction:column;gap:6px;"></div>
+          <div class="fwa-row" style="margin-top:4px;">
+            <button class="fwa-btn" id="fwaCloseBtn">Fermer</button>
+          </div>
+        </div>
+      `;
+      wrap.addEventListener("click", (e) => { if (e.target === wrap) wrap.classList.remove("open"); });
+      document.body.appendChild(wrap);
+      document.getElementById("fwaCloseBtn").onclick = () => wrap.classList.remove("open");
+    },
+    async openModal(onToast) {
+      this.ensureModalDom();
+      const modal = document.getElementById("fnlWebAudioModal");
+      const badge = document.getElementById("fwaActiveBadge");
+      const listEl = document.getElementById("fwaDevList");
+      const autoBtn = document.getElementById("fwaAutoBtn");
+      const pickBtn = document.getElementById("fwaPickBtn");
+      const apRow = document.getElementById("fwaAirPlayRow");
+      const apBtn = document.getElementById("fwaAirPlayBtn");
+      const desc = document.getElementById("fwaDesc");
+      const notify = (m) => { if (typeof onToast === "function") onToast(m); };
+
+      const vids = this.getVideoElements();
+      const canSink = vids.some(v => typeof v.setSinkId === "function");
+      const canAirPlay = vids.some(v => typeof v.webkitShowPlaybackTargetPicker === "function");
+      const isIos = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+      apRow.style.display = (canAirPlay || isIos) ? "flex" : "none";
+      pickBtn.style.display = (canSink && navigator.mediaDevices && typeof navigator.mediaDevices.selectAudioOutput === "function") ? "block" : (canSink ? "block" : "none");
+
+      const refreshList = async () => {
+        const saved = this.getSaved();
+        badge.textContent = (saved.label || "Auto").slice(0, 18);
+        autoBtn.classList.toggle("active", saved.mode === "auto");
+
+        const devs = await this.listOutputDevices();
+        listEl.innerHTML = "";
+        if (!canSink) {
+          if (isIos || canAirPlay) {
+            desc.textContent = "Sur iPhone / iPad Safari, utilise le sélecteur natif AirPlay / Bluetooth ci-dessous (ou le Centre de contrôle iOS) pour basculer entre Haut-parleur et Bluetooth.";
+          } else {
+            desc.textContent = "Ce navigateur ne permet pas la sélection manuelle de sortie audio. Utilise les réglages audio du système / véhicule.";
+          }
+          listEl.innerHTML = `<div class="fwa-note">API Web Audio Output (setSinkId) gérée par le système sur cet appareil.</div>`;
+          return;
+        }
+        if (!devs.length) {
+          listEl.innerHTML = `<div class="fwa-note">Clique sur « Choisir HP / BT » pour autoriser le navigateur à lister tes haut-parleurs et casques Bluetooth.</div>`;
+          return;
+        }
+        devs.forEach((d, i) => {
+          const lbl = d.label || (d.deviceId === "default" ? "Sortie par défaut" : `Sortie audio #${i + 1}`);
+          const active = saved.mode === "manual" && saved.sinkId === d.deviceId;
+          const b = document.createElement("button");
+          b.className = "fwa-dev" + (active ? " active" : "");
+          b.innerHTML = `<span>${lbl}</span><span style="font-size:0.68rem;color:${active ? "#FF6A75" : "#86EFAC"}">${active ? "ACTIF" : "Choisir"}</span>`;
+          b.onclick = async () => {
+            await this.applyToVideos(d.deviceId);
+            this.save({ mode: "manual", sinkId: d.deviceId, label: lbl });
+            notify(`Sortie audio : ${lbl}`);
+            refreshList();
+          };
+          listEl.appendChild(b);
+        });
+      };
+
+      autoBtn.onclick = async () => {
+        await this.applyToVideos("");
+        this.save({ mode: "auto", sinkId: "", label: "Auto (Système)" });
+        notify("Sortie audio : Auto (Système)");
+        refreshList();
+      };
+
+      pickBtn.onclick = async () => {
+        try {
+          if (navigator.mediaDevices && typeof navigator.mediaDevices.selectAudioOutput === "function") {
+            const picked = await navigator.mediaDevices.selectAudioOutput();
+            if (picked && picked.deviceId) {
+              const lbl = picked.label || "Sortie sélectionnée";
+              await this.applyToVideos(picked.deviceId);
+              this.save({ mode: "manual", sinkId: picked.deviceId, label: lbl });
+              notify(`Sortie audio : ${lbl}`);
+              refreshList();
+              return;
+            }
+          }
+          if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+            const strm = await navigator.mediaDevices.getUserMedia({ audio: true });
+            strm.getTracks().forEach(t => t.stop());
+            await refreshList();
+            notify("Périphériques audio détectés");
+          }
+        } catch (_) {
+          notify("Sélection annulée ou non autorisée par le navigateur");
+        }
+      };
+
+      apBtn.onclick = () => {
+        const targetV = vids.find(v => typeof v.webkitShowPlaybackTargetPicker === "function");
+        if (targetV) {
+          try { targetV.webkitShowPlaybackTargetPicker(); } catch (_) {}
+        } else {
+          notify("Ouvre le Centre de contrôle iOS > icône Audio pour choisir HP ou Bluetooth");
+        }
+      };
+
+      modal.classList.add("open");
+      await refreshList();
+    }
+  };
+
+  window.BurraStore.AudioOutput = AudioOutput;
+  // Ré-applique automatiquement la sortie choisie sur tout <video> qui démarre
+  document.addEventListener("play", () => { AudioOutput.applySavedToAll(); }, true);
 })();

@@ -98,9 +98,10 @@
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         Sans VPN
       </button>
+      <button class="btn" id="webAudioOutBtn" onclick="BurraStore.AudioOutput && BurraStore.AudioOutput.openModal(showToast)" title="Sortie Audio HP / Bluetooth">Audio HP/BT</button>
       <a href="https://www.youtube.com/" target="_blank" class="btn primary">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
-        YouTube
+        BurraTube
       </a>
       <a href="./tesla.html" class="btn">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="12" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
@@ -198,7 +199,7 @@
     let rawCatalog = { channels: [], replays: [] };
     let userSync = BurraStore.getLocalSync();
     let channels = [];
-    let activeTab = "ALL", franceOnly = true, searchQuery = "", currentChannel = null, hlsInstance = null, editingId = null;
+    let activeTab = "DIRECT_ALL", franceOnly = true, searchQuery = "", currentChannel = null, hlsInstance = null, editingId = null;
 
     const videoEl = document.getElementById("hlsVideo"), ytFrame = document.getElementById("ytFrame");
     const statusPill = document.getElementById("statusPill"), nowTitle = document.getElementById("nowTitle");
@@ -230,6 +231,7 @@
 
     function rebuildMerged() {
       channels = BurraStore.mergeCatalog(rawCatalog, userSync);
+      renderTabs();
       renderGrid();
     }
 
@@ -286,6 +288,7 @@
       const aiB = document.createElement("button"); aiB.className = "btn"; aiB.textContent = "Trad IA";
       aiB.onclick = () => { if (window.FnlWebPro) FnlWebPro.openAiModal(document.getElementById("hlsVideo"), document.getElementById("aiSubWeb")); };
       sourcesRow.appendChild(aiB);
+      const audB = document.createElement("button"); audB.className = "btn"; audB.textContent = "HP/BT"; audB.onclick = () => { if (BurraStore.AudioOutput) BurraStore.AudioOutput.openModal(showToast); }; sourcesRow.appendChild(audB);
       const addLB = document.createElement("button"); addLB.className = "btn"; addLB.textContent = "+ Lien";
       addLB.onclick = () => {
         const u = prompt("Ajoute un lien .m3u8 / .mpd pour " + ch.name);
@@ -335,7 +338,10 @@
     };
     function renderTabs() {
       const tr = BurraStore.t();
+      const H = BurraStore.ChannelHierarchy;
+      const directCnt = H ? channels.filter(c => H.isDirectTvNonIptv(c)).length : channels.length;
       const TABS = [
+        { id: "DIRECT_ALL", label: `Tous les directs (${directCnt})` },
         { id: "ALL", label: tr.all }, { id: "FR", label: tr.fr }, { id: "PT", label: tr.pt },
         { id: "ES", label: tr.es }, { id: "SPORT", label: tr.sport || tr.foot || "Sports" },
         { id: "CUSTOM", label: tr.custom }, { id: "REPLAY", label: tr.replay }
@@ -419,8 +425,9 @@
       playerSection.style.display = "block";
       channels.filter(c => {
         if (franceOnly && !c.works_in_france && !c.is_custom) return false;
-        if (activeTab === "CUSTOM" && !c.is_custom && !(userSync.channel_overrides || {})[c.id]) return false;
-        else if (activeTab !== "ALL" && activeTab !== "CUSTOM" && c.country !== activeTab) return false;
+        if (activeTab === "DIRECT_ALL" && BurraStore.ChannelHierarchy && !BurraStore.ChannelHierarchy.isDirectTvNonIptv(c)) return false;
+        else if (activeTab === "CUSTOM" && !c.is_custom && !(userSync.channel_overrides || {})[c.id]) return false;
+        else if (activeTab !== "ALL" && activeTab !== "DIRECT_ALL" && activeTab !== "CUSTOM" && c.country !== activeTab) return false;
         if (q && !(c.name.toLowerCase().includes(q) || String(c._num) === q || (c.region || "").toLowerCase().includes(q))) return false;
         return true;
       }).forEach(ch => {

@@ -358,9 +358,9 @@
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 16.1A5 5 0 0 1 5.9 20M2 12.05A9 9 0 0 1 9.95 20M2 8V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/><line x1="2" y1="20" x2="2.01" y2="20"/></svg>
           Cast
         </button>
-        <button class="pbtn" onclick="triggerAirPlay()">
+        <button class="pbtn" onclick="BurraStore.AudioOutput ? BurraStore.AudioOutput.openModal(toast) : triggerAirPlay()">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1"/><polygon points="12 15 17 21 7 21 12 15"/></svg>
-          AirPlay
+          Audio HP/BT
         </button>
         <button class="pbtn" onclick="triggerPiP()">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><rect x="12" y="11" width="8" height="6" rx="1" fill="currentColor"/></svg>
@@ -620,7 +620,7 @@ let adultChannels = [];
 let userM3uChannels = [];
 let favorites = new Set(JSON.parse(localStorage.getItem("fnl_ios_favs") || '["extremadura_tv","tv_galicia","andalucia_tv"]'));
 let savedM3us = JSON.parse(localStorage.getItem("fnl_ios_m3us") || "[]");
-let currentFilter = "ALL";
+let currentFilter = "DIRECT_ALL";
 let searchQuery = "";
 let adultUnlocked = false;
 let discreteAdult = false;
@@ -740,8 +740,10 @@ function allChannels() {
     for (const ch of list) {
       const key = canonicalChannelKey(ch);
       const cleanName = cleanChannelName(ch.name);
+      const Hw = window.BurraStore && BurraStore.ChannelHierarchy;
+      const directWeb = Hw ? Hw.resolveOfficialDirectWebUrl(cleanName, ch.web_player || "") : (ch.web_player || "");
       if (!map.has(key)) {
-        map.set(key, { ...ch, name: cleanName, streams: [...(ch.streams || [])] });
+        map.set(key, { ...ch, name: cleanName, web_player: directWeb, streams: [...(ch.streams || [])] });
       } else {
         const ex = map.get(key);
         const urls = new Set(ex.streams.map(s => s.url));
@@ -773,7 +775,10 @@ function allChannels() {
 function renderChips() {
   const bar = document.getElementById("chipsBar");
   const extras = Object.keys(extraCountryBuckets).filter(c => !["FR","PT","ES"].includes(c));
+  const H = window.BurraStore && BurraStore.ChannelHierarchy;
+  const directCount = H ? allChannels().filter(c => H.isDirectTvNonIptv(c)).length : allChannels().length;
   const chips = [
+    ["DIRECT_ALL", `Tous les directs (${directCount})`],
     ["FAV", "Favoris"],
     ["ALL", "Tout"],
     ["FR", "France"],
@@ -812,7 +817,7 @@ function onExtraChipClick(code) {
 }
 function clearExtraCountries() {
   extraCountryBuckets = {};
-  if (!["ALL","SPORT","FAST","FR","PT","ES","FAV","ADULT","MATCHES","CINE"].includes(currentFilter)) currentFilter = "ALL";
+  if (!["DIRECT_ALL","ALL","SPORT","FAST","FR","PT","ES","FAV","ADULT","MATCHES","CINE"].includes(currentFilter)) currentFilter = "DIRECT_ALL";
   toast("Pays supplémentaires retirés");
   renderCountriesModal();
   renderAll();
@@ -825,8 +830,10 @@ function renderGrid() {
     const isAd = ch.is_adult || ch.country === "ADULT";
     if (currentFilter === "ADULT") { if (!adultUnlocked || !isAd) return false; }
     else { if (isAd) return false; }
-    if (currentFilter === "FAV" && !favorites.has(ch.id)) return false;
-    else if (!["ALL","FAV","ADULT"].includes(currentFilter)) {
+    if (currentFilter === "DIRECT_ALL") {
+      if (window.BurraStore && BurraStore.ChannelHierarchy && !BurraStore.ChannelHierarchy.isDirectTvNonIptv(ch)) return false;
+    } else if (currentFilter === "FAV" && !favorites.has(ch.id)) return false;
+    else if (!["ALL","DIRECT_ALL","FAV","ADULT"].includes(currentFilter)) {
       const c = (ch.country || "").toUpperCase();
       if (currentFilter === "SPORT") {
         if (!["SPORT","FOOT","NHL"].includes(c) && !/sport|foot|bein|rmc|dazn|eurosport|equipe|nhl/i.test(ch.name + " " + (ch.region||""))) return false;
@@ -839,19 +846,18 @@ function renderGrid() {
     return true;
   });
 
-  const bkt = (c) => ({ FR:1, PT:2, ES:3, SPORT:4, FOOT:4, NHL:4, FAST:5 }[(c.country || "").toUpperCase()] || 6);
-  const favArr = Array.from(favorites);
-  const ordIdx = (id) => { const i = customOrder.indexOf(id); return i >= 0 ? i : 999999; };
-  const favIdx = (id) => { const i = favArr.indexOf(id); return i >= 0 ? i : 999999; };
-  list.sort((a, b) => (favorites.has(b.id) ? 1 : 0) - (favorites.has(a.id) ? 1 : 0) || favIdx(a.id) - favIdx(b.id) || ordIdx(a.id) - ordIdx(b.id) || bkt(a) - bkt(b));
-  renderedList = list;
+  const H = window.BurraStore && BurraStore.ChannelHierarchy;
+  const sorted = (H && H.sortChannelsStrict)
+    ? H.sortChannelsStrict(list, Array.from(favorites), customOrder)
+    : list;
+  renderedList = sorted;
 
   if (!list.length) {
     grid.innerHTML = `<div class="empty">Aucune chaîne dans ce filtre.<br/>Ouvre Pays ou Sports pour charger davantage de flux.</div>`;
     return;
   }
 
-  grid.innerHTML = list.slice(0, 260).map((ch, idx) => {
+  grid.innerHTML = renderedList.slice(0, 260).map((ch, idx) => {
     const masked = discreteAdult && (ch.is_adult || ch.country === "ADULT");
     const title = masked ? `Canal Privé #${idx + 1}` : cleanChannelName(ch.name);
     const isFav = favorites.has(ch.id);

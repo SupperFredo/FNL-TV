@@ -190,8 +190,9 @@
           <button class="btn red" id="iptvBtn" title="IPTV M3U & Xtream">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>IPTV
           </button>
-          <a class="btn" href="https://www.youtube.com/tv" target="_blank" rel="noopener" title="YouTube TV">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>YT
+          <button class="btn" id="teslaAudioOutBtn" onclick="BurraStore.AudioOutput && BurraStore.AudioOutput.openModal(showToast)" title="Sortie Audio HP / Bluetooth">HP/BT</button>
+          <a class="btn" href="https://www.youtube.com/tv" target="_blank" rel="noopener" title="BurraTube TV">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>BT
           </a>
           <button class="btn" id="voiceBtn" title="Recherche vocale">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg>
@@ -930,8 +931,10 @@
       if (activeMode === "LIVE") {
         const tr = BurraStore.t();
         const favCount = (userSync.favorites || []).length;
+        const H = BurraStore.ChannelHierarchy;
+        const directCnt = H ? channels.filter(c => H.isDirectTvNonIptv(c)).length : channels.length;
         [
-          { id: "ALL", label: tr.all || "Tout" },
+          { id: "ALL", label: `Tous les directs (${directCnt})` },
           { id: "FAV", label: `★ Favoris (${favCount})` },
           { id: "FR", label: "FR" }, { id: "PT", label: "PT" }, { id: "ES", label: "ES" },
           { id: "SPORT", label: "Sports" }, { id: "CATCHUP", label: "Catch-Up HLS" }, { id: "CUSTOM", label: "Perso" }, { id: "REPLAY", label: "Replays" }
