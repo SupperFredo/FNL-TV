@@ -1,15 +1,23 @@
 {
   "source": "https://streamtest.in/logs",
-  "updated_at": "2026-12-30T04:10:24.460732+00:00",
-  "count": 17,
+  "updated_at": "2026-12-30T04:43:58.246897+00:00",
+  "count": 18,
   "channels": [
+    {
+      "name": "a01a (181)",
+      "url": "http://181.78.85.250:8000/play/a01a/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "",
+      "last_seen_ts": 1798605838
+    },
     {
       "name": "TVNZ 1 (d2ce82tpc3p734)",
       "url": "https://d2ce82tpc3p734.cloudfront.net/v1/master/b1f4432f8f95be9e629d97baabfed15b8cacd1f8/TVNZ_1/master.m3u8",
       "resolution": "",
       "category": "INT",
       "logo": "https://www.google.com/s2/favicons?sz=128&domain=d2ce82tpc3p734.cloudfront.net",
-      "last_seen_ts": 1798603824
+      "last_seen_ts": 1798605838
     },
     {
       "name": "tracks v3a1 (stream)",
@@ -17,7 +25,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "https://www.google.com/s2/favicons?sz=128&domain=stream.server.com",
-      "last_seen_ts": 1798603824
+      "last_seen_ts": 1798605838
     },
     {
       "name": "tracks v3a1 (stream)",
@@ -25,7 +33,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "https://www.google.com/s2/favicons?sz=128&domain=stream.server.com",
-      "last_seen_ts": 1798603824
+      "last_seen_ts": 1798605838
     },
     {
       "name": "tracks v3a1 (stream)",
@@ -33,7 +41,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "https://www.google.com/s2/favicons?sz=128&domain=stream.server.com",
-      "last_seen_ts": 1798603824
+      "last_seen_ts": 1798605838
     },
     {
       "name": "tracks v3a1 (stream)",
@@ -41,7 +49,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "https://www.google.com/s2/favicons?sz=128&domain=stream.server.com",
-      "last_seen_ts": 1798603824
+      "last_seen_ts": 1798605838
     },
     {
       "name": "rdcso.cc (rdcso)",
@@ -49,7 +57,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "https://www.google.com/s2/favicons?sz=128&domain=rdcso.cc",
-      "last_seen_ts": 1798603824
+      "last_seen_ts": 1798605838
     },
     {
       "name": "tracks v2a1 (185)",
@@ -57,7 +65,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "",
-      "last_seen_ts": 1798603824
+      "last_seen_ts": 1798605838
     },
     {
       "name": "tracks v1a1 (185)",
@@ -65,7 +73,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "",
-      "last_seen_ts": 1798603824
+      "last_seen_ts": 1798605838
     },
     {
       "name": "tracks t1 (185)",
@@ -73,7 +81,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "",
-      "last_seen_ts": 1798603824
+      "last_seen_ts": 1798605838
     },
     {
       "name": "tracks v3a1 (185)",
@@ -81,7 +89,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "",
-      "last_seen_ts": 1798603824
+      "last_seen_ts": 1798605838
     },
     {
       "name": "teennick (tvsen7)",
@@ -89,7 +97,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "https://www.google.com/s2/favicons?sz=128&domain=tvsen7.aynascope.com",
-      "last_seen_ts": 1798603824
+      "last_seen_ts": 1798605838
     },
     {
       "name": "teennick (tvsen5)",
@@ -97,7 +105,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "https://www.google.com/s2/favicons?sz=128&domain=tvsen5.aynascope.net",
-      "last_seen_ts": 1798603824
+      "last_seen_ts": 1798605838
     },
     {
       "name": "teennick (tvsen7)",
@@ -105,7 +113,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "https://www.google.com/s2/favicons?sz=128&domain=tvsen7.aynaott.com",
-      "last_seen_ts": 1798603824
+      "last_seen_ts": 1798605838
     },
     {
       "name": "teennick (tvsen7)",
@@ -113,7 +121,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "https://www.google.com/s2/favicons?sz=128&domain=tvsen7.aynascope.net",
-      "last_seen_ts": 1798603824
+      "last_seen_ts": 1798605838
     },
     {
       "name": "teennick (tvsen7)",
@@ -121,7 +129,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "https://www.google.com/s2/favicons?sz=128&domain=tvsen7.aynascope.net",
-      "last_seen_ts": 1798603824
+      "last_seen_ts": 1798605838
     },
     {
       "name": "example.com (example)",
@@ -129,7 +137,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "https://www.google.com/s2/favicons?sz=128&domain=example.com",
-      "last_seen_ts": 1798603824
+      "last_seen_ts": 1798605838
     },
     {
       "name": "[10 20] (stream)",
@@ -137,7 +145,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "https://www.google.com/s2/favicons?sz=128&domain=stream.server.com",
-      "last_seen_ts": 1798603824
+      "last_seen_ts": 1798605838
     }
   ]
 }
