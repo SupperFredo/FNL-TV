@@ -1345,12 +1345,29 @@ def harvest_streamtest_and_enrich_catalog() -> None:
         except Exception as exc:
             print(f"[FNL TV] streamtest.in skip ({page}): {exc}")
 
+    now_ts = int(datetime.now(timezone.utc).timestamp())
+    cutoff_ts = now_ts - 14 * 86400
+    for item in found:
+        item["last_seen_ts"] = now_ts
+    if out_file.exists():
+        try:
+            old_data = json.loads(out_file.read_text(encoding="utf-8"))
+            for prev in old_data.get("channels", []):
+                pu = prev.get("url", "")
+                pts = int(prev.get("last_seen_ts", now_ts))
+                if pu and pu not in seen and pts >= cutoff_ts and len(found) < 260:
+                    seen.add(pu)
+                    prev["last_seen_ts"] = pts
+                    found.append(prev)
+        except Exception:
+            pass
+    found.sort(key=lambda x: int(x.get("last_seen_ts", 0)), reverse=True)
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     out_file.write_text(json.dumps({
         "source": "https://streamtest.in/logs",
         "updated_at": datetime.now(timezone.utc).isoformat(),
         "count": len(found),
-        "channels": found,
+        "channels": found[:260],
     }, ensure_ascii=False, indent=2), encoding="utf-8")
 
     cat_file = DATA_DIR / "fnltv_catalog.json"

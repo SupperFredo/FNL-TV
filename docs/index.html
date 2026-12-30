@@ -366,10 +366,117 @@
       grid.innerHTML = "";
       if (activeTab === "REPLAY") {
         playerSection.style.display = "block";
-        // Sous-filtres Replays Tous Sports directement intégrés (zéro redirection web !)
+        if (!window._repMode) window._repMode = "SPORT_HL";
+        if (!window._hlSport) window._hlSport = "ALL";
+        if (!window._hlDays) window._hlDays = 2; // 48h en 1er !
+
+        const modeBar = document.createElement("div");
+        modeBar.style.cssText = "grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;align-items:center;";
+        [["SPORT_HL", "Résumés Sport (48h)"], ["ALL_REPLAY", "Tous Replays"], ["PORTALS", "Portails Web"]].forEach(([m, lbl]) => {
+          const b = document.createElement("button");
+          b.className = "btn" + (window._repMode === m ? " primary" : "");
+          b.textContent = lbl;
+          b.onclick = () => { window._repMode = m; renderGrid(); };
+          modeBar.appendChild(b);
+        });
+        const refBtn = document.createElement("button");
+        refBtn.className = "btn";
+        refBtn.textContent = "↻ Actualiser";
+        refBtn.onclick = async () => {
+          showToast("Actualisation des résumés Sport (48h)...");
+          if (BurraStore.SportsHighlights) await BurraStore.SportsHighlights.load(rawCatalog.replay_videos || [], true);
+          renderGrid();
+        };
+        modeBar.appendChild(refBtn);
+        grid.appendChild(modeBar);
+
+        if (window._repMode === "SPORT_HL" && BurraStore.SportsHighlights) {
+          const sh = BurraStore.SportsHighlights;
+          const items = sh.getCached();
+          if (!items.length && !window._hlInitTriggered) {
+            window._hlInitTriggered = true;
+            sh.load(rawCatalog.replay_videos || [], false).then(() => renderGrid()).catch(() => {});
+          }
+          const { list, sportCounts, ageCounts } = sh.filterItems(items, window._hlSport, window._hlDays, q);
+
+          const spBar = document.createElement("div");
+          spBar.style.cssText = "grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px;";
+          [["ALL","Tous"],["FOOT","Foot"],["NHL","NHL"],["F1","F1"],["NBA","NBA"],["MMA","MMA"]].forEach(([sc, sl]) => {
+            const cnt = sc === "ALL" ? items.filter(it => it.publishedMillis >= Date.now() - window._hlDays * 86400000).length : (sportCounts[sc] || 0);
+            const b = document.createElement("button");
+            b.className = "btn" + (window._hlSport === sc ? " active" : "");
+            b.textContent = cnt > 0 ? `${sl} (${cnt})` : sl;
+            b.onclick = () => { window._hlSport = sc; renderGrid(); };
+            spBar.appendChild(b);
+          });
+          grid.appendChild(spBar);
+
+          const ageBar = document.createElement("div");
+          ageBar.style.cssText = "grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;";
+          [[2,"48h"],[7,"7 jours"],[14,"14 jours"],[30,"30 jours"]].forEach(([d, dl]) => {
+            const ac = ageCounts[d] || 0;
+            const b = document.createElement("button");
+            b.className = "btn" + (window._hlDays === d ? " primary" : "");
+            b.style.cssText = "font-size:0.74rem;padding:4px 9px;";
+            b.textContent = ac > 0 ? `${dl} (${ac})` : dl;
+            b.onclick = () => { window._hlDays = d; renderGrid(); };
+            ageBar.appendChild(b);
+          });
+          grid.appendChild(ageBar);
+
+          if (!list.length) {
+            const empty = document.createElement("div");
+            empty.className = "card";
+            empty.style.cssText = "grid-column:1/-1;text-align:center;padding:22px;";
+            const periodTxt = window._hlDays === 2 ? "48h" : `${window._hlDays} jours`;
+            empty.innerHTML = `<div style="font-weight:800;margin-bottom:8px;">Aucun résumé sur les dernières ${periodTxt} pour cet onglet.</div><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">${ageCounts[7] > 0 && window._hlDays < 7 ? `<button class="btn primary" onclick="window._hlDays=7;renderGrid();">Voir 7 jours (${ageCounts[7]})</button>` : (ageCounts[30] > 0 && window._hlDays < 30 ? `<button class="btn primary" onclick="window._hlDays=30;renderGrid();">Voir 30 jours (${ageCounts[30]})</button>` : "")}<button class="btn" onclick="BurraStore.SportsHighlights.load(rawCatalog.replay_videos||[],true).then(renderGrid)">↻ Actualiser</button></div>`;
+            grid.appendChild(empty);
+            return;
+          }
+
+          list.slice(0, 72).forEach(v => {
+            const card = document.createElement("div"); card.className = "card";
+            card.onclick = () => {
+              if (v.streamUrl && v.streamUrl.startsWith("http")) {
+                playHls(v.streamUrl);
+                statusPill.textContent = `RÉSUMÉ SPORT HD · ${v.competitionLabel}`;
+              } else {
+                stopPlayers();
+                ytFrame.style.display = "block";
+                ytFrame.src = v.embedUrl;
+                statusPill.textContent = `BURRATUBE · ${v.competitionLabel}`;
+              }
+              nowTitle.textContent = v.title;
+              nowSub.textContent = `${v.sourceName} · ${v.publishedDisplay}`;
+              sourcesRow.innerHTML = "";
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            };
+            card.innerHTML = `
+              <div style="position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#0e0e16;">
+                <img src="${v.thumbnail}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+                <span class="badge" style="position:absolute;top:7px;left:7px;background:${v.badgeColor};color:#fff;">${v.competitionLabel}</span>
+                <span class="badge" style="position:absolute;top:7px;right:7px;background:rgba(14,122,69,0.9);color:#fff;">${v.publishedDisplay}</span>
+              </div>
+              <div class="card-top">
+                <div><div class="ch-name" style="font-size:0.84rem;">${v.title}</div><div class="ch-region">${v.sourceName}</div></div>
+              </div>`;
+            grid.appendChild(card);
+          });
+          return;
+        }
+
+        if (window._repMode === "PORTALS") {
+          (rawCatalog.replays || []).filter(r => !q || r.name.toLowerCase().includes(q)).forEach(r => {
+            const a = document.createElement("a"); a.className = "card"; a.href = r.url; a.target = "_blank";
+            a.innerHTML = `<div class="card-top"><div class="logo-box">${logoMarkup(r.logo, r.short_code)}</div><div><div class="ch-name">${r.name}</div><div class="ch-region">${r.subtitle}</div></div></div><div class="badges"><span class="badge b-rep">${r.country}</span></div>`;
+            grid.appendChild(a);
+          });
+          return;
+        }
+
         const subBar = document.createElement("div");
         subBar.style.cssText = "grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;";
-        [["ALL","🔥 Tous"],["ES","🇪🇸 ES"],["PT","🇵🇹 PT"],["FR","🇫🇷 FR"],["FOOT","⚽ Foot"],["NHL","🏒 NHL"],["F1","🏎️ F1/Moto"],["NBA","🏀 NBA"],["TENNIS","🎾 Tennis"],["COMBAT","🥊 UFC"],["RUGBY","🏉 Rugby"],["CYCLISME","🚴 Vélo"],["PORTALS","🌐 Portails"]].forEach(([c, lbl]) => {
+        [["ALL","Tous"],["ES","ES"],["PT","PT"],["FR","FR"],["FOOT","Foot"],["NHL","NHL"],["F1","F1"],["NBA","NBA"],["COMBAT","MMA"],["PORTALS","Portails"]].forEach(([c, lbl]) => {
           const b = document.createElement("button");
           b.className = "btn" + ((window._repCat || "ALL") === c ? " active" : "");
           b.textContent = lbl;

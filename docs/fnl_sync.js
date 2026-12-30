@@ -732,7 +732,7 @@ const BurraStore = {
 
 /* FNL-TV v4.7.0 — Cross-Device Resume (watch_progress + device_name) + Auto-Dismiss What's New */
 (function () {
-  const FNL_WEB_VER = "5.8.2";
+  const FNL_WEB_VER = "5.9.1";
   window.FnlCrossDevice = {
     getProgressList() {
       try {
@@ -1284,4 +1284,278 @@ const BurraStore = {
   window.BurraStore.AudioOutput = AudioOutput;
   // Ré-applique automatiquement la sortie choisie sur tout <video> qui démarre
   document.addEventListener("play", () => { AudioOutput.applySavedToAll(); }, true);
+})();
+
+
+/* ============================================================================
+ * FNL TV v5.9.1 — Moteur Web/iOS/Tesla « Résumés Sport » (48h en 1er · Foot/NHL/F1/NBA/MMA)
+ *   + Cache Communautaire 14 jours anti-disparition (StreamTest)
+ *   + 100 % protégé try/catch (zéro crash QuotaExceededError / réseau, zéro freeze UI)
+ * ============================================================================ */
+(function () {
+  if (typeof window === "undefined" || !window.BurraStore) return;
+
+  const LS_SPORT_HL = "fnltv_web_sport_hl_v1";
+  const LS_COMM_14D = "fnltv_web_streamtest_14d_v1";
+
+  function normTxt(s) {
+    return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
+  }
+
+  function parsePubMillis(raw) {
+    if (typeof raw === "number" && raw > 1e11) return raw;
+    const s = String(raw || "").trim();
+    if (!s) return 0;
+    const parsed = Date.parse(s.includes("T") ? s : s.replace(" ", "T") + (s.length <= 16 ? ":00Z" : ""));
+    if (!isNaN(parsed) && parsed > 1e11) return parsed;
+    const n = normTxt(s);
+    const now = Date.now();
+    const numM = n.match(/(\d+)/);
+    const num = numM ? parseInt(numM[1], 10) : 1;
+    if (n.includes("instant") || n.includes("min")) return now - num * 60000;
+    if (n.includes("hier")) return now - 26 * 3600000;
+    if (n.includes("h") || n.includes("heure") || n.includes("hour")) return now - num * 3600000;
+    if (n.includes("j") || n.includes("jour") || n.includes("day")) return now - num * 86400000;
+    if (n.includes("semaine") || n.includes("week")) return now - num * 7 * 86400000;
+    return 0;
+  }
+
+  function formatRelFr(ms) {
+    if (!ms || ms <= 0) return "Récent";
+    const diffH = Math.max(0, Math.floor((Date.now() - ms) / 3600000));
+    if (diffH < 1) return "À l'instant";
+    if (diffH < 24) return `Il y a ${diffH}h`;
+    if (diffH < 48) return "Hier";
+    return `Il y a ${Math.floor(diffH / 24)}j`;
+  }
+
+  function classifyWebSport(v) {
+    const title = String(v.title || "");
+    const cat = String(v.category || "").toUpperCase();
+    const src = String(v.source_name || v.sourceName || "");
+    const n = normTxt(`${title} ${src}`);
+    if (/(ea fc|fifa 2|efootball|nba 2k|nhl 25|nhl 26|f1 24|f1 25|ufc 5|pronostic|#shorts|gameplay|career mode)/.test(n)) return null;
+    if (/(top 14|rugby|pro d2|roland garros|wimbledon|tour de france|cyclisme|handball|volley|golf|betclic elite|pro a|pro b|euroleague|roanne|elan chalon)/.test(n)) return null;
+
+    if (cat === "NHL" || /\b(nhl|stanley cup|hockey)\b/.test(n) || /(canadiens|maple leafs|bruins|oilers|avalanche|rangers|penguins|panthers|lightning|canucks|golden knights)/.test(n)) {
+      return { sport: "NHL", label: "NHL", color: "#0284C7" };
+    }
+    if (cat === "F1" || /\b(f1|formule 1|formula 1|grand prix)\b/.test(n) || /(verstappen|hamilton|leclerc|norris|piastri|ferrari f1)/.test(n)) {
+      return { sport: "F1", label: "Formule 1", color: "#DC2626" };
+    }
+    if (cat === "NBA" || /\bnba\b/.test(n) || /(wembanyama|lakers|celtics|warriors|nuggets|knicks|spurs|bucks|cavaliers|thunder|mavericks)/.test(n)) {
+      return { sport: "NBA", label: "NBA", color: "#D97706" };
+    }
+    if (cat === "MMA" || cat === "COMBAT" || /\b(ufc|mma|pfl|bellator|ares fc|ksw|octagon)\b/.test(n) || /(baki|doumbe|saint denis|ciryl gane|imavov|ngannou|makhachev|topuria|pereira)/.test(n)) {
+      return { sport: "MMA", label: "MMA · UFC", color: "#7C3AED" };
+    }
+    if (cat === "FOOT" || cat === "SPORT_HIGHLIGHT" || cat === "FOOT_HIGHLIGHT" || /(ligue des champions|champions league|europa league|premier league|ligue 1|equipe de france|tous les buts|resume|highlights)/.test(n)) {
+      const lbl = n.includes("ligue des champions") || n.includes("champions league") ? "Ligue des Champions"
+        : n.includes("europa") ? "Europa League"
+        : n.includes("premier league") || n.includes("boxing day") ? "Premier League"
+        : n.includes("equipe de france") || n.includes("coupe du monde") || n.includes("euro 20") ? "Mondial · Euro"
+        : "Football";
+      return { sport: "FOOT", label: lbl, color: "#0E7A45" };
+    }
+    return null;
+  }
+
+  const SportsHighlights = {
+    _mem: [],
+    _lastMs: 0,
+    _loading: false,
+
+    getCached() {
+      if (this._mem.length) return this._mem;
+      try {
+        const raw = JSON.parse(localStorage.getItem(LS_SPORT_HL) || "null");
+        if (raw && Array.isArray(raw.items)) {
+          this._lastMs = raw.updatedAt || 0;
+          this._mem = this._pruneAndSort(raw.items);
+        }
+      } catch (_) {}
+      return this._mem;
+    },
+
+    _save(items) {
+      try {
+        localStorage.setItem(LS_SPORT_HL, JSON.stringify({
+          updatedAt: this._lastMs,
+          items: items.slice(0, 140)
+        }));
+      } catch (_) {}
+    },
+
+    _pruneAndSort(items) {
+      const cutoff = Date.now() - 30 * 86400000;
+      const seen = new Set();
+      const out = [];
+      for (const it of (items || [])) {
+        const vid = String(it.videoId || it.video_id || "");
+        if (!vid || seen.has(vid)) continue;
+        const pubMs = parsePubMillis(it.publishedMillis || it.published_at || it.publishedAt);
+        if (pubMs && pubMs < cutoff) continue;
+        seen.add(vid);
+        out.push({
+          id: it.id || ("sh_" + vid),
+          videoId: vid,
+          streamUrl: it.streamUrl || it.stream_url || "",
+          title: String(it.title || "Résumé Sport"),
+          sport: it.sport || "FOOT",
+          competitionLabel: it.competitionLabel || it.sport || "Sport",
+          badgeColor: it.badgeColor || "#0E7A45",
+          sourceName: String(it.sourceName || it.source_name || "Sport"),
+          thumbnail: it.thumbnail || `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`,
+          publishedMillis: pubMs || (Date.now() - 36 * 3600000),
+          publishedDisplay: formatRelFr(pubMs || (Date.now() - 36 * 3600000)),
+          embedUrl: `https://www.youtube.com/embed/${vid}?autoplay=1&mute=0&playsinline=1`,
+          watchUrl: `https://www.youtube.com/watch?v=${vid}`
+        });
+      }
+      out.sort((a, b) => b.publishedMillis - a.publishedMillis);
+      return out.slice(0, 180);
+    },
+
+    _normalizeRawList(rawVideos) {
+      const res = [];
+      for (const v of (rawVideos || [])) {
+        const cls = classifyWebSport(v);
+        if (!cls) continue;
+        const vid = String(v.video_id || v.videoId || "");
+        if (vid.length !== 11 && !(v.stream_url && v.stream_url.startsWith("http"))) continue;
+        const pubMs = parsePubMillis(v.published_at || v.publishedAt || v.publishedMillis);
+        res.push({
+          id: v.id || ("sh_" + vid),
+          videoId: vid,
+          streamUrl: v.stream_url || v.streamUrl || "",
+          title: v.title || "",
+          sport: cls.sport,
+          competitionLabel: cls.label,
+          badgeColor: cls.color,
+          sourceName: v.source_name || v.sourceName || cls.label,
+          thumbnail: v.thumbnail || (vid ? `https://i.ytimg.com/vi/${vid}/hqdefault.jpg` : ""),
+          publishedMillis: pubMs || (Date.now() - 36 * 3600000)
+        });
+      }
+      return res;
+    },
+
+    async load(catalogReplayVideos, force) {
+      const cached = this.getCached();
+      const freshEnough = !force && cached.length > 0 && (Date.now() - this._lastMs) < 20 * 60000;
+      if (freshEnough) return cached;
+      if (this._loading) return cached;
+      this._loading = true;
+      try {
+        const collected = [...this._normalizeRawList(catalogReplayVideos || [])];
+        // 1. Charger docs/data/replays_feed.json généré par GitHub Actions (rapide & zéro CORS !)
+        try {
+          const r = await fetch("./data/replays_feed.json?t=" + Date.now());
+          if (r.ok) {
+            const d = await r.json();
+            collected.push(...this._normalizeRawList(d.videos || []));
+          }
+        } catch (_) {}
+
+        // 2. Si le Proxy Cloudflare est configuré, récupérer aussi les flux Atom YouTube 48h en direct (max 3 en parallèle, zéro freeze)
+        if (window.FnlWebPro && typeof FnlWebPro.hasProxy === "function" && FnlWebPro.hasProxy()) {
+          const ytFeeds = [
+            { cid: "UC_2p0g-6g-V2xL7s0T9n7gA", name: "Canal+ Sport FR", hint: "FOOT" },
+            { cid: "UCqFMzb-4AUf6WAIbl132QKA", name: "NHL Officiel", hint: "NHL" },
+            { cid: "UCB_qr75-ydFVKSF9Dmo6izg", name: "Formula 1", hint: "F1" },
+            { cid: "UCWJ2lWNubArHWmf3FIHbfcQ", name: "NBA Officiel", hint: "NBA" },
+            { cid: "UCvgfXK4nTYKudb0rFR6noLA", name: "UFC Officiel", hint: "MMA" }
+          ];
+          for (let i = 0; i < ytFeeds.length; i += 3) {
+            const batch = ytFeeds.slice(i, i + 3);
+            const parts = await Promise.all(batch.map(async (fd) => {
+              try {
+                const res = await FnlWebPro.fetchSmartText(`https://www.youtube.com/feeds/videos.xml?channel_id=${fd.cid}`, { timeoutMs: 9000 });
+                if (!res || !res.ok || !res.text) return [];
+                const doc = new DOMParser().parseFromString(res.text, "text/xml");
+                const entries = Array.from(doc.querySelectorAll("entry")).slice(0, 8);
+                return entries.map(e => {
+                  const vid = (e.querySelector("videoId") || e.getElementsByTagName("yt:videoId")[0])?.textContent?.trim() || "";
+                  const title = e.querySelector("title")?.textContent?.trim() || "";
+                  const pub = e.querySelector("published")?.textContent?.trim() || "";
+                  return { video_id: vid, title, category: fd.hint, source_name: fd.name, published_at: pub };
+                }).filter(x => x.video_id.length === 11);
+              } catch (_) { return []; }
+            }));
+            parts.forEach(arr => collected.push(...this._normalizeRawList(arr)));
+          }
+        }
+
+        const merged = this._pruneAndSort([...collected, ...cached]);
+        this._mem = merged;
+        this._lastMs = Date.now();
+        this._save(merged);
+        return merged;
+      } finally {
+        this._loading = false;
+      }
+    },
+
+    filterItems(items, sportCode, maxAgeDays, query) {
+      const now = Date.now();
+      const q = normTxt(query || "");
+      const days = Number(maxAgeDays) || 2; // 48h par défaut !
+      const cutoff = now - days * 86400000;
+
+      const matchQueryAndSport = (it) => {
+        if (sportCode && sportCode !== "ALL" && it.sport !== sportCode) return false;
+        if (q && !normTxt(`${it.title} ${it.sourceName} ${it.competitionLabel} ${it.sport}`).includes(q)) return false;
+        return true;
+      };
+
+      const basePeriod = (items || []).filter(it => it.publishedMillis >= cutoff);
+      const sportCounts = {};
+      for (const it of basePeriod) {
+        sportCounts[it.sport] = (sportCounts[it.sport] || 0) + 1;
+      }
+      const list = basePeriod.filter(matchQueryAndSport);
+
+      const tabAll = (items || []).filter(matchQueryAndSport);
+      const ageCounts = {
+        2: tabAll.filter(it => it.publishedMillis >= now - 2 * 86400000).length,
+        7: tabAll.filter(it => it.publishedMillis >= now - 7 * 86400000).length,
+        14: tabAll.filter(it => it.publishedMillis >= now - 14 * 86400000).length,
+        30: tabAll.length
+      };
+      return { list, sportCounts, ageCounts };
+    }
+  };
+
+  const CommunityCache14d = {
+    loadAndMerge(freshChannels) {
+      const now = Date.now();
+      const cutoff = now - 14 * 86400000;
+      let oldEntries = [];
+      try {
+        const saved = JSON.parse(localStorage.getItem(LS_COMM_14D) || "null");
+        if (saved && Array.isArray(saved.entries)) oldEntries = saved.entries;
+      } catch (_) {}
+      const map = new Map();
+      for (const ch of (freshChannels || [])) {
+        const key = ch.url || ch.id;
+        if (!key) continue;
+        map.set(key, { ch, lastSeen: now });
+      }
+      for (const e of oldEntries) {
+        const key = e && e.ch && (e.ch.url || e.ch.id);
+        if (!key || map.has(key)) continue;
+        if ((e.lastSeen || 0) >= cutoff && map.size < 160) {
+          map.set(key, e);
+        }
+      }
+      const mergedEntries = Array.from(map.values()).sort((a, b) => (b.lastSeen || 0) - (a.lastSeen || 0)).slice(0, 160);
+      try {
+        localStorage.setItem(LS_COMM_14D, JSON.stringify({ entries: mergedEntries }));
+      } catch (_) {}
+      return mergedEntries.map(e => e.ch);
+    }
+  };
+
+  window.BurraStore.SportsHighlights = SportsHighlights;
+  window.BurraStore.CommunityCache14d = CommunityCache14d;
 })();

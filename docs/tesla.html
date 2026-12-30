@@ -1114,24 +1114,55 @@
         return;
       }
 
-      // MODE LIVE TV (DIRECT + REPLAYS)
+      // MODE LIVE TV (DIRECT + RÉSUMÉS SPORT 48H & REPLAYS)
       if (tab === "REPLAY") {
-        const vidsList = (rawCatalog.replay_videos || []).filter(v => !q || v.title.toLowerCase().includes(q) || (v.source_name || "").toLowerCase().includes(q));
-        vidsList.slice(0, 70).forEach(v => {
-          const d = document.createElement("div"); d.className = "ch-item";
-          d.onclick = () => {
-            const slot = dualMode ? activeSlot : 0;
-            activeVodMeta = null;
-            if (v.stream_url && v.stream_url.startsWith("http")) playMediaSlot(slot, v.stream_url);
-            else playYtSlot(slot, v.embed_url || `https://www.youtube.com/embed/${v.video_id}?autoplay=1&mute=0&playsinline=1`);
-            badges[slot].textContent = `Replay · ${v.source_name}`;
-            document.getElementById("nowTitle").textContent = v.title;
-            document.getElementById("nowSub").textContent = `${v.source_name} · Lecture intégrée Tesla`;
-          };
-          d.innerHTML = `<div class="logo" style="width:62px;height:38px;padding:0;background:#000;"><img src="${v.thumbnail || ""}" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'"></div><div class="ch-info"><div class="ch-name">${v.title}</div><div class="ch-meta">${v.source_name || "Replay"}</div></div>`;
-          el.appendChild(d);
-        });
-        return;
+        if (!window._tHlSport) window._tHlSport = "ALL";
+        if (!window._tHlDays) window._tHlDays = 2; // 48h en 1er !
+        const sh = window.BurraStore && BurraStore.SportsHighlights;
+        if (sh) {
+          const cached = sh.getCached();
+          if (!cached.length && !window._tHlInit) {
+            window._tHlInit = true;
+            sh.load(rawCatalog.replay_videos || [], false).then(() => renderList()).catch(() => {});
+          }
+          const { list, sportCounts, ageCounts } = sh.filterItems(cached, window._tHlSport, window._tHlDays, q);
+          const bar = document.createElement("div");
+          bar.style.cssText = "display:flex;flex-direction:column;gap:5px;padding:4px 2px 8px;";
+          const spHtml = [["ALL","Tous"],["FOOT","Foot"],["NHL","NHL"],["F1","F1"],["NBA","NBA"],["MMA","MMA"]].map(([sc, sl]) =>
+            `<button class="pill${window._tHlSport === sc ? " active" : ""}" style="padding:4px 8px;font-size:0.7rem;" onclick="window._tHlSport='${sc}';renderList()">${sl}${sportCounts[sc] ? " (" + sportCounts[sc] + ")" : ""}</button>`
+          ).join("");
+          const ageHtml = [[2,"48h"],[7,"7j"],[14,"14j"],[30,"30j"]].map(([d, dl]) =>
+            `<button class="pill${window._tHlDays === d ? " active" : ""}" style="padding:3px 7px;font-size:0.68rem;" onclick="window._tHlDays=${d};renderList()">${dl}${ageCounts[d] ? " (" + ageCounts[d] + ")" : ""}</button>`
+          ).join("");
+          bar.innerHTML = `<div style="display:flex;gap:4px;flex-wrap:wrap;">${spHtml}<button class="pill green" style="padding:4px 8px;font-size:0.7rem;" onclick="BurraStore.SportsHighlights.load(rawCatalog.replay_videos||[],true).then(()=>renderList())">↻ MAJ</button></div><div style="display:flex;gap:4px;flex-wrap:wrap;">${ageHtml}</div>`;
+          el.appendChild(bar);
+
+          if (!list.length) {
+            const box = document.createElement("div");
+            box.className = "empty-box";
+            const pTxt = window._tHlDays === 2 ? "48h" : `${window._tHlDays}j`;
+            box.innerHTML = `<div>Aucun résumé sur les dernières ${pTxt}.</div><div style="display:flex;gap:6px;justify-content:center;">${ageCounts[7] > 0 && window._tHlDays < 7 ? `<button class="btn red" onclick="window._tHlDays=7;renderList()">Voir 7j (${ageCounts[7]})</button>` : (ageCounts[30] > 0 && window._tHlDays < 30 ? `<button class="btn red" onclick="window._tHlDays=30;renderList()">Voir 30j (${ageCounts[30]})</button>` : "")}<button class="btn" onclick="BurraStore.SportsHighlights.load(rawCatalog.replay_videos||[],true).then(()=>renderList())">↻ Actualiser</button></div>`;
+            el.appendChild(box);
+            return;
+          }
+
+          list.slice(0, 70).forEach(v => {
+            const d = document.createElement("div"); d.className = "ch-item";
+            d.style.padding = "6px 8px";
+            d.onclick = () => {
+              const slot = dualMode ? activeSlot : 0;
+              activeVodMeta = null;
+              if (v.streamUrl && v.streamUrl.startsWith("http")) playMediaSlot(slot, v.streamUrl);
+              else playYtSlot(slot, v.embedUrl);
+              badges[slot].textContent = `${v.competitionLabel} · ${v.sourceName}`;
+              document.getElementById("nowTitle").textContent = v.title;
+              document.getElementById("nowSub").textContent = `${v.sourceName} · ${v.publishedDisplay} · BurraTube`;
+            };
+            d.innerHTML = `<div class="logo" style="width:62px;height:38px;padding:0;background:#000;"><img src="${v.thumbnail || ""}" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'"></div><div class="ch-info"><div class="ch-name" style="font-size:0.8rem;">${v.title}</div><div class="ch-meta" style="font-size:0.68rem;">${v.competitionLabel} · ${v.sourceName} · ${v.publishedDisplay}</div></div>`;
+            el.appendChild(d);
+          });
+          return;
+        }
       }
 
       const favSet = new Set(userSync.favorites || []);
