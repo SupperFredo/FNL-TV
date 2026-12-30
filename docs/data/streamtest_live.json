@@ -1,15 +1,23 @@
 {
   "source": "https://streamtest.in/logs",
-  "updated_at": "2026-12-30T03:54:05.711708+00:00",
-  "count": 29,
+  "updated_at": "2026-12-30T04:10:24.460732+00:00",
+  "count": 17,
   "channels": [
+    {
+      "name": "TVNZ 1 (d2ce82tpc3p734)",
+      "url": "https://d2ce82tpc3p734.cloudfront.net/v1/master/b1f4432f8f95be9e629d97baabfed15b8cacd1f8/TVNZ_1/master.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=d2ce82tpc3p734.cloudfront.net",
+      "last_seen_ts": 1798603824
+    },
     {
       "name": "tracks v3a1 (stream)",
       "url": "http://stream.server.com/channel/aad/plahttp://185.227.34.179:8080/hbo-3-hd/tracks-v3a1/mono.m3u8ylist.m3u8",
       "resolution": "",
       "category": "INT",
       "logo": "https://www.google.com/s2/favicons?sz=128&domain=stream.server.com",
-      "last_seen_ts": 1798602845
+      "last_seen_ts": 1798603824
     },
     {
       "name": "tracks v3a1 (stream)",
@@ -17,7 +25,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "https://www.google.com/s2/favicons?sz=128&domain=stream.server.com",
-      "last_seen_ts": 1798602845
+      "last_seen_ts": 1798603824
     },
     {
       "name": "tracks v3a1 (stream)",
@@ -25,7 +33,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "https://www.google.com/s2/favicons?sz=128&domain=stream.server.com",
-      "last_seen_ts": 1798602845
+      "last_seen_ts": 1798603824
     },
     {
       "name": "tracks v3a1 (stream)",
@@ -33,7 +41,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "https://www.google.com/s2/favicons?sz=128&domain=stream.server.com",
-      "last_seen_ts": 1798602845
+      "last_seen_ts": 1798603824
     },
     {
       "name": "rdcso.cc (rdcso)",
@@ -41,7 +49,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "https://www.google.com/s2/favicons?sz=128&domain=rdcso.cc",
-      "last_seen_ts": 1798602845
+      "last_seen_ts": 1798603824
     },
     {
       "name": "tracks v2a1 (185)",
@@ -49,7 +57,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "",
-      "last_seen_ts": 1798602845
+      "last_seen_ts": 1798603824
     },
     {
       "name": "tracks v1a1 (185)",
@@ -57,7 +65,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "",
-      "last_seen_ts": 1798602845
+      "last_seen_ts": 1798603824
     },
     {
       "name": "tracks t1 (185)",
@@ -65,7 +73,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "",
-      "last_seen_ts": 1798602845
+      "last_seen_ts": 1798603824
     },
     {
       "name": "tracks v3a1 (185)",
@@ -73,7 +81,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "",
-      "last_seen_ts": 1798602845
+      "last_seen_ts": 1798603824
     },
     {
       "name": "teennick (tvsen7)",
@@ -81,7 +89,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "https://www.google.com/s2/favicons?sz=128&domain=tvsen7.aynascope.com",
-      "last_seen_ts": 1798602845
+      "last_seen_ts": 1798603824
     },
     {
       "name": "teennick (tvsen5)",
@@ -89,7 +97,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "https://www.google.com/s2/favicons?sz=128&domain=tvsen5.aynascope.net",
-      "last_seen_ts": 1798602845
+      "last_seen_ts": 1798603824
     },
     {
       "name": "teennick (tvsen7)",
@@ -97,7 +105,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "https://www.google.com/s2/favicons?sz=128&domain=tvsen7.aynaott.com",
-      "last_seen_ts": 1798602845
+      "last_seen_ts": 1798603824
     },
     {
       "name": "teennick (tvsen7)",
@@ -105,7 +113,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "https://www.google.com/s2/favicons?sz=128&domain=tvsen7.aynascope.net",
-      "last_seen_ts": 1798602845
+      "last_seen_ts": 1798603824
     },
     {
       "name": "teennick (tvsen7)",
@@ -113,111 +121,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "https://www.google.com/s2/favicons?sz=128&domain=tvsen7.aynascope.net",
-      "last_seen_ts": 1798602845
-    },
-    {
-      "name": "DAZN 3 (23)",
-      "url": "http://23.237.104.106:8080/DAZN_3/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "",
-      "last_seen_ts": 1798602845
-    },
-    {
-      "name": "live.livx (r)",
-      "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/music_il/live.livx/playlist.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=r.il.cdn-redge.media",
-      "last_seen_ts": 1798602845
-    },
-    {
-      "name": "HBO (41)",
-      "url": "http://41.205.93.154/HBO/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "",
-      "last_seen_ts": 1798602845
-    },
-    {
-      "name": "200 (stream)",
-      "url": "http://stream.server.com/channel/200/playlist.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=stream.server.com",
-      "last_seen_ts": 1798602845
-    },
-    {
-      "name": "ch4teendoc (ch14)",
-      "url": "http://ch14.tv/live/ch4teendoc/playlist.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=ch14.tv",
-      "last_seen_ts": 1798602845
-    },
-    {
-      "name": "ch4teenclip (ch14)",
-      "url": "http://ch14.tv/live/ch4teenclip/playlist.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=ch14.tv",
-      "last_seen_ts": 1798602845
-    },
-    {
-      "name": "ch4teen1 (ch14)",
-      "url": "http://ch14.tv/live/ch4teen1/playlist.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=ch14.tv",
-      "last_seen_ts": 1798602845
-    },
-    {
-      "name": "ch4teenlive4 (ch14)",
-      "url": "http://ch14.tv/live/ch4teenlive4/playlist.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=ch14.tv",
-      "last_seen_ts": 1798602845
-    },
-    {
-      "name": "ch4teenlive6 (ch14)",
-      "url": "http://ch14.tv/live/ch4teenlive6/playlist.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=ch14.tv",
-      "last_seen_ts": 1798602845
-    },
-    {
-      "name": "ch4teenquran (ch14)",
-      "url": "http://ch14.tv/live/ch4teenquran/playlist.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=ch14.tv",
-      "last_seen_ts": 1798602845
-    },
-    {
-      "name": "ch4teenlive3 (ch14)",
-      "url": "http://ch14.tv/live/ch4teenlive3/playlist.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=ch14.tv",
-      "last_seen_ts": 1798602845
-    },
-    {
-      "name": "ch4teenlive2 (ch14)",
-      "url": "http://ch14.tv/live/ch4teenlive2/playlist.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=ch14.tv",
-      "last_seen_ts": 1798602845
-    },
-    {
-      "name": "ch4teenkids (ch14)",
-      "url": "http://ch14.tv/live/ch4teenkids/playlist.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=ch14.tv",
-      "last_seen_ts": 1798602845
+      "last_seen_ts": 1798603824
     },
     {
       "name": "example.com (example)",
@@ -225,7 +129,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "https://www.google.com/s2/favicons?sz=128&domain=example.com",
-      "last_seen_ts": 1798602845
+      "last_seen_ts": 1798603824
     },
     {
       "name": "[10 20] (stream)",
@@ -233,7 +137,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "https://www.google.com/s2/favicons?sz=128&domain=stream.server.com",
-      "last_seen_ts": 1798602845
+      "last_seen_ts": 1798603824
     }
   ]
 }
