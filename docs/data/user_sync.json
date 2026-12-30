@@ -1,6 +1,6 @@
 {
     "version": 2,
-    "updated_at": "2026-12-30T03:11:35Z",
+    "updated_at": "2026-12-30T17:53:37Z",
     "custom_channels": [],
     "channel_overrides": {},
     "custom_order": [],
@@ -3169,7 +3169,7 @@
             "device_name": "Hisense HiSmart 2K ATV4",
             "profile_name": "Principal",
             "device_type": "Android TV",
-            "last_seen_at": "2026-12-30T03:11:35Z",
+            "last_seen_at": "2026-12-30T17:53:37Z",
             "custom_channels": [],
             "channel_overrides": {},
             "custom_order": [
@@ -5945,6 +5945,22 @@
             },
             "watch_progress": [
                 {
+                    "id": "wp_4257616119",
+                    "title": "Spider-Man Brand New Day",
+                    "type": "movie",
+                    "stream_url": "http://608608.biz/movie/zkGtfXdnHygpNzu/sVRy21bW5pDEdVk/1464838.mkv",
+                    "poster": "https://www.flemmix.mobi/checkimg.php?urli=stream-vf-e72b-a0db-14ba-4bf4.jpg",
+                    "source_name": "FNL TV VOD",
+                    "season": 0,
+                    "episode": 0,
+                    "position_ms": 735590,
+                    "duration_ms": 8700650,
+                    "updated_at": 1798653214478,
+                    "imdb_id": "",
+                    "device_id": "dev_cbe112c79c",
+                    "device_name": "Hisense HiSmart 2K ATV4"
+                },
+                {
                     "id": "wp_691492343",
                     "title": "L inconnue",
                     "type": "movie",
@@ -5956,22 +5972,6 @@
                     "position_ms": 2349915,
                     "duration_ms": 8106040,
                     "updated_at": 1798545133028,
-                    "imdb_id": "",
-                    "device_id": "dev_e99ef99c56",
-                    "device_name": "Xiaomi 2308CPXD0C"
-                },
-                {
-                    "id": "wp_4257616119",
-                    "title": "Spider-Man Brand New Day",
-                    "type": "movie",
-                    "stream_url": "http://608608.biz/movie/zkGtfXdnHygpNzu/sVRy21bW5pDEdVk/1464838.mkv",
-                    "poster": "https://www.flemmix.mobi/checkimg.php?urli=stream-vf-e72b-a0db-14ba-4bf4.jpg",
-                    "source_name": "FNL TV VOD",
-                    "season": 0,
-                    "episode": 0,
-                    "position_ms": 679240,
-                    "duration_ms": 8700650,
-                    "updated_at": 1798433789847,
                     "imdb_id": "",
                     "device_id": "dev_e99ef99c56",
                     "device_name": "Xiaomi 2308CPXD0C"
@@ -6312,8 +6312,8 @@
                     "added_at": 1798546729208
                 }
             ],
-            "last_channel_id": "tve_24h",
-            "last_channel_name": "Canal 24 Horas"
+            "last_channel_id": "",
+            "last_channel_name": ""
         }
     }
 }
