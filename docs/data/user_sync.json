@@ -1,6 +1,6 @@
 {
     "version": 2,
-    "updated_at": "2026-12-31T14:26:37Z",
+    "updated_at": "2026-12-31T14:32:40Z",
     "custom_channels": [],
     "channel_overrides": {},
     "custom_order": [],
@@ -21,7 +21,7 @@
             "device_name": "Xiaomi 2308CPXD0C",
             "profile_name": "Principal",
             "device_type": "Mobile",
-            "last_seen_at": "2026-12-31T06:19:33Z",
+            "last_seen_at": "2026-12-31T14:32:40Z",
             "custom_channels": [],
             "channel_overrides": {},
             "custom_order": [
@@ -2797,6 +2797,22 @@
             },
             "watch_progress": [
                 {
+                    "id": "wp_4257616119",
+                    "title": "Spider-Man Brand New Day",
+                    "type": "movie",
+                    "stream_url": "http://608608.biz/movie/zkGtfXdnHygpNzu/sVRy21bW5pDEdVk/1464838.mkv",
+                    "poster": "https://www.flemmix.mobi/checkimg.php?urli=stream-vf-e72b-a0db-14ba-4bf4.jpg",
+                    "source_name": "FNL TV VOD",
+                    "season": 0,
+                    "episode": 0,
+                    "position_ms": 737566,
+                    "duration_ms": 8700650,
+                    "updated_at": 1798727558384,
+                    "imdb_id": "",
+                    "device_id": "dev_e99ef99c56",
+                    "device_name": "Xiaomi 2308CPXD0C"
+                },
+                {
                     "id": "wp_2728698797",
                     "title": "Spinned",
                     "type": "movie",
@@ -2840,22 +2856,6 @@
                     "position_ms": 16420,
                     "duration_ms": 5536253,
                     "updated_at": 1798653858517,
-                    "imdb_id": "",
-                    "device_id": "dev_cbe112c79c",
-                    "device_name": "Hisense HiSmart 2K ATV4"
-                },
-                {
-                    "id": "wp_4257616119",
-                    "title": "Spider-Man Brand New Day",
-                    "type": "movie",
-                    "stream_url": "http://608608.biz/movie/zkGtfXdnHygpNzu/sVRy21bW5pDEdVk/1464838.mkv",
-                    "poster": "https://www.flemmix.mobi/checkimg.php?urli=stream-vf-e72b-a0db-14ba-4bf4.jpg",
-                    "source_name": "FNL TV VOD",
-                    "season": 0,
-                    "episode": 0,
-                    "position_ms": 735590,
-                    "duration_ms": 8700650,
-                    "updated_at": 1798653214478,
                     "imdb_id": "",
                     "device_id": "dev_cbe112c79c",
                     "device_name": "Hisense HiSmart 2K ATV4"
@@ -3134,6 +3134,28 @@
                 }
             ],
             "vstream_favorites": [
+                {
+                    "id": "vs_3939118825",
+                    "title": "Ghost Soldier",
+                    "page_url": "https://coflix.red/film/girls-like-girls/",
+                    "poster_url": "https://image.tmdb.org/t/p/w500/cKN3Dhlp6GY2VppTUJ5mUX6vSsS.jpg",
+                    "site_name": "Coflix",
+                    "site_base_url": "https://coflix.red/",
+                    "badge": "4 sources",
+                    "year": "2026",
+                    "added_at": 1798726338923
+                },
+                {
+                    "id": "vs_3707855723",
+                    "title": "Mon beau-père ma belle-fille et moi",
+                    "page_url": "https://fs2.site/index.php?newsid=15141757",
+                    "poster_url": "https://image.tmdb.org/t/p/w300/tAJeM7WTjgkvGeCH8zjIA7kFlHW.jpg",
+                    "site_name": "French-stream",
+                    "site_base_url": "https://fs2.site/",
+                    "badge": "3 sources",
+                    "year": "2026",
+                    "added_at": 1798726151706
+                },
                 {
                     "id": "vs_2765093868",
                     "title": "Les Nouvelles Mésaventures de Cliff Booth",
