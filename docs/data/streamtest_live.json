@@ -1,15 +1,23 @@
 {
   "source": "https://streamtest.in/logs",
-  "updated_at": "2026-12-31T22:42:07.452801+00:00",
-  "count": 53,
+  "updated_at": "2026-12-31T23:07:37.153628+00:00",
+  "count": 50,
   "channels": [
+    {
+      "name": "Peretz (62)",
+      "url": "http://62.204.50.6/Peretz/mono.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "",
+      "last_seen_ts": 1798758457
+    },
     {
       "name": "la1 (rtvelivestream)",
       "url": "https://rtvelivestream.rtve.es/rtvesec/la1/la1_main_576.m3u8",
       "resolution": "",
       "category": "INT",
       "logo": "https://www.google.com/s2/favicons?sz=128&domain=rtvelivestream.rtve.es",
-      "last_seen_ts": 1798756927
+      "last_seen_ts": 1798758457
     },
     {
       "name": "132663288386 (18)",
@@ -17,7 +25,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "https://www.google.com/s2/favicons?sz=128&domain=18.svi-studio.com:8880",
-      "last_seen_ts": 1798756927
+      "last_seen_ts": 1798758457
     },
     {
       "name": "fox5dfjusdAFadefg (tvsen6)",
@@ -25,7 +33,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "https://www.google.com/s2/favicons?sz=128&domain=tvsen6.aynaott.com",
-      "last_seen_ts": 1798756927
+      "last_seen_ts": 1798758457
     },
     {
       "name": "CH3247 (cdn)",
@@ -33,7 +41,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "https://www.google.com/s2/favicons?sz=128&domain=cdn.telecloud.tv",
-      "last_seen_ts": 1798756927
+      "last_seen_ts": 1798758457
     },
     {
       "name": "CH3271 (cdn)",
@@ -41,7 +49,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "https://www.google.com/s2/favicons?sz=128&domain=cdn.telecloud.tv",
-      "last_seen_ts": 1798756927
+      "last_seen_ts": 1798758457
     },
     {
       "name": "USA ABC (23)",
@@ -49,7 +57,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "",
-      "last_seen_ts": 1798756927
+      "last_seen_ts": 1798758457
     },
     {
       "name": "USA FOX (23)",
@@ -57,7 +65,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "",
-      "last_seen_ts": 1798756927
+      "last_seen_ts": 1798758457
     },
     {
       "name": "USA NBC (23)",
@@ -65,7 +73,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "",
-      "last_seen_ts": 1798756927
+      "last_seen_ts": 1798758457
     },
     {
       "name": "cartoon (212)",
@@ -73,7 +81,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "",
-      "last_seen_ts": 1798756927
+      "last_seen_ts": 1798758457
     },
     {
       "name": "sdgavberybaSHng (tvsen6)",
@@ -81,7 +89,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "https://www.google.com/s2/favicons?sz=128&domain=tvsen6.aynaott.com",
-      "last_seen_ts": 1798756927
+      "last_seen_ts": 1798758457
     },
     {
       "name": "live (sxcce)",
@@ -89,7 +97,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "https://www.google.com/s2/favicons?sz=128&domain=sxcce.dpdns.org",
-      "last_seen_ts": 1798756927
+      "last_seen_ts": 1798758457
     },
     {
       "name": "OTP HD (62)",
@@ -97,7 +105,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "",
-      "last_seen_ts": 1798756927
+      "last_seen_ts": 1798758457
     },
     {
       "name": "a0go (190)",
@@ -105,7 +113,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "",
-      "last_seen_ts": 1798756927
+      "last_seen_ts": 1798758457
     },
     {
       "name": "a0a9 (45)",
@@ -113,7 +121,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "",
-      "last_seen_ts": 1798756927
+      "last_seen_ts": 1798758457
     },
     {
       "name": "a0l7 (190)",
@@ -121,7 +129,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "",
-      "last_seen_ts": 1798756927
+      "last_seen_ts": 1798758457
     },
     {
       "name": "a0hs (190)",
@@ -129,7 +137,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "",
-      "last_seen_ts": 1798756927
+      "last_seen_ts": 1798758457
     },
     {
       "name": "a079 (190)",
@@ -137,7 +145,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "",
-      "last_seen_ts": 1798756927
+      "last_seen_ts": 1798758457
     },
     {
       "name": "200.115.120.1:8000 (200)",
@@ -145,7 +153,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "",
-      "last_seen_ts": 1798756927
+      "last_seen_ts": 1798758457
     },
     {
       "name": "1 (stream)",
@@ -153,7 +161,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "https://www.google.com/s2/favicons?sz=128&domain=stream.playcdn.de",
-      "last_seen_ts": 1798756927
+      "last_seen_ts": 1798758457
     },
     {
       "name": "1 (stream)",
@@ -161,7 +169,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "https://www.google.com/s2/favicons?sz=128&domain=stream.playcdn.de",
-      "last_seen_ts": 1798756927
+      "last_seen_ts": 1798758457
     },
     {
       "name": "1668b5a43560598b385ccf33fd2d (tv-stream-",
@@ -169,7 +177,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "https://www.google.com/s2/favicons?sz=128&domain=tv-stream-test.daydreamer-json.cc",
-      "last_seen_ts": 1798756927
+      "last_seen_ts": 1798758457
     },
     {
       "name": "a0hz (45)",
@@ -177,7 +185,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "",
-      "last_seen_ts": 1798756927
+      "last_seen_ts": 1798758457
     },
     {
       "name": "a0i0 (45)",
@@ -185,7 +193,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "",
-      "last_seen_ts": 1798756927
+      "last_seen_ts": 1798758457
     },
     {
       "name": "a0hy (45)",
@@ -193,7 +201,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "",
-      "last_seen_ts": 1798756927
+      "last_seen_ts": 1798758457
     },
     {
       "name": "a0dg (45)",
@@ -201,7 +209,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "",
-      "last_seen_ts": 1798756927
+      "last_seen_ts": 1798758457
     },
     {
       "name": "a0hv (45)",
@@ -209,7 +217,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "",
-      "last_seen_ts": 1798756927
+      "last_seen_ts": 1798758457
     },
     {
       "name": "hevc 1080 high (tv-stream-test)",
@@ -217,7 +225,7 @@
       "resolution": "1080p",
       "category": "INT",
       "logo": "https://www.google.com/s2/favicons?sz=128&domain=tv-stream-test.daydreamer-json.cc",
-      "last_seen_ts": 1798756927
+      "last_seen_ts": 1798758457
     },
     {
       "name": "a04t (45)",
@@ -225,7 +233,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "",
-      "last_seen_ts": 1798756927
+      "last_seen_ts": 1798758457
     },
     {
       "name": "a04t (45)",
@@ -233,7 +241,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "",
-      "last_seen_ts": 1798756927
+      "last_seen_ts": 1798758457
     },
     {
       "name": "a04t (45)",
@@ -241,7 +249,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "",
-      "last_seen_ts": 1798756927
+      "last_seen_ts": 1798758457
     },
     {
       "name": "a04t (45)",
@@ -249,7 +257,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "",
-      "last_seen_ts": 1798756927
+      "last_seen_ts": 1798758457
     },
     {
       "name": "a06u (190)",
@@ -257,7 +265,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "",
-      "last_seen_ts": 1798756927
+      "last_seen_ts": 1798758457
     },
     {
       "name": "a0mn (45)",
@@ -265,7 +273,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "",
-      "last_seen_ts": 1798756927
+      "last_seen_ts": 1798758457
     },
     {
       "name": "ca036 (181)",
@@ -273,7 +281,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "",
-      "last_seen_ts": 1798756927
+      "last_seen_ts": 1798758457
     },
     {
       "name": "a013 (45)",
@@ -281,7 +289,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "",
-      "last_seen_ts": 1798756927
+      "last_seen_ts": 1798758457
     },
     {
       "name": "a0ob (45)",
@@ -289,7 +297,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "",
-      "last_seen_ts": 1798756927
+      "last_seen_ts": 1798758457
     },
     {
       "name": "rdcso.cc (rdcso)",
@@ -297,7 +305,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "https://www.google.com/s2/favicons?sz=128&domain=rdcso.cc",
-      "last_seen_ts": 1798756927
+      "last_seen_ts": 1798758457
     },
     {
       "name": "TVC HD (62)",
@@ -305,7 +313,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "",
-      "last_seen_ts": 1798756927
+      "last_seen_ts": 1798758457
     },
     {
       "name": "a04m (190)",
@@ -313,7 +321,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "",
-      "last_seen_ts": 1798756927
+      "last_seen_ts": 1798758457
     },
     {
       "name": "a04i (190)",
@@ -321,7 +329,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "",
-      "last_seen_ts": 1798756927
+      "last_seen_ts": 1798758457
     },
     {
       "name": "a09k (190)",
@@ -329,7 +337,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "",
-      "last_seen_ts": 1798756927
+      "last_seen_ts": 1798758457
     },
     {
       "name": "a00k (168)",
@@ -337,7 +345,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "",
-      "last_seen_ts": 1798756927
+      "last_seen_ts": 1798758457
     },
     {
       "name": "NTV HD (62)",
@@ -345,7 +353,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "",
-      "last_seen_ts": 1798756927
+      "last_seen_ts": 1798758457
     },
     {
       "name": "Ji198 (38)",
@@ -353,7 +361,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "",
-      "last_seen_ts": 1798756927
+      "last_seen_ts": 1798758457
     },
     {
       "name": "a0of (168)",
@@ -361,7 +369,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "",
-      "last_seen_ts": 1798756927
+      "last_seen_ts": 1798758457
     },
     {
       "name": "a11t (168)",
@@ -369,7 +377,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "",
-      "last_seen_ts": 1798756927
+      "last_seen_ts": 1798758457
     },
     {
       "name": "a00o (38)",
@@ -377,39 +385,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "",
-      "last_seen_ts": 1798756927
-    },
-    {
-      "name": "a0zt (168)",
-      "url": "http://168.228.194.242:48002/play/a0zt/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "",
-      "last_seen_ts": 1798756927
-    },
-    {
-      "name": "a118 (168)",
-      "url": "http://168.228.194.242:48002/play/a118/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "",
-      "last_seen_ts": 1798756927
-    },
-    {
-      "name": "a13j (168)",
-      "url": "http://168.228.194.242:48002/play/a13j/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "",
-      "last_seen_ts": 1798756927
-    },
-    {
-      "name": "REN TV FHD (62)",
-      "url": "http://62.204.50.6/REN-TV_FHD/mono.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "",
-      "last_seen_ts": 1798756927
+      "last_seen_ts": 1798758457
     },
     {
       "name": "example.com (example)",
@@ -417,7 +393,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "https://www.google.com/s2/favicons?sz=128&domain=example.com",
-      "last_seen_ts": 1798756927
+      "last_seen_ts": 1798758457
     },
     {
       "name": "[10 20] (stream)",
@@ -425,7 +401,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "https://www.google.com/s2/favicons?sz=128&domain=stream.server.com",
-      "last_seen_ts": 1798756927
+      "last_seen_ts": 1798758457
     }
   ]
 }
