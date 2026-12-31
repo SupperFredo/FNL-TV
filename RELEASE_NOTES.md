@@ -1,10 +1,13 @@
-## FNL TV v{{VERSION}} — Télécommande Cast Complète Toujours Accessible · Déblocage Audio Cast &amp; Diagnostic MKV/AC3 · Cumul Complet v5.9.5 / v5.9.6
+## FNL TV v{{VERSION}} (Étape 2) — vStream 2×–4× Plus Rapide (Parallélisation + Zéro Doublon + Cache HTML 0 ms) · Déblocage Anti-Bot Sniffer · Cumul Complet FNL-TV Wi-Fi &amp; Chromecast
 
-### Nouveautés v{{VERSION}}
-- **Télécommande Cast accessible à tout moment depuis l'accueil (`BurraApp.kt`, `CastManager.kt`) :**
-  - Le bandeau Cast en haut de l'écran est désormais **entièrement cliquable** avec accès direct **Play/Pause**, **`Piloter`** et **`Stop`** : quitter le lecteur ne bloque plus jamais l'accès à la télécommande !
-  - Nouvelle fenêtre **`CastRemoteDialog`** complète : barre de progression interactive (seek précis), boutons **`-30s · -10s · Play/Pause · +10s · +30s`**, curseur **Volume TV Cast** + **Couper / Activer le son**, sélecteur de **pistes audio Chromecast**, bouton **« Reprendre la lecture sur le téléphone »** et **« Arrêter la diffusion »**.
-- **Gestion audio Chromecast améliorée (`CastManager.kt`) :**
-  - Réveil automatique du son du récepteur Cast au lancement (`isMute = false` + volume minimal assuré à 70 %).
-  - Détection automatique des fichiers **`.mkv` (`video/x-matroska`)** avec alerte claire si la piste audio **AC3 / Dolby Digital** n'est pas décodée par le récepteur Chromecast standard de la TV (avec possibilité de changer de piste audio Cast si une piste AAC existe).
-- **Cumul complet v5.9.5 + v5.9.6 :** `vStream` à droite de `Tout`, fix `S96E96`, fix clavier TV bloqué, barre lecteur Android TV + toutes les touches télécommande, `SurfaceView` matériel + 0 recomposition/s anti-micro-lags et extraction `French-stream` / `WiFlix` / `lecteurvideo.com` réparée.
+### Correctifs Étape 2 (`v{{VERSION}}` — cumule toute la v6.0.0)
+- **Accélération majeure de la recherche de liens vStream (`KodiPluginEngine.kt`) :**
+  - **Extraction parallèle des sources groupées :** `autoPlayVStreamCard` lance désormais jusqu'à 4 sources simultanément (`Cpasmieux`, `Coflix`, `WiFlix`, `French-stream`) au lieu d'une boucle séquentielle, et parallélise aussi les requêtes WordPress AJAX (`doo_player_ajax`) et le dépliage des wrappers (`trembed=`, `/player/`, `/vd.php`).
+  - **Zéro doublon `French-stream` / `French-stream (Clone)` :** déduplication stricte par URL et par `newsid=` dans `autoPlayVStreamCard` et dans la recherche secours `searchVStreamAndResolveStreams`.
+  - **Cache HTML court (8 min · 24 pages) :** la fiche déjà téléchargée lors de l'aperçu (`openVStreamCardPreview`) est réutilisée en **0 ms** au clic sur *Lire*, et l'extraction d'épisodes est sautée sur les pages films pures.
+  - **Timeouts réseau optimisés :** `6 s / 10 s` sur DoH et `3 s / 4 s` sur `verifyDirectMediaUrl` pour écarter vite les miroirs lents.
+  - **Extraction French-stream / WiFlix renforcée :** décodage des URLs encodées (`%3A%2F%2F`, `\x2f`, `\x3a`, `\u003a`, `&#58;`), capture étendue des wrappers (`/lecteur.php?`, `/player.php?`, `/embed.php?`) et suivi 1 niveau d'iframe sur les wrappers.
+- **Déblocage Anti-Bot &amp; Sniffer 3× plus rapide (`HeadlessStreamSniffer.kt`) :**
+  - Autorisation sécurisée des callbacks internes `data:text/html` et `blob:` utilisés par les challenges JS (`lecteurvideo.com`), tout en gardant le blocage strict de `intent://`, `market://`, `javascript:`, `file://`, `content://` et APK.
+  - Filtrage des images/polices lourdes (`.jpg`, `.png`, `.webp`, `.woff2`…) dans la WebView cachée 1×1 (3× plus rapide et moins de RAM sur TV Hisense 907 Mo), détection vidéo par **`Content-Type` HTTP** (même sans extension `.m3u8`/`.mp4`) et sondes plus réactives (`500 ms` / `1,8 s` / `3,8 s`, timeout `7 s`).
+- **Cumul Étape 1 (`v6.0.0`) :** choix Dual Diffusion TV (**FNL-TV Wi-Fi 100 % Son AC3/DTS/MKV** ou **Vrai Chromecast d'origine**), télécommande unifiée toujours accessible (`Piloter`, `Play/Pause`, `Seek`, `Volume TV`, `Reprise sur téléphone`) et alerte AC3 exacte.
