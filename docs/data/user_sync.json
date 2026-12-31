@@ -1,6 +1,6 @@
 {
     "version": 2,
-    "updated_at": "2026-12-31T14:09:15Z",
+    "updated_at": "2026-12-31T14:12:22Z",
     "custom_channels": [],
     "channel_overrides": {},
     "custom_order": [],
@@ -3248,7 +3248,7 @@
             "device_name": "Hisense HiSmart 2K ATV4",
             "profile_name": "Principal",
             "device_type": "Android TV",
-            "last_seen_at": "2026-12-31T14:09:15Z",
+            "last_seen_at": "2026-12-31T14:12:22Z",
             "custom_channels": [],
             "channel_overrides": {},
             "custom_order": [
@@ -6361,6 +6361,17 @@
                 }
             ],
             "vstream_favorites": [
+                {
+                    "id": "vs_3939118825",
+                    "title": "Ghost Soldier",
+                    "page_url": "https://coflix.red/film/girls-like-girls/",
+                    "poster_url": "https://image.tmdb.org/t/p/w500/cKN3Dhlp6GY2VppTUJ5mUX6vSsS.jpg",
+                    "site_name": "Coflix",
+                    "site_base_url": "https://coflix.red/",
+                    "badge": "4 sources",
+                    "year": "2026",
+                    "added_at": 1798726338923
+                },
                 {
                     "id": "vs_3707855723",
                     "title": "Mon beau-père ma belle-fille et moi",
