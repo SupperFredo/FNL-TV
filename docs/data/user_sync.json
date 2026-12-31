@@ -1,6 +1,6 @@
 {
     "version": 2,
-    "updated_at": "2026-12-31T19:19:01Z",
+    "updated_at": "2026-12-31T19:23:04Z",
     "custom_channels": [],
     "channel_overrides": {},
     "custom_order": [],
@@ -3286,7 +3286,7 @@
             "device_name": "Hisense HiSmart 2K ATV4",
             "profile_name": "Principal",
             "device_type": "Android TV",
-            "last_seen_at": "2026-12-31T19:19:01Z",
+            "last_seen_at": "2026-12-31T19:23:04Z",
             "custom_channels": [],
             "channel_overrides": {},
             "custom_order": [
@@ -6538,9 +6538,22 @@
                 }
             ],
             "cine_watchlist": [
+                "cm_movie_tt22084616",
                 "iptvm_vod_xt_1798394164508_1490667"
             ],
             "iptv_favorites": [
+                {
+                    "id": "cm_movie_tt22084616",
+                    "title": "Spider-Man: Brand New Day",
+                    "type": "movie",
+                    "poster_url": "https://images.metahub.space/poster/small/tt22084616/img",
+                    "year": "2026",
+                    "rating": "8.0",
+                    "stream_url": "",
+                    "category": "Action · Adventure",
+                    "source_name": "Tendances",
+                    "added_at": 1798744980881
+                },
                 {
                     "id": "iptvm_vod_xt_1798394164508_1490667",
                     "title": "|FR| Mon beau-père, ma belle-fille et moi (2026)",
