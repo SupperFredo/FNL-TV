@@ -1,9 +1,9 @@
 Device: Hisense HiSmart 2K ATV4 (Principal)
 === BURRATV DIAGNOSTIC DUMP ===
-Date: 2026-12-31 15:05:42
+Date: 2026-12-31 15:08:30
 App: FNL TV v5.9.4 Light (code=94) | Mode=Android TV
 Device: Hisense HiSmart 2K ATV4 | Android 11 (SDK 30)
-ABIs: armeabi-v7a, armeabi | CPUs=4 | RAM=311 Mo libres / 907 Mo total (lowMem=false)
+ABIs: armeabi-v7a, armeabi | CPUs=4 | RAM=338 Mo libres / 907 Mo total (lowMem=false)
 Sync Device: Hisense HiSmart 2K ATV4 | Profil=Principal | ID=dev_cbe112c79c | Mode=SELECTED
 
 --- ACTIVE PLAYER & TRANSLATION ---
@@ -41,6 +41,11 @@ Installed Android voices (top 12 of 473):
 [15:04:00.864][Freebox] Freebox Server Mini (r1) détectée · 521 chaînes (RTSP prioritaire sur TNT FR !)
 [15:04:44.532][EXO_AUDIO] audio/mp4a-latm -1ch -1Hz sel=true sup=true
 [15:04:45.497][AUDIO_TAP] onConfigure sr=48000 ch=2 enc=2 ok=true
+[15:07:53.848][vStream] Scraped French-stream (Clone) cat=NEWS p1 (https://french-stream.net/films/) cards=18 new=18
+[15:07:53.910][vStream] Scraped French-stream cat=NEWS p1 (https://fs2.site/films/) cards=18 new=18
+[15:07:53.919][vStream] Scraped Cpasmieux cat=NEWS p1 (https://www.cpasmieux.is/films/) cards=24 new=24
+[15:07:54.029][vStream] Scraped Coflix cat=NEWS p1 (https://coflix.red/films/) cards=20 new=20
+[15:07:54.952][vStream] Scraped WiFlix cat=NEWS p1 (https://flemmix.mobi/film-en-streaming/) cards=20 new=20
 
 --- NATIVE LOGCAT (SHERPA / ESPEAK / ERRORS) ---
 12-31 15:04:45.401 13162 13610 W Codec2Client: query -- param skipped: index = 1107298332.
@@ -56,3 +61,5 @@ Installed Android voices (top 12 of 473):
 12-31 15:04:56.965 13162 13610 W Codec2Client: query -- param skipped: index = 2415921170.
 12-31 15:04:56.965 13162 13610 W Codec2Client: query -- param skipped: index = 1610614798.
 12-31 15:05:04.529 13162 13175 I com.fnltv.app: Compiler allocated 7725KB to compile void com.fnltv.app.ui.BurraAppKt.BurraAppSystemDialogs(com.fnltv.app.ui.BurraUiState, com.fnltv.app.i18n.BurraStrings, coil.ImageLoader, com.fnltv.app.vpn.VpnUiState, com.fnltv.app.adblock.AdBlockState, com.fnltv.app.ai.AiUiState, com.fnltv.app.accounts.AccountsUiState, com.fnltv.app.data.GlobalUniverseUiState, com.fnltv.app.update.AppUpdateState, com.fnltv.app.data.RefreshScheduleState, com.fnltv.app.audio.AudioOutputUiState, java.lang.String, java.util.Set, java.util.Set, java.lang.String, com.fnltv.app.ai.SherpaPacksState, boolean, com.fnltv.app.ui.BurraViewModel, com.fnltv.app.ui.BurraDialogsState, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int, int, int, int)
+12-31 15:05:42.972 13162 13175 I com.fnltv.app: Compiler allocated 4114KB to compile void com.fnltv.app.ui.BurraAppKt$DiagnosticDumpDialog$9.invoke(androidx.compose.runtime.Composer, int)
+12-31 15:05:47.751 13162 13178 W System  : A resource failed to call release.
