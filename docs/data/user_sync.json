@@ -1,6 +1,6 @@
 {
     "version": 2,
-    "updated_at": "2026-12-31T19:23:04Z",
+    "updated_at": "2026-12-31T20:32:27Z",
     "custom_channels": [],
     "channel_overrides": {},
     "custom_order": [],
@@ -21,7 +21,7 @@
             "device_name": "Xiaomi 2308CPXD0C",
             "profile_name": "Principal",
             "device_type": "Mobile",
-            "last_seen_at": "2026-12-31T19:03:49Z",
+            "last_seen_at": "2026-12-31T20:32:27Z",
             "custom_channels": [],
             "channel_overrides": {},
             "custom_order": [
@@ -2797,6 +2797,22 @@
             },
             "watch_progress": [
                 {
+                    "id": "wp_3801454483",
+                    "title": "Ghost Soldier",
+                    "type": "movie",
+                    "stream_url": "http://608608.biz/movie/zkGtfXdnHygpNzu/sVRy21bW5pDEdVk/1490513.mkv",
+                    "poster": "https://image.tmdb.org/t/p/w500/cKN3Dhlp6GY2VppTUJ5mUX6vSsS.jpg",
+                    "source_name": "FNL TV VOD",
+                    "season": 0,
+                    "episode": 0,
+                    "position_ms": 99754,
+                    "duration_ms": 5378496,
+                    "updated_at": 1798749146036,
+                    "imdb_id": "",
+                    "device_id": "dev_e99ef99c56",
+                    "device_name": "Xiaomi 2308CPXD0C"
+                },
+                {
                     "id": "wp_2202265370",
                     "title": "Mon beau-père ma belle-fille et moi",
                     "type": "movie",
@@ -2824,22 +2840,6 @@
                     "position_ms": 740111,
                     "duration_ms": 8700650,
                     "updated_at": 1798743192410,
-                    "imdb_id": "",
-                    "device_id": "dev_e99ef99c56",
-                    "device_name": "Xiaomi 2308CPXD0C"
-                },
-                {
-                    "id": "wp_3801454483",
-                    "title": "Ghost Soldier",
-                    "type": "movie",
-                    "stream_url": "http://608608.biz/movie/zkGtfXdnHygpNzu/sVRy21bW5pDEdVk/1490513.mkv",
-                    "poster": "https://image.tmdb.org/t/p/w500/cKN3Dhlp6GY2VppTUJ5mUX6vSsS.jpg",
-                    "source_name": "FNL TV VOD",
-                    "season": 0,
-                    "episode": 0,
-                    "position_ms": 73094,
-                    "duration_ms": 5378496,
-                    "updated_at": 1798743110234,
                     "imdb_id": "",
                     "device_id": "dev_e99ef99c56",
                     "device_name": "Xiaomi 2308CPXD0C"
