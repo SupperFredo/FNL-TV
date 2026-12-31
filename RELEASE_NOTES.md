@@ -1,11 +1,10 @@
-## FNL TV v{{VERSION}} (Étape 2) — Lecteur Film Android TV `SurfaceView` Matériel (0 Micro-Lag) · Extraction `French-stream` / `WiFlix` &amp; `lecteurvideo.com` Réparée
+## FNL TV v{{VERSION}} — Télécommande Cast Complète Toujours Accessible · Déblocage Audio Cast &amp; Diagnostic MKV/AC3 · Cumul Complet v5.9.5 / v5.9.6
 
-### Correctifs Étape 2 (`v{{VERSION}}` — cumule toute la v5.9.5)
-- **Suppression des micro-lags pendant un film sur Android TV 907 Mo (`TripleEnginePlayer.kt`) :**
-  - **`SurfaceView` matériel par défaut sur Android TV (`useTextureSurface = !isTv`) :** envoi direct des images du décodeur matériel MediaCodec à l'écran TV sans copie GPU OpenGL à chaque image (avec bascule auto de secours si aucun rendu après 6 s).
-  - **0 recomposition Compose par seconde en plein écran :** quand la barre du lecteur est masquée, la boucle de suivi ne déclenche plus 4 recompositions UI par seconde sur le thread principal — synchronisation instantanée dès qu'on rappelle la barre.
-  - **Garde sur `subtitleView` dans `AndroidView.update` :** ne réapplique le style des sous-titres qu'en cas de vrai changement de réglage.
-- **Réparation de l'extraction `French-stream`, `WiFlix` &amp; `lecteurvideo.com` (`KodiPluginEngine.kt`, `BurraViewModel.kt`, `BurraApp.kt`) :**
-  - **French-stream &amp; WiFlix :** décodage des échappements unicode (`\u002f`, `\u0026`, `&#x2f;`, `\'`), décodage automatique des URLs Base64 pures (`aHR0c...`) dans les attributs `data-*` / `#film-data` sans `atob()`, capture des appels JS multi-arguments (`changePlayer`, `loadVideo`, `loadPlayer`, `selectPlayer`), élargissement d'`onclick` à 800 caractères et ajout des hébergeurs 2026 (`vidara`, `trakx`, `doodz`, `bysebuho`, `dintezuvio`, `playmogo`, `vidspeed`, `upvid`, `vshare`, `fembed`…).
-  - **`lecteurvideo.com` (Coflix) :** suivi d'iframe imbriquée + pré-vérification rapide `Range: bytes=0-127` (3 s max) pour rejeter toute page HTML anti-bot déguisée en `.m3u8`/`.mp4` (fini le faux badge *Flux Direct Natif* qui plantait en `ERROR_CODE_PARSING_MANIFEST_MALFORMED` !) et bascule automatique vers le **Navigateur DoH + Sniffer** si un serveur VOD direct échoue.
-- **Cumul Étape 1 (`v5.9.5`) :** `vStream` à droite de `Tout` avant `Films IPTV`, fix définitif `S96E96`, fix clavier TV bloqué, barre du lecteur TV accessible + toutes les touches télécommande (Play, Pause, Avance/Retour rapide, Suivant/Précédent, Stop).
+### Nouveautés v{{VERSION}}
+- **Télécommande Cast accessible à tout moment depuis l'accueil (`BurraApp.kt`, `CastManager.kt`) :**
+  - Le bandeau Cast en haut de l'écran est désormais **entièrement cliquable** avec accès direct **Play/Pause**, **`Piloter`** et **`Stop`** : quitter le lecteur ne bloque plus jamais l'accès à la télécommande !
+  - Nouvelle fenêtre **`CastRemoteDialog`** complète : barre de progression interactive (seek précis), boutons **`-30s · -10s · Play/Pause · +10s · +30s`**, curseur **Volume TV Cast** + **Couper / Activer le son**, sélecteur de **pistes audio Chromecast**, bouton **« Reprendre la lecture sur le téléphone »** et **« Arrêter la diffusion »**.
+- **Gestion audio Chromecast améliorée (`CastManager.kt`) :**
+  - Réveil automatique du son du récepteur Cast au lancement (`isMute = false` + volume minimal assuré à 70 %).
+  - Détection automatique des fichiers **`.mkv` (`video/x-matroska`)** avec alerte claire si la piste audio **AC3 / Dolby Digital** n'est pas décodée par le récepteur Chromecast standard de la TV (avec possibilité de changer de piste audio Cast si une piste AAC existe).
+- **Cumul complet v5.9.5 + v5.9.6 :** `vStream` à droite de `Tout`, fix `S96E96`, fix clavier TV bloqué, barre lecteur Android TV + toutes les touches télécommande, `SurfaceView` matériel + 0 recomposition/s anti-micro-lags et extraction `French-stream` / `WiFlix` / `lecteurvideo.com` réparée.
