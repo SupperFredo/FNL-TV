@@ -1,6 +1,6 @@
 {
     "version": 2,
-    "updated_at": "2026-12-31T06:18:34Z",
+    "updated_at": "2026-12-31T06:18:47Z",
     "custom_channels": [],
     "channel_overrides": {},
     "custom_order": [],
@@ -21,7 +21,7 @@
             "device_name": "Xiaomi 2308CPXD0C",
             "profile_name": "Principal",
             "device_type": "Mobile",
-            "last_seen_at": "2026-12-31T06:18:34Z",
+            "last_seen_at": "2026-12-31T06:18:47Z",
             "custom_channels": [],
             "channel_overrides": {},
             "custom_order": [
@@ -3118,6 +3118,17 @@
                 }
             ],
             "vstream_favorites": [
+                {
+                    "id": "vs_2765093868",
+                    "title": "Les Nouvelles Mésaventures de Cliff Booth",
+                    "page_url": "https://coflix.red/film/vengeance-3/",
+                    "poster_url": "https://image.tmdb.org/t/p/w500/bnDQDRV4kRzg3NOkzOUg6qVKS6N.jpg",
+                    "site_name": "Coflix",
+                    "site_base_url": "https://coflix.red/",
+                    "badge": "VF · HD",
+                    "year": "2026",
+                    "added_at": 1798697925919
+                },
                 {
                     "id": "vs_4084739569",
                     "title": "Spider-Man: Brand New Day (2026) – Version longue (Extended Cut)",
