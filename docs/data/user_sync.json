@@ -1,6 +1,6 @@
 {
     "version": 2,
-    "updated_at": "2026-12-31T19:14:18Z",
+    "updated_at": "2026-12-31T19:19:01Z",
     "custom_channels": [],
     "channel_overrides": {},
     "custom_order": [],
@@ -3286,7 +3286,7 @@
             "device_name": "Hisense HiSmart 2K ATV4",
             "profile_name": "Principal",
             "device_type": "Android TV",
-            "last_seen_at": "2026-12-31T19:14:18Z",
+            "last_seen_at": "2026-12-31T19:19:01Z",
             "custom_channels": [],
             "channel_overrides": {},
             "custom_order": [
@@ -6061,6 +6061,22 @@
                 "extremadura_tv": "https://d2ymuyhevki1a1.cloudfront.net/wct-ddd2992e-86fc-4611-a491-7f392259e9ba/continuous/9be76611-d2cd-474d-bf19-ef702ba31b02/index.m3u8"
             },
             "watch_progress": [
+                {
+                    "id": "wp_2202265370",
+                    "title": "Mon beau-père ma belle-fille et moi",
+                    "type": "movie",
+                    "stream_url": "https://s7-0-s501690.s1q2105.com/hls/gT6gWtp4YOtT9V18rqjkiFaYpB0McTCw/master.m3u8?token=d9bb9c42131a51ec7dfe928e9d7923e0-1798773358-82.66.108.115-e039bed1dd938fdf47e9898c93fdefb7bf62f67e74eaa01598d2b89b5a804e2b",
+                    "poster": "https://flemmix.mobi/checkimg.php?urli=stream-vf-2254-c035-4a26-4f7b.jpg",
+                    "source_name": "FNL TV VOD",
+                    "season": 0,
+                    "episode": 0,
+                    "position_ms": 175714,
+                    "duration_ms": 6335333,
+                    "updated_at": 1798744737956,
+                    "imdb_id": "",
+                    "device_id": "dev_cbe112c79c",
+                    "device_name": "Hisense HiSmart 2K ATV4"
+                },
                 {
                     "id": "wp_2128099754",
                     "title": "Jumanji Bienvenue dans notre Monde",
