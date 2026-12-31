@@ -1,7 +1,7 @@
 {
   "app": "FNL TV",
   "version": "13.12.0",
-  "updated_at": "2026-12-31T20:24:40Z",
+  "updated_at": "2026-12-31T20:42:26Z",
   "epg_url": "https://www.tdtchannels.com/epg/TV.xml.gz",
   "epg_urls": {
     "ES": "https://www.tdtchannels.com/epg/TV.xml.gz",
@@ -9,13 +9,13 @@
     "FR": "https://epg.lat/files/fr.xml.gz"
   },
   "stats": {
-    "total_channels": 1496,
-    "verified_live_channels": 1199,
-    "works_in_france": 1440,
+    "total_channels": 1502,
+    "verified_live_channels": 1194,
+    "works_in_france": 1446,
     "es": 500,
     "pt": 413,
-    "fr": 194,
-    "sport": 389
+    "fr": 196,
+    "sport": 393
   },
   "replays": [
     {
@@ -205,7 +205,7 @@
       "short_code": "RTS",
       "subtitle": "LDC, Europa, F1, Tennis & Hockey FR",
       "url": "https://www.rts.ch/sport/",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=www.rts.ch"
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=rts.ch"
     },
     {
       "id": "rep_rtbf_sport",
@@ -309,6 +309,62 @@
   ],
   "replay_videos": [
     {
+      "id": "rv_bN4RLsqj2v0",
+      "video_id": "bN4RLsqj2v0",
+      "stream_url": "",
+      "title": "María Guardiola ha dedicado unas palabras al trabajo que realizan los servicios públicos extremeños.",
+      "category": "ES",
+      "source_id": "rs_ext",
+      "source_name": "Canal Extremadura",
+      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/canal-extremadura-es.png",
+      "thumbnail": "https://i.ytimg.com/vi/bN4RLsqj2v0/hqdefault.jpg",
+      "published_at": "2026-12-31 20:41",
+      "watch_url": "https://www.youtube.com/watch?v=bN4RLsqj2v0",
+      "embed_url": "https://www.youtube.com/embed/bN4RLsqj2v0?autoplay=1&playsinline=1"
+    },
+    {
+      "id": "rv_1XNmnHnXkOs",
+      "video_id": "1XNmnHnXkOs",
+      "stream_url": "",
+      "title": "María Guardiola defiende que la estabilidad \"le sienta bien a esta tierra\"",
+      "category": "ES",
+      "source_id": "rs_ext",
+      "source_name": "Canal Extremadura",
+      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/canal-extremadura-es.png",
+      "thumbnail": "https://i.ytimg.com/vi/1XNmnHnXkOs/hqdefault.jpg",
+      "published_at": "2026-12-31 20:33",
+      "watch_url": "https://www.youtube.com/watch?v=1XNmnHnXkOs",
+      "embed_url": "https://www.youtube.com/embed/1XNmnHnXkOs?autoplay=1&playsinline=1"
+    },
+    {
+      "id": "rv_pZILbwAfZ_g",
+      "video_id": "pZILbwAfZ_g",
+      "stream_url": "",
+      "title": "La presidenta de la Junta de Extremadura, María Guardiola, defiende dejar atrás la crispación",
+      "category": "ES",
+      "source_id": "rs_ext",
+      "source_name": "Canal Extremadura",
+      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/canal-extremadura-es.png",
+      "thumbnail": "https://i.ytimg.com/vi/pZILbwAfZ_g/hqdefault.jpg",
+      "published_at": "2026-12-31 20:27",
+      "watch_url": "https://www.youtube.com/watch?v=pZILbwAfZ_g",
+      "embed_url": "https://www.youtube.com/embed/pZILbwAfZ_g?autoplay=1&playsinline=1"
+    },
+    {
+      "id": "rv_6e23DOaYCOk",
+      "video_id": "6e23DOaYCOk",
+      "stream_url": "",
+      "title": "El belén de Zapeando hecho con inteligencia artificial: \"Cada vez nos lo curramos más\" - Zapeando",
+      "category": "ES",
+      "source_id": "rs_sexta",
+      "source_name": "laSexta",
+      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/la-sexta-es.png",
+      "thumbnail": "https://i.ytimg.com/vi/6e23DOaYCOk/hqdefault.jpg",
+      "published_at": "2026-12-31 20:24",
+      "watch_url": "https://www.youtube.com/watch?v=6e23DOaYCOk",
+      "embed_url": "https://www.youtube.com/embed/6e23DOaYCOk?autoplay=1&playsinline=1"
+    },
+    {
       "id": "rv_PfJvBiiLsKQ",
       "video_id": "PfJvBiiLsKQ",
       "stream_url": "",
@@ -323,6 +379,62 @@
       "embed_url": "https://www.youtube.com/embed/PfJvBiiLsKQ?autoplay=1&playsinline=1"
     },
     {
+      "id": "rv_hJCuiDCxLnc",
+      "video_id": "hJCuiDCxLnc",
+      "stream_url": "",
+      "title": "Una periodista cuenta cómo son las navidades en Rusia - Zapeando",
+      "category": "ES",
+      "source_id": "rs_sexta",
+      "source_name": "laSexta",
+      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/la-sexta-es.png",
+      "thumbnail": "https://i.ytimg.com/vi/hJCuiDCxLnc/hqdefault.jpg",
+      "published_at": "2026-12-31 20:22",
+      "watch_url": "https://www.youtube.com/watch?v=hJCuiDCxLnc",
+      "embed_url": "https://www.youtube.com/embed/hJCuiDCxLnc?autoplay=1&playsinline=1"
+    },
+    {
+      "id": "rv_oVmVjyLjWLE",
+      "video_id": "oVmVjyLjWLE",
+      "stream_url": "",
+      "title": "Vent, pluie, neige : 2027 commence par une tempête｜TF1 INFO",
+      "category": "FR",
+      "source_id": "rs_tf1info",
+      "source_name": "TF1 INFO / LCI",
+      "source_logo": "https://www.google.com/s2/favicons?sz=128&domain=tf1info.fr",
+      "thumbnail": "https://i.ytimg.com/vi/oVmVjyLjWLE/hqdefault.jpg",
+      "published_at": "2026-12-31 20:21",
+      "watch_url": "https://www.youtube.com/watch?v=oVmVjyLjWLE",
+      "embed_url": "https://www.youtube.com/embed/oVmVjyLjWLE?autoplay=1&playsinline=1"
+    },
+    {
+      "id": "rv_pEwX0l6vDos",
+      "video_id": "pEwX0l6vDos",
+      "stream_url": "",
+      "title": "Así despedimos o 2026",
+      "category": "ES",
+      "source_id": "rs_tvg",
+      "source_name": "TV Galicia (TVG)",
+      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/tvg-es.png",
+      "thumbnail": "https://i.ytimg.com/vi/pEwX0l6vDos/hqdefault.jpg",
+      "published_at": "2026-12-31 20:20",
+      "watch_url": "https://www.youtube.com/watch?v=pEwX0l6vDos",
+      "embed_url": "https://www.youtube.com/embed/pEwX0l6vDos?autoplay=1&playsinline=1"
+    },
+    {
+      "id": "rv_NJ2vVraQ8nA",
+      "video_id": "NJ2vVraQ8nA",
+      "stream_url": "",
+      "title": "Straight to the rim for Wemby 🫣",
+      "category": "NBA",
+      "source_id": "rs_nba",
+      "source_name": "NBA Officiel",
+      "source_logo": "https://www.google.com/s2/favicons?sz=128&domain=nba.com",
+      "thumbnail": "https://i.ytimg.com/vi/NJ2vVraQ8nA/hqdefault.jpg",
+      "published_at": "2026-12-31 20:17",
+      "watch_url": "https://www.youtube.com/watch?v=NJ2vVraQ8nA",
+      "embed_url": "https://www.youtube.com/embed/NJ2vVraQ8nA?autoplay=1&playsinline=1"
+    },
+    {
       "id": "rv_gEP-lkX7ea8",
       "video_id": "gEP-lkX7ea8",
       "stream_url": "",
@@ -335,6 +447,20 @@
       "published_at": "2026-12-31 20:15",
       "watch_url": "https://www.youtube.com/watch?v=gEP-lkX7ea8",
       "embed_url": "https://www.youtube.com/embed/gEP-lkX7ea8?autoplay=1&playsinline=1"
+    },
+    {
+      "id": "rv_1_s-HFzj1Kg",
+      "video_id": "1_s-HFzj1Kg",
+      "stream_url": "",
+      "title": "🔴 Pyrénées-Atlantiques : un carambolage fait une trentaine de blessés dont deux dans un état grave",
+      "category": "FR",
+      "source_id": "rs_tf1info",
+      "source_name": "TF1 INFO / LCI",
+      "source_logo": "https://www.google.com/s2/favicons?sz=128&domain=tf1info.fr",
+      "thumbnail": "https://i.ytimg.com/vi/1_s-HFzj1Kg/hqdefault.jpg",
+      "published_at": "2026-12-31 20:15",
+      "watch_url": "https://www.youtube.com/watch?v=1_s-HFzj1Kg",
+      "embed_url": "https://www.youtube.com/embed/1_s-HFzj1Kg?autoplay=1&playsinline=1"
     },
     {
       "id": "rv_oFC-g0zDoHU",
@@ -1205,20 +1331,6 @@
       "embed_url": "https://www.youtube.com/embed/MqtS51_sYsA?autoplay=1&playsinline=1"
     },
     {
-      "id": "rv_491XnqjWqRM",
-      "video_id": "491XnqjWqRM",
-      "stream_url": "",
-      "title": "La tarde, aquí y ahora | Jueves 24 de diciembre",
-      "category": "ES",
-      "source_id": "rs_and",
-      "source_name": "Canal Sur Andalucía",
-      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/canal-sur-es.png",
-      "thumbnail": "https://i.ytimg.com/vi/491XnqjWqRM/hqdefault.jpg",
-      "published_at": "2026-12-31 17:00",
-      "watch_url": "https://www.youtube.com/watch?v=491XnqjWqRM",
-      "embed_url": "https://www.youtube.com/embed/491XnqjWqRM?autoplay=1&playsinline=1"
-    },
-    {
       "id": "rv_gF1PNEyPHOw",
       "video_id": "gF1PNEyPHOw",
       "stream_url": "",
@@ -1231,6 +1343,20 @@
       "published_at": "2026-12-31 17:00",
       "watch_url": "https://www.youtube.com/watch?v=gF1PNEyPHOw",
       "embed_url": "https://www.youtube.com/embed/gF1PNEyPHOw?autoplay=1&playsinline=1"
+    },
+    {
+      "id": "rv_491XnqjWqRM",
+      "video_id": "491XnqjWqRM",
+      "stream_url": "",
+      "title": "La tarde, aquí y ahora | Jueves 24 de diciembre",
+      "category": "ES",
+      "source_id": "rs_and",
+      "source_name": "Canal Sur Andalucía",
+      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/canal-sur-es.png",
+      "thumbnail": "https://i.ytimg.com/vi/491XnqjWqRM/hqdefault.jpg",
+      "published_at": "2026-12-31 17:00",
+      "watch_url": "https://www.youtube.com/watch?v=491XnqjWqRM",
+      "embed_url": "https://www.youtube.com/embed/491XnqjWqRM?autoplay=1&playsinline=1"
     },
     {
       "id": "rv_4F673Q4hMyE",
@@ -1261,20 +1387,6 @@
       "embed_url": "https://www.youtube.com/embed/m_VCieFEDwQ?autoplay=1&playsinline=1"
     },
     {
-      "id": "rv_LnX610Q_bqs",
-      "video_id": "LnX610Q_bqs",
-      "stream_url": "",
-      "title": "Los 100 MEJORES GOLES en 2026 en LALIGA",
-      "category": "FOOT",
-      "source_id": "rs_laliga",
-      "source_name": "LaLiga EA Sports",
-      "source_logo": "https://www.google.com/s2/favicons?sz=128&domain=laliga.com",
-      "thumbnail": "https://i.ytimg.com/vi/LnX610Q_bqs/hqdefault.jpg",
-      "published_at": "2026-12-31 17:00",
-      "watch_url": "https://www.youtube.com/watch?v=LnX610Q_bqs",
-      "embed_url": "https://www.youtube.com/embed/LnX610Q_bqs?autoplay=1&playsinline=1"
-    },
-    {
       "id": "rv_Gd-GneT3OIw",
       "video_id": "Gd-GneT3OIw",
       "stream_url": "",
@@ -1287,6 +1399,20 @@
       "published_at": "2026-12-31 17:00",
       "watch_url": "https://www.youtube.com/watch?v=Gd-GneT3OIw",
       "embed_url": "https://www.youtube.com/embed/Gd-GneT3OIw?autoplay=1&playsinline=1"
+    },
+    {
+      "id": "rv_LnX610Q_bqs",
+      "video_id": "LnX610Q_bqs",
+      "stream_url": "",
+      "title": "Los 100 MEJORES GOLES en 2026 en LALIGA",
+      "category": "FOOT",
+      "source_id": "rs_laliga",
+      "source_name": "LaLiga EA Sports",
+      "source_logo": "https://www.google.com/s2/favicons?sz=128&domain=laliga.com",
+      "thumbnail": "https://i.ytimg.com/vi/LnX610Q_bqs/hqdefault.jpg",
+      "published_at": "2026-12-31 17:00",
+      "watch_url": "https://www.youtube.com/watch?v=LnX610Q_bqs",
+      "embed_url": "https://www.youtube.com/embed/LnX610Q_bqs?autoplay=1&playsinline=1"
     },
     {
       "id": "rv_LLKs-5BIi7U",
@@ -1457,20 +1583,6 @@
       "embed_url": "https://www.youtube.com/embed/mhax4mO6qHo?autoplay=1&playsinline=1"
     },
     {
-      "id": "rv_O2qFCShMcdU",
-      "video_id": "O2qFCShMcdU",
-      "stream_url": "",
-      "title": "Jayson Tatum already knew it was going in 💯",
-      "category": "NBA",
-      "source_id": "rs_nba",
-      "source_name": "NBA Officiel",
-      "source_logo": "https://www.google.com/s2/favicons?sz=128&domain=nba.com",
-      "thumbnail": "https://i.ytimg.com/vi/O2qFCShMcdU/hqdefault.jpg",
-      "published_at": "2026-12-31 16:17",
-      "watch_url": "https://www.youtube.com/watch?v=O2qFCShMcdU",
-      "embed_url": "https://www.youtube.com/embed/O2qFCShMcdU?autoplay=1&playsinline=1"
-    },
-    {
       "id": "rv_vVRMRp7q0PU",
       "video_id": "vVRMRp7q0PU",
       "stream_url": "",
@@ -1483,20 +1595,6 @@
       "published_at": "2026-12-31 16:04",
       "watch_url": "https://www.youtube.com/watch?v=vVRMRp7q0PU",
       "embed_url": "https://www.youtube.com/embed/vVRMRp7q0PU?autoplay=1&playsinline=1"
-    },
-    {
-      "id": "rv_L5YRDZZYAOo",
-      "video_id": "L5YRDZZYAOo",
-      "stream_url": "",
-      "title": "Faut-il interdire les courses de lévriers ?",
-      "category": "FR",
-      "source_id": "rs_tf1info",
-      "source_name": "TF1 INFO / LCI",
-      "source_logo": "https://www.google.com/s2/favicons?sz=128&domain=tf1info.fr",
-      "thumbnail": "https://i.ytimg.com/vi/L5YRDZZYAOo/hqdefault.jpg",
-      "published_at": "2026-12-31 16:00",
-      "watch_url": "https://www.youtube.com/watch?v=L5YRDZZYAOo",
-      "embed_url": "https://www.youtube.com/embed/L5YRDZZYAOo?autoplay=1&playsinline=1"
     },
     {
       "id": "rv_WQ6GZdSxxp4",
@@ -1651,20 +1749,6 @@
       "published_at": "2026-12-31 15:09",
       "watch_url": "https://www.youtube.com/watch?v=LQCWPySU9uU",
       "embed_url": "https://www.youtube.com/embed/LQCWPySU9uU?autoplay=1&playsinline=1"
-    },
-    {
-      "id": "rv_UCWMI9wo5wk",
-      "video_id": "UCWMI9wo5wk",
-      "stream_url": "",
-      "title": "Un an après la tragédie, Crans-Montana se recueille｜TF1 INFO",
-      "category": "FR",
-      "source_id": "rs_tf1info",
-      "source_name": "TF1 INFO / LCI",
-      "source_logo": "https://www.google.com/s2/favicons?sz=128&domain=tf1info.fr",
-      "thumbnail": "https://i.ytimg.com/vi/UCWMI9wo5wk/hqdefault.jpg",
-      "published_at": "2026-12-31 15:08",
-      "watch_url": "https://www.youtube.com/watch?v=UCWMI9wo5wk",
-      "embed_url": "https://www.youtube.com/embed/UCWMI9wo5wk?autoplay=1&playsinline=1"
     },
     {
       "id": "rv_vBLbo-cd3kk",
@@ -2129,20 +2213,6 @@
       "embed_url": "https://www.youtube.com/embed/Cx7CVeWD5AM?autoplay=1&playsinline=1"
     },
     {
-      "id": "rv_5zQZ9KEk1XU",
-      "video_id": "5zQZ9KEk1XU",
-      "stream_url": "",
-      "title": "Des punchlines aussi belles qu’un trou en un sur le Moulinator 💥Crazy Mini Golf,",
-      "category": "FR",
-      "source_id": "rs_tf1",
-      "source_name": "TF1 / TF1+",
-      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/tf1-fr.png",
-      "thumbnail": "https://i.ytimg.com/vi/5zQZ9KEk1XU/hqdefault.jpg",
-      "published_at": "2026-12-31 12:00",
-      "watch_url": "https://www.youtube.com/watch?v=5zQZ9KEk1XU",
-      "embed_url": "https://www.youtube.com/embed/5zQZ9KEk1XU?autoplay=1&playsinline=1"
-    },
-    {
       "id": "rv_IVbXgcI4bSw",
       "video_id": "IVbXgcI4bSw",
       "stream_url": "",
@@ -2155,6 +2225,20 @@
       "published_at": "2026-12-31 12:00",
       "watch_url": "https://www.youtube.com/watch?v=IVbXgcI4bSw",
       "embed_url": "https://www.youtube.com/embed/IVbXgcI4bSw?autoplay=1&playsinline=1"
+    },
+    {
+      "id": "rv_5zQZ9KEk1XU",
+      "video_id": "5zQZ9KEk1XU",
+      "stream_url": "",
+      "title": "Des punchlines aussi belles qu’un trou en un sur le Moulinator 💥Crazy Mini Golf,",
+      "category": "FR",
+      "source_id": "rs_tf1",
+      "source_name": "TF1 / TF1+",
+      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/tf1-fr.png",
+      "thumbnail": "https://i.ytimg.com/vi/5zQZ9KEk1XU/hqdefault.jpg",
+      "published_at": "2026-12-31 12:00",
+      "watch_url": "https://www.youtube.com/watch?v=5zQZ9KEk1XU",
+      "embed_url": "https://www.youtube.com/embed/5zQZ9KEk1XU?autoplay=1&playsinline=1"
     },
     {
       "id": "rv_QKI3ORx-mCA",
@@ -2269,20 +2353,6 @@
       "embed_url": "https://www.youtube.com/embed/t1tKs2NYfUo?autoplay=1&playsinline=1"
     },
     {
-      "id": "rv_eWqJrcGraak",
-      "video_id": "eWqJrcGraak",
-      "stream_url": "",
-      "title": "Acompañamos a Oti Fernández a buscar percebe nas Illas Sisargas",
-      "category": "ES",
-      "source_id": "rs_tvg",
-      "source_name": "TV Galicia (TVG)",
-      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/tvg-es.png",
-      "thumbnail": "https://i.ytimg.com/vi/eWqJrcGraak/hqdefault.jpg",
-      "published_at": "2026-12-31 11:15",
-      "watch_url": "https://www.youtube.com/watch?v=eWqJrcGraak",
-      "embed_url": "https://www.youtube.com/embed/eWqJrcGraak?autoplay=1&playsinline=1"
-    },
-    {
       "id": "rv_h8tOfLwcgL8",
       "video_id": "h8tOfLwcgL8",
       "stream_url": "",
@@ -2297,20 +2367,6 @@
       "embed_url": "https://www.youtube.com/embed/h8tOfLwcgL8?autoplay=1&playsinline=1"
     },
     {
-      "id": "rv_ekU4txWsWAM",
-      "video_id": "ekU4txWsWAM",
-      "stream_url": "",
-      "title": "L’habitat coopératif contre la solitude | ARTE Regards",
-      "category": "FR",
-      "source_id": "rs_arte",
-      "source_name": "ARTE Français",
-      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/arte-fr.png",
-      "thumbnail": "https://i.ytimg.com/vi/ekU4txWsWAM/hqdefault.jpg",
-      "published_at": "2026-12-31 11:00",
-      "watch_url": "https://www.youtube.com/watch?v=ekU4txWsWAM",
-      "embed_url": "https://www.youtube.com/embed/ekU4txWsWAM?autoplay=1&playsinline=1"
-    },
-    {
       "id": "rv_VArlhFzitZ0",
       "video_id": "VArlhFzitZ0",
       "stream_url": "",
@@ -2323,6 +2379,20 @@
       "published_at": "2026-12-31 11:00",
       "watch_url": "https://www.youtube.com/watch?v=VArlhFzitZ0",
       "embed_url": "https://www.youtube.com/embed/VArlhFzitZ0?autoplay=1&playsinline=1"
+    },
+    {
+      "id": "rv_ekU4txWsWAM",
+      "video_id": "ekU4txWsWAM",
+      "stream_url": "",
+      "title": "L’habitat coopératif contre la solitude | ARTE Regards",
+      "category": "FR",
+      "source_id": "rs_arte",
+      "source_name": "ARTE Français",
+      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/arte-fr.png",
+      "thumbnail": "https://i.ytimg.com/vi/ekU4txWsWAM/hqdefault.jpg",
+      "published_at": "2026-12-31 11:00",
+      "watch_url": "https://www.youtube.com/watch?v=ekU4txWsWAM",
+      "embed_url": "https://www.youtube.com/embed/ekU4txWsWAM?autoplay=1&playsinline=1"
     },
     {
       "id": "rv_e9F5uohXwNg",
@@ -2353,20 +2423,6 @@
       "embed_url": "https://www.youtube.com/embed/k_vg0Ie50uU?autoplay=1&playsinline=1"
     },
     {
-      "id": "rv_MXBp19s_WEI",
-      "video_id": "MXBp19s_WEI",
-      "stream_url": "",
-      "title": "Le TOP 30 de nos PLUS BEAUX BUTS de l'ANNÉE 2026 !",
-      "category": "FOOT",
-      "source_id": "rs_bein",
-      "source_name": "beIN SPORTS France",
-      "source_logo": "https://www.google.com/s2/favicons?sz=128&domain=beinsports.com",
-      "thumbnail": "https://i.ytimg.com/vi/MXBp19s_WEI/hqdefault.jpg",
-      "published_at": "2026-12-31 11:00",
-      "watch_url": "https://www.youtube.com/watch?v=MXBp19s_WEI",
-      "embed_url": "https://www.youtube.com/embed/MXBp19s_WEI?autoplay=1&playsinline=1"
-    },
-    {
       "id": "rv_yecV3bxC6wc",
       "video_id": "yecV3bxC6wc",
       "stream_url": "",
@@ -2379,6 +2435,20 @@
       "published_at": "2026-12-31 11:00",
       "watch_url": "https://www.youtube.com/watch?v=yecV3bxC6wc",
       "embed_url": "https://www.youtube.com/embed/yecV3bxC6wc?autoplay=1&playsinline=1"
+    },
+    {
+      "id": "rv_MXBp19s_WEI",
+      "video_id": "MXBp19s_WEI",
+      "stream_url": "",
+      "title": "Le TOP 30 de nos PLUS BEAUX BUTS de l'ANNÉE 2026 !",
+      "category": "FOOT",
+      "source_id": "rs_bein",
+      "source_name": "beIN SPORTS France",
+      "source_logo": "https://www.google.com/s2/favicons?sz=128&domain=beinsports.com",
+      "thumbnail": "https://i.ytimg.com/vi/MXBp19s_WEI/hqdefault.jpg",
+      "published_at": "2026-12-31 11:00",
+      "watch_url": "https://www.youtube.com/watch?v=MXBp19s_WEI",
+      "embed_url": "https://www.youtube.com/embed/MXBp19s_WEI?autoplay=1&playsinline=1"
     },
     {
       "id": "rv_XrkJqOy4lZQ",
@@ -3081,20 +3151,6 @@
       "embed_url": "https://www.youtube.com/embed/Y5_KugoS2Lk?autoplay=1&playsinline=1"
     },
     {
-      "id": "rv_0aTkrhywcqo",
-      "video_id": "0aTkrhywcqo",
-      "stream_url": "",
-      "title": "Así fue la detención del joven de 21 años que hackeó la web de la DGT con IA- laSexta Noticias",
-      "category": "ES",
-      "source_id": "rs_sexta",
-      "source_name": "laSexta",
-      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/la-sexta-es.png",
-      "thumbnail": "https://i.ytimg.com/vi/0aTkrhywcqo/hqdefault.jpg",
-      "published_at": "2026-12-30 21:10",
-      "watch_url": "https://www.youtube.com/watch?v=0aTkrhywcqo",
-      "embed_url": "https://www.youtube.com/embed/0aTkrhywcqo?autoplay=1&playsinline=1"
-    },
-    {
       "id": "rv_xkXxyvxNviQ",
       "video_id": "xkXxyvxNviQ",
       "stream_url": "",
@@ -3219,20 +3275,6 @@
       "published_at": "2026-12-30 19:45",
       "watch_url": "https://www.youtube.com/watch?v=1kpDcv4z-zc",
       "embed_url": "https://www.youtube.com/embed/1kpDcv4z-zc?autoplay=1&playsinline=1"
-    },
-    {
-      "id": "rv_hwCjMBBPBoY",
-      "video_id": "hwCjMBBPBoY",
-      "stream_url": "",
-      "title": "La exnuera de Castro: \"Yo tuve conversaciones y discusiones subidas de tono con Fidel\" - MVT",
-      "category": "ES",
-      "source_id": "rs_sexta",
-      "source_name": "laSexta",
-      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/la-sexta-es.png",
-      "thumbnail": "https://i.ytimg.com/vi/hwCjMBBPBoY/hqdefault.jpg",
-      "published_at": "2026-12-30 19:44",
-      "watch_url": "https://www.youtube.com/watch?v=hwCjMBBPBoY",
-      "embed_url": "https://www.youtube.com/embed/hwCjMBBPBoY?autoplay=1&playsinline=1"
     },
     {
       "id": "rv_ZctHxdWF4nA",
@@ -3501,20 +3543,6 @@
       "embed_url": "https://www.youtube.com/embed/xeK4ztMl8HU?autoplay=1&playsinline=1"
     },
     {
-      "id": "rv_oovWsa7HxeY",
-      "video_id": "oovWsa7HxeY",
-      "stream_url": "",
-      "title": "l CEE Nuestra Señora de la Luz de Badajoz celebra la Navidad de una forma única 🎄",
-      "category": "ES",
-      "source_id": "rs_ext",
-      "source_name": "Canal Extremadura",
-      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/canal-extremadura-es.png",
-      "thumbnail": "https://i.ytimg.com/vi/oovWsa7HxeY/hqdefault.jpg",
-      "published_at": "2026-12-30 15:34",
-      "watch_url": "https://www.youtube.com/watch?v=oovWsa7HxeY",
-      "embed_url": "https://www.youtube.com/embed/oovWsa7HxeY?autoplay=1&playsinline=1"
-    },
-    {
       "id": "rv_GezVhhDOAfI",
       "video_id": "GezVhhDOAfI",
       "stream_url": "",
@@ -3611,34 +3639,6 @@
       "published_at": "2026-12-30 13:44",
       "watch_url": "https://www.youtube.com/watch?v=irfebusPwVg",
       "embed_url": "https://www.youtube.com/embed/irfebusPwVg?autoplay=1&playsinline=1"
-    },
-    {
-      "id": "rv_hsWGrw6npm4",
-      "video_id": "hsWGrw6npm4",
-      "stream_url": "",
-      "title": "El brazo de gitano también se reinventa en salado",
-      "category": "ES",
-      "source_id": "rs_ext",
-      "source_name": "Canal Extremadura",
-      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/canal-extremadura-es.png",
-      "thumbnail": "https://i.ytimg.com/vi/hsWGrw6npm4/hqdefault.jpg",
-      "published_at": "2026-12-30 13:34",
-      "watch_url": "https://www.youtube.com/watch?v=hsWGrw6npm4",
-      "embed_url": "https://www.youtube.com/embed/hsWGrw6npm4?autoplay=1&playsinline=1"
-    },
-    {
-      "id": "rv_53qTpceusYg",
-      "video_id": "53qTpceusYg",
-      "stream_url": "",
-      "title": "Extremadura se cuela en el GTA VI, el juego al que se suman millones de usuarios en todo el mund",
-      "category": "ES",
-      "source_id": "rs_ext",
-      "source_name": "Canal Extremadura",
-      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/canal-extremadura-es.png",
-      "thumbnail": "https://i.ytimg.com/vi/53qTpceusYg/hqdefault.jpg",
-      "published_at": "2026-12-30 13:19",
-      "watch_url": "https://www.youtube.com/watch?v=53qTpceusYg",
-      "embed_url": "https://www.youtube.com/embed/53qTpceusYg?autoplay=1&playsinline=1"
     },
     {
       "id": "rv_MXhu33PiGJ8",
@@ -4019,20 +4019,6 @@
       "embed_url": "https://www.youtube.com/embed/GFIMka1CwnY?autoplay=1&playsinline=1"
     },
     {
-      "id": "rv_KRRuHs81Nwk",
-      "video_id": "KRRuHs81Nwk",
-      "stream_url": "",
-      "title": "Quand le Parcours de Crazy Mini Golf est plus fort que toi 💥 Crazy Mini Golf, avec Mcfly & Carlito",
-      "category": "FR",
-      "source_id": "rs_tf1",
-      "source_name": "TF1 / TF1+",
-      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/tf1-fr.png",
-      "thumbnail": "https://i.ytimg.com/vi/KRRuHs81Nwk/hqdefault.jpg",
-      "published_at": "2026-12-29 12:00",
-      "watch_url": "https://www.youtube.com/watch?v=KRRuHs81Nwk",
-      "embed_url": "https://www.youtube.com/embed/KRRuHs81Nwk?autoplay=1&playsinline=1"
-    },
-    {
       "id": "rv_9IQXkXlCN-g",
       "video_id": "9IQXkXlCN-g",
       "stream_url": "",
@@ -4045,6 +4031,20 @@
       "published_at": "2026-12-29 12:00",
       "watch_url": "https://www.youtube.com/watch?v=9IQXkXlCN-g",
       "embed_url": "https://www.youtube.com/embed/9IQXkXlCN-g?autoplay=1&playsinline=1"
+    },
+    {
+      "id": "rv_KRRuHs81Nwk",
+      "video_id": "KRRuHs81Nwk",
+      "stream_url": "",
+      "title": "Quand le Parcours de Crazy Mini Golf est plus fort que toi 💥 Crazy Mini Golf, avec Mcfly & Carlito",
+      "category": "FR",
+      "source_id": "rs_tf1",
+      "source_name": "TF1 / TF1+",
+      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/tf1-fr.png",
+      "thumbnail": "https://i.ytimg.com/vi/KRRuHs81Nwk/hqdefault.jpg",
+      "published_at": "2026-12-29 12:00",
+      "watch_url": "https://www.youtube.com/watch?v=KRRuHs81Nwk",
+      "embed_url": "https://www.youtube.com/embed/KRRuHs81Nwk?autoplay=1&playsinline=1"
     },
     {
       "id": "rv_ImLEiuy1cRc",
@@ -6021,13 +6021,19 @@
           "verified": true
         },
         {
-          "url": "https://amg19223-amg19223c4-amgplt0351.playout.now3.amagi.tv/playlist/amg19223-amg19223c4-amgplt0351/playlist.m3u8",
+          "url": "https://ranapkz.site/RANAPKX73/MAXCDN9/play.php?id=941422",
           "format": "hls",
-          "source": "IPTV-org-Sport",
-          "verified": true
+          "source": "IPTV-org-FR",
+          "verified": false
         },
         {
           "url": "https://m3u8-byte.alwaysdata.net/live/10.m3u8",
+          "format": "hls",
+          "source": "IPTV-org-Sport",
+          "verified": false
+        },
+        {
+          "url": "https://amg19223-amg19223c4-amgplt0351.playout.now3.amagi.tv/playlist/amg19223-amg19223c4-amgplt0351/playlist.m3u8",
           "format": "hls",
           "source": "IPTV-org-Sport",
           "verified": false
@@ -6997,6 +7003,12 @@
           "verified": true
         },
         {
+          "url": "https://jmp2.uk/stvp-FR1700004PK",
+          "format": "hls",
+          "source": "Schumijo-FR",
+          "verified": true
+        },
+        {
           "url": "https://3ea22335.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWdiX1JlZEJ1bGxUVl9ITFM/playlist.m3u8",
           "format": "hls",
           "source": "IPTV-org-Sport",
@@ -7031,12 +7043,6 @@
           "format": "hls",
           "source": "IPTV-org-Sport",
           "verified": true
-        },
-        {
-          "url": "https://jmp2.uk/stvp-FR1700004PK",
-          "format": "hls",
-          "source": "Schumijo-FR",
-          "verified": false
         },
         {
           "url": "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8",
@@ -7714,7 +7720,7 @@
         {
           "url": "https://ranapkz.site/RANAPKX73/MAXCDN9/play.php?id=941422",
           "format": "hls",
-          "source": "IPTV-org-FR",
+          "source": "AutoMirror",
           "verified": false
         }
       ],
@@ -10206,6 +10212,32 @@
       "is_priority": false
     },
     {
+      "id": "es_bob_esponja",
+      "rank": 999,
+      "country": "ES",
+      "required_vpn": null,
+      "name": "Bob Esponja",
+      "short_code": "BE",
+      "category": "📍 Kids",
+      "region": "Kids",
+      "epg_id": "BobEsponja.de@ES",
+      "logo": "https://images.pluto.tv/channels/5f1aca0b4e448e00075e7c5e/colorLogoPNG.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": true,
+      "geo_es": false,
+      "streams": [
+        {
+          "url": "https://jmp2.uk/plu-5f1aca0b4e448e00075e7c5e.m3u8",
+          "format": "hls",
+          "source": "IPTV-org-ES",
+          "verified": true
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
       "id": "es_bom_cine",
       "rank": 999,
       "country": "ES",
@@ -11821,32 +11853,6 @@
       "is_priority": false
     },
     {
-      "id": "es_crimen_historia",
-      "rank": 999,
-      "country": "ES",
-      "required_vpn": null,
-      "name": "Crimen & Historia",
-      "short_code": "CH",
-      "category": "📍 Documentary",
-      "region": "Documentary",
-      "epg_id": "CrimenHistoria.es@SD",
-      "logo": "https://images.pluto.tv/channels/64ddcbb14c5ed80008fad416/colorLogoPNG.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://jmp2.uk/plu-64ddcbb14c5ed80008fad416.m3u8",
-          "format": "hls",
-          "source": "IPTV-org-ES",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
       "id": "es_cuentame_rtve",
       "rank": 999,
       "country": "ES",
@@ -12387,6 +12393,12 @@
       "streams": [
         {
           "url": "https://cl-2.backend.energeek.cl/bkp/egretroweb/index.m3u8?token=TDTCh4nnelsES",
+          "format": "hls",
+          "source": "TDTChannels",
+          "verified": true
+        },
+        {
+          "url": "https://cl-2.backend.energeek.cl/bkp/egretro/mobile/index.m3u8?token=TDTCh4nnelsES",
           "format": "hls",
           "source": "TDTChannels",
           "verified": true
@@ -13179,32 +13191,6 @@
       "is_priority": false
     },
     {
-      "id": "es_historia_y_vida",
-      "rank": 999,
-      "country": "ES",
-      "required_vpn": null,
-      "name": "Historia Y Vida",
-      "short_code": "HYV",
-      "category": "📍 Documentary",
-      "region": "Documentary",
-      "epg_id": "HistoriaYVida.es@SD",
-      "logo": "https://i.imgur.com/56ZtCA1.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://jmp2.uk/plu-67517f923a61d40008c451f0.m3u8",
-          "format": "hls",
-          "source": "IPTV-org-ES",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
       "id": "es_horse_tv",
       "rank": 999,
       "country": "ES",
@@ -13975,12 +13961,6 @@
       "geo_es": false,
       "streams": [
         {
-          "url": "https://stream-us-east-1.getpublica.com/playlist.m3u8?network_id=13696&live=1",
-          "format": "hls",
-          "source": "TDTChannels",
-          "verified": true
-        },
-        {
           "url": "https://stream-us-east-1.getpublica.com/playlist.m3u8?live=1&network_id=13696",
           "format": "hls",
           "source": "IPTV-org-ES",
@@ -14543,6 +14523,32 @@
       "streams": [
         {
           "url": "https://mdstrm.com/live-stream-playlist/629a63ae8df27c082901f78b.m3u8",
+          "format": "hls",
+          "source": "IPTV-org-ES",
+          "verified": true
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
+      "id": "es_pluto_tv_catastrofes",
+      "rank": 999,
+      "country": "ES",
+      "required_vpn": null,
+      "name": "Pluto TV Catastrofes",
+      "short_code": "PTC",
+      "category": "📍 Movies",
+      "region": "Movies",
+      "epg_id": "PlutoTVCatastrofes.de@ES",
+      "logo": "https://images.pluto.tv/channels/645a309c5a0cd5000873f609/colorLogoPNG.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": true,
+      "geo_es": false,
+      "streams": [
+        {
+          "url": "https://jmp2.uk/plu-645a309c5a0cd5000873f609.m3u8",
           "format": "hls",
           "source": "IPTV-org-ES",
           "verified": true
@@ -15122,32 +15128,6 @@
           "url": "https://video-auth1.iol.pt/beachcam/bcigreja/playlist.m3u8",
           "format": "hls",
           "source": "M3UPT",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
-      "id": "es_sensacine_tv_x_pluto",
-      "rank": 999,
-      "country": "ES",
-      "required_vpn": null,
-      "name": "SensaCine TV x Pluto",
-      "short_code": "STX",
-      "category": "📍 Movies",
-      "region": "Movies",
-      "epg_id": "SensaCineTVxPluto.de@ES",
-      "logo": "https://images.pluto.tv/channels/676e7b4a4bd636000819c6a7/colorLogoPNG_1748957675934.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://jmp2.uk/plu-676e7b4a4bd636000819c6a7.m3u8",
-          "format": "hls",
-          "source": "IPTV-org-ES",
           "verified": true
         }
       ],
@@ -16010,38 +15990,6 @@
           "format": "hls",
           "source": "IPTV-org-ES",
           "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
-      "id": "es_top_barca",
-      "rank": 999,
-      "country": "ES",
-      "required_vpn": null,
-      "name": "Top Barça",
-      "short_code": "TBA",
-      "category": "⚽ Sport ES",
-      "region": "Deportivos",
-      "epg_id": "Top_Barça.TV",
-      "logo": "https://graph.facebook.com/fcbarcelona/picture?width=200&height=200",
-      "web_player": "https://www.rakuten.tv/es/live_channels/top-barca-es",
-      "replay_url": "https://www.rakuten.tv/es/live_channels/top-barca-es",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://amg17560-fcb-amg17560c2-samsung-es-9803.playouts.now.amagi.tv/ts-eu-w1-n2/playlist/amg17560-fcbarcelona-topbarcaspanish-samsunges/playlist.m3u8",
-          "format": "hls",
-          "source": "TDTChannels",
-          "verified": true
-        },
-        {
-          "url": "https://amg17560-fcb-amg17560c3-lg-es-11383.playouts.now.amagi.tv/ts-eu-w1-n2/playlist/amg17560-fcbarcelona-topbarcacatala-lges/playlist.m3u8",
-          "format": "hls",
-          "source": "TDTChannels",
-          "verified": false
         }
       ],
       "youtube": null,
@@ -17143,6 +17091,32 @@
           "url": "https://streamingtvi.gestec-video.com/hls/unesd.m3u8",
           "format": "hls",
           "source": "TDTChannels",
+          "verified": true
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
+      "id": "es_unidad_de_investigacion",
+      "rank": 999,
+      "country": "ES",
+      "required_vpn": null,
+      "name": "Unidad de investigacion",
+      "short_code": "UDI",
+      "category": "🇪🇸 Espagne — Direct FR",
+      "region": "Undefined",
+      "epg_id": "Unidaddeinvestigacion.us@Spain",
+      "logo": "https://i.imgur.com/tc3zenG.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": true,
+      "geo_es": false,
+      "streams": [
+        {
+          "url": "https://jmp2.uk/plu-61bb2814ac085a00074309a6.m3u8",
+          "format": "hls",
+          "source": "IPTV-org-ES",
           "verified": true
         }
       ],
@@ -21566,6 +21540,38 @@
       "streams": [
         {
           "url": "https://player.telebilbao.es/hls/web-public/live.m3u8",
+          "format": "hls",
+          "source": "TDTChannels",
+          "verified": false
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
+      "id": "es_top_barca",
+      "rank": 999,
+      "country": "ES",
+      "required_vpn": null,
+      "name": "Top Barça",
+      "short_code": "TBA",
+      "category": "⚽ Sport ES",
+      "region": "Deportivos",
+      "epg_id": "Top_Barça.TV",
+      "logo": "https://graph.facebook.com/fcbarcelona/picture?width=200&height=200",
+      "web_player": "https://www.rakuten.tv/es/live_channels/top-barca-es",
+      "replay_url": "https://www.rakuten.tv/es/live_channels/top-barca-es",
+      "works_in_france": true,
+      "geo_es": false,
+      "streams": [
+        {
+          "url": "https://amg17560-fcb-amg17560c2-samsung-es-9803.playouts.now.amagi.tv/ts-eu-w1-n2/playlist/amg17560-fcbarcelona-topbarcaspanish-samsunges/playlist.m3u8",
+          "format": "hls",
+          "source": "TDTChannels",
+          "verified": false
+        },
+        {
+          "url": "https://amg17560-fcb-amg17560c3-lg-es-11383.playouts.now.amagi.tv/ts-eu-w1-n2/playlist/amg17560-fcbarcelona-topbarcacatala-lges/playlist.m3u8",
           "format": "hls",
           "source": "TDTChannels",
           "verified": false
@@ -27131,6 +27137,32 @@
       "is_priority": false
     },
     {
+      "id": "pt_mtv_classics",
+      "rank": 999,
+      "country": "PT",
+      "required_vpn": null,
+      "name": "MTV CLASSICS",
+      "short_code": "MC",
+      "category": "🇵🇹 Portugal — Direct FR",
+      "region": "Entertainment",
+      "epg_id": "MTVCLASSICS.de@FR",
+      "logo": "https://images.pluto.tv/channels/5f92b56a367e170007cd43f4/colorLogoPNG.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": true,
+      "geo_es": false,
+      "streams": [
+        {
+          "url": "https://jmp2.uk/plu-5f92b56a367e170007cd43f4.m3u8",
+          "format": "hls",
+          "source": "IPTV-org-FR",
+          "verified": true
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
       "id": "pt_murtinheira",
       "rank": 999,
       "country": "PT",
@@ -30105,32 +30137,6 @@
       "is_priority": false
     },
     {
-      "id": "pt_sao_torpes_estatica",
-      "rank": 999,
-      "country": "PT",
-      "required_vpn": null,
-      "name": "São Torpes | Estática",
-      "short_code": "SOT",
-      "category": "🇵🇹 Portugal — Direct FR",
-      "region": "Beachcam",
-      "epg_id": "",
-      "logo": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://video-auth1.iol.pt/beachcam/bcsaotorpes2/playlist.m3u8",
-          "format": "hls",
-          "source": "M3UPT",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
       "id": "pt_sic_alta_definicao",
       "rank": 999,
       "country": "PT",
@@ -31501,6 +31507,32 @@
       "is_priority": false
     },
     {
+      "id": "pt_tv5_monde_info",
+      "rank": 999,
+      "country": "PT",
+      "required_vpn": null,
+      "name": "TV5 Monde Info",
+      "short_code": "TMI",
+      "category": "🇵🇹 Portugal — Direct FR",
+      "region": "TV",
+      "epg_id": "TV5Monde.fr",
+      "logo": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/TV5Monde.fr.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": true,
+      "geo_es": false,
+      "streams": [
+        {
+          "url": "https://ott.tv5monde.com/Content/HLS/Live/channel(info)/variant.m3u8",
+          "format": "hls",
+          "source": "M3UPT",
+          "verified": true
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
       "id": "pt_tvi_ficcao",
       "rank": 999,
       "country": "PT",
@@ -32534,32 +32566,6 @@
       "is_priority": false
     },
     {
-      "id": "pt_tv5_monde_info",
-      "rank": 999,
-      "country": "PT",
-      "required_vpn": null,
-      "name": "TV5 Monde Info",
-      "short_code": "TMI",
-      "category": "🇵🇹 Portugal — Direct FR",
-      "region": "TV",
-      "epg_id": "TV5Monde.fr",
-      "logo": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/TV5Monde.fr.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://ott.tv5monde.com/Content/HLS/Live/channel(info)/variant.m3u8",
-          "format": "hls",
-          "source": "M3UPT",
-          "verified": false
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
       "id": "pt_xite",
       "rank": 999,
       "country": "PT",
@@ -32580,32 +32586,6 @@
           "format": "hls",
           "source": "M3UPT",
           "verified": false
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
-      "id": "fr_750g",
-      "rank": 999,
-      "country": "FR",
-      "required_vpn": null,
-      "name": "750g",
-      "short_code": "750G",
-      "category": "🇫🇷 France — TNT & Infos",
-      "region": "Voyages et Gastronomie",
-      "epg_id": "FRBD4100002R7",
-      "logo": "https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FRBD4100002R7_20260528T055254SQUARE.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://jmp2.uk/stvp-FRBD4100002R7",
-          "format": "hls",
-          "source": "Schumijo-FR",
-          "verified": true
         }
       ],
       "youtube": null,
@@ -32988,6 +32968,44 @@
       "is_priority": false
     },
     {
+      "id": "fr_bfm_business",
+      "rank": 999,
+      "country": "FR",
+      "required_vpn": null,
+      "name": "BFM Business",
+      "short_code": "BB",
+      "category": "🇫🇷 France — TNT & Infos",
+      "region": "Business;News",
+      "epg_id": "BFMBusiness.fr@SD",
+      "logo": "https://i.imgur.com/psqIHn4.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": true,
+      "geo_es": false,
+      "streams": [
+        {
+          "url": "https://jmp2.uk/stvp-FRBD4100006OC",
+          "format": "hls",
+          "source": "Schumijo-FR",
+          "verified": true
+        },
+        {
+          "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_BUSINESS/index.m3u8?end=END&start=LIVE",
+          "format": "hls",
+          "source": "IPTV-org-FR",
+          "verified": false
+        },
+        {
+          "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_BUSINESS/index.m3u8?start=LIVE&end=END",
+          "format": "hls",
+          "source": "Schumijo-FR",
+          "verified": false
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
       "id": "fr_bfm_grand_lille",
       "rank": 999,
       "country": "FR",
@@ -33104,23 +33122,23 @@
       "is_priority": false
     },
     {
-      "id": "fr_bloomberg_tv",
+      "id": "fr_bob_l_eponge",
       "rank": 999,
       "country": "FR",
       "required_vpn": null,
-      "name": "Bloomberg TV+",
-      "short_code": "BT",
+      "name": "Bob l'éponge",
+      "short_code": "BLP",
       "category": "🇫🇷 France — TNT & Infos",
-      "region": "Actualités",
-      "epg_id": "FR1400004VF",
-      "logo": "https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR1400004VF_20260421T123944SQUARE.png",
+      "region": "Jeunesse",
+      "epg_id": "FRAJ3800010QO",
+      "logo": "https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FRAJ3800010QO_20260622T063917SQUARE.png",
       "web_player": "",
       "replay_url": "",
       "works_in_france": true,
       "geo_es": false,
       "streams": [
         {
-          "url": "https://jmp2.uk/stvp-FR1400004VF",
+          "url": "https://jmp2.uk/stvp-FRAJ3800010QO",
           "format": "hls",
           "source": "Schumijo-FR",
           "verified": true
@@ -33156,23 +33174,23 @@
       "is_priority": false
     },
     {
-      "id": "fr_box_office_action",
+      "id": "fr_brefcinema",
       "rank": 999,
       "country": "FR",
       "required_vpn": null,
-      "name": "Box Office Action",
-      "short_code": "BOA",
+      "name": "Brefcinema",
+      "short_code": "BREF",
       "category": "🇫🇷 France — TNT & Infos",
       "region": "Cinéma",
-      "epg_id": "FR370000288",
-      "logo": "https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR370000288_20261006T034039SQUARE.png",
+      "epg_id": "FRBA1000009KO",
+      "logo": "https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FRBA1000009KO_20241106T142654SQUARE.png",
       "web_player": "",
       "replay_url": "",
       "works_in_france": true,
       "geo_es": false,
       "streams": [
         {
-          "url": "https://jmp2.uk/stvp-FR370000288",
+          "url": "https://jmp2.uk/stvp-FRBA1000009KO",
           "format": "hls",
           "source": "Schumijo-FR",
           "verified": true
@@ -33227,12 +33245,6 @@
           "url": "https://do7nccdsswstc.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-1aso0bc668saa/a5233c83-f772-4a81-959a-45ec7877ef61/5.m3u8",
           "format": "hls",
           "source": "IPTV-org-FR",
-          "verified": true
-        },
-        {
-          "url": "https://jmp2.uk/stvp-FR4800002NE",
-          "format": "hls",
-          "source": "Schumijo-FR",
           "verified": true
         }
       ],
@@ -33370,6 +33382,58 @@
       "is_priority": false
     },
     {
+      "id": "fr_cine_by_pluto_tv",
+      "rank": 999,
+      "country": "FR",
+      "required_vpn": null,
+      "name": "Cine by Pluto TV",
+      "short_code": "CBP",
+      "category": "🇫🇷 France — TNT & Infos",
+      "region": "Movies",
+      "epg_id": "CinebyPlutoTV.de@FR",
+      "logo": "https://images.pluto.tv/channels/5f8ed0f17564a300082b676a/colorLogoPNG_1775048900088.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": true,
+      "geo_es": false,
+      "streams": [
+        {
+          "url": "https://jmp2.uk/plu-5f8ed0f17564a300082b676a.m3u8",
+          "format": "hls",
+          "source": "IPTV-org-FR",
+          "verified": true
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
+      "id": "fr_cine_horreur_by_pluto_tv",
+      "rank": 999,
+      "country": "FR",
+      "required_vpn": null,
+      "name": "Cine Horreur by Pluto TV",
+      "short_code": "CHB",
+      "category": "🇫🇷 France — TNT & Infos",
+      "region": "Movies",
+      "epg_id": "CineHorreurbyPlutoTV.de@FR",
+      "logo": "https://images.pluto.tv/channels/66e1978babec540008ce41ac/colorLogoPNG_1751272165674.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": true,
+      "geo_es": false,
+      "streams": [
+        {
+          "url": "https://jmp2.uk/plu-66e1978babec540008ce41ac.m3u8",
+          "format": "hls",
+          "source": "IPTV-org-FR",
+          "verified": true
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
       "id": "fr_cine_nanar",
       "rank": 999,
       "country": "FR",
@@ -33387,32 +33451,6 @@
       "streams": [
         {
           "url": "https://zylo-cinenanar-rakuten.amagi.tv/playlist.m3u8",
-          "format": "hls",
-          "source": "IPTV-org-FR",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
-      "id": "fr_cine_retro_by_pluto_tv",
-      "rank": 999,
-      "country": "FR",
-      "required_vpn": null,
-      "name": "Cine Retro by Pluto TV",
-      "short_code": "CRB",
-      "category": "🇫🇷 France — TNT & Infos",
-      "region": "Movies",
-      "epg_id": "CineRetrobyPlutoTV.de@FR",
-      "logo": "https://images.pluto.tv/channels/5f8ed168f72fcd0007e56269/colorLogoPNG_1751272859383.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://jmp2.uk/plu-5f8ed168f72fcd0007e56269.m3u8",
           "format": "hls",
           "source": "IPTV-org-FR",
           "verified": true
@@ -33564,6 +33602,32 @@
       "is_priority": false
     },
     {
+      "id": "fr_crime_rakuten_tv",
+      "rank": 999,
+      "country": "FR",
+      "required_vpn": null,
+      "name": "Crime - Rakuten TV",
+      "short_code": "CRT",
+      "category": "🇫🇷 France — TNT & Infos",
+      "region": "Crime",
+      "epg_id": "FR2600009UG",
+      "logo": "https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR2600009UG_20241126T043134SQUARE.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": true,
+      "geo_es": false,
+      "streams": [
+        {
+          "url": "https://jmp2.uk/stvp-FR2600009UG",
+          "format": "hls",
+          "source": "Schumijo-FR",
+          "verified": true
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
       "id": "fr_crime_district",
       "rank": 999,
       "country": "FR",
@@ -33590,51 +33654,25 @@
       "is_priority": false
     },
     {
-      "id": "fr_crimes_enquaates_faits_divers",
+      "id": "fr_detective_conan_france",
       "rank": 999,
       "country": "FR",
       "required_vpn": null,
-      "name": "Crimes EnquÃªtes Faits Divers",
-      "short_code": "CET",
+      "name": "Detective Conan France",
+      "short_code": "DCF",
       "category": "🇫🇷 France — TNT & Infos",
-      "region": "Crime",
-      "epg_id": "FR600002ZR",
-      "logo": "https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR600002ZR_20251202T002626SQUARE.png",
+      "region": "Animation;Kids",
+      "epg_id": "DetectiveConan.us@France",
+      "logo": "https://images.pluto.tv/channels/62f3e8ad2a8e8000077b013d/colorLogoPNG.png?w=512",
       "web_player": "",
       "replay_url": "",
       "works_in_france": true,
       "geo_es": false,
       "streams": [
         {
-          "url": "https://jmp2.uk/stvp-FR600002ZR",
+          "url": "https://jmp2.uk/plu-62f3e8ad2a8e8000077b013d.m3u8",
           "format": "hls",
-          "source": "Schumijo-FR",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
-      "id": "fr_degrassi",
-      "rank": 999,
-      "country": "FR",
-      "required_vpn": null,
-      "name": "Degrassi",
-      "short_code": "DEGR",
-      "category": "🇫🇷 France — TNT & Infos",
-      "region": "Séries TV",
-      "epg_id": "FRBD19000115C",
-      "logo": "https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FRBD19000115C_20241015T040247SQUARE.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://jmp2.uk/stvp-FRBD19000115C",
-          "format": "hls",
-          "source": "Schumijo-FR",
+          "source": "IPTV-org-FR",
           "verified": true
         }
       ],
@@ -34200,38 +34238,6 @@
       "is_priority": false
     },
     {
-      "id": "fr_gong",
-      "rank": 999,
-      "country": "FR",
-      "required_vpn": null,
-      "name": "Gong",
-      "short_code": "GONG",
-      "category": "🇫🇷 France — TNT & Infos",
-      "region": "Animation",
-      "epg_id": "Gong.fr@SD",
-      "logo": "https://i.imgur.com/lA9UFMG.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://amg01596-gongnetworks-gong-ono-vh5f2.amagi.tv/1080p-vtt/index.m3u8",
-          "format": "hls",
-          "source": "IPTV-org-FR",
-          "verified": true
-        },
-        {
-          "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01596-gongnetworks-gong-samsungfr/playlist.m3u8",
-          "format": "hls",
-          "source": "Schumijo-FR",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
       "id": "fr_handicap_tv",
       "rank": 999,
       "country": "FR",
@@ -34258,6 +34264,32 @@
       "is_priority": false
     },
     {
+      "id": "fr_helene_et_les_garcons",
+      "rank": 999,
+      "country": "FR",
+      "required_vpn": null,
+      "name": "Helene et les garcons",
+      "short_code": "HEL",
+      "category": "🇫🇷 France — TNT & Infos",
+      "region": "Series",
+      "epg_id": "Heleneetlesgarcons.us@France",
+      "logo": "https://i.imgur.com/EjjzjF9.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": true,
+      "geo_es": false,
+      "streams": [
+        {
+          "url": "https://jmp2.uk/plu-604f8de01b479400078fb1e7.m3u8",
+          "format": "hls",
+          "source": "IPTV-org-FR",
+          "verified": true
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
       "id": "fr_histoire_tv",
       "rank": 999,
       "country": "FR",
@@ -34275,6 +34307,32 @@
       "streams": [
         {
           "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/histoire/live.livx/playlist.m3u8",
+          "format": "hls",
+          "source": "IPTV-org-FR",
+          "verified": true
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
+      "id": "fr_iltv",
+      "rank": 999,
+      "country": "FR",
+      "required_vpn": null,
+      "name": "ILTV",
+      "short_code": "ILTV",
+      "category": "🇫🇷 France — TNT & Infos",
+      "region": "Undefined",
+      "epg_id": "ILTV.fr@SD",
+      "logo": "https://i.imgur.com/fVhrJHK.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": true,
+      "geo_es": false,
+      "streams": [
+        {
+          "url": "https://live.creacast.com/iltv/smil:iltv.smil/playlist.m3u8",
           "format": "hls",
           "source": "IPTV-org-FR",
           "verified": true
@@ -34310,32 +34368,6 @@
       "is_priority": false
     },
     {
-      "id": "fr_incroyables_fortunes",
-      "rank": 999,
-      "country": "FR",
-      "required_vpn": null,
-      "name": "Incroyables Fortunes",
-      "short_code": "IF",
-      "category": "🇫🇷 France — TNT & Infos",
-      "region": "Divertissement",
-      "epg_id": "FR600001I2",
-      "logo": "https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR600001I2_20260707T051718SQUARE.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://jmp2.uk/stvp-FR600001I2",
-          "format": "hls",
-          "source": "Schumijo-FR",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
       "id": "fr_into_crime",
       "rank": 999,
       "country": "FR",
@@ -34362,58 +34394,6 @@
       "is_priority": false
     },
     {
-      "id": "fr_invitation_au_voyage",
-      "rank": 999,
-      "country": "FR",
-      "required_vpn": null,
-      "name": "Invitation au voyage",
-      "short_code": "IAV",
-      "category": "🇫🇷 France — TNT & Infos",
-      "region": "Voyages et Gastronomie",
-      "epg_id": "FR3700004HZ",
-      "logo": "https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR3700004HZ_20260721T035806SQUARE.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://jmp2.uk/stvp-FR3700004HZ",
-          "format": "hls",
-          "source": "Schumijo-FR",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
-      "id": "fr_l_effet_papillon",
-      "rank": 999,
-      "country": "FR",
-      "required_vpn": null,
-      "name": "L'effet papillon",
-      "short_code": "LEP",
-      "category": "🇫🇷 France — TNT & Infos",
-      "region": "Documentaires",
-      "epg_id": "FRBD11000038N",
-      "logo": "https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FRBD11000038N_20250211T013831SQUARE.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://jmp2.uk/stvp-FRBD11000038N",
-          "format": "hls",
-          "source": "Schumijo-FR",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
       "id": "fr_l_equipe_tv",
       "rank": 999,
       "country": "FR",
@@ -34431,32 +34411,6 @@
       "streams": [
         {
           "url": "https://dq37unyetkpcz.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-m04j89j7k5gtp/LEquipe_FR.m3u8",
-          "format": "hls",
-          "source": "Schumijo-FR",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
-      "id": "fr_la_maison_france_5",
-      "rank": 999,
-      "country": "FR",
-      "required_vpn": null,
-      "name": "La Maison France 5",
-      "short_code": "LMF",
-      "category": "🇫🇷 France — TNT & Infos",
-      "region": "Documentaires",
-      "epg_id": "FR4200001BN",
-      "logo": "https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR4200001BN_20260528T055238SQUARE.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://jmp2.uk/stvp-FR4200001BN",
           "format": "hls",
           "source": "Schumijo-FR",
           "verified": true
@@ -34535,6 +34489,12 @@
       "streams": [
         {
           "url": "https://amg02393-awpg-amg02393c2-rakuten-uk-2464.playouts.now.amagi.tv/playlist/amg02393-awpg-lemeilleurdarthur-rakutenuk/playlist.m3u8",
+          "format": "hls",
+          "source": "Schumijo-FR",
+          "verified": true
+        },
+        {
+          "url": "https://jmp2.uk/stvp-FRBD1900006NA",
           "format": "hls",
           "source": "Schumijo-FR",
           "verified": true
@@ -35022,6 +34982,32 @@
       "is_priority": false
     },
     {
+      "id": "fr_ocean_vibes",
+      "rank": 999,
+      "country": "FR",
+      "required_vpn": null,
+      "name": "Ocean Vibes",
+      "short_code": "OV",
+      "category": "🇫🇷 France — TNT & Infos",
+      "region": "Musique et ambiance",
+      "epg_id": "FR1800009U0",
+      "logo": "https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR1800009U0_20260528T055422SQUARE.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": true,
+      "geo_es": false,
+      "streams": [
+        {
+          "url": "https://jmp2.uk/stvp-FR1800009U0",
+          "format": "hls",
+          "source": "Schumijo-FR",
+          "verified": true
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
       "id": "fr_paris_premiere",
       "rank": 999,
       "country": "FR",
@@ -35048,49 +35034,23 @@
       "is_priority": false
     },
     {
-      "id": "fr_passion_novelas",
+      "id": "fr_pluto_tv_histoire",
       "rank": 999,
       "country": "FR",
       "required_vpn": null,
-      "name": "Passion Novelas",
-      "short_code": "PN",
+      "name": "Pluto TV Histoire",
+      "short_code": "PTH",
       "category": "🇫🇷 France — TNT & Infos",
-      "region": "Séries TV",
-      "epg_id": "FRBD15000024B",
-      "logo": "https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FRBD15000024B_20241015T042751SQUARE.png",
+      "region": "Documentary",
+      "epg_id": "PlutoTVHistoire.de@FR",
+      "logo": "https://images.pluto.tv/channels/611e771e2f5f180007002224/colorLogoPNG.png",
       "web_player": "",
       "replay_url": "",
       "works_in_france": true,
       "geo_es": false,
       "streams": [
         {
-          "url": "https://jmp2.uk/stvp-FRBD15000024B",
-          "format": "hls",
-          "source": "Schumijo-FR",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
-      "id": "fr_pluto_tv_toons_fr",
-      "rank": 999,
-      "country": "FR",
-      "required_vpn": null,
-      "name": "Pluto TV Toons FR",
-      "short_code": "PTT",
-      "category": "🇫🇷 France — TNT & Infos",
-      "region": "Kids",
-      "epg_id": "PlutoTVToons.de@FR",
-      "logo": "https://images.pluto.tv/channels/6880aa28164eb4890282e803/colorLogoPNG_1760522020317.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://jmp2.uk/plu-5f8eba14a4ffb8000764e950.m3u8",
+          "url": "https://jmp2.uk/plu-611e771e2f5f180007002224.m3u8",
           "format": "hls",
           "source": "IPTV-org-FR",
           "verified": true
@@ -35100,25 +35060,25 @@
       "is_priority": false
     },
     {
-      "id": "fr_pocoyo",
+      "id": "fr_pluto_tv_retro_toons",
       "rank": 999,
       "country": "FR",
       "required_vpn": null,
-      "name": "Pocoyo",
-      "short_code": "POCO",
+      "name": "Pluto TV Retro Toons",
+      "short_code": "PTR",
       "category": "🇫🇷 France — TNT & Infos",
-      "region": "Jeunesse",
-      "epg_id": "FR700001VJ",
-      "logo": "https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR700001VJ_20251111T012101SQUARE.png",
+      "region": "Animation;Kids",
+      "epg_id": "PlutoTVRetroToons.de@FR",
+      "logo": "https://images.pluto.tv/channels/611e6a9b4bb5790007a6f0f8/colorLogoPNG.png",
       "web_player": "",
       "replay_url": "",
       "works_in_france": true,
       "geo_es": false,
       "streams": [
         {
-          "url": "https://jmp2.uk/stvp-FR700001VJ",
+          "url": "https://jmp2.uk/plu-611e6a9b4bb5790007a6f0f8.m3u8",
           "format": "hls",
-          "source": "Schumijo-FR",
+          "source": "IPTV-org-FR",
           "verified": true
         }
       ],
@@ -35204,6 +35164,32 @@
       "is_priority": false
     },
     {
+      "id": "fr_rainy_day_vibes",
+      "rank": 999,
+      "country": "FR",
+      "required_vpn": null,
+      "name": "Rainy Day Vibes",
+      "short_code": "RDV",
+      "category": "🇫🇷 France — TNT & Infos",
+      "region": "Musique et ambiance",
+      "epg_id": "FR1800007VM",
+      "logo": "https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR1800007VM_20260528T055433SQUARE.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": true,
+      "geo_es": false,
+      "streams": [
+        {
+          "url": "https://jmp2.uk/stvp-FR1800007VM",
+          "format": "hls",
+          "source": "Schumijo-FR",
+          "verified": true
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
       "id": "fr_rmc_life",
       "rank": 999,
       "country": "FR",
@@ -35223,6 +35209,12 @@
           "url": "https://d3dcdjv6dx07iz.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-eaaww2dyp3iih/RMC_Life_FR.m3u8",
           "format": "hls",
           "source": "IPTV-org-FR",
+          "verified": true
+        },
+        {
+          "url": "https://jmp2.uk/stvp-FR4000003O1",
+          "format": "hls",
+          "source": "Schumijo-FR",
           "verified": true
         }
       ],
@@ -35620,32 +35612,6 @@
       "is_priority": false
     },
     {
-      "id": "fr_storm_vibes",
-      "rank": 999,
-      "country": "FR",
-      "required_vpn": null,
-      "name": "Storm Vibes",
-      "short_code": "SV",
-      "category": "🇫🇷 France — TNT & Infos",
-      "region": "Musique et ambiance",
-      "epg_id": "FR1900002I8",
-      "logo": "https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR1900002I8_20260528T055512SQUARE.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://jmp2.uk/stvp-FR1900002I8",
-          "format": "hls",
-          "source": "Schumijo-FR",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
       "id": "fr_sud1ere",
       "rank": 999,
       "country": "FR",
@@ -35750,6 +35716,58 @@
       "is_priority": false
     },
     {
+      "id": "fr_top_films_rakuten_tv",
+      "rank": 999,
+      "country": "FR",
+      "required_vpn": null,
+      "name": "Top Films - Rakuten TV",
+      "short_code": "TFR",
+      "category": "🇫🇷 France — TNT & Infos",
+      "region": "Cinéma",
+      "epg_id": "FR2600007CB",
+      "logo": "https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR2600007CB_20260707T051809SQUARE.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": true,
+      "geo_es": false,
+      "streams": [
+        {
+          "url": "https://jmp2.uk/stvp-FR2600007CB",
+          "format": "hls",
+          "source": "Schumijo-FR",
+          "verified": true
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
+      "id": "fr_tout_le_monde_deteste_chris",
+      "rank": 999,
+      "country": "FR",
+      "required_vpn": null,
+      "name": "Tout le monde deteste Chris",
+      "short_code": "TLM",
+      "category": "🇫🇷 France — TNT & Infos",
+      "region": "Series",
+      "epg_id": "ToutlemondedetesteChris.de@FR",
+      "logo": "https://images.pluto.tv/channels/67b4b4a21a5ca760802d25fd/colorLogoPNG_1747394750060.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": true,
+      "geo_es": false,
+      "streams": [
+        {
+          "url": "https://jmp2.uk/plu-67b4b4a21a5ca760802d25fd.m3u8",
+          "format": "hls",
+          "source": "IPTV-org-FR",
+          "verified": true
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
       "id": "fr_toute_l_histoire",
       "rank": 999,
       "country": "FR",
@@ -35769,32 +35787,6 @@
           "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/toute_lhistoire/live.livx/playlist.m3u8",
           "format": "hls",
           "source": "IPTV-org-FR",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
-      "id": "fr_trace_brasil",
-      "rank": 999,
-      "country": "FR",
-      "required_vpn": null,
-      "name": "TRACE BRASIL",
-      "short_code": "TB",
-      "category": "🇫🇷 France — TNT & Infos",
-      "region": "Musique",
-      "epg_id": "",
-      "logo": "",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://trace-brazuca-lg-fr.amagi.tv/hls/amagi_hls_data_tracetvAA-trace-brazuca-lg-fr/CDN/master.m3u8",
-          "format": "hls",
-          "source": "Schumijo-FR",
           "verified": true
         }
       ],
@@ -35984,6 +35976,32 @@
       "is_priority": false
     },
     {
+      "id": "fr_tv5_monde_info",
+      "rank": 999,
+      "country": "FR",
+      "required_vpn": null,
+      "name": "TV5 Monde Info",
+      "short_code": "TMI",
+      "category": "🇫🇷 France — TNT & Infos",
+      "region": "France",
+      "epg_id": "TV5MondeInfo.fr",
+      "logo": "https://i.imgur.com/NcysrWH.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": true,
+      "geo_es": false,
+      "streams": [
+        {
+          "url": "https://ott.tv5monde.com/Content/HLS/Live/channel(info)/index.m3u8",
+          "format": "hls",
+          "source": "Free-TV-FR",
+          "verified": true
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
       "id": "fr_tv5monde_france_belgium_switzerland_monaco",
       "rank": 999,
       "country": "FR",
@@ -36133,32 +36151,6 @@
           "url": "https://vosgestv.live-kd.com/live/vosgestv/vosgestv/playlist.m3u8",
           "format": "hls",
           "source": "IPTV-org-FR",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
-      "id": "fr_voyages_saveurs",
-      "rank": 999,
-      "country": "FR",
-      "required_vpn": null,
-      "name": "Voyages & Saveurs",
-      "short_code": "VS",
-      "category": "🇫🇷 France — TNT & Infos",
-      "region": "Lifestyle;Travel",
-      "epg_id": "VoyagesSaveurs.es@FR",
-      "logo": "https://images.pluto.tv/channels/680291e38e1ff89c2427aefd/colorLogoPNG_1749650211442.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://jmp2.uk/stvp-FR3600005C7",
-          "format": "hls",
-          "source": "Schumijo-FR",
           "verified": true
         }
       ],
@@ -36398,38 +36390,6 @@
         },
         {
           "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_ALSACE/index.m3u8?start=LIVE&end=END",
-          "format": "hls",
-          "source": "Schumijo-FR",
-          "verified": false
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
-      "id": "fr_bfm_business",
-      "rank": 999,
-      "country": "FR",
-      "required_vpn": null,
-      "name": "BFM Business",
-      "short_code": "BB",
-      "category": "🇫🇷 France — TNT & Infos",
-      "region": "Business;News",
-      "epg_id": "BFMBusiness.fr@SD",
-      "logo": "https://i.imgur.com/psqIHn4.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_BUSINESS/index.m3u8?end=END&start=LIVE",
-          "format": "hls",
-          "source": "IPTV-org-FR",
-          "verified": false
-        },
-        {
-          "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_BUSINESS/index.m3u8?start=LIVE&end=END",
           "format": "hls",
           "source": "Schumijo-FR",
           "verified": false
@@ -36879,25 +36839,57 @@
       "is_priority": false
     },
     {
-      "id": "fr_iltv",
+      "id": "fr_gong",
       "rank": 999,
       "country": "FR",
       "required_vpn": null,
-      "name": "ILTV",
-      "short_code": "ILTV",
+      "name": "Gong",
+      "short_code": "GONG",
       "category": "🇫🇷 France — TNT & Infos",
-      "region": "Undefined",
-      "epg_id": "ILTV.fr@SD",
-      "logo": "https://i.imgur.com/fVhrJHK.png",
+      "region": "Animation",
+      "epg_id": "Gong.fr@SD",
+      "logo": "https://i.imgur.com/lA9UFMG.png",
       "web_player": "",
       "replay_url": "",
       "works_in_france": true,
       "geo_es": false,
       "streams": [
         {
-          "url": "https://live.creacast.com/iltv/smil:iltv.smil/playlist.m3u8",
+          "url": "https://amg01596-gongnetworks-gong-ono-vh5f2.amagi.tv/1080p-vtt/index.m3u8",
           "format": "hls",
           "source": "IPTV-org-FR",
+          "verified": false
+        },
+        {
+          "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01596-gongnetworks-gong-samsungfr/playlist.m3u8",
+          "format": "hls",
+          "source": "Schumijo-FR",
+          "verified": false
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
+      "id": "fr_inazuma_eleven",
+      "rank": 999,
+      "country": "FR",
+      "required_vpn": null,
+      "name": "Inazuma Eleven",
+      "short_code": "IE",
+      "category": "🇫🇷 France — TNT & Infos",
+      "region": "Kids;Series",
+      "epg_id": "InazumaEleven.us@France",
+      "logo": "https://i.imgur.com/pLv0T3D.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": true,
+      "geo_es": false,
+      "streams": [
+        {
+          "url": "https://jmp2.uk/stvp-FR2100003H7",
+          "format": "hls",
+          "source": "Schumijo-FR",
           "verified": false
         }
       ],
@@ -36931,25 +36923,77 @@
       "is_priority": false
     },
     {
-      "id": "fr_moselle_tv",
+      "id": "fr_mayday_catastrophe_aerienne",
       "rank": 999,
       "country": "FR",
       "required_vpn": null,
-      "name": "Moselle TV",
-      "short_code": "MT",
+      "name": "Mayday: Catastrophe Aérienne",
+      "short_code": "MCA",
       "category": "🇫🇷 France — TNT & Infos",
-      "region": "General",
-      "epg_id": "MoselleTV.fr@SD",
-      "logo": "https://i.imgur.com/hrm5QnU.png",
+      "region": "Documentaires",
+      "epg_id": "FR400000413",
+      "logo": "https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR400000413_20251209T004503SQUARE.png",
       "web_player": "",
       "replay_url": "",
       "works_in_france": true,
       "geo_es": false,
       "streams": [
         {
-          "url": "https://live.creacast.com/mirabelletv/smil:mirabelletv.smil/playlist.m3u8",
+          "url": "https://jmp2.uk/stvp-FR400000413",
           "format": "hls",
-          "source": "IPTV-org-FR",
+          "source": "Schumijo-FR",
+          "verified": false
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
+      "id": "fr_mytime_movie_network",
+      "rank": 999,
+      "country": "FR",
+      "required_vpn": null,
+      "name": "MyTime Movie Network",
+      "short_code": "MMN",
+      "category": "🇫🇷 France — TNT & Infos",
+      "region": "Cinéma",
+      "epg_id": "FRBA2200010VN",
+      "logo": "https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FRBA2200010VN_20260127T040227SQUARE.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": true,
+      "geo_es": false,
+      "streams": [
+        {
+          "url": "https://jmp2.uk/stvp-FRBA2200010VN",
+          "format": "hls",
+          "source": "Schumijo-FR",
+          "verified": false
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
+      "id": "fr_reuters",
+      "rank": 999,
+      "country": "FR",
+      "required_vpn": null,
+      "name": "Reuters",
+      "short_code": "REUT",
+      "category": "🇫🇷 France — TNT & Infos",
+      "region": "Actualités",
+      "epg_id": "FRBD490000195",
+      "logo": "https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FRBD490000195_20241015T042818SQUARE.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": true,
+      "geo_es": false,
+      "streams": [
+        {
+          "url": "https://jmp2.uk/stvp-FRBD490000195",
+          "format": "hls",
+          "source": "Schumijo-FR",
           "verified": false
         }
       ],
@@ -37035,6 +37079,32 @@
       "is_priority": false
     },
     {
+      "id": "fr_trace_brasil",
+      "rank": 999,
+      "country": "FR",
+      "required_vpn": null,
+      "name": "TRACE BRASIL",
+      "short_code": "TB",
+      "category": "🇫🇷 France — TNT & Infos",
+      "region": "Musique",
+      "epg_id": "",
+      "logo": "",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": true,
+      "geo_es": false,
+      "streams": [
+        {
+          "url": "https://trace-brazuca-lg-fr.amagi.tv/hls/amagi_hls_data_tracetvAA-trace-brazuca-lg-fr/CDN/master.m3u8",
+          "format": "hls",
+          "source": "Schumijo-FR",
+          "verified": false
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
       "id": "fr_tv5_monde_europe",
       "rank": 999,
       "country": "FR",
@@ -37078,32 +37148,6 @@
       "streams": [
         {
           "url": "https://ott.tv5monde.com/Content/HLS/Live/channel(fbs)/index.m3u8",
-          "format": "hls",
-          "source": "Free-TV-FR",
-          "verified": false
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
-      "id": "fr_tv5_monde_info",
-      "rank": 999,
-      "country": "FR",
-      "required_vpn": null,
-      "name": "TV5 Monde Info",
-      "short_code": "TMI",
-      "category": "🇫🇷 France — TNT & Infos",
-      "region": "France",
-      "epg_id": "TV5MondeInfo.fr",
-      "logo": "https://i.imgur.com/NcysrWH.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://ott.tv5monde.com/Content/HLS/Live/channel(info)/index.m3u8",
           "format": "hls",
           "source": "Free-TV-FR",
           "verified": false
@@ -37158,6 +37202,32 @@
           "url": "http://91.235.255.32:8001/1:0:1:2CA:14B4:13E:820000:0:0:0",
           "format": "hls",
           "source": "IPTV-org-FR",
+          "verified": false
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
+      "id": "fr_voyages_saveurs",
+      "rank": 999,
+      "country": "FR",
+      "required_vpn": null,
+      "name": "Voyages & Saveurs",
+      "short_code": "VS",
+      "category": "🇫🇷 France — TNT & Infos",
+      "region": "Lifestyle;Travel",
+      "epg_id": "VoyagesSaveurs.es@FR",
+      "logo": "https://images.pluto.tv/channels/680291e38e1ff89c2427aefd/colorLogoPNG_1749650211442.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": true,
+      "geo_es": false,
+      "streams": [
+        {
+          "url": "https://jmp2.uk/stvp-FR3600005C7",
+          "format": "hls",
+          "source": "Schumijo-FR",
           "verified": false
         }
       ],
@@ -37580,6 +37650,32 @@
           "url": "https://d278gam2ft6q08.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-0ic4hqa502el6/AfterfootTV_FR.m3u8",
           "format": "hls",
           "source": "Schumijo-FR",
+          "verified": true
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
+      "id": "sport_al_iraqia_sport",
+      "rank": 999,
+      "country": "SPORT",
+      "required_vpn": null,
+      "name": "Al Iraqia Sport",
+      "short_code": "AIS",
+      "category": "⚽ Sport",
+      "region": "Sports",
+      "epg_id": "AlIraqiaSport.iq@SD",
+      "logo": "https://i.imgur.com/DrrlxTO.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": true,
+      "geo_es": false,
+      "streams": [
+        {
+          "url": "https://imn-live.esite-lab.com/hls/iraqia-sports-1.m3u8",
+          "format": "hls",
+          "source": "IPTV-org-Sport",
           "verified": true
         }
       ],
@@ -38551,6 +38647,32 @@
       "is_priority": false
     },
     {
+      "id": "sport_dazn_heldinnen_x_pluto_tv",
+      "rank": 999,
+      "country": "SPORT",
+      "required_vpn": null,
+      "name": "DAZN Heldinnen x Pluto TV",
+      "short_code": "DHX",
+      "category": "⚽ Sport",
+      "region": "Sports",
+      "epg_id": "DAZNHeldinnenxPlutoTV.de@DACH",
+      "logo": "https://images.pluto.tv/channels/64afe50c5dc16600087f3227/colorLogoPNG.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": true,
+      "geo_es": false,
+      "streams": [
+        {
+          "url": "https://jmp2.uk/plu-64afe50c5dc16600087f3227.m3u8",
+          "format": "hls",
+          "source": "IPTV-org-Sport",
+          "verified": true
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
       "id": "sport_dd_sports",
       "rank": 999,
       "country": "SPORT",
@@ -38609,32 +38731,6 @@
       "is_priority": false
     },
     {
-      "id": "sport_digi_sport_4_1080i",
-      "rank": 999,
-      "country": "SPORT",
-      "required_vpn": null,
-      "name": "Digi Sport 4",
-      "short_code": "DS4",
-      "category": "⚽ Sport",
-      "region": "Sports",
-      "epg_id": "DigiSport4.ro@SD",
-      "logo": "https://i.imgur.com/Knj9I6f.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://rundle.tv/proxy5.php?src=https://cdn.scottystreen.shop/duk4/v0zs285gok8g40g85.asp",
-          "format": "hls",
-          "source": "IPTV-org-Sport",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
       "id": "sport_dong_nai_tv_2",
       "rank": 999,
       "country": "SPORT",
@@ -38680,32 +38776,6 @@
           "url": "https://na.linear.zype.com/e0bd0e23-a958-4e43-8164-4f2fef8876a8/fd3614bd-90bf-4530-a277-65ae3a1720c8-zype/live.m3u8",
           "format": "hls",
           "source": "IPTV-org-Sport",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
-      "id": "sport_drive_tv",
-      "rank": 999,
-      "country": "SPORT",
-      "required_vpn": null,
-      "name": "Drive TV",
-      "short_code": "DT",
-      "category": "⚽ Sport",
-      "region": "Sports",
-      "epg_id": "FRBD3600001BQ",
-      "logo": "https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FRBD3600001BQ_20261020T053548SQUARE.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://jmp2.uk/stvp-FRBD3600001BQ",
-          "format": "hls",
-          "source": "Schumijo-FR",
           "verified": true
         }
       ],
@@ -41557,32 +41627,6 @@
       "is_priority": false
     },
     {
-      "id": "sport_mlb",
-      "rank": 999,
-      "country": "SPORT",
-      "required_vpn": null,
-      "name": "MLB",
-      "short_code": "MLB",
-      "category": "⚽ Sport",
-      "region": "Sports",
-      "epg_id": "MLB.us@SD",
-      "logo": "https://i.imgur.com/ym3su2J.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://jmp2.uk/plu-5e66968a70f34c0007d050be.m3u8",
-          "format": "hls",
-          "source": "IPTV-org-Sport",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
       "id": "sport_mma_tv_com",
       "rank": 999,
       "country": "SPORT",
@@ -41756,6 +41800,32 @@
       "streams": [
         {
           "url": "https://dm5q5evajzvnz.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-svz5xbnmxjdsz/93a2b497-526d-4838-8e13-a059766eecb5/0.m3u8",
+          "format": "hls",
+          "source": "IPTV-org-Sport",
+          "verified": true
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
+      "id": "sport_mrtv_sports",
+      "rank": 999,
+      "country": "SPORT",
+      "required_vpn": null,
+      "name": "MRTV Sports",
+      "short_code": "MS",
+      "category": "⚽ Sport",
+      "region": "Sports",
+      "epg_id": "MRTVSports.mm@SD",
+      "logo": "https://i.imgur.com/cFTR4kC.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": true,
+      "geo_es": false,
+      "streams": [
+        {
+          "url": "https://mrtvott.com/cache/MRTV-SPORT/master.m3u8",
           "format": "hls",
           "source": "IPTV-org-Sport",
           "verified": true
@@ -42161,6 +42231,58 @@
       "is_priority": false
     },
     {
+      "id": "sport_pluto_tv_deportes",
+      "rank": 999,
+      "country": "SPORT",
+      "required_vpn": null,
+      "name": "Pluto TV Deportes",
+      "short_code": "PTD",
+      "category": "⚽ Sport",
+      "region": "Sports",
+      "epg_id": "PlutoTVDeportes.us@LatAm",
+      "logo": "https://images.pluto.tv/channels/5dcde07af1c85b0009b18651/colorLogoPNG_1766080575034.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": true,
+      "geo_es": false,
+      "streams": [
+        {
+          "url": "https://jmp2.uk/plu-5dcde07af1c85b0009b18651.m3u8",
+          "format": "hls",
+          "source": "IPTV-org-Sport",
+          "verified": true
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
+      "id": "sport_pluto_tv_snooker_900_sweden_no",
+      "rank": 999,
+      "country": "SPORT",
+      "required_vpn": null,
+      "name": "Pluto TV Snooker 900 NO",
+      "short_code": "PTS",
+      "category": "⚽ Sport",
+      "region": "Sports",
+      "epg_id": "PlutoTVSnooker900.se@NO",
+      "logo": "https://images.pluto.tv/channels/68ac5543a1ac0c90f2c8943e/colorLogoPNG_1760517341343.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": true,
+      "geo_es": false,
+      "streams": [
+        {
+          "url": "https://jmp2.uk/plu-68ac55fe3efb41cd979a6877.m3u8",
+          "format": "hls",
+          "source": "IPTV-org-Sport",
+          "verified": true
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
       "id": "sport_prima_sport_1",
       "rank": 999,
       "country": "SPORT",
@@ -42334,32 +42456,6 @@
       "streams": [
         {
           "url": "https://amg00378-mavtv-amg00378c2-rakuten-us-1048.playouts.now.amagi.tv/playlist/amg00378-mavtvfast-motorsportsnetwork-rakutenus/playlist.m3u8",
-          "format": "hls",
-          "source": "IPTV-org-Sport",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
-      "id": "sport_racer_network",
-      "rank": 999,
-      "country": "SPORT",
-      "required_vpn": null,
-      "name": "Racer Network",
-      "short_code": "RN",
-      "category": "⚽ Sport",
-      "region": "Sports",
-      "epg_id": "RacerNetwork.us@SD",
-      "logo": "https://upload.wikimedia.org/wikipedia/en/7/74/Racer_Network.jpg",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": true,
-      "geo_es": false,
-      "streams": [
-        {
-          "url": "https://amg00378-mavtv-amg00378c2-samsung-au-1790.playouts.now.amagi.tv/playlist/amg00378-mavtvfast-motorsportsnetwork-samsungau/playlist.m3u8",
           "format": "hls",
           "source": "IPTV-org-Sport",
           "verified": true
@@ -43291,23 +43387,23 @@
       "is_priority": false
     },
     {
-      "id": "sport_sportitalia_solocalcio",
+      "id": "sport_sportivnyy",
       "rank": 999,
       "country": "SPORT",
       "required_vpn": null,
-      "name": "Sportitalia Solocalcio",
-      "short_code": "SS",
+      "name": "Sportivnyy",
+      "short_code": "SPOR",
       "category": "⚽ Sport",
       "region": "Sports",
-      "epg_id": "SportitaliaSolocalcio.it@SD",
-      "logo": "https://i.imgur.com/hu56Ya5.png",
+      "epg_id": "Sportivnyy.ru@SD",
+      "logo": "https://i.imgur.com/ujS6mMo.png",
       "web_player": "",
       "replay_url": "",
       "works_in_france": true,
       "geo_es": false,
       "streams": [
         {
-          "url": "https://distribution.sportitalialive.it/sportitalia/sisolocalcio_abr/playlist.m3u8",
+          "url": "https://live-3.otcnet.ru/sportivny/index.m3u8",
           "format": "hls",
           "source": "IPTV-org-Sport",
           "verified": true
@@ -44921,58 +45017,6 @@
       "is_priority": false
     },
     {
-      "id": "sport_billiard_tv",
-      "rank": 999,
-      "country": "SPORT",
-      "required_vpn": null,
-      "name": "Billiard TV",
-      "short_code": "BT",
-      "category": "⚽ Sport",
-      "region": "Sports",
-      "epg_id": "BilliardTV.us@SD",
-      "logo": "https://i.imgur.com/BZijfKh.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": false,
-      "geo_es": true,
-      "streams": [
-        {
-          "url": "https://pb-wm04vonaerv0k.akamaized.net/billi.m3u8",
-          "format": "hls",
-          "source": "IPTV-org-Sport",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
-      "id": "sport_f1_channel",
-      "rank": 999,
-      "country": "SPORT",
-      "required_vpn": null,
-      "name": "F1 Channel",
-      "short_code": "FC",
-      "category": "⚽ Sport",
-      "region": "Sports",
-      "epg_id": "F1Channel.ie@US",
-      "logo": "https://i.imgur.com/cjXzWsI.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": false,
-      "geo_es": true,
-      "streams": [
-        {
-          "url": "https://amg12058-c15studio-amg12058c1-lg-us-5787.playouts.now.amagi.tv/playlist.m3u8",
-          "format": "hls",
-          "source": "IPTV-org-Sport",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
       "id": "sport_fuel_tv_us",
       "rank": 999,
       "country": "SPORT",
@@ -45025,6 +45069,32 @@
       "is_priority": false
     },
     {
+      "id": "sport_olympic_channel",
+      "rank": 999,
+      "country": "SPORT",
+      "required_vpn": "ES",
+      "name": "Olympic Channel",
+      "short_code": "OC",
+      "category": "⚽ Sport",
+      "region": "Sports",
+      "epg_id": "OlympicChannel.es@SD",
+      "logo": "https://i.imgur.com/wPQVVtj.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": false,
+      "geo_es": true,
+      "streams": [
+        {
+          "url": "https://ocshls-2-olympicchannel.akamaized.net/ocshls/OCTV_1.m3u8",
+          "format": "hls",
+          "source": "IPTV-org-ES",
+          "verified": true
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
       "id": "sport_pickleball_now",
       "rank": 999,
       "country": "SPORT",
@@ -45042,96 +45112,6 @@
       "streams": [
         {
           "url": "https://distro-timesgroup.vgcdn.net/vglive-sk-843549/playlist.m3u8",
-          "format": "hls",
-          "source": "IPTV-org-Sport",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
-      "id": "sport_pickleball_tv",
-      "rank": 999,
-      "country": "SPORT",
-      "required_vpn": null,
-      "name": "Pickleball TV",
-      "short_code": "PT",
-      "category": "⚽ Sport",
-      "region": "Sports",
-      "epg_id": "PickleballTV.us@HD",
-      "logo": "https://pickleballtv.com/wp-content/themes/bootscore-child-main/img/logo/full-logo.svg",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": false,
-      "geo_es": true,
-      "streams": [
-        {
-          "url": "https://amg27547-amg27547c1-amgplt0022.playout.now3.amagi.tv/playlist.m3u8",
-          "format": "hls",
-          "source": "IPTV-org-Sport",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
-      "id": "sport_premier_sports",
-      "rank": 999,
-      "country": "SPORT",
-      "required_vpn": null,
-      "name": "Premier Sports",
-      "short_code": "PS",
-      "category": "⚽ Sport",
-      "region": "Sports",
-      "epg_id": "PremierSports.ph@SD",
-      "logo": "https://i.imgur.com/BURPHzI.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": false,
-      "geo_es": true,
-      "streams": [
-        {
-          "url": "https://amg19223-amg19223c3-amgplt0351.playout.now3.amagi.tv/playlist/amg19223-amg19223c3-amgplt0351/playlist.m3u8",
-          "format": "hls",
-          "source": "IPTV-org-Sport",
-          "verified": true
-        },
-        {
-          "url": "http://94.130.33.171:8089/160/index.m3u8",
-          "format": "hls",
-          "source": "AutoMirror",
-          "verified": false
-        },
-        {
-          "url": "https://amg19223-amg19223c4-amgplt0351.playout.now3.amagi.tv/playlist/amg19223-amg19223c4-amgplt0351/playlist.m3u8",
-          "format": "hls",
-          "source": "AutoMirror",
-          "verified": false
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
-      "id": "sport_premier_sports_2",
-      "rank": 999,
-      "country": "SPORT",
-      "required_vpn": null,
-      "name": "Premier Sports 2",
-      "short_code": "PS2",
-      "category": "⚽ Sport",
-      "region": "Sports",
-      "epg_id": "PremierSports2.ph@SD",
-      "logo": "https://i.imgur.com/UQeXWd2.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": false,
-      "geo_es": true,
-      "streams": [
-        {
-          "url": "https://amg19223-amg19223c4-amgplt0351.playout.now3.amagi.tv/playlist/amg19223-amg19223c4-amgplt0351/playlist.m3u8",
           "format": "hls",
           "source": "IPTV-org-Sport",
           "verified": true
@@ -45184,32 +45164,6 @@
       "streams": [
         {
           "url": "https://freecast-lukentvlive.vgcdn.net/out/v1/a4f31f297fc5440f814bd2cffd77e689/index.m3u8",
-          "format": "hls",
-          "source": "IPTV-org-Sport",
-          "verified": true
-        }
-      ],
-      "youtube": null,
-      "is_priority": false
-    },
-    {
-      "id": "sport_tap_sports",
-      "rank": 999,
-      "country": "SPORT",
-      "required_vpn": null,
-      "name": "TAP Sports",
-      "short_code": "TS",
-      "category": "⚽ Sport",
-      "region": "Sports",
-      "epg_id": "TAPSports.ph@SD",
-      "logo": "https://i.imgur.com/4GmuJMD.png",
-      "web_player": "",
-      "replay_url": "",
-      "works_in_france": false,
-      "geo_es": true,
-      "streams": [
-        {
-          "url": "https://amg19223-amg19223c2-amgplt0351.playout.now3.amagi.tv/playlist/amg19223-amg19223c2-amgplt0351/playlist.m3u8",
           "format": "hls",
           "source": "IPTV-org-Sport",
           "verified": true
@@ -45811,6 +45765,32 @@
       "is_priority": false
     },
     {
+      "id": "sport_racer_network",
+      "rank": 999,
+      "country": "SPORT",
+      "required_vpn": null,
+      "name": "Racer Network",
+      "short_code": "RN",
+      "category": "⚽ Sport",
+      "region": "Sports",
+      "epg_id": "RacerNetwork.us@SD",
+      "logo": "https://upload.wikimedia.org/wikipedia/en/7/74/Racer_Network.jpg",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": true,
+      "geo_es": false,
+      "streams": [
+        {
+          "url": "https://amg00378-mavtv-amg00378c2-samsung-au-1790.playouts.now.amagi.tv/playlist/amg00378-mavtvfast-motorsportsnetwork-samsungau/playlist.m3u8",
+          "format": "hls",
+          "source": "IPTV-org-Sport",
+          "verified": false
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
       "id": "sport_sky_sport_f1",
       "rank": 999,
       "country": "SPORT",
@@ -46028,6 +46008,76 @@
           "url": "http://88.212.15.50/live/test_rtvs_sport_hevc/playlist.m3u8",
           "format": "hls",
           "source": "AutoMirror",
+          "verified": false
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
+      "id": "sport_sportitalia",
+      "rank": 999,
+      "country": "SPORT",
+      "required_vpn": null,
+      "name": "Sportitalia",
+      "short_code": "SPOR",
+      "category": "⚽ Sport",
+      "region": "Sports",
+      "epg_id": "Sportitalia.it@SD",
+      "logo": "https://i.imgur.com/0CJGGgd.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": true,
+      "geo_es": false,
+      "streams": [
+        {
+          "url": "https://distribution.sportitalialive.it/sportitalia/sihd_abr2/playlist.m3u8",
+          "format": "hls",
+          "source": "IPTV-org-Sport",
+          "verified": false
+        },
+        {
+          "url": "https://di-yx2saj20.vo.lswcdn.net/sportitalia/smil:silive24.smil/playlist.m3u8",
+          "format": "hls",
+          "source": "AutoMirror",
+          "verified": false
+        },
+        {
+          "url": "https://di-yx2saj20.vo.lswcdn.net/sportitalia/smil:simotori.smil/playlist.m3u8",
+          "format": "hls",
+          "source": "AutoMirror",
+          "verified": false
+        },
+        {
+          "url": "https://distribution.sportitalialive.it/sportitalia/sisolocalcio_abr/playlist.m3u8",
+          "format": "hls",
+          "source": "AutoMirror",
+          "verified": false
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
+      "id": "sport_sportitalia_solocalcio",
+      "rank": 999,
+      "country": "SPORT",
+      "required_vpn": null,
+      "name": "Sportitalia Solocalcio",
+      "short_code": "SS",
+      "category": "⚽ Sport",
+      "region": "Sports",
+      "epg_id": "SportitaliaSolocalcio.it@SD",
+      "logo": "https://i.imgur.com/hu56Ya5.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": true,
+      "geo_es": false,
+      "streams": [
+        {
+          "url": "https://distribution.sportitalialive.it/sportitalia/sisolocalcio_abr/playlist.m3u8",
+          "format": "hls",
+          "source": "IPTV-org-Sport",
           "verified": false
         }
       ],
@@ -46333,6 +46383,32 @@
       "is_priority": false
     },
     {
+      "id": "sport_billiard_tv",
+      "rank": 999,
+      "country": "SPORT",
+      "required_vpn": null,
+      "name": "Billiard TV",
+      "short_code": "BT",
+      "category": "⚽ Sport",
+      "region": "Sports",
+      "epg_id": "BilliardTV.us@SD",
+      "logo": "https://i.imgur.com/BZijfKh.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": false,
+      "geo_es": true,
+      "streams": [
+        {
+          "url": "https://pb-wm04vonaerv0k.akamaized.net/billi.m3u8",
+          "format": "hls",
+          "source": "IPTV-org-Sport",
+          "verified": false
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
       "id": "sport_cbc_sport",
       "rank": 999,
       "country": "SPORT",
@@ -46403,6 +46479,32 @@
       "is_priority": false
     },
     {
+      "id": "sport_f1_channel",
+      "rank": 999,
+      "country": "SPORT",
+      "required_vpn": null,
+      "name": "F1 Channel",
+      "short_code": "FC",
+      "category": "⚽ Sport",
+      "region": "Sports",
+      "epg_id": "F1Channel.ie@US",
+      "logo": "https://i.imgur.com/cjXzWsI.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": false,
+      "geo_es": true,
+      "streams": [
+        {
+          "url": "https://amg12058-c15studio-amg12058c1-lg-us-5787.playouts.now.amagi.tv/playlist.m3u8",
+          "format": "hls",
+          "source": "IPTV-org-Sport",
+          "verified": false
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
       "id": "sport_lrt_plius",
       "rank": 999,
       "country": "SPORT",
@@ -46429,25 +46531,89 @@
       "is_priority": false
     },
     {
-      "id": "sport_olympic_channel",
+      "id": "sport_pickleball_tv",
       "rank": 999,
       "country": "SPORT",
-      "required_vpn": "ES",
-      "name": "Olympic Channel",
-      "short_code": "OC",
+      "required_vpn": null,
+      "name": "Pickleball TV",
+      "short_code": "PT",
       "category": "⚽ Sport",
       "region": "Sports",
-      "epg_id": "OlympicChannel.es@SD",
-      "logo": "https://i.imgur.com/wPQVVtj.png",
+      "epg_id": "PickleballTV.us@HD",
+      "logo": "https://pickleballtv.com/wp-content/themes/bootscore-child-main/img/logo/full-logo.svg",
       "web_player": "",
       "replay_url": "",
       "works_in_france": false,
       "geo_es": true,
       "streams": [
         {
-          "url": "https://ocshls-2-olympicchannel.akamaized.net/ocshls/OCTV_1.m3u8",
+          "url": "https://amg27547-amg27547c1-amgplt0022.playout.now3.amagi.tv/playlist.m3u8",
           "format": "hls",
-          "source": "IPTV-org-ES",
+          "source": "IPTV-org-Sport",
+          "verified": false
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
+      "id": "sport_premier_sports",
+      "rank": 999,
+      "country": "SPORT",
+      "required_vpn": null,
+      "name": "Premier Sports",
+      "short_code": "PS",
+      "category": "⚽ Sport",
+      "region": "Sports",
+      "epg_id": "PremierSports.ph@SD",
+      "logo": "https://i.imgur.com/BURPHzI.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": false,
+      "geo_es": true,
+      "streams": [
+        {
+          "url": "https://amg19223-amg19223c3-amgplt0351.playout.now3.amagi.tv/playlist/amg19223-amg19223c3-amgplt0351/playlist.m3u8",
+          "format": "hls",
+          "source": "IPTV-org-Sport",
+          "verified": false
+        },
+        {
+          "url": "http://94.130.33.171:8089/160/index.m3u8",
+          "format": "hls",
+          "source": "AutoMirror",
+          "verified": false
+        },
+        {
+          "url": "https://amg19223-amg19223c4-amgplt0351.playout.now3.amagi.tv/playlist/amg19223-amg19223c4-amgplt0351/playlist.m3u8",
+          "format": "hls",
+          "source": "AutoMirror",
+          "verified": false
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
+      "id": "sport_premier_sports_2",
+      "rank": 999,
+      "country": "SPORT",
+      "required_vpn": null,
+      "name": "Premier Sports 2",
+      "short_code": "PS2",
+      "category": "⚽ Sport",
+      "region": "Sports",
+      "epg_id": "PremierSports2.ph@SD",
+      "logo": "https://i.imgur.com/UQeXWd2.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": false,
+      "geo_es": true,
+      "streams": [
+        {
+          "url": "https://amg19223-amg19223c4-amgplt0351.playout.now3.amagi.tv/playlist/amg19223-amg19223c4-amgplt0351/playlist.m3u8",
+          "format": "hls",
+          "source": "IPTV-org-Sport",
           "verified": false
         }
       ],
@@ -46524,6 +46690,32 @@
       "streams": [
         {
           "url": "https://cdn15.live-tv.cloud/suspilne/sport-abr/playlist.m3u8",
+          "format": "hls",
+          "source": "IPTV-org-Sport",
+          "verified": false
+        }
+      ],
+      "youtube": null,
+      "is_priority": false
+    },
+    {
+      "id": "sport_tap_sports",
+      "rank": 999,
+      "country": "SPORT",
+      "required_vpn": null,
+      "name": "TAP Sports",
+      "short_code": "TS",
+      "category": "⚽ Sport",
+      "region": "Sports",
+      "epg_id": "TAPSports.ph@SD",
+      "logo": "https://i.imgur.com/4GmuJMD.png",
+      "web_player": "",
+      "replay_url": "",
+      "works_in_france": false,
+      "geo_es": true,
+      "streams": [
+        {
+          "url": "https://amg19223-amg19223c2-amgplt0351.playout.now3.amagi.tv/playlist/amg19223-amg19223c2-amgplt0351/playlist.m3u8",
           "format": "hls",
           "source": "IPTV-org-Sport",
           "verified": false
