@@ -1,6 +1,6 @@
 {
     "version": 2,
-    "updated_at": "2026-12-31T19:10:55Z",
+    "updated_at": "2026-12-31T19:14:18Z",
     "custom_channels": [],
     "channel_overrides": {},
     "custom_order": [],
@@ -3286,7 +3286,7 @@
             "device_name": "Hisense HiSmart 2K ATV4",
             "profile_name": "Principal",
             "device_type": "Android TV",
-            "last_seen_at": "2026-12-31T19:10:55Z",
+            "last_seen_at": "2026-12-31T19:14:18Z",
             "custom_channels": [],
             "channel_overrides": {},
             "custom_order": [
@@ -6062,6 +6062,22 @@
             },
             "watch_progress": [
                 {
+                    "id": "wp_2128099754",
+                    "title": "Jumanji Bienvenue dans notre Monde",
+                    "type": "movie",
+                    "stream_url": "https://s10-s251300.s1q2105.com/hls/GLlG8zLqDUv60BF3ghrTdio5W5TBNB9x/master.m3u8?token=de71b3d43f265f5fb9382d05820be7ff-1798773230-82.66.108.115-4e15b129b08f173adba79a7491308b187d305efc8c9d8536bbd8a0583f574eae",
+                    "poster": "https://flemmix.mobi/checkimg.php?urli=stream-vf-655e-0c6d-cde3-45b0.jpg",
+                    "source_name": "FNL TV VOD",
+                    "season": 0,
+                    "episode": 0,
+                    "position_ms": 727061,
+                    "duration_ms": 7231708,
+                    "updated_at": 1798744455215,
+                    "imdb_id": "",
+                    "device_id": "dev_cbe112c79c",
+                    "device_name": "Hisense HiSmart 2K ATV4"
+                },
+                {
                     "id": "wp_3801454483",
                     "title": "Ghost Soldier",
                     "type": "movie",
@@ -6105,22 +6121,6 @@
                     "position_ms": 2363595,
                     "duration_ms": 8736291,
                     "updated_at": 1798697971019,
-                    "imdb_id": "",
-                    "device_id": "dev_e99ef99c56",
-                    "device_name": "Xiaomi 2308CPXD0C"
-                },
-                {
-                    "id": "wp_2128099754",
-                    "title": "Jumanji Bienvenue dans notre Monde",
-                    "type": "movie",
-                    "stream_url": "https://s10-s251300.s1q2105.com/hls/GLlG8zLqDUv60BF3ghrTdio5W5TBNB9x/master.m3u8?token=9d288f4c628ba8b8e66bbbb4222da8c6-1798726661-2a01%3Acb11%3A902d%3Accff%3A4c82%3Adfff%3Afe27%3Aaaaf-c42b69ae62620ce77a08d82a99ff26a1de6ea4aad3b5417d11e85ddddbbb33f4",
-                    "poster": "https://www.flemmix.mobi/checkimg.php?urli=stream-vf-655e-0c6d-cde3-45b0.jpg",
-                    "source_name": "FNL TV VOD",
-                    "season": 0,
-                    "episode": 0,
-                    "position_ms": 708101,
-                    "duration_ms": 7231708,
-                    "updated_at": 1798697865505,
                     "imdb_id": "",
                     "device_id": "dev_e99ef99c56",
                     "device_name": "Xiaomi 2308CPXD0C"
