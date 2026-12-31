@@ -1,9 +1,9 @@
 Device: Hisense HiSmart 2K ATV4 (Principal)
 === BURRATV DIAGNOSTIC DUMP ===
-Date: 2026-12-31 20:12:15
+Date: 2026-12-31 20:20:42
 App: FNL TV v5.9.9 Light (code=99) | Mode=Android TV
 Device: Hisense HiSmart 2K ATV4 | Android 11 (SDK 30)
-ABIs: armeabi-v7a, armeabi | CPUs=4 | RAM=379 Mo libres / 907 Mo total (lowMem=false)
+ABIs: armeabi-v7a, armeabi | CPUs=4 | RAM=350 Mo libres / 907 Mo total (lowMem=false)
 Sync Device: Hisense HiSmart 2K ATV4 | Profil=Principal | ID=dev_cbe112c79c | Mode=SELECTED
 
 --- ACTIVE PLAYER & TRANSLATION ---
@@ -22,7 +22,19 @@ Packs hors ligne (Sherpa-ONNX / Piper / Kokoro / Whisper / ML Kit) exclus pour u
 
 --- ANDROID TTS ENGINE ---
 Android TTS ready=true | hasHighQualityLocal=false | profile=auto | status=Voix prête (FR · Hybride Cloud/TV)
-Installed Android voices (top 0 of 0):
+Installed Android voices (top 12 of 473):
+  - en-us-x-tpf-local (loc=en_US, q=400, net=false)
+  - en-us-x-sfg-network (loc=en_US, q=400, net=true)
+  - en-us-x-sfg-local (loc=en_US, q=400, net=false)
+  - en-us-x-iob-local (loc=en_US, q=400, net=false)
+  - en-us-x-tpd-network (loc=en_US, q=400, net=true)
+  - en-us-x-tpc-network (loc=en_US, q=400, net=true)
+  - en-us-x-iob-network (loc=en_US, q=400, net=true)
+  - en-us-x-iol-network (loc=en_US, q=400, net=true)
+  - en-us-x-iom-network (loc=en_US, q=400, net=true)
+  - en-us-x-iom-local (loc=en_US, q=400, net=false)
+  - en-US-language (loc=en_US, q=400, net=false)
+  - en-us-x-tpd-local (loc=en_US, q=400, net=false)
 
 --- RECENT BURRATV EVENTS ---
 [20:09:34.306][STREAMTEST] Merged 75 fresh + persisted 14d -> 176 community channels
@@ -46,60 +58,57 @@ Installed Android voices (top 0 of 0):
 [20:11:19.814][vStream] French-stream (Clone) embeds=0 direct=0 []
 [20:11:19.867][vStream] French-stream embeds=0 direct=0 []
 [20:11:21.602][vStream] Coflix embeds=1 direct=0 [https://lecteurvideo.com/embed.php?id=94813]
+[20:12:38.821][vStream] Series episodes scraped for 'Jumanji Bienvenue dans notre Monde' (https://flemmix.mobi/film-en-streaming/37836-jumanji-bienvenue-dans-notre-monde.html): count=0
+[20:12:54.445][vStream] Parse WiFlix (https://flemmix.mobi/film-en-streaming/37836-jumanji-bienvenue-dans-notre-monde.html) htmlLen=173346
+[20:12:55.118][vStream] WiFlix embeds=0 direct=0 []
+[20:12:56.800][vStream] Parse Coflix (https://coflix.red/film/jumanji-bienvenue-dans-notre-monde/) htmlLen=323088
+[20:12:58.186][vStream] Parse French-stream (https://fs2.site/index.php?newsid=15141966) htmlLen=81923
+[20:12:58.238][vStream] Parse French-stream (Clone) (https://french-stream.net/index.php?newsid=15141966) htmlLen=81923
+[20:12:58.497][vStream] French-stream embeds=0 direct=0 []
+[20:12:58.577][vStream] French-stream (Clone) embeds=0 direct=0 []
+[20:12:59.642][vStream] Coflix embeds=1 direct=0 [https://lecteurvideo.com/embed.php?id=94952]
+[20:13:50.090][Security] Blocked headless nav: data:text/html;charset=utf8,%3Chtml%3E%3Chead%3E%3Cscript%3Efunction%20success(d
+[20:13:50.104][Security] Blocked headless nav: data:text/html;charset=utf8,%3Chtml%3E%3Chead%3E%3Cscript%3Efunction%20success(d
+[20:13:56.076][ProVod] FirstFrame OK (Jumanji Bienvenue dans notre Monde)  texture=false
+[20:13:56.114][ProVod] READY (Jumanji Bienvenue dans notre Monde) live=false dur=7231s seekable=true 1280×720 · AVC · MP4A-LATM
+[20:14:49.525][vStream] Series episodes scraped for 'Mon beau-père ma belle-fille et moi' (https://flemmix.mobi/film-en-streaming/37711-mon-beau-pere-ma-belle-fille-et-moi.html): count=0
+[20:14:53.450][vStream] Parse WiFlix (https://flemmix.mobi/film-en-streaming/37711-mon-beau-pere-ma-belle-fille-et-moi.html) htmlLen=155590
+[20:14:53.890][vStream] WiFlix embeds=0 direct=0 []
+[20:14:54.257][vStream] Parse French-stream (https://fs2.site/index.php?newsid=15141757) htmlLen=101281
+[20:14:54.435][vStream] French-stream embeds=0 direct=0 []
+[20:14:54.772][vStream] Parse French-stream (Clone) (https://french-stream.net/index.php?newsid=15141757) htmlLen=101281
+[20:14:54.981][vStream] French-stream (Clone) embeds=0 direct=0 []
+[20:14:56.794][vStream] Parse French-stream (Clone) (https://french-stream.net/index.php?newsid=15141757) htmlLen=101281
+[20:14:56.871][vStream] Parse French-stream (https://fs2.site/index.php?newsid=15141757) htmlLen=101281
+[20:14:56.997][vStream] French-stream (Clone) embeds=0 direct=0 []
+[20:14:57.076][vStream] French-stream embeds=0 direct=0 []
+[20:14:57.105][vStream] Parse Coflix (https://coflix.red/film/mon-beau-pere-ma-belle-fille-et-moi/) htmlLen=323367
+[20:14:59.388][vStream] Coflix embeds=1 direct=0 [https://lecteurvideo.com/embed.php?id=94683]
+[20:15:01.758][vStream] Parse Coflix (https://coflix.red/film/the-most-beautiful-girl-in-the-world/) htmlLen=323761
+[20:15:03.790][vStream] Coflix embeds=1 direct=0 [https://lecteurvideo.com/embed.php?id=65604]
+[20:16:02.186][ProVod] FirstFrame OK (Mon beau-père ma belle-fille et moi)  texture=false
+[20:16:02.292][ProVod] READY (Mon beau-père ma belle-fille et moi) live=false dur=6335s seekable=true 1728×720 · AVC · MP4A-LATM
+[20:19:28.499][vStream] Directs TV vStream vérifiés chargés: 134 chaînes (avec logos HD)
+[20:19:53.145][vStream] Discovered 9 real category URLs on Cpasmieux: SERIES,ACTION,COMEDY,HORROR,DOCS,FANTASY,ANIMATION,CRIME,THRILLER
+[20:19:55.711][CatchUp] vStream TV & Replays scraped: 60 items
+[20:20:04.274][vStream] Scraped Coflix cat=POPULAR p1 (https://coflix.red/films/?orden=views) cards=19 new=19
+[20:20:04.339][vStream] Scraped French-stream cat=POPULAR p1 (https://fs2.site/films-en-streaming/) cards=4 new=4
+[20:20:04.393][vStream] Scraped French-stream (Clone) cat=POPULAR p1 (https://french-stream.net/films-en-streaming/) cards=4 new=4
+[20:20:04.511][vStream] Scraped WiFlix cat=POPULAR p1 (https://flemmix.mobi/film-en-streaming/) cards=20 new=20
 
 --- NATIVE LOGCAT (SHERPA / ESPEAK / ERRORS) ---
-12-31 20:09:42.731 31122 31133 I com.fnltv.app: Compiler allocated 5399KB to compile void com.fnltv.app.ui.BurraAppKt$HomeScreen$1$1.invoke(androidx.compose.runtime.Composer, int)
-12-31 20:10:28.343 31122 31122 W InputEventSender: Failed to send key event on channel 'ClientState{3b06f9a uid=10147 pid=31122 displayId=0} (server)'.  status=-32
-12-31 20:10:28.345 31122 31122 W InputMethodManager: Unable to send input event to IME: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME dropping: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_DPAD_DOWN, scanCode=108, metaState=0, flags=0x8, repeatCount=0, eventTime=217364105, downTime=217364105, deviceId=87, source=0x301, displayId=0 }
-12-31 20:10:31.405 31122 31122 W InputEventSender: Failed to send key event on channel 'ClientState{3b06f9a uid=10147 pid=31122 displayId=0} (server)'.  status=-32
-12-31 20:10:31.405 31122 31122 W InputMethodManager: Unable to send input event to IME: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME dropping: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_DPAD_DOWN, scanCode=108, metaState=0, flags=0x8, repeatCount=0, eventTime=217364146, downTime=217364105, deviceId=87, source=0x301, displayId=0 }
-12-31 20:10:31.493 31122 31122 W InputEventSender: Failed to send key event on channel 'ClientState{3b06f9a uid=10147 pid=31122 displayId=0} (server)'.  status=-32
-12-31 20:10:31.493 31122 31122 W InputMethodManager: Unable to send input event to IME: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME dropping: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_DPAD_LEFT, scanCode=105, metaState=0, flags=0x8, repeatCount=0, eventTime=217367140, downTime=217367140, deviceId=87, source=0x301, displayId=0 }
-12-31 20:10:51.292 31122 31133 I com.fnltv.app: Compiler allocated 4125KB to compile void com.fnltv.app.ui.BurraAppKt.BurraAppFnlDialogs(com.fnltv.app.ui.BurraUiState, com.fnltv.app.data.GlobalUniverseUiState, com.fnltv.app.data.CineUiState, com.fnltv.app.offline.OfflineUiState, boolean, coil.ImageLoader, com.fnltv.app.ui.BurraViewModel, com.fnltv.app.ui.BurraDialogsState, kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int, int)
-12-31 20:11:10.769 31122 31136 W System  : A resource failed to call release.
-12-31 20:11:24.609 31122 31122 W chromium: [WARNING:android_webview/browser/network_service/net_helpers.cc:143] HTTP Cache size is: 20971520
-12-31 20:11:24.881 31122 31910 W cr_media: getBluetoothAdapter() requires BLUETOOTH permission
-12-31 20:11:24.881 31122 31910 W cr_media: registerBluetoothIntentsIfNeeded: Requires BLUETOOTH permission
-12-31 20:11:24.914 31122 31942 E chromium: [ERROR:ui/gl/gl_surface_egl.cc:121] eglChooseConfig failed with error EGL_BAD_ATTRIBUTE
-12-31 20:11:24.976 31122 31942 E chromium: [ERROR:ui/gl/gl_surface_egl.cc:121] eglChooseConfig failed with error EGL_BAD_ATTRIBUTE
-12-31 20:11:25.587 31122 31935 W AudioCapabilities: Unsupported mime audio/x-adpcm-ima
-12-31 20:11:25.588 31122 31935 W AudioCapabilities: Unsupported mime audio/x-adpcm-ms
-12-31 20:11:25.588 31122 31935 W AudioCapabilities: Unsupported mime audio/vnd.dts
-12-31 20:11:25.590 31122 31935 W AudioCapabilities: Unsupported mime audio/vnd.dts.hd
-12-31 20:11:25.590 31122 31935 W AudioCapabilities: Unsupported mime audio/vnd.dts.hd;profile=lbr
-12-31 20:11:25.592 31122 31935 W AudioCapabilities: Unsupported mime audio/mp4a-latm-hw
-12-31 20:11:25.593 31122 31935 W AudioCapabilities: Unsupported mime audio/mpeg-L1
-12-31 20:11:25.593 31122 31935 W AudioCapabilities: Unsupported mime audio/mpeg-L2
-12-31 20:11:25.593 31122 31935 W AudioCapabilities: Unsupported mime audio/vnd.rn-realaudio
-12-31 20:11:25.593 31122 31935 W AudioCapabilities: Unsupported mime audio/x-ms-wma
-12-31 20:11:25.594 31122 31935 W AudioCapabilities: Unsupported mime audio/x-ms-wmapro
-12-31 20:11:25.607 31122 31935 W VideoCapabilities: Unsupported mime video/flv
-12-31 20:11:25.626 31122 31935 W VideoCapabilities: Unsupported mime video/x-motion-jpeg
-12-31 20:11:25.627 31122 31935 W VideoCapabilities: Unrecognized profile/level 0/0 for video/mpeg2
-12-31 20:11:25.627 31122 31935 W VideoCapabilities: Unrecognized profile/level 0/2 for video/mpeg2
-12-31 20:11:25.627 31122 31935 W VideoCapabilities: Unrecognized profile/level 0/3 for video/mpeg2
-12-31 20:11:25.649 31122 31935 W VideoCapabilities: Unrecognized profile/level 1/32 for video/mp4v-es
-12-31 20:11:25.661 31122 31935 W VideoCapabilities: Unsupported mime video/VC1
-12-31 20:11:25.685 31122 31935 W VideoCapabilities: Unsupported mime video/x-ms-wmv
-12-31 20:11:27.584 31122 31904 E cr_AwSupervisedUserDel: Unable to determine if restricted content blocking is required. Exception: java.util.concurrent.TimeoutException
-12-31 20:11:37.455 31122 31910 W cr_media: Requires MODIFY_AUDIO_SETTINGS and RECORD_AUDIO. No audio device will be available for recording
-12-31 20:11:37.708 31122 31910 W cr_media: Requires MODIFY_AUDIO_SETTINGS and RECORD_AUDIO. No audio device will be available for recording
-12-31 20:11:37.767 31122 31910 W cr_media: Requires MODIFY_AUDIO_SETTINGS and RECORD_AUDIO. No audio device will be available for recording
-12-31 20:11:39.132 31122 31942 E vulkan  : couldn't find symbol 'HMI' in HAL library: undefined symbol: HMI
-12-31 20:11:40.370 31122 31910 W cr_media: Requires MODIFY_AUDIO_SETTINGS and RECORD_AUDIO. No audio device will be available for recording
-12-31 20:11:40.435 31122 31910 W cr_media: Requires MODIFY_AUDIO_SETTINGS and RECORD_AUDIO. No audio device will be available for recording
-12-31 20:11:40.512 31122 31910 W cr_media: Requires MODIFY_AUDIO_SETTINGS and RECORD_AUDIO. No audio device will be available for recording
-12-31 20:11:50.081 31122 31942 E chromium: [ERROR:gpu/command_buffer/service/raster_decoder.cc:1140]   RasterDecoderImpl: Context lost during MakeCurrent.
-12-31 20:11:59.438 31122 31133 I com.fnltv.app: Compiler allocated 7754KB to compile void com.fnltv.app.ui.BurraAppKt.BurraAppSystemDialogs(com.fnltv.app.ui.BurraUiState, com.fnltv.app.i18n.BurraStrings, coil.ImageLoader, com.fnltv.app.vpn.VpnUiState, com.fnltv.app.adblock.AdBlockState, com.fnltv.app.ai.AiUiState, com.fnltv.app.accounts.AccountsUiState, com.fnltv.app.data.GlobalUniverseUiState, com.fnltv.app.update.AppUpdateState, com.fnltv.app.data.RefreshScheduleState, com.fnltv.app.audio.AudioOutputUiState, java.lang.String, java.util.Set, java.util.Set, java.lang.String, com.fnltv.app.ai.SherpaPacksState, boolean, com.fnltv.app.ui.BurraViewModel, com.fnltv.app.ui.BurraDialogsState, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int, int, int, int)
-12-31 20:12:05.956 31122 31122 W IInputConnectionWrapper: getExtractedText on inactive InputConnection
-12-31 20:12:05.993 31122 31122 W IInputConnectionWrapper: getTextBeforeCursor on inactive InputConnection
-12-31 20:12:06.022 31122 31122 W IInputConnectionWrapper: getTextAfterCursor on inactive InputConnection
-12-31 20:12:06.051 31122 31122 W IInputConnectionWrapper: getSelectedText on inactive InputConnection
-12-31 20:12:06.636 31122 31122 W IInputConnectionWrapper: requestCursorAnchorInfo on inactive InputConnection
-12-31 20:12:06.775 31122 31122 W IInputConnectionWrapper: requestCursorAnchorInfo on inactive InputConnection
-12-31 20:12:06.836 31122 31122 W IInputConnectionWrapper: getExtractedText on inactive InputConnection
-12-31 20:12:06.872 31122 31122 W IInputConnectionWrapper: getTextBeforeCursor on inactive InputConnection
-12-31 20:12:06.906 31122 31122 W IInputConnectionWrapper: getTextAfterCursor on inactive InputConnection
-12-31 20:12:06.933 31122 31122 W IInputConnectionWrapper: getSelectedText on inactive InputConnection
-12-31 20:12:15.836 31122 31122 E chromium: [ERROR:android_webview/browser/aw_browser_terminator.cc:165] Renderer process (31883) crash detected (code -1).
-12-31 20:12:15.991 31122 31263 W TextToSpeech: getVoices failed: not bound to TTS engine
+12-31 20:17:54.085 31122 31122 W Choreographer: Frame time is 0.136318 ms in the future!  Check that graphics HAL is generating vsync timestamps using the correct timebase.
+12-31 20:18:02.418 31122 31122 W Choreographer: Frame time is 0.068992 ms in the future!  Check that graphics HAL is generating vsync timestamps using the correct timebase.
+12-31 20:18:03.617 31122 31122 W Choreographer: Frame time is 0.274616 ms in the future!  Check that graphics HAL is generating vsync timestamps using the correct timebase.
+12-31 20:18:04.164 31122 31122 W Choreographer: Frame time is 0.165405 ms in the future!  Check that graphics HAL is generating vsync timestamps using the correct timebase.
+12-31 20:18:05.418 31122 31122 W Choreographer: Frame time is 0.293101 ms in the future!  Check that graphics HAL is generating vsync timestamps using the correct timebase.
+12-31 20:18:05.919 31122 31122 W Choreographer: Frame time is 0.297447 ms in the future!  Check that graphics HAL is generating vsync timestamps using the correct timebase.
+12-31 20:18:21.499 31122 31122 W Choreographer: Frame time is 0.288518 ms in the future!  Check that graphics HAL is generating vsync timestamps using the correct timebase.
+12-31 20:18:23.247 31122 31122 W Choreographer: Frame time is 0.142069 ms in the future!  Check that graphics HAL is generating vsync timestamps using the correct timebase.
+12-31 20:18:40.415 31122 31122 W Choreographer: Frame time is 0.27336898 ms in the future!  Check that graphics HAL is generating vsync timestamps using the correct timebase.
+12-31 20:18:44.167 31122 31122 W Choreographer: Frame time is 0.128162 ms in the future!  Check that graphics HAL is generating vsync timestamps using the correct timebase.
+12-31 20:18:55.400 31122 32300 W Choreographer: Frame time is 0.258173 ms in the future!  Check that graphics HAL is generating vsync timestamps using the correct timebase.
+12-31 20:19:01.083 31122 32445 W Codec2Client: query -- param skipped: index = 1342179345.
+12-31 20:19:01.084 31122 32445 W Codec2Client: query -- param skipped: index = 2415921170.
+12-31 20:19:01.084 31122 32445 W Codec2Client: query -- param skipped: index = 1610614798.
+12-31 20:20:42.671 31122 31133 I com.fnltv.app: Compiler allocated 4110KB to compile void com.fnltv.app.ui.BurraAppKt$DiagnosticDumpDialog$9.invoke(androidx.compose.runtime.Composer, int)
