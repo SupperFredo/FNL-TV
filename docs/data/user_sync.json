@@ -1,6 +1,6 @@
 {
     "version": 2,
-    "updated_at": "2026-12-31T19:06:11Z",
+    "updated_at": "2026-12-31T19:10:55Z",
     "custom_channels": [],
     "channel_overrides": {},
     "custom_order": [],
@@ -3286,7 +3286,7 @@
             "device_name": "Hisense HiSmart 2K ATV4",
             "profile_name": "Principal",
             "device_type": "Android TV",
-            "last_seen_at": "2026-12-31T19:06:11Z",
+            "last_seen_at": "2026-12-31T19:10:55Z",
             "custom_channels": [],
             "channel_overrides": {},
             "custom_order": [
@@ -6399,6 +6399,17 @@
                 }
             ],
             "vstream_favorites": [
+                {
+                    "id": "vs_3224337848",
+                    "title": "Avengers Doomsday",
+                    "page_url": "https://flemmix.mobi/film-en-streaming/38110-avengers-doomsday.html",
+                    "poster_url": "https://flemmix.mobi/checkimg.php?urli=stream-vf-903c-4833-9255-45a3.jpg",
+                    "site_name": "WiFlix",
+                    "site_base_url": "https://flemmix.mobi/",
+                    "badge": "VF · HD",
+                    "year": "2026",
+                    "added_at": 1798744252395
+                },
                 {
                     "id": "vs_3939118825",
                     "title": "Ghost Soldier",
