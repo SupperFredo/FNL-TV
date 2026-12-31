@@ -1,9 +1,9 @@
 Device: Hisense HiSmart 2K ATV4 (Principal)
 === BURRATV DIAGNOSTIC DUMP ===
-Date: 2026-12-31 15:22:28
-App: FNL TV v5.9.4 Light (code=94) | Mode=Android TV
+Date: 2026-12-31 20:12:15
+App: FNL TV v5.9.9 Light (code=99) | Mode=Android TV
 Device: Hisense HiSmart 2K ATV4 | Android 11 (SDK 30)
-ABIs: armeabi-v7a, armeabi | CPUs=4 | RAM=285 Mo libres / 907 Mo total (lowMem=false)
+ABIs: armeabi-v7a, armeabi | CPUs=4 | RAM=379 Mo libres / 907 Mo total (lowMem=false)
 Sync Device: Hisense HiSmart 2K ATV4 | Profil=Principal | ID=dev_cbe112c79c | Mode=SELECTED
 
 --- ACTIVE PLAYER & TRANSLATION ---
@@ -22,52 +22,84 @@ Packs hors ligne (Sherpa-ONNX / Piper / Kokoro / Whisper / ML Kit) exclus pour u
 
 --- ANDROID TTS ENGINE ---
 Android TTS ready=true | hasHighQualityLocal=false | profile=auto | status=Voix prête (FR · Hybride Cloud/TV)
-Installed Android voices (top 12 of 473):
-  - en-us-x-tpf-local (loc=en_US, q=400, net=false)
-  - en-us-x-sfg-network (loc=en_US, q=400, net=true)
-  - en-us-x-sfg-local (loc=en_US, q=400, net=false)
-  - en-us-x-iob-local (loc=en_US, q=400, net=false)
-  - en-us-x-tpd-network (loc=en_US, q=400, net=true)
-  - en-us-x-tpc-network (loc=en_US, q=400, net=true)
-  - en-us-x-iob-network (loc=en_US, q=400, net=true)
-  - en-us-x-iol-network (loc=en_US, q=400, net=true)
-  - en-us-x-iom-network (loc=en_US, q=400, net=true)
-  - en-us-x-iom-local (loc=en_US, q=400, net=false)
-  - en-US-language (loc=en_US, q=400, net=false)
-  - en-us-x-tpd-local (loc=en_US, q=400, net=false)
+Installed Android voices (top 0 of 0):
 
 --- RECENT BURRATV EVENTS ---
-[15:11:23.415][STREAMTEST] Merged 85 fresh + persisted 14d -> 144 community channels
-[15:11:31.630][Freebox] Freebox Server Mini (r1) détectée · 521 chaînes (RTSP prioritaire sur TNT FR !)
-[15:12:25.255][vStream] Parse French-stream (https://fs2.site/index.php?newsid=15141975) htmlLen=81566
-[15:12:25.404][vStream] French-stream embeds=0 direct=0 []
-[15:12:25.774][vStream] Parse French-stream (Clone) (https://french-stream.net/index.php?newsid=15141975) htmlLen=81566
-[15:12:25.923][vStream] French-stream (Clone) embeds=0 direct=0 []
-[15:12:26.298][vStream] Parse WiFlix (https://flemmix.mobi/film-en-streaming/37858-ghost-soldier.html) htmlLen=171580
-[15:12:26.858][vStream] WiFlix embeds=0 direct=0 []
-[15:12:28.304][vStream] Parse Coflix (https://coflix.red/film/ghost-soldier/) htmlLen=320249
-[15:12:30.576][vStream] Parse Cpasmieux (https://www.cpasmieux.is/31604-ghost-soldier.html) htmlLen=20791
-[15:12:32.603][vStream] Coflix embeds=1 direct=1 [https://lecteurvideo.com/embed.php?id=94897]
-[15:12:33.668][vStream] Cpasmieux embeds=4 direct=2 [https://vidzy.org/embed-118bbc697205.html | https://uqload.vc/embed-j13bbd7cv576.html | https://trakx.lol/doodz/newPlayer.php?id=b72a814e-2ffc-4a32-8fd1-3654b | https://vidara.to/e/845anPcLBDZQt]
-[15:12:39.882][ProVod] Error (Ghost Soldier): ERROR_CODE_IO_BAD_HTTP_STATUS | forceHls=false stripOrigin=false
-[15:12:39.884][ProVod] Auto-retry without Origin header for Ghost Soldier
-[15:12:43.363][ProVod] Error (Ghost Soldier): ERROR_CODE_IO_BAD_HTTP_STATUS | forceHls=false stripOrigin=true
-[15:12:45.278][ProVod] FirstFrame OK (Ghost Soldier)  texture=true
-[15:12:45.313][ProVod] READY (Ghost Soldier) live=false dur=5378s seekable=true 1248×520 · AVC · MP4A-LATM
+[20:09:34.306][STREAMTEST] Merged 75 fresh + persisted 14d -> 176 community channels
+[20:09:42.411][Freebox] Freebox Server Mini (r1) détectée · 521 chaînes (RTSP prioritaire sur TNT FR !)
+[20:10:28.757][vStream] Discovered 10 real category URLs on French-stream: ACTION,ANIMATION,COMEDY,DOCS,HORROR,FANTASY,CRIME,SCIFI,THRILLER,SERIES
+[20:10:28.460][vStream] Discovered 3 real category URLs on Coflix: SERIES,ANIMATION,HORROR
+[20:10:28.889][vStream] Discovered 10 real category URLs on French-stream (Clone): ACTION,ANIMATION,COMEDY,DOCS,HORROR,FANTASY,CRIME,SCIFI,THRILLER,SERIES
+[20:10:32.109][vStream] Scraped French-stream cat=BOX_OFFICE p1 (https://fs2.site/box-office/) cards=4 new=4
+[20:10:32.162][vStream] Scraped French-stream (Clone) cat=BOX_OFFICE p1 (https://french-stream.net/box-office/) cards=4 new=4
+[20:10:32.245][vStream] Scraped Coflix cat=BOX_OFFICE p1 (https://coflix.red/films/?orden=date) cards=19 new=19
+[20:10:32.340][vStream] Discovered 11 real category URLs on WiFlix: SERIES,POPULAR,ACTION,SCIFI,COMEDY,FANTASY,HORROR,THRILLER,ANIMATION,DOCS,CRIME
+[20:10:33.265][vStream] Discovered 11 real category URLs on WiFlix: SERIES,POPULAR,ACTION,SCIFI,COMEDY,FANTASY,HORROR,THRILLER,ANIMATION,DOCS,CRIME
+[20:10:33.790][vStream] Discovered 0 real category URLs on WiFlix: 
+[20:10:34.693][vStream] Scraped WiFlix cat=BOX_OFFICE p1 (https://flemmix.mobi/box-office/) cards=20 new=20
+[20:10:49.325][vStream] Series episodes scraped for 'Avengers Doomsday' (https://flemmix.mobi/film-en-streaming/38110-avengers-doomsday.html): count=0
+[20:11:10.207][vStream] Parse WiFlix (https://flemmix.mobi/film-en-streaming/38110-avengers-doomsday.html) htmlLen=234200
+[20:11:14.852][vStream] WiFlix embeds=1 direct=1 [https://ok.ru/video/17058765933172]
+[20:11:17.925][vStream] Parse Coflix (https://coflix.red/film/avengers-doomsday/) htmlLen=320536
+[20:11:19.510][vStream] Parse French-stream (https://fs2.site/index.php?newsid=15141882) htmlLen=81608
+[20:11:19.526][vStream] Parse French-stream (Clone) (https://french-stream.net/index.php?newsid=15141882) htmlLen=81608
+[20:11:19.814][vStream] French-stream (Clone) embeds=0 direct=0 []
+[20:11:19.867][vStream] French-stream embeds=0 direct=0 []
+[20:11:21.602][vStream] Coflix embeds=1 direct=0 [https://lecteurvideo.com/embed.php?id=94813]
 
 --- NATIVE LOGCAT (SHERPA / ESPEAK / ERRORS) ---
-12-31 15:22:07.945 14525 15040 W Codec2Client: query -- param skipped: index = 1342179345.
-12-31 15:22:07.945 14525 15040 W Codec2Client: query -- param skipped: index = 2415921170.
-12-31 15:22:07.945 14525 15040 W Codec2Client: query -- param skipped: index = 1610614798.
-12-31 15:22:16.439 14525 14540 I com.fnltv.app: Compiler allocated 7723KB to compile void com.fnltv.app.ui.BurraAppKt.BurraAppSystemDialogs(com.fnltv.app.ui.BurraUiState, com.fnltv.app.i18n.BurraStrings, coil.ImageLoader, com.fnltv.app.vpn.VpnUiState, com.fnltv.app.adblock.AdBlockState, com.fnltv.app.ai.AiUiState, com.fnltv.app.accounts.AccountsUiState, com.fnltv.app.data.GlobalUniverseUiState, com.fnltv.app.update.AppUpdateState, com.fnltv.app.data.RefreshScheduleState, com.fnltv.app.audio.AudioOutputUiState, java.lang.String, java.util.Set, java.util.Set, java.lang.String, com.fnltv.app.ai.SherpaPacksState, boolean, com.fnltv.app.ui.BurraViewModel, com.fnltv.app.ui.BurraDialogsState, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int, int, int, int)
-12-31 15:22:20.945 14525 14525 W IInputConnectionWrapper: getTextBeforeCursor on inactive InputConnection
-12-31 15:22:20.967 14525 14525 W IInputConnectionWrapper: getTextAfterCursor on inactive InputConnection
-12-31 15:22:20.992 14525 14525 W IInputConnectionWrapper: getSelectedText on inactive InputConnection
-12-31 15:22:21.044 14525 14525 W IInputConnectionWrapper: getTextBeforeCursor on inactive InputConnection
-12-31 15:22:21.087 14525 14525 W IInputConnectionWrapper: getTextBeforeCursor on inactive InputConnection
-12-31 15:22:21.112 14525 14525 W IInputConnectionWrapper: getTextAfterCursor on inactive InputConnection
-12-31 15:22:21.131 14525 14525 W IInputConnectionWrapper: getSelectedText on inactive InputConnection
-12-31 15:22:21.150 14525 14525 W IInputConnectionWrapper: getTextBeforeCursor on inactive InputConnection
-12-31 15:22:21.636 14525 14525 W IInputConnectionWrapper: getTextBeforeCursor on inactive InputConnection
-12-31 15:22:21.640 14525 14525 W IInputConnectionWrapper: getTextBeforeCursor on inactive InputConnection
-12-31 15:22:28.636 14525 14540 I com.fnltv.app: Compiler allocated 4114KB to compile void com.fnltv.app.ui.BurraAppKt$DiagnosticDumpDialog$9.invoke(androidx.compose.runtime.Composer, int)
+12-31 20:09:42.731 31122 31133 I com.fnltv.app: Compiler allocated 5399KB to compile void com.fnltv.app.ui.BurraAppKt$HomeScreen$1$1.invoke(androidx.compose.runtime.Composer, int)
+12-31 20:10:28.343 31122 31122 W InputEventSender: Failed to send key event on channel 'ClientState{3b06f9a uid=10147 pid=31122 displayId=0} (server)'.  status=-32
+12-31 20:10:28.345 31122 31122 W InputMethodManager: Unable to send input event to IME: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME dropping: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_DPAD_DOWN, scanCode=108, metaState=0, flags=0x8, repeatCount=0, eventTime=217364105, downTime=217364105, deviceId=87, source=0x301, displayId=0 }
+12-31 20:10:31.405 31122 31122 W InputEventSender: Failed to send key event on channel 'ClientState{3b06f9a uid=10147 pid=31122 displayId=0} (server)'.  status=-32
+12-31 20:10:31.405 31122 31122 W InputMethodManager: Unable to send input event to IME: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME dropping: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_DPAD_DOWN, scanCode=108, metaState=0, flags=0x8, repeatCount=0, eventTime=217364146, downTime=217364105, deviceId=87, source=0x301, displayId=0 }
+12-31 20:10:31.493 31122 31122 W InputEventSender: Failed to send key event on channel 'ClientState{3b06f9a uid=10147 pid=31122 displayId=0} (server)'.  status=-32
+12-31 20:10:31.493 31122 31122 W InputMethodManager: Unable to send input event to IME: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME dropping: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_DPAD_LEFT, scanCode=105, metaState=0, flags=0x8, repeatCount=0, eventTime=217367140, downTime=217367140, deviceId=87, source=0x301, displayId=0 }
+12-31 20:10:51.292 31122 31133 I com.fnltv.app: Compiler allocated 4125KB to compile void com.fnltv.app.ui.BurraAppKt.BurraAppFnlDialogs(com.fnltv.app.ui.BurraUiState, com.fnltv.app.data.GlobalUniverseUiState, com.fnltv.app.data.CineUiState, com.fnltv.app.offline.OfflineUiState, boolean, coil.ImageLoader, com.fnltv.app.ui.BurraViewModel, com.fnltv.app.ui.BurraDialogsState, kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int, int)
+12-31 20:11:10.769 31122 31136 W System  : A resource failed to call release.
+12-31 20:11:24.609 31122 31122 W chromium: [WARNING:android_webview/browser/network_service/net_helpers.cc:143] HTTP Cache size is: 20971520
+12-31 20:11:24.881 31122 31910 W cr_media: getBluetoothAdapter() requires BLUETOOTH permission
+12-31 20:11:24.881 31122 31910 W cr_media: registerBluetoothIntentsIfNeeded: Requires BLUETOOTH permission
+12-31 20:11:24.914 31122 31942 E chromium: [ERROR:ui/gl/gl_surface_egl.cc:121] eglChooseConfig failed with error EGL_BAD_ATTRIBUTE
+12-31 20:11:24.976 31122 31942 E chromium: [ERROR:ui/gl/gl_surface_egl.cc:121] eglChooseConfig failed with error EGL_BAD_ATTRIBUTE
+12-31 20:11:25.587 31122 31935 W AudioCapabilities: Unsupported mime audio/x-adpcm-ima
+12-31 20:11:25.588 31122 31935 W AudioCapabilities: Unsupported mime audio/x-adpcm-ms
+12-31 20:11:25.588 31122 31935 W AudioCapabilities: Unsupported mime audio/vnd.dts
+12-31 20:11:25.590 31122 31935 W AudioCapabilities: Unsupported mime audio/vnd.dts.hd
+12-31 20:11:25.590 31122 31935 W AudioCapabilities: Unsupported mime audio/vnd.dts.hd;profile=lbr
+12-31 20:11:25.592 31122 31935 W AudioCapabilities: Unsupported mime audio/mp4a-latm-hw
+12-31 20:11:25.593 31122 31935 W AudioCapabilities: Unsupported mime audio/mpeg-L1
+12-31 20:11:25.593 31122 31935 W AudioCapabilities: Unsupported mime audio/mpeg-L2
+12-31 20:11:25.593 31122 31935 W AudioCapabilities: Unsupported mime audio/vnd.rn-realaudio
+12-31 20:11:25.593 31122 31935 W AudioCapabilities: Unsupported mime audio/x-ms-wma
+12-31 20:11:25.594 31122 31935 W AudioCapabilities: Unsupported mime audio/x-ms-wmapro
+12-31 20:11:25.607 31122 31935 W VideoCapabilities: Unsupported mime video/flv
+12-31 20:11:25.626 31122 31935 W VideoCapabilities: Unsupported mime video/x-motion-jpeg
+12-31 20:11:25.627 31122 31935 W VideoCapabilities: Unrecognized profile/level 0/0 for video/mpeg2
+12-31 20:11:25.627 31122 31935 W VideoCapabilities: Unrecognized profile/level 0/2 for video/mpeg2
+12-31 20:11:25.627 31122 31935 W VideoCapabilities: Unrecognized profile/level 0/3 for video/mpeg2
+12-31 20:11:25.649 31122 31935 W VideoCapabilities: Unrecognized profile/level 1/32 for video/mp4v-es
+12-31 20:11:25.661 31122 31935 W VideoCapabilities: Unsupported mime video/VC1
+12-31 20:11:25.685 31122 31935 W VideoCapabilities: Unsupported mime video/x-ms-wmv
+12-31 20:11:27.584 31122 31904 E cr_AwSupervisedUserDel: Unable to determine if restricted content blocking is required. Exception: java.util.concurrent.TimeoutException
+12-31 20:11:37.455 31122 31910 W cr_media: Requires MODIFY_AUDIO_SETTINGS and RECORD_AUDIO. No audio device will be available for recording
+12-31 20:11:37.708 31122 31910 W cr_media: Requires MODIFY_AUDIO_SETTINGS and RECORD_AUDIO. No audio device will be available for recording
+12-31 20:11:37.767 31122 31910 W cr_media: Requires MODIFY_AUDIO_SETTINGS and RECORD_AUDIO. No audio device will be available for recording
+12-31 20:11:39.132 31122 31942 E vulkan  : couldn't find symbol 'HMI' in HAL library: undefined symbol: HMI
+12-31 20:11:40.370 31122 31910 W cr_media: Requires MODIFY_AUDIO_SETTINGS and RECORD_AUDIO. No audio device will be available for recording
+12-31 20:11:40.435 31122 31910 W cr_media: Requires MODIFY_AUDIO_SETTINGS and RECORD_AUDIO. No audio device will be available for recording
+12-31 20:11:40.512 31122 31910 W cr_media: Requires MODIFY_AUDIO_SETTINGS and RECORD_AUDIO. No audio device will be available for recording
+12-31 20:11:50.081 31122 31942 E chromium: [ERROR:gpu/command_buffer/service/raster_decoder.cc:1140]   RasterDecoderImpl: Context lost during MakeCurrent.
+12-31 20:11:59.438 31122 31133 I com.fnltv.app: Compiler allocated 7754KB to compile void com.fnltv.app.ui.BurraAppKt.BurraAppSystemDialogs(com.fnltv.app.ui.BurraUiState, com.fnltv.app.i18n.BurraStrings, coil.ImageLoader, com.fnltv.app.vpn.VpnUiState, com.fnltv.app.adblock.AdBlockState, com.fnltv.app.ai.AiUiState, com.fnltv.app.accounts.AccountsUiState, com.fnltv.app.data.GlobalUniverseUiState, com.fnltv.app.update.AppUpdateState, com.fnltv.app.data.RefreshScheduleState, com.fnltv.app.audio.AudioOutputUiState, java.lang.String, java.util.Set, java.util.Set, java.lang.String, com.fnltv.app.ai.SherpaPacksState, boolean, com.fnltv.app.ui.BurraViewModel, com.fnltv.app.ui.BurraDialogsState, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int, int, int, int)
+12-31 20:12:05.956 31122 31122 W IInputConnectionWrapper: getExtractedText on inactive InputConnection
+12-31 20:12:05.993 31122 31122 W IInputConnectionWrapper: getTextBeforeCursor on inactive InputConnection
+12-31 20:12:06.022 31122 31122 W IInputConnectionWrapper: getTextAfterCursor on inactive InputConnection
+12-31 20:12:06.051 31122 31122 W IInputConnectionWrapper: getSelectedText on inactive InputConnection
+12-31 20:12:06.636 31122 31122 W IInputConnectionWrapper: requestCursorAnchorInfo on inactive InputConnection
+12-31 20:12:06.775 31122 31122 W IInputConnectionWrapper: requestCursorAnchorInfo on inactive InputConnection
+12-31 20:12:06.836 31122 31122 W IInputConnectionWrapper: getExtractedText on inactive InputConnection
+12-31 20:12:06.872 31122 31122 W IInputConnectionWrapper: getTextBeforeCursor on inactive InputConnection
+12-31 20:12:06.906 31122 31122 W IInputConnectionWrapper: getTextAfterCursor on inactive InputConnection
+12-31 20:12:06.933 31122 31122 W IInputConnectionWrapper: getSelectedText on inactive InputConnection
+12-31 20:12:15.836 31122 31122 E chromium: [ERROR:android_webview/browser/aw_browser_terminator.cc:165] Renderer process (31883) crash detected (code -1).
+12-31 20:12:15.991 31122 31263 W TextToSpeech: getVoices failed: not bound to TTS engine
