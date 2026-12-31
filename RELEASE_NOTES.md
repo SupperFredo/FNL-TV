@@ -1,10 +1,9 @@
-## FNL TV v{{VERSION}} — Transcodage Audio AC3/EAC3 → AAC Optionnel (Manuel, OFF par Défaut) pour Vrai Chromecast · FNL-TV Wi-Fi · vStream Parallèle Turbo
+## FNL TV v{{VERSION}} — Gestion Intelligente de l'Écran (Veille Normale sur Accueil, Pause &amp; Cast) · Cumul Complet v6.0.4
 
 ### Nouveautés v{{VERSION}}
-- **Transcodage Audio AC3 / E-AC3 / DTS → AAC en supplément pour le vrai Chromecast d'origine (`CastAudioTranscoder.kt`, `CastManager.kt`, `FnlLanCastDialogs.kt`) :**
-  - **Désactivé par défaut (0 CPU / 0 batterie)** et activable **manuellement** à la demande :
-    1. Dans la fenêtre **Diffuser sur la TV** (interrupteur **« Transcodage Audio AC3 → AAC (Optionnel) »** sous *Chromecast d'origine*),
-    2. Ou en **1 clic dans la télécommande Cast** (**« Activer Transcodage Audio AAC (Chromecast) »**) dès qu'un film Dolby/MKV sort sans son sur la TV.
-  - Utilise le moteur **LibVLC déjà intégré** (`0 Mo` ajouté à l'APK) : conserve la vidéo intacte (zéro ré-encodage vidéo) et convertit uniquement l'audio en **AAC stéréo 48 kHz 192 kbps** à la volée avec support du seek précis.
-- **Clarté vStream → pont IPTV (`KodiPluginEngine.kt`) :** journalise explicitement dans le diagnostic lorsqu'une fiche vStream bascule sur le pont IPTV de secours faute de lien direct vStream.
-- **Cumul complet v6.0.0–v6.0.2 :** choix Dual Diffusion TV (**FNL-TV Wi-Fi 100 % Son AC3/DTS/MKV** ou **Vrai Chromecast d'origine**), télécommande unifiée toujours accessible, vStream 2×–4× plus rapide (parallélisation, cache HTML 0 ms, zéro doublon `French-stream`) et déblocage anti-bot `data:text/html` Sniffer.
+- **Écran allumé uniquement pendant la lecture vidéo locale active (`MainActivity.kt`, `TripleEnginePlayer.kt`, `LibVlcRtspPlayer.kt`, `TvCursorWebBrowser.kt`, `YouTubeTvScreen.kt`, `BurraApp.kt`) :**
+  - Suppression du flag permanent `FLAG_KEEP_SCREEN_ON` dans `MainActivity.kt` : l'écran de ton téléphone et de ta TV s'éteint désormais normalement sur l'accueil, dans le Guide, dans Ciné/Replay, dans les réglages et dans la télécommande Cast.
+  - **Lecteurs natifs (`ProVodExoPlayer`, `HlsDashExoPlayer`, `LocalOfflinePlayer`, `LibVlcNativePlayer`, `NativeYouTubeLivePlayer`) :** `keepScreenOn` passe automatiquement à `false` dès que la vidéo est **en pause**, en erreur ou en **diffusion Cast** (Chromecast ou FNL-TV Wi-Fi), et reste `true` uniquement en lecture locale active.
+  - **Lecteurs Web &amp; BurraTube (`OfficialWebPlayer`, `TvCursorWebBrowser`, `YouTubeTvScreen`) :** pont léger `FnlScreenWake` qui détecte l'état réel des balises `<video>` — l'écran reste allumé pendant la vidéo et s'éteint normalement en pause ou en navigation dans les menus.
+  - **Direct TV en Cast :** la lecture locale se met automatiquement en pause lors d'un Cast Direct pour éviter le double flux et laisser l'écran du téléphone se mettre en veille.
+- **Cumul complet v6.0.0–v6.0.4 :** transcodage audio `AC3/EAC3 → AAC` manuel (désactivé par défaut) pour le vrai Chromecast d'origine, mode **FNL-TV Wi-Fi** (100 % son AC3/DTS natif), télécommande unifiée, `vStream` parallèle sans doublon et déblocage anti-bot Sniffer.
