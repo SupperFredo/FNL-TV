@@ -1,6 +1,6 @@
 {
     "version": 2,
-    "updated_at": "2026-12-31T06:18:47Z",
+    "updated_at": "2026-12-31T06:19:33Z",
     "custom_channels": [],
     "channel_overrides": {},
     "custom_order": [],
@@ -21,7 +21,7 @@
             "device_name": "Xiaomi 2308CPXD0C",
             "profile_name": "Principal",
             "device_type": "Mobile",
-            "last_seen_at": "2026-12-31T06:18:47Z",
+            "last_seen_at": "2026-12-31T06:19:33Z",
             "custom_channels": [],
             "channel_overrides": {},
             "custom_order": [
@@ -2796,6 +2796,22 @@
                 "extremadura_tv": "https://d2ymuyhevki1a1.cloudfront.net/wct-ddd2992e-86fc-4611-a491-7f392259e9ba/continuous/9be76611-d2cd-474d-bf19-ef702ba31b02/index.m3u8"
             },
             "watch_progress": [
+                {
+                    "id": "wp_2728698797",
+                    "title": "Spinned",
+                    "type": "movie",
+                    "stream_url": "https://s13-s501690.s1q2105.com/hls/lRGCNS3lUhGREOfmIRiTHnioeW6lEQih/master.m3u8?token=e732a08de2f6e8f9fa0a21a2eefac9bc-1798723733-2604%3Af440%3A3%3A1c%3A198%3A89%3A6940%3A7b46-9155913c34ee07a271bafe9c73990432acd18714b09eee274f596909b7fad8b7",
+                    "poster": "https://image.tmdb.org/t/p/w500/tJH9nIZJ2WBP9GavXqtgKvrBV0V.jpg",
+                    "source_name": "FNL TV VOD",
+                    "season": 0,
+                    "episode": 0,
+                    "position_ms": 2363595,
+                    "duration_ms": 8736291,
+                    "updated_at": 1798697971019,
+                    "imdb_id": "",
+                    "device_id": "dev_e99ef99c56",
+                    "device_name": "Xiaomi 2308CPXD0C"
+                },
                 {
                     "id": "wp_2128099754",
                     "title": "Jumanji Bienvenue dans notre Monde",
