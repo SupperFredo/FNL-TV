@@ -1,6 +1,6 @@
 {
     "version": 2,
-    "updated_at": "2026-12-31T14:22:07Z",
+    "updated_at": "2026-12-31T14:26:37Z",
     "custom_channels": [],
     "channel_overrides": {},
     "custom_order": [],
@@ -3248,7 +3248,7 @@
             "device_name": "Hisense HiSmart 2K ATV4",
             "profile_name": "Principal",
             "device_type": "Android TV",
-            "last_seen_at": "2026-12-31T14:22:07Z",
+            "last_seen_at": "2026-12-31T14:26:37Z",
             "custom_channels": [],
             "channel_overrides": {},
             "custom_order": [
@@ -6024,6 +6024,22 @@
             },
             "watch_progress": [
                 {
+                    "id": "wp_4257616119",
+                    "title": "Spider-Man Brand New Day",
+                    "type": "movie",
+                    "stream_url": "http://608608.biz/movie/zkGtfXdnHygpNzu/sVRy21bW5pDEdVk/1464838.mkv",
+                    "poster": "https://www.flemmix.mobi/checkimg.php?urli=stream-vf-e72b-a0db-14ba-4bf4.jpg",
+                    "source_name": "FNL TV VOD",
+                    "season": 0,
+                    "episode": 0,
+                    "position_ms": 781959,
+                    "duration_ms": 8700650,
+                    "updated_at": 1798727194828,
+                    "imdb_id": "",
+                    "device_id": "dev_cbe112c79c",
+                    "device_name": "Hisense HiSmart 2K ATV4"
+                },
+                {
                     "id": "wp_3801454483",
                     "title": "Ghost Soldier",
                     "type": "movie",
@@ -6083,22 +6099,6 @@
                     "position_ms": 16420,
                     "duration_ms": 5536253,
                     "updated_at": 1798653858517,
-                    "imdb_id": "",
-                    "device_id": "dev_cbe112c79c",
-                    "device_name": "Hisense HiSmart 2K ATV4"
-                },
-                {
-                    "id": "wp_4257616119",
-                    "title": "Spider-Man Brand New Day",
-                    "type": "movie",
-                    "stream_url": "http://608608.biz/movie/zkGtfXdnHygpNzu/sVRy21bW5pDEdVk/1464838.mkv",
-                    "poster": "https://www.flemmix.mobi/checkimg.php?urli=stream-vf-e72b-a0db-14ba-4bf4.jpg",
-                    "source_name": "FNL TV VOD",
-                    "season": 0,
-                    "episode": 0,
-                    "position_ms": 735590,
-                    "duration_ms": 8700650,
-                    "updated_at": 1798653214478,
                     "imdb_id": "",
                     "device_id": "dev_cbe112c79c",
                     "device_name": "Hisense HiSmart 2K ATV4"
