@@ -1,6 +1,6 @@
 {
     "version": 2,
-    "updated_at": "2026-12-31T20:40:15Z",
+    "updated_at": "2026-12-31T20:40:21Z",
     "custom_channels": [],
     "channel_overrides": {},
     "custom_order": [],
@@ -21,7 +21,7 @@
             "device_name": "Xiaomi 2308CPXD0C",
             "profile_name": "Principal",
             "device_type": "Mobile",
-            "last_seen_at": "2026-12-31T20:40:15Z",
+            "last_seen_at": "2026-12-31T20:40:21Z",
             "custom_channels": [],
             "channel_overrides": {},
             "custom_order": [
@@ -3150,6 +3150,17 @@
                 }
             ],
             "vstream_favorites": [
+                {
+                    "id": "vs_3224337848",
+                    "title": "Avengers Doomsday",
+                    "page_url": "https://flemmix.mobi/film-en-streaming/38110-avengers-doomsday.html",
+                    "poster_url": "https://www.flemmix.mobi/checkimg.php?urli=stream-vf-903c-4833-9255-45a3.jpg",
+                    "site_name": "WiFlix",
+                    "site_base_url": "https://www.flemmix.mobi/",
+                    "badge": "VF · HD",
+                    "year": "2026",
+                    "added_at": 1798749619629
+                },
                 {
                     "id": "vs_1391202378",
                     "title": "Digger",
