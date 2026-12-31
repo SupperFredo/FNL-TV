@@ -1,6 +1,6 @@
 {
     "version": 2,
-    "updated_at": "2026-12-30T18:04:21Z",
+    "updated_at": "2026-12-31T06:16:31Z",
     "custom_channels": [],
     "channel_overrides": {},
     "custom_order": [],
@@ -21,10 +21,11 @@
             "device_name": "Xiaomi 2308CPXD0C",
             "profile_name": "Principal",
             "device_type": "Mobile",
-            "last_seen_at": "2026-12-29T12:20:01Z",
+            "last_seen_at": "2026-12-31T06:16:31Z",
             "custom_channels": [],
             "channel_overrides": {},
             "custom_order": [
+                "tve_24h",
                 "xt_iptv_723579",
                 "sport_fr_canal_foot_1080p_4050216218",
                 "fr_canal",
@@ -33,7 +34,6 @@
                 "extremadura_tv",
                 "tv_galicia",
                 "andalucia_tv",
-                "tve_24h",
                 "telemadrid_int",
                 "aragon_tv_int",
                 "tv3_cat",
@@ -2786,13 +2786,48 @@
                 "rtp_2",
                 "extremadura_tv",
                 "tv_galicia",
-                "andalucia_tv"
+                "andalucia_tv",
+                "tve_24h",
+                "sport_nhl_antenaplay",
+                "foot_rts2_ch"
             ],
             "hidden_ids": [],
             "preferred_sources": {
                 "extremadura_tv": "https://d2ymuyhevki1a1.cloudfront.net/wct-ddd2992e-86fc-4611-a491-7f392259e9ba/continuous/9be76611-d2cd-474d-bf19-ef702ba31b02/index.m3u8"
             },
             "watch_progress": [
+                {
+                    "id": "wp_462553976",
+                    "title": "The Trust Une philanthropie royale",
+                    "type": "movie",
+                    "stream_url": "https://strm9.uqload.vc/hls2/03/06663/96k19lxb18e7_,l,n,h,.urlset/master.m3u8?t=Mlf-2Qzz05dQZMFOZd6_-qsul_aLA8fROwlPPo6usVk&s=1798653832&e=14400&v=6370953&i=82.66&sp=0&fr=96k19lxb18e7",
+                    "poster": "https://www.cpasmieux.is/poster/the-trust-une-philanthropie-royale.jpg",
+                    "source_name": "FNL TV VOD",
+                    "season": 0,
+                    "episode": 0,
+                    "position_ms": 16420,
+                    "duration_ms": 5536253,
+                    "updated_at": 1798653858517,
+                    "imdb_id": "",
+                    "device_id": "dev_cbe112c79c",
+                    "device_name": "Hisense HiSmart 2K ATV4"
+                },
+                {
+                    "id": "wp_4257616119",
+                    "title": "Spider-Man Brand New Day",
+                    "type": "movie",
+                    "stream_url": "http://608608.biz/movie/zkGtfXdnHygpNzu/sVRy21bW5pDEdVk/1464838.mkv",
+                    "poster": "https://www.flemmix.mobi/checkimg.php?urli=stream-vf-e72b-a0db-14ba-4bf4.jpg",
+                    "source_name": "FNL TV VOD",
+                    "season": 0,
+                    "episode": 0,
+                    "position_ms": 735590,
+                    "duration_ms": 8700650,
+                    "updated_at": 1798653214478,
+                    "imdb_id": "",
+                    "device_id": "dev_cbe112c79c",
+                    "device_name": "Hisense HiSmart 2K ATV4"
+                },
                 {
                     "id": "wp_691492343",
                     "title": "L inconnue",
@@ -2808,22 +2843,6 @@
                     "imdb_id": "",
                     "device_id": "dev_e99ef99c56",
                     "device_name": "Xiaomi 2308CPXD0C"
-                },
-                {
-                    "id": "wp_4257616119",
-                    "title": "Spider-Man Brand New Day",
-                    "type": "movie",
-                    "stream_url": "http://608608.biz/movie/zkGtfXdnHygpNzu/sVRy21bW5pDEdVk/1464838.mkv",
-                    "poster": "https://www.flemmix.mobi/checkimg.php?urli=stream-vf-e72b-a0db-14ba-4bf4.jpg",
-                    "source_name": "FNL TV VOD",
-                    "season": 0,
-                    "episode": 0,
-                    "position_ms": 679240,
-                    "duration_ms": 8700650,
-                    "updated_at": 1798433789847,
-                    "imdb_id": "",
-                    "device_id": "",
-                    "device_name": ""
                 },
                 {
                     "id": "wp_2128099754",
@@ -3086,7 +3105,7 @@
                     "title": "Maroc Les femmes de la vallée des roses",
                     "type": "movie",
                     "stream_url": "http://608608.biz/movie/zkGtfXdnHygpNzu/sVRy21bW5pDEdVk/1490606.mkv",
-                    "poster": "",
+                    "poster": "https://image.tmdb.org/t/p/w600_and_h900_bestv2/u0iQHzFyWxh2eL4tCysuPmr9H67.jpg",
                     "source_name": "FNL TV VOD",
                     "season": 0,
                     "episode": 0,
