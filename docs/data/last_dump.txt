@@ -1,19 +1,19 @@
 Device: Hisense HiSmart 2K ATV4 (Principal)
 === BURRATV DIAGNOSTIC DUMP ===
-Date: 2026-12-31 20:20:42
-App: FNL TV v5.9.9 Light (code=99) | Mode=Android TV
+Date: 2027-01-01 09:29:33
+App: FNL TV v6.0.8 Light (code=108) | Mode=Android TV
 Device: Hisense HiSmart 2K ATV4 | Android 11 (SDK 30)
-ABIs: armeabi-v7a, armeabi | CPUs=4 | RAM=350 Mo libres / 907 Mo total (lowMem=false)
+ABIs: armeabi-v7a, armeabi | CPUs=4 | RAM=328 Mo libres / 907 Mo total (lowMem=false)
 Sync Device: Hisense HiSmart 2K ATV4 | Profil=Principal | ID=dev_cbe112c79c | Mode=SELECTED
 
 --- ACTIVE PLAYER & TRANSLATION ---
 Active channel: none (id=-, country=-, region=-)
-Source: - (-) | Video= | Audio=
+Source: HLS #1 (HLS_DASH) | Video= | Audio=
 TranslationMode=auto | Target=fr | ChunkSec=3 | ChunksSent=0
 VoiceDubbing=true | Profile=auto | Rate=1.05 | DuckVol=0.2
 SubtitlesEnabled=false | ShowTranslatedSubs=false | AutoTranslate=true
 GeminiKeyPresent=false | SelectedModel=auto | ActiveModel= | Anti429=true ()
-LiveStatus: 
+LiveStatus: Mode gratuit CC actif (sans compte) · Audio 48 kHz Stéréo prêt (clé Gemini ou ASR hors ligne)
 GeminiLive: connected=false | active=false | sentFrames=0 | receivedTurns=0 | status=
 ML Kit Offline Packs: (aucun)
 
@@ -37,78 +37,30 @@ Installed Android voices (top 12 of 473):
   - en-us-x-tpd-local (loc=en_US, q=400, net=false)
 
 --- RECENT BURRATV EVENTS ---
-[20:09:34.306][STREAMTEST] Merged 75 fresh + persisted 14d -> 176 community channels
-[20:09:42.411][Freebox] Freebox Server Mini (r1) détectée · 521 chaînes (RTSP prioritaire sur TNT FR !)
-[20:10:28.757][vStream] Discovered 10 real category URLs on French-stream: ACTION,ANIMATION,COMEDY,DOCS,HORROR,FANTASY,CRIME,SCIFI,THRILLER,SERIES
-[20:10:28.460][vStream] Discovered 3 real category URLs on Coflix: SERIES,ANIMATION,HORROR
-[20:10:28.889][vStream] Discovered 10 real category URLs on French-stream (Clone): ACTION,ANIMATION,COMEDY,DOCS,HORROR,FANTASY,CRIME,SCIFI,THRILLER,SERIES
-[20:10:32.109][vStream] Scraped French-stream cat=BOX_OFFICE p1 (https://fs2.site/box-office/) cards=4 new=4
-[20:10:32.162][vStream] Scraped French-stream (Clone) cat=BOX_OFFICE p1 (https://french-stream.net/box-office/) cards=4 new=4
-[20:10:32.245][vStream] Scraped Coflix cat=BOX_OFFICE p1 (https://coflix.red/films/?orden=date) cards=19 new=19
-[20:10:32.340][vStream] Discovered 11 real category URLs on WiFlix: SERIES,POPULAR,ACTION,SCIFI,COMEDY,FANTASY,HORROR,THRILLER,ANIMATION,DOCS,CRIME
-[20:10:33.265][vStream] Discovered 11 real category URLs on WiFlix: SERIES,POPULAR,ACTION,SCIFI,COMEDY,FANTASY,HORROR,THRILLER,ANIMATION,DOCS,CRIME
-[20:10:33.790][vStream] Discovered 0 real category URLs on WiFlix: 
-[20:10:34.693][vStream] Scraped WiFlix cat=BOX_OFFICE p1 (https://flemmix.mobi/box-office/) cards=20 new=20
-[20:10:49.325][vStream] Series episodes scraped for 'Avengers Doomsday' (https://flemmix.mobi/film-en-streaming/38110-avengers-doomsday.html): count=0
-[20:11:10.207][vStream] Parse WiFlix (https://flemmix.mobi/film-en-streaming/38110-avengers-doomsday.html) htmlLen=234200
-[20:11:14.852][vStream] WiFlix embeds=1 direct=1 [https://ok.ru/video/17058765933172]
-[20:11:17.925][vStream] Parse Coflix (https://coflix.red/film/avengers-doomsday/) htmlLen=320536
-[20:11:19.510][vStream] Parse French-stream (https://fs2.site/index.php?newsid=15141882) htmlLen=81608
-[20:11:19.526][vStream] Parse French-stream (Clone) (https://french-stream.net/index.php?newsid=15141882) htmlLen=81608
-[20:11:19.814][vStream] French-stream (Clone) embeds=0 direct=0 []
-[20:11:19.867][vStream] French-stream embeds=0 direct=0 []
-[20:11:21.602][vStream] Coflix embeds=1 direct=0 [https://lecteurvideo.com/embed.php?id=94813]
-[20:12:38.821][vStream] Series episodes scraped for 'Jumanji Bienvenue dans notre Monde' (https://flemmix.mobi/film-en-streaming/37836-jumanji-bienvenue-dans-notre-monde.html): count=0
-[20:12:54.445][vStream] Parse WiFlix (https://flemmix.mobi/film-en-streaming/37836-jumanji-bienvenue-dans-notre-monde.html) htmlLen=173346
-[20:12:55.118][vStream] WiFlix embeds=0 direct=0 []
-[20:12:56.800][vStream] Parse Coflix (https://coflix.red/film/jumanji-bienvenue-dans-notre-monde/) htmlLen=323088
-[20:12:58.186][vStream] Parse French-stream (https://fs2.site/index.php?newsid=15141966) htmlLen=81923
-[20:12:58.238][vStream] Parse French-stream (Clone) (https://french-stream.net/index.php?newsid=15141966) htmlLen=81923
-[20:12:58.497][vStream] French-stream embeds=0 direct=0 []
-[20:12:58.577][vStream] French-stream (Clone) embeds=0 direct=0 []
-[20:12:59.642][vStream] Coflix embeds=1 direct=0 [https://lecteurvideo.com/embed.php?id=94952]
-[20:13:50.090][Security] Blocked headless nav: data:text/html;charset=utf8,%3Chtml%3E%3Chead%3E%3Cscript%3Efunction%20success(d
-[20:13:50.104][Security] Blocked headless nav: data:text/html;charset=utf8,%3Chtml%3E%3Chead%3E%3Cscript%3Efunction%20success(d
-[20:13:56.076][ProVod] FirstFrame OK (Jumanji Bienvenue dans notre Monde)  texture=false
-[20:13:56.114][ProVod] READY (Jumanji Bienvenue dans notre Monde) live=false dur=7231s seekable=true 1280×720 · AVC · MP4A-LATM
-[20:14:49.525][vStream] Series episodes scraped for 'Mon beau-père ma belle-fille et moi' (https://flemmix.mobi/film-en-streaming/37711-mon-beau-pere-ma-belle-fille-et-moi.html): count=0
-[20:14:53.450][vStream] Parse WiFlix (https://flemmix.mobi/film-en-streaming/37711-mon-beau-pere-ma-belle-fille-et-moi.html) htmlLen=155590
-[20:14:53.890][vStream] WiFlix embeds=0 direct=0 []
-[20:14:54.257][vStream] Parse French-stream (https://fs2.site/index.php?newsid=15141757) htmlLen=101281
-[20:14:54.435][vStream] French-stream embeds=0 direct=0 []
-[20:14:54.772][vStream] Parse French-stream (Clone) (https://french-stream.net/index.php?newsid=15141757) htmlLen=101281
-[20:14:54.981][vStream] French-stream (Clone) embeds=0 direct=0 []
-[20:14:56.794][vStream] Parse French-stream (Clone) (https://french-stream.net/index.php?newsid=15141757) htmlLen=101281
-[20:14:56.871][vStream] Parse French-stream (https://fs2.site/index.php?newsid=15141757) htmlLen=101281
-[20:14:56.997][vStream] French-stream (Clone) embeds=0 direct=0 []
-[20:14:57.076][vStream] French-stream embeds=0 direct=0 []
-[20:14:57.105][vStream] Parse Coflix (https://coflix.red/film/mon-beau-pere-ma-belle-fille-et-moi/) htmlLen=323367
-[20:14:59.388][vStream] Coflix embeds=1 direct=0 [https://lecteurvideo.com/embed.php?id=94683]
-[20:15:01.758][vStream] Parse Coflix (https://coflix.red/film/the-most-beautiful-girl-in-the-world/) htmlLen=323761
-[20:15:03.790][vStream] Coflix embeds=1 direct=0 [https://lecteurvideo.com/embed.php?id=65604]
-[20:16:02.186][ProVod] FirstFrame OK (Mon beau-père ma belle-fille et moi)  texture=false
-[20:16:02.292][ProVod] READY (Mon beau-père ma belle-fille et moi) live=false dur=6335s seekable=true 1728×720 · AVC · MP4A-LATM
-[20:19:28.499][vStream] Directs TV vStream vérifiés chargés: 134 chaînes (avec logos HD)
-[20:19:53.145][vStream] Discovered 9 real category URLs on Cpasmieux: SERIES,ACTION,COMEDY,HORROR,DOCS,FANTASY,ANIMATION,CRIME,THRILLER
-[20:19:55.711][CatchUp] vStream TV & Replays scraped: 60 items
-[20:20:04.274][vStream] Scraped Coflix cat=POPULAR p1 (https://coflix.red/films/?orden=views) cards=19 new=19
-[20:20:04.339][vStream] Scraped French-stream cat=POPULAR p1 (https://fs2.site/films-en-streaming/) cards=4 new=4
-[20:20:04.393][vStream] Scraped French-stream (Clone) cat=POPULAR p1 (https://french-stream.net/films-en-streaming/) cards=4 new=4
-[20:20:04.511][vStream] Scraped WiFlix cat=POPULAR p1 (https://flemmix.mobi/film-en-streaming/) cards=20 new=20
+[09:28:13.401][FnlLanCast] Receiver started (Hisense HiSmart 2K ATV4 @ 192.168.100.165:48792, isTv=true)
+[09:28:23.272][STREAMTEST] Merged 44 fresh + persisted 14d -> 260 community channels
+[09:28:30.000][Freebox] Freebox Server Mini (r1) détectée · 521 chaînes (RTSP prioritaire sur TNT FR !)
+[09:28:49.318][EXO_AUDIO] audio/mp4a-latm -1ch -1Hz sel=true sup=true
+[09:28:50.859][AUDIO_TAP] onConfigure sr=48000 ch=2 enc=2 ok=true
 
 --- NATIVE LOGCAT (SHERPA / ESPEAK / ERRORS) ---
-12-31 20:17:54.085 31122 31122 W Choreographer: Frame time is 0.136318 ms in the future!  Check that graphics HAL is generating vsync timestamps using the correct timebase.
-12-31 20:18:02.418 31122 31122 W Choreographer: Frame time is 0.068992 ms in the future!  Check that graphics HAL is generating vsync timestamps using the correct timebase.
-12-31 20:18:03.617 31122 31122 W Choreographer: Frame time is 0.274616 ms in the future!  Check that graphics HAL is generating vsync timestamps using the correct timebase.
-12-31 20:18:04.164 31122 31122 W Choreographer: Frame time is 0.165405 ms in the future!  Check that graphics HAL is generating vsync timestamps using the correct timebase.
-12-31 20:18:05.418 31122 31122 W Choreographer: Frame time is 0.293101 ms in the future!  Check that graphics HAL is generating vsync timestamps using the correct timebase.
-12-31 20:18:05.919 31122 31122 W Choreographer: Frame time is 0.297447 ms in the future!  Check that graphics HAL is generating vsync timestamps using the correct timebase.
-12-31 20:18:21.499 31122 31122 W Choreographer: Frame time is 0.288518 ms in the future!  Check that graphics HAL is generating vsync timestamps using the correct timebase.
-12-31 20:18:23.247 31122 31122 W Choreographer: Frame time is 0.142069 ms in the future!  Check that graphics HAL is generating vsync timestamps using the correct timebase.
-12-31 20:18:40.415 31122 31122 W Choreographer: Frame time is 0.27336898 ms in the future!  Check that graphics HAL is generating vsync timestamps using the correct timebase.
-12-31 20:18:44.167 31122 31122 W Choreographer: Frame time is 0.128162 ms in the future!  Check that graphics HAL is generating vsync timestamps using the correct timebase.
-12-31 20:18:55.400 31122 32300 W Choreographer: Frame time is 0.258173 ms in the future!  Check that graphics HAL is generating vsync timestamps using the correct timebase.
-12-31 20:19:01.083 31122 32445 W Codec2Client: query -- param skipped: index = 1342179345.
-12-31 20:19:01.084 31122 32445 W Codec2Client: query -- param skipped: index = 2415921170.
-12-31 20:19:01.084 31122 32445 W Codec2Client: query -- param skipped: index = 1610614798.
-12-31 20:20:42.671 31122 31133 I com.fnltv.app: Compiler allocated 4110KB to compile void com.fnltv.app.ui.BurraAppKt$DiagnosticDumpDialog$9.invoke(androidx.compose.runtime.Composer, int)
+01-01 09:28:50.772 26431 26624 E FMQ     : grantorIdx must be less than 3
+01-01 09:28:50.773 26431 26624 E FMQ     : grantorIdx must be less than 3
+01-01 09:28:50.786 26431 26624 E ion     : ioctl c0044901 failed with code -1: Invalid argument
+01-01 09:28:50.798 26431 26624 E FMQ     : grantorIdx must be less than 3
+01-01 09:28:50.821 26431 26615 E FMQ     : grantorIdx must be less than 3
+01-01 09:29:15.116 26431 26624 W Codec2Client: query -- param skipped: index = 1342179345.
+01-01 09:29:15.116 26431 26624 W Codec2Client: query -- param skipped: index = 2415921170.
+01-01 09:29:15.117 26431 26624 W Codec2Client: query -- param skipped: index = 1610614798.
+01-01 09:29:20.152 26431 26442 I com.fnltv.app: Compiler allocated 7723KB to compile void com.fnltv.app.ui.BurraAppKt.BurraAppSystemDialogs(com.fnltv.app.ui.BurraUiState, com.fnltv.app.i18n.BurraStrings, coil.ImageLoader, com.fnltv.app.vpn.VpnUiState, com.fnltv.app.adblock.AdBlockState, com.fnltv.app.ai.AiUiState, com.fnltv.app.accounts.AccountsUiState, com.fnltv.app.data.GlobalUniverseUiState, com.fnltv.app.update.AppUpdateState, com.fnltv.app.data.RefreshScheduleState, com.fnltv.app.audio.AudioOutputUiState, java.lang.String, java.util.Set, java.util.Set, java.lang.String, com.fnltv.app.ai.SherpaPacksState, boolean, com.fnltv.app.ui.BurraViewModel, com.fnltv.app.ui.BurraDialogsState, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int, int, int, int)
+01-01 09:29:24.998 26431 26431 W IInputConnectionWrapper: getTextBeforeCursor on inactive InputConnection
+01-01 09:29:25.036 26431 26431 W IInputConnectionWrapper: getTextAfterCursor on inactive InputConnection
+01-01 09:29:25.067 26431 26431 W IInputConnectionWrapper: getSelectedText on inactive InputConnection
+01-01 09:29:25.117 26431 26431 W IInputConnectionWrapper: getTextBeforeCursor on inactive InputConnection
+01-01 09:29:25.165 26431 26431 W IInputConnectionWrapper: getTextBeforeCursor on inactive InputConnection
+01-01 09:29:25.181 26431 26431 W IInputConnectionWrapper: getTextAfterCursor on inactive InputConnection
+01-01 09:29:25.202 26431 26431 W IInputConnectionWrapper: getSelectedText on inactive InputConnection
+01-01 09:29:25.208 26431 26431 W IInputConnectionWrapper: getTextBeforeCursor on inactive InputConnection
+01-01 09:29:25.476 26431 26431 W IInputConnectionWrapper: getTextBeforeCursor on inactive InputConnection
+01-01 09:29:25.479 26431 26431 W IInputConnectionWrapper: getTextBeforeCursor on inactive InputConnection
+01-01 09:29:25.494 26431 26431 W IInputConnectionWrapper: requestCursorAnchorInfo on inactive InputConnection
