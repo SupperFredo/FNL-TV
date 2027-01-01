@@ -1,6 +1,6 @@
 {
     "version": 2,
-    "updated_at": "2027-01-01T13:14:17Z",
+    "updated_at": "2027-01-01T13:14:38Z",
     "custom_channels": [],
     "channel_overrides": {},
     "custom_order": [],
@@ -3329,7 +3329,7 @@
             "device_name": "Hisense HiSmart 2K ATV4",
             "profile_name": "Principal",
             "device_type": "Android TV",
-            "last_seen_at": "2027-01-01T13:14:17Z",
+            "last_seen_at": "2027-01-01T13:14:38Z",
             "custom_channels": [],
             "channel_overrides": {},
             "custom_order": [
@@ -6111,6 +6111,22 @@
                 "extremadura_tv": "https://d2ymuyhevki1a1.cloudfront.net/wct-ddd2992e-86fc-4611-a491-7f392259e9ba/continuous/9be76611-d2cd-474d-bf19-ef702ba31b02/index.m3u8"
             },
             "watch_progress": [
+                {
+                    "id": "wp_3845751277",
+                    "title": "SIC / TVI Sport",
+                    "type": "movie",
+                    "stream_url": "https://d1zx6l1dn8vaj5.cloudfront.net/out/v1/5e99aa024db04f4a877d37ad9512ef24/index.mpd",
+                    "poster": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/portugal/sic-pt.png",
+                    "source_name": "FNL TV VOD",
+                    "season": 0,
+                    "episode": 0,
+                    "position_ms": 30742,
+                    "duration_ms": 60000,
+                    "updated_at": 1798809274414,
+                    "imdb_id": "",
+                    "device_id": "dev_cbe112c79c",
+                    "device_name": "Hisense HiSmart 2K ATV4"
+                },
                 {
                     "id": "wp_102506906",
                     "title": "TVI",
