@@ -1,6 +1,6 @@
 {
     "version": 2,
-    "updated_at": "2027-01-01T00:27:32Z",
+    "updated_at": "2027-01-01T00:28:03Z",
     "custom_channels": [],
     "channel_overrides": {},
     "custom_order": [],
@@ -3308,10 +3308,11 @@
             "device_name": "Hisense HiSmart 2K ATV4",
             "profile_name": "Principal",
             "device_type": "Android TV",
-            "last_seen_at": "2027-01-01T00:27:32Z",
+            "last_seen_at": "2027-01-01T00:28:03Z",
             "custom_channels": [],
             "channel_overrides": {},
             "custom_order": [
+                "foot_canal_foot",
                 "foot_canal_yt",
                 "sport_inter_tv_italy",
                 "tve_24h",
@@ -6066,6 +6067,7 @@
                 "sport__alerte_cobra_1330285925"
             ],
             "favorites": [
+                "foot_canal_foot",
                 "foot_canal_yt",
                 "sport_inter_tv_italy",
                 "tve_24h",
@@ -6586,8 +6588,8 @@
                     "added_at": 1798546729208
                 }
             ],
-            "last_channel_id": "foot_canal_yt",
-            "last_channel_name": "Canal+ Sport & Foot"
+            "last_channel_id": "foot_canal_foot",
+            "last_channel_name": "Canal+ Foot"
         }
     }
 }
