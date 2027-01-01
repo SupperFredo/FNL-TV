@@ -1,9 +1,11 @@
-## FNL TV v{{VERSION}} — Gestion Intelligente de l'Écran (Veille Normale sur Accueil, Pause &amp; Cast) · Cumul Complet v6.0.4
+## FNL TV v{{VERSION}} — Mini-Étiquettes « Déjà vu ✓ » &amp; « En cours · XX% » (IPTV · vStream · Séries/Épisodes · Hors Ligne · Local) · Synchro Appareils Liés &amp; Autonomie Non Liés
 
 ### Nouveautés v{{VERSION}}
-- **Écran allumé uniquement pendant la lecture vidéo locale active (`MainActivity.kt`, `TripleEnginePlayer.kt`, `LibVlcRtspPlayer.kt`, `TvCursorWebBrowser.kt`, `YouTubeTvScreen.kt`, `BurraApp.kt`) :**
-  - Suppression du flag permanent `FLAG_KEEP_SCREEN_ON` dans `MainActivity.kt` : l'écran de ton téléphone et de ta TV s'éteint désormais normalement sur l'accueil, dans le Guide, dans Ciné/Replay, dans les réglages et dans la télécommande Cast.
-  - **Lecteurs natifs (`ProVodExoPlayer`, `HlsDashExoPlayer`, `LocalOfflinePlayer`, `LibVlcNativePlayer`, `NativeYouTubeLivePlayer`) :** `keepScreenOn` passe automatiquement à `false` dès que la vidéo est **en pause**, en erreur ou en **diffusion Cast** (Chromecast ou FNL-TV Wi-Fi), et reste `true` uniquement en lecture locale active.
-  - **Lecteurs Web &amp; BurraTube (`OfficialWebPlayer`, `TvCursorWebBrowser`, `YouTubeTvScreen`) :** pont léger `FnlScreenWake` qui détecte l'état réel des balises `<video>` — l'écran reste allumé pendant la vidéo et s'éteint normalement en pause ou en navigation dans les menus.
-  - **Direct TV en Cast :** la lecture locale se met automatiquement en pause lors d'un Cast Direct pour éviter le double flux et laisser l'écran du téléphone se mettre en veille.
-- **Cumul complet v6.0.0–v6.0.4 :** transcodage audio `AC3/EAC3 → AAC` manuel (désactivé par défaut) pour le vrai Chromecast d'origine, mode **FNL-TV Wi-Fi** (100 % son AC3/DTS natif), télécommande unifiée, `vStream` parallèle sans doublon et déblocage anti-bot Sniffer.
+- **Mini-étiquettes unifiées sur toutes les affiches &amp; épisodes (`WatchStatusHelper.kt`, `CineSeriesScreen.kt`, `BurraApp.kt`) :**
+  - **`Déjà vu ✓` (pastille verte)** : s'affiche automatiquement dès **90 %** de visionnage (ou via le bouton manuel **Marquer vu / Déjà vu**) sur les affiches **IPTV**, **vStream**, **Ma Liste**, **Hors ligne** et **Locaux**.
+  - **`En cours · XX%` (pastille ambre + fine barre rouge)** : indique immédiatement l'avancement d'un film ou le dernier épisode en cours d'une série (ex. **`S01E04 · 42%`**), ainsi que le compteur d'épisodes vus (**`3 vus`**).
+  - **Clé unifiée multi-sources :** un film ou épisode commencé ou fini dans **vStream** affiche aussi son statut dans **Films IPTV** / **Séries IPTV** / **Hors ligne** / **Local** (et inversement), avec index mémoire O(1) **0 lag** sur 73 000+ films sur TV 907 Mo.
+  - **Contrôle manuel sur fiches &amp; épisodes :** bouton **Marquer vu / Déjà vu ✓** sur les fiches Ciné/IPTV, vStream et Hors ligne, coche 1-clic sur chaque épisode, et filtre **« Masquer déjà vus »** dans *Filtres Pro*.
+- **Fonctionnement garanti entre appareils liés ET non liés (`ChannelModels.kt`, `GitHubSyncManager.kt`, `BurraViewModel.kt`) :**
+  - **Appareils liés (`SELECTED` / `PROFILE` / `ALL` + synchro progression active) :** fusion intelligente *Last-Write-Wins* par horodatage signé (`+ts` = vu, `-ts` = marqué non vu) : marquer ou démarquer un film sur le téléphone se répercute fidèlement sur la TV sans jamais ressusciter un ancien statut ni laisser de doublon dans *Reprendre*.
+  - **Appareils non liés (`LOCAL`, sans token GitHub ou synchro progression désactivée) :** sauvegarde locale immédiate dans `user_sync_local.json` (jamais écrasée par un `pullFromGitHub()` distant) et incluse automatiquement dans les sauvegardes `.zip` locales.
