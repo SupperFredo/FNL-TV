@@ -1,6 +1,6 @@
 {
     "version": 2,
-    "updated_at": "2027-01-01T00:16:06Z",
+    "updated_at": "2027-01-01T00:24:17Z",
     "custom_channels": [],
     "channel_overrides": {},
     "custom_order": [],
@@ -3308,10 +3308,11 @@
             "device_name": "Hisense HiSmart 2K ATV4",
             "profile_name": "Principal",
             "device_type": "Android TV",
-            "last_seen_at": "2027-01-01T00:16:06Z",
+            "last_seen_at": "2027-01-01T00:24:17Z",
             "custom_channels": [],
             "channel_overrides": {},
             "custom_order": [
+                "sport_inter_tv_italy",
                 "tve_24h",
                 "xt_iptv_723579",
                 "sport_fr_canal_foot_1080p_4050216218",
@@ -4872,7 +4873,6 @@
                 "sport_htv_sports",
                 "sport_infosport",
                 "sport_inter_24_7",
-                "sport_inter_tv_italy",
                 "sport_introuble",
                 "sport_irib_3",
                 "sport_itv_deportes",
@@ -6066,6 +6066,7 @@
                 "sport__alerte_cobra_1330285925"
             ],
             "favorites": [
+                "sport_inter_tv_italy",
                 "tve_24h",
                 "sport_nhl_antenaplay",
                 "sport_nhl_network",
@@ -6584,8 +6585,8 @@
                     "added_at": 1798546729208
                 }
             ],
-            "last_channel_id": "",
-            "last_channel_name": ""
+            "last_channel_id": "sport_inter_tv_italy",
+            "last_channel_name": "Inter TV"
         }
     }
 }
