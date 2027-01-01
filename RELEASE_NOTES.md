@@ -1,11 +1,10 @@
-## FNL TV v{{VERSION}} — Mini-Étiquettes « Déjà vu ✓ » &amp; « En cours · XX% » (IPTV · vStream · Séries/Épisodes · Hors Ligne · Local) · Synchro Appareils Liés &amp; Autonomie Non Liés
+## FNL TV v{{VERSION}} — Créateur de Plugins Sites Web Personnalisés (Catégories &amp; Vidéos · 100 % Isolés de vStream et de Tout)
 
 ### Nouveautés v{{VERSION}}
-- **Mini-étiquettes unifiées sur toutes les affiches &amp; épisodes (`WatchStatusHelper.kt`, `CineSeriesScreen.kt`, `BurraApp.kt`) :**
-  - **`Déjà vu ✓` (pastille verte)** : s'affiche automatiquement dès **90 %** de visionnage (ou via le bouton manuel **Marquer vu / Déjà vu**) sur les affiches **IPTV**, **vStream**, **Ma Liste**, **Hors ligne** et **Locaux**.
-  - **`En cours · XX%` (pastille ambre + fine barre rouge)** : indique immédiatement l'avancement d'un film ou le dernier épisode en cours d'une série (ex. **`S01E04 · 42%`**), ainsi que le compteur d'épisodes vus (**`3 vus`**).
-  - **Clé unifiée multi-sources :** un film ou épisode commencé ou fini dans **vStream** affiche aussi son statut dans **Films IPTV** / **Séries IPTV** / **Hors ligne** / **Local** (et inversement), avec index mémoire O(1) **0 lag** sur 73 000+ films sur TV 907 Mo.
-  - **Contrôle manuel sur fiches &amp; épisodes :** bouton **Marquer vu / Déjà vu ✓** sur les fiches Ciné/IPTV, vStream et Hors ligne, coche 1-clic sur chaque épisode, et filtre **« Masquer déjà vus »** dans *Filtres Pro*.
-- **Fonctionnement garanti entre appareils liés ET non liés (`ChannelModels.kt`, `GitHubSyncManager.kt`, `BurraViewModel.kt`) :**
-  - **Appareils liés (`SELECTED` / `PROFILE` / `ALL` + synchro progression active) :** fusion intelligente *Last-Write-Wins* par horodatage signé (`+ts` = vu, `-ts` = marqué non vu) : marquer ou démarquer un film sur le téléphone se répercute fidèlement sur la TV sans jamais ressusciter un ancien statut ni laisser de doublon dans *Reprendre*.
-  - **Appareils non liés (`LOCAL`, sans token GitHub ou synchro progression désactivée) :** sauvegarde locale immédiate dans `user_sync_local.json` (jamais écrasée par un `pullFromGitHub()` distant) et incluse automatiquement dans les sauvegardes `.zip` locales.
+- **Créateur de Plugins Sites Web personnalisés (`CustomWebSitePluginEngine.kt`, `CustomWebSitePluginsUi.kt`) :**
+  - Nouvel onglet dédié **`Ciné → Mes Sites (N)`** (+ raccourci dans **Plugins → Créer un plugin Site Web perso**).
+  - **Isolation totale garantie :** stockage privé séparé (`fnltv_custom_web_plugins_v1`), aucune catégorie ni vidéo de tes sites personnalisés n'apparaît jamais dans **`vStream`**, ni dans **`Tout`**, ni dans **`Films IPTV` / `Séries IPTV`**.
+  - **Analyse automatique de n'importe quel site vidéo :** entre simplement un nom et l'URL du site (avec **DNS DoH 1.1.1.1** anti-blocage FAI activé par défaut) ; FNL TV découvre automatiquement ses **catégories** (menu/navigation), détecte sa barre de recherche, extrait les **vidéos** (affiches, durées, badges qualité) et gère la **pagination** (`+ Charger la page suivante`).
+  - **Gestion complète des catégories :** ajout manuel d'URLs de catégories supplémentaires (`+ Catégorie`), ré-analyse en 1 clic (`Ré-analyser`), suppression et ouverture directe dans le **Navigateur DoH**.
+  - **Lecture 100 % native + Sniffer DoH :** résout directement les flux `.m3u8` / `.mp4` / iframes dans `ProVodExoPlayer` (avec Cast FNL-TV Wi-Fi / Chromecast, téléchargement hors ligne et étiquettes **`Déjà vu ✓` / `En cours`**), et bascule automatiquement sur le **Sniffer invisible DoH** si le site utilise du JavaScript ou un anti-bot.
+- **Cumul complet v6.0.7 :** mini-étiquettes **`Déjà vu ✓`** &amp; **`En cours · XX%`** sur tous les films, séries, épisodes (IPTV, vStream, Hors ligne, Local, Mes Sites), appareils liés et non liés, maintien d'écran intelligent uniquement pendant la lecture locale, FNL-TV Wi-Fi et transcodage audio AAC optionnel pour Chromecast.
