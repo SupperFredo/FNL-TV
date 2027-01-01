@@ -1,19 +1,19 @@
-Device: Hisense HiSmart 2K ATV4 (Principal)
+Device: TV Xiaomi MIBOX4 (Principal)
 === BURRATV DIAGNOSTIC DUMP ===
-Date: 2027-01-01 09:29:33
-App: FNL TV v6.0.8 Light (code=108) | Mode=Android TV
-Device: Hisense HiSmart 2K ATV4 | Android 11 (SDK 30)
-ABIs: armeabi-v7a, armeabi | CPUs=4 | RAM=328 Mo libres / 907 Mo total (lowMem=false)
-Sync Device: Hisense HiSmart 2K ATV4 | Profil=Principal | ID=dev_cbe112c79c | Mode=SELECTED
+Date: 2027-01-01 12:39:24
+App: FNL TV v6.1.1 Light (code=111) | Mode=Android TV
+Device: Xiaomi MIBOX4 | Android 9 (SDK 28)
+ABIs: armeabi-v7a, armeabi | CPUs=4 | RAM=393 Mo libres / 1987 Mo total (lowMem=false)
+Sync Device: TV Xiaomi MIBOX4 | Profil=Principal | ID=dev_017f9e60f6 | Mode=SELECTED
 
 --- ACTIVE PLAYER & TRANSLATION ---
-Active channel: none (id=-, country=-, region=-)
-Source: HLS #1 (HLS_DASH) | Video= | Audio=
+Active channel: TF1 (id=tf1_fr, country=FR, region=France)
+Source: HLS #1 (HLS_DASH) | Video=540p | Audio=48 kHz Stéréo
 TranslationMode=auto | Target=fr | ChunkSec=3 | ChunksSent=0
 VoiceDubbing=true | Profile=auto | Rate=1.05 | DuckVol=0.2
 SubtitlesEnabled=false | ShowTranslatedSubs=false | AutoTranslate=true
 GeminiKeyPresent=false | SelectedModel=auto | ActiveModel= | Anti429=true ()
-LiveStatus: Mode gratuit CC actif (sans compte) · Audio 48 kHz Stéréo prêt (clé Gemini ou ASR hors ligne)
+LiveStatus: Chaîne exclue auto (ES/PT/FR) · active « Forcer » si besoin
 GeminiLive: connected=false | active=false | sentFrames=0 | receivedTurns=0 | status=
 ML Kit Offline Packs: (aucun)
 
@@ -21,8 +21,9 @@ ML Kit Offline Packs: (aucun)
 Packs hors ligne (Sherpa-ONNX / Piper / Kokoro / Whisper / ML Kit) exclus pour un APK ultra-léger.
 
 --- ANDROID TTS ENGINE ---
-Android TTS ready=true | hasHighQualityLocal=false | profile=auto | status=Voix prête (FR · Hybride Cloud/TV)
+Android TTS ready=true | hasHighQualityLocal=true | profile=auto | status=Voix Naturelle prête (FR · Neuronale HD)
 Installed Android voices (top 12 of 473):
+  - fr-fr-x-frc-local (loc=fr_FR, q=400, net=false)
   - en-us-x-tpf-local (loc=en_US, q=400, net=false)
   - en-us-x-sfg-network (loc=en_US, q=400, net=true)
   - en-us-x-sfg-local (loc=en_US, q=400, net=false)
@@ -31,36 +32,55 @@ Installed Android voices (top 12 of 473):
   - en-us-x-tpc-network (loc=en_US, q=400, net=true)
   - en-us-x-iob-network (loc=en_US, q=400, net=true)
   - en-us-x-iol-network (loc=en_US, q=400, net=true)
+  - fr-FR-language (loc=fr_FR, q=400, net=false)
+  - fr-fr-x-frb-local (loc=fr_FR, q=400, net=false)
   - en-us-x-iom-network (loc=en_US, q=400, net=true)
-  - en-us-x-iom-local (loc=en_US, q=400, net=false)
-  - en-US-language (loc=en_US, q=400, net=false)
-  - en-us-x-tpd-local (loc=en_US, q=400, net=false)
 
 --- RECENT BURRATV EVENTS ---
-[09:28:13.401][FnlLanCast] Receiver started (Hisense HiSmart 2K ATV4 @ 192.168.100.165:48792, isTv=true)
-[09:28:23.272][STREAMTEST] Merged 44 fresh + persisted 14d -> 260 community channels
-[09:28:30.000][Freebox] Freebox Server Mini (r1) détectée · 521 chaînes (RTSP prioritaire sur TNT FR !)
-[09:28:49.318][EXO_AUDIO] audio/mp4a-latm -1ch -1Hz sel=true sup=true
-[09:28:50.859][AUDIO_TAP] onConfigure sr=48000 ch=2 enc=2 ok=true
+[12:38:11.369][FnlLanCast] Receiver started (Xiaomi MIBOX4 @ 192.168.100.150:48792, isTv=true)
+[12:38:50.615][EXO_AUDIO] audio/mp4a-latm -1ch -1Hz sel=true sup=true
+[12:38:52.080][AUDIO_TAP] onConfigure sr=48000 ch=2 enc=2 ok=true
+[12:39:07.526][IPTV_CACHE] Loaded FULL GZIP cache: 7409 ch, 73542 movies, 0 series
 
 --- NATIVE LOGCAT (SHERPA / ESPEAK / ERRORS) ---
-01-01 09:28:50.772 26431 26624 E FMQ     : grantorIdx must be less than 3
-01-01 09:28:50.773 26431 26624 E FMQ     : grantorIdx must be less than 3
-01-01 09:28:50.786 26431 26624 E ion     : ioctl c0044901 failed with code -1: Invalid argument
-01-01 09:28:50.798 26431 26624 E FMQ     : grantorIdx must be less than 3
-01-01 09:28:50.821 26431 26615 E FMQ     : grantorIdx must be less than 3
-01-01 09:29:15.116 26431 26624 W Codec2Client: query -- param skipped: index = 1342179345.
-01-01 09:29:15.116 26431 26624 W Codec2Client: query -- param skipped: index = 2415921170.
-01-01 09:29:15.117 26431 26624 W Codec2Client: query -- param skipped: index = 1610614798.
-01-01 09:29:20.152 26431 26442 I com.fnltv.app: Compiler allocated 7723KB to compile void com.fnltv.app.ui.BurraAppKt.BurraAppSystemDialogs(com.fnltv.app.ui.BurraUiState, com.fnltv.app.i18n.BurraStrings, coil.ImageLoader, com.fnltv.app.vpn.VpnUiState, com.fnltv.app.adblock.AdBlockState, com.fnltv.app.ai.AiUiState, com.fnltv.app.accounts.AccountsUiState, com.fnltv.app.data.GlobalUniverseUiState, com.fnltv.app.update.AppUpdateState, com.fnltv.app.data.RefreshScheduleState, com.fnltv.app.audio.AudioOutputUiState, java.lang.String, java.util.Set, java.util.Set, java.lang.String, com.fnltv.app.ai.SherpaPacksState, boolean, com.fnltv.app.ui.BurraViewModel, com.fnltv.app.ui.BurraDialogsState, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int, int, int, int)
-01-01 09:29:24.998 26431 26431 W IInputConnectionWrapper: getTextBeforeCursor on inactive InputConnection
-01-01 09:29:25.036 26431 26431 W IInputConnectionWrapper: getTextAfterCursor on inactive InputConnection
-01-01 09:29:25.067 26431 26431 W IInputConnectionWrapper: getSelectedText on inactive InputConnection
-01-01 09:29:25.117 26431 26431 W IInputConnectionWrapper: getTextBeforeCursor on inactive InputConnection
-01-01 09:29:25.165 26431 26431 W IInputConnectionWrapper: getTextBeforeCursor on inactive InputConnection
-01-01 09:29:25.181 26431 26431 W IInputConnectionWrapper: getTextAfterCursor on inactive InputConnection
-01-01 09:29:25.202 26431 26431 W IInputConnectionWrapper: getSelectedText on inactive InputConnection
-01-01 09:29:25.208 26431 26431 W IInputConnectionWrapper: getTextBeforeCursor on inactive InputConnection
-01-01 09:29:25.476 26431 26431 W IInputConnectionWrapper: getTextBeforeCursor on inactive InputConnection
-01-01 09:29:25.479 26431 26431 W IInputConnectionWrapper: getTextBeforeCursor on inactive InputConnection
-01-01 09:29:25.494 26431 26431 W IInputConnectionWrapper: requestCursorAnchorInfo on inactive InputConnection
+01-01 12:38:30.346  5116  5121 I com.fnltv.app: JIT allocated 79KB for stack maps of void com.fnltv.app.ui.BurraAppKt.HomeScreen(com.fnltv.app.ui.BurraUiState, com.fnltv.app.i18n.BurraStrings, com.fnltv.app.vpn.VpnUiState, com.fnltv.app.offline.OfflineUiState, com.fnltv.app.cast.CastState, boolean, androidx.compose.foundation.lazy.grid.LazyGridState, androidx.compose.foundation.lazy.LazyListState, androidx.compose.foundation.lazy.grid.LazyGridState, java.lang.String, coil.ImageLoader, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotli
+01-01 12:38:30.368  5116  5121 I com.fnltv.app: Compiler allocated 6MB to compile void com.fnltv.app.ui.BurraAppKt.HomeScreen(com.fnltv.app.ui.BurraUiState, com.fnltv.app.i18n.BurraStrings, com.fnltv.app.vpn.VpnUiState, com.fnltv.app.offline.OfflineUiState, com.fnltv.app.cast.CastState, boolean, androidx.compose.foundation.lazy.grid.LazyGridState, androidx.compose.foundation.lazy.LazyListState, androidx.compose.foundation.lazy.grid.LazyGridState, java.lang.String, coil.ImageLoader, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.j
+01-01 12:38:31.021  5116  5121 I com.fnltv.app: JIT allocated 81KB for stack maps of void com.fnltv.app.ui.BurraAppKt.HomeScreen(com.fnltv.app.ui.BurraUiState, com.fnltv.app.i18n.BurraStrings, com.fnltv.app.vpn.VpnUiState, com.fnltv.app.offline.OfflineUiState, com.fnltv.app.cast.CastState, boolean, androidx.compose.foundation.lazy.grid.LazyGridState, androidx.compose.foundation.lazy.LazyListState, androidx.compose.foundation.lazy.grid.LazyGridState, java.lang.String, coil.ImageLoader, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotli
+01-01 12:38:31.034  5116  5121 I com.fnltv.app: Compiler allocated 6MB to compile void com.fnltv.app.ui.BurraAppKt.HomeScreen(com.fnltv.app.ui.BurraUiState, com.fnltv.app.i18n.BurraStrings, com.fnltv.app.vpn.VpnUiState, com.fnltv.app.offline.OfflineUiState, com.fnltv.app.cast.CastState, boolean, androidx.compose.foundation.lazy.grid.LazyGridState, androidx.compose.foundation.lazy.LazyListState, androidx.compose.foundation.lazy.grid.LazyGridState, java.lang.String, coil.ImageLoader, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.j
+01-01 12:38:50.198  5116  5355 W AudioCapabilities: Unsupported mime audio/dtshd
+01-01 12:38:50.203  5116  5355 W AudioCapabilities: Unsupported mime audio/ffmpeg
+01-01 12:38:50.246  5116  5355 W VideoCapabilities: Unsupported mime video/x-vnd.on2.vp6a
+01-01 12:38:50.254  5116  5355 W VideoCapabilities: Unsupported mime video/x-vnd.on2.vp6f
+01-01 12:38:50.283  5116  5355 W VideoCapabilities: Unsupported mime video/avs
+01-01 12:38:50.318  5116  5355 W VideoCapabilities: Unrecognized profile 4 for video/hevc
+01-01 12:38:50.323  5116  5355 W VideoCapabilities: Unsupported mime video/mjpeg
+01-01 12:38:50.330  5116  5355 W VideoCapabilities: Unrecognized profile/level 0/3 for video/mpeg2
+01-01 12:38:50.351  5116  5355 W VideoCapabilities: Unsupported mime video/rm10
+01-01 12:38:50.360  5116  5355 W VideoCapabilities: Unsupported mime video/rm20
+01-01 12:38:50.366  5116  5355 W VideoCapabilities: Unsupported mime video/rm30
+01-01 12:38:50.373  5116  5355 W VideoCapabilities: Unsupported mime video/rm40
+01-01 12:38:50.382  5116  5355 W VideoCapabilities: Unsupported mime video/vc1
+01-01 12:38:50.383  5116  5355 W Utils   : could not parse long range '1-'
+01-01 12:38:50.387  5116  5355 W VideoCapabilities: Unrecognized level 16 for video/x-vnd.on2.vp8
+01-01 12:38:50.388  5116  5355 W VideoCapabilities: Unrecognized level 32 for video/x-vnd.on2.vp8
+01-01 12:38:50.388  5116  5355 W VideoCapabilities: Unrecognized level 64 for video/x-vnd.on2.vp8
+01-01 12:38:50.388  5116  5355 W VideoCapabilities: Unrecognized level 128 for video/x-vnd.on2.vp8
+01-01 12:38:50.388  5116  5355 W VideoCapabilities: Unrecognized level 256 for video/x-vnd.on2.vp8
+01-01 12:38:50.388  5116  5355 W VideoCapabilities: Unrecognized level 512 for video/x-vnd.on2.vp8
+01-01 12:38:50.388  5116  5355 W VideoCapabilities: Unrecognized level 1024 for video/x-vnd.on2.vp8
+01-01 12:38:50.388  5116  5355 W VideoCapabilities: Unrecognized level 2048 for video/x-vnd.on2.vp8
+01-01 12:38:50.388  5116  5355 W VideoCapabilities: Unrecognized level 4096 for video/x-vnd.on2.vp8
+01-01 12:38:50.388  5116  5355 W VideoCapabilities: Unrecognized level 8192 for video/x-vnd.on2.vp8
+01-01 12:38:50.388  5116  5355 W VideoCapabilities: Unrecognized level 16384 for video/x-vnd.on2.vp8
+01-01 12:38:50.388  5116  5355 W VideoCapabilities: Unrecognized level 32768 for video/x-vnd.on2.vp8
+01-01 12:38:50.430  5116  5355 W VideoCapabilities: Unsupported mime video/wmv3
+01-01 12:38:50.435  5116  5355 W VideoCapabilities: Unsupported mime video/wmv1
+01-01 12:38:50.443  5116  5355 W VideoCapabilities: Unsupported mime video/wmv2
+01-01 12:38:50.451  5116  5355 W VideoCapabilities: Unsupported mime video/x-ms-wmv
+01-01 12:38:50.460  5116  5355 W VideoCapabilities: Unsupported mime video/wvc1
+01-01 12:38:50.461  5116  5355 W Utils   : could not parse long range '1-'
+01-01 12:38:51.018  5116  5371 E ACodec  : [OMX.amlogic.avc.decoder.awesome] setPortMode on output to DynamicANWBuffer failed w/ err -2147483648
+01-01 12:38:52.001  5116  5121 I com.fnltv.app: JIT allocated 85KB for stack maps of void com.fnltv.app.ui.BurraAppKt$PlayerScreen$25$4$13.invoke(androidx.compose.animation.AnimatedVisibilityScope, androidx.compose.runtime.Composer, int)
+01-01 12:38:52.327  5116  5121 I com.fnltv.app: Compiler allocated 6MB to compile void com.fnltv.app.ui.BurraAppKt$PlayerScreen$25$4$13.invoke(androidx.compose.animation.AnimatedVisibilityScope, androidx.compose.runtime.Composer, int)
+01-01 12:39:17.613  5116  5121 I com.fnltv.app: JIT allocated 53KB for stack maps of void com.fnltv.app.ui.BurraAppKt.BurraApp(com.fnltv.app.ui.BurraViewModel, com.fnltv.app.cast.CastManager, boolean, boolean, boolean, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, androidx.compose.runtime.Composer, int, int, int)
+01-01 12:39:17.666  5116  5121 I com.fnltv.app: Compiler allocated 4MB to compile void com.fnltv.app.ui.BurraAppKt.BurraApp(com.fnltv.app.ui.BurraViewModel, com.fnltv.app.cast.CastManager, boolean, boolean, boolean, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, androidx.compose.runtime.Composer, int, int, int)
