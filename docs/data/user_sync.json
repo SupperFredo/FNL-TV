@@ -1,6 +1,6 @@
 {
     "version": 2,
-    "updated_at": "2027-01-01T00:28:03Z",
+    "updated_at": "2027-01-01T07:33:18Z",
     "custom_channels": [],
     "channel_overrides": {},
     "custom_order": [],
@@ -12,6 +12,7 @@
     "hidden_ids": [],
     "preferred_sources": {},
     "watch_progress": [],
+    "watched_states": {},
     "vstream_favorites": [],
     "cine_watchlist": [],
     "iptv_favorites": [],
@@ -3149,6 +3150,7 @@
                     "device_name": ""
                 }
             ],
+            "watched_states": {},
             "vstream_favorites": [
                 {
                     "id": "vs_3224337848",
@@ -3308,7 +3310,7 @@
             "device_name": "Hisense HiSmart 2K ATV4",
             "profile_name": "Principal",
             "device_type": "Android TV",
-            "last_seen_at": "2027-01-01T00:28:03Z",
+            "last_seen_at": "2027-01-01T07:33:18Z",
             "custom_channels": [],
             "channel_overrides": {},
             "custom_order": [
@@ -6424,6 +6426,9 @@
                     "device_name": "Xiaomi 2308CPXD0C"
                 }
             ],
+            "watched_states": {
+                "m:monbeauperemabellefilleetmoi": 1798788795388
+            },
             "vstream_favorites": [
                 {
                     "id": "vs_1391202378",
@@ -6588,8 +6593,8 @@
                     "added_at": 1798546729208
                 }
             ],
-            "last_channel_id": "foot_canal_foot",
-            "last_channel_name": "Canal+ Foot"
+            "last_channel_id": "",
+            "last_channel_name": ""
         }
     }
 }
