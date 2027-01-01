@@ -1,6 +1,6 @@
 {
     "version": 2,
-    "updated_at": "2027-01-01T08:25:26Z",
+    "updated_at": "2027-01-01T09:11:15Z",
     "custom_channels": [],
     "channel_overrides": {},
     "custom_order": [],
@@ -22,10 +22,14 @@
             "device_name": "Xiaomi 2308CPXD0C",
             "profile_name": "Principal",
             "device_type": "Mobile",
-            "last_seen_at": "2026-12-31T21:41:23Z",
+            "last_seen_at": "2027-01-01T09:11:15Z",
             "custom_channels": [],
             "channel_overrides": {},
             "custom_order": [
+                "sic_pt",
+                "foot_canal_foot",
+                "foot_canal_yt",
+                "sport_inter_tv_italy",
                 "tve_24h",
                 "xt_iptv_723579",
                 "sport_fr_canal_foot_1080p_4050216218",
@@ -43,7 +47,6 @@
                 "rtp_internacional",
                 "rtp_1",
                 "rtp_3",
-                "sic_pt",
                 "sic_noticias",
                 "tvi_pt",
                 "cnn_portugal",
@@ -79,7 +82,6 @@
                 "foot_tv8_it",
                 "foot_zdf_rtl_de",
                 "foot_rte2_ie",
-                "foot_canal_yt",
                 "foot_fifa_plus",
                 "nhl_dazn_free",
                 "nhl_tva_sports_fr",
@@ -1586,7 +1588,6 @@
                 "sport_htv_sports",
                 "sport_infosport",
                 "sport_inter_24_7",
-                "sport_inter_tv_italy",
                 "sport_introuble",
                 "sport_irib_3",
                 "sport_itv_deportes",
@@ -2780,6 +2781,7 @@
                 "sport__alerte_cobra_1330285925"
             ],
             "favorites": [
+                "sic_pt",
                 "xt_iptv_723579",
                 "sport_fr_canal_foot_1080p_4050216218",
                 "fr_canal",
@@ -2790,13 +2792,32 @@
                 "andalucia_tv",
                 "tve_24h",
                 "sport_nhl_antenaplay",
-                "foot_rts2_ch"
+                "foot_rts2_ch",
+                "foot_canal_foot",
+                "foot_canal_yt",
+                "sport_inter_tv_italy"
             ],
             "hidden_ids": [],
             "preferred_sources": {
                 "extremadura_tv": "https://d2ymuyhevki1a1.cloudfront.net/wct-ddd2992e-86fc-4611-a491-7f392259e9ba/continuous/9be76611-d2cd-474d-bf19-ef702ba31b02/index.m3u8"
             },
             "watch_progress": [
+                {
+                    "id": "wp_4122794170",
+                    "title": "Les Nouvelles Mésaventures de Cliff Booth",
+                    "type": "movie",
+                    "stream_url": "https://s12-s1001604.97bf1.com/hls/YSbUtxt1Quy76tZRJXsFsMTEQxydXnhm/master.m3u8?token=e29e02a7527748be010e80d029541a71-1798786846-2604%3Af440%3A3%3A1c%3A198%3A89%3A6940%3A7b46-51c3b8ff487dcce0f89ec4ee3cd0c99ecbd8239990a1865ee3e4cea06f875974",
+                    "poster": "https://image.tmdb.org/t/p/w500/bnDQDRV4kRzg3NOkzOUg6qVKS6N.jpg",
+                    "source_name": "FNL TV VOD",
+                    "season": 0,
+                    "episode": 0,
+                    "position_ms": 379678,
+                    "duration_ms": 5846708,
+                    "updated_at": 1798762563475,
+                    "imdb_id": "",
+                    "device_id": "dev_cbe112c79c",
+                    "device_name": "Hisense HiSmart 2K ATV4"
+                },
                 {
                     "id": "wp_2165110423",
                     "title": "Avengers Doomsday",
@@ -2806,12 +2827,12 @@
                     "source_name": "FNL TV VOD",
                     "season": 0,
                     "episode": 0,
-                    "position_ms": 1438130,
+                    "position_ms": 1455044,
                     "duration_ms": 8516833,
-                    "updated_at": 1798749613014,
+                    "updated_at": 1798762108583,
                     "imdb_id": "",
-                    "device_id": "dev_e99ef99c56",
-                    "device_name": "Xiaomi 2308CPXD0C"
+                    "device_id": "dev_cbe112c79c",
+                    "device_name": "Hisense HiSmart 2K ATV4"
                 },
                 {
                     "id": "wp_3801454483",
@@ -2833,17 +2854,33 @@
                     "id": "wp_2202265370",
                     "title": "Mon beau-père ma belle-fille et moi",
                     "type": "movie",
-                    "stream_url": "http://608608.biz/movie/zkGtfXdnHygpNzu/sVRy21bW5pDEdVk/1490667.mkv",
-                    "poster": "https://www.flemmix.mobi/checkimg.php?urli=stream-vf-2254-c035-4a26-4f7b.jpg",
+                    "stream_url": "https://s7-0-s501690.s1q2105.com/hls/gT6gWtp4YOtT9V18rqjkiFaYpB0McTCw/master.m3u8?token=d9bb9c42131a51ec7dfe928e9d7923e0-1798773358-82.66.108.115-e039bed1dd938fdf47e9898c93fdefb7bf62f67e74eaa01598d2b89b5a804e2b",
+                    "poster": "https://flemmix.mobi/checkimg.php?urli=stream-vf-2254-c035-4a26-4f7b.jpg",
                     "source_name": "FNL TV VOD",
                     "season": 0,
                     "episode": 0,
-                    "position_ms": 10343,
-                    "duration_ms": 6335392,
-                    "updated_at": 1798743827987,
+                    "position_ms": 175714,
+                    "duration_ms": 6335333,
+                    "updated_at": 1798744737956,
                     "imdb_id": "",
-                    "device_id": "dev_e99ef99c56",
-                    "device_name": "Xiaomi 2308CPXD0C"
+                    "device_id": "dev_cbe112c79c",
+                    "device_name": "Hisense HiSmart 2K ATV4"
+                },
+                {
+                    "id": "wp_2128099754",
+                    "title": "Jumanji Bienvenue dans notre Monde",
+                    "type": "movie",
+                    "stream_url": "https://s10-s251300.s1q2105.com/hls/GLlG8zLqDUv60BF3ghrTdio5W5TBNB9x/master.m3u8?token=de71b3d43f265f5fb9382d05820be7ff-1798773230-82.66.108.115-4e15b129b08f173adba79a7491308b187d305efc8c9d8536bbd8a0583f574eae",
+                    "poster": "https://flemmix.mobi/checkimg.php?urli=stream-vf-655e-0c6d-cde3-45b0.jpg",
+                    "source_name": "FNL TV VOD",
+                    "season": 0,
+                    "episode": 0,
+                    "position_ms": 727061,
+                    "duration_ms": 7231708,
+                    "updated_at": 1798744455215,
+                    "imdb_id": "",
+                    "device_id": "dev_cbe112c79c",
+                    "device_name": "Hisense HiSmart 2K ATV4"
                 },
                 {
                     "id": "wp_4257616119",
@@ -2873,22 +2910,6 @@
                     "position_ms": 2363595,
                     "duration_ms": 8736291,
                     "updated_at": 1798697971019,
-                    "imdb_id": "",
-                    "device_id": "dev_e99ef99c56",
-                    "device_name": "Xiaomi 2308CPXD0C"
-                },
-                {
-                    "id": "wp_2128099754",
-                    "title": "Jumanji Bienvenue dans notre Monde",
-                    "type": "movie",
-                    "stream_url": "https://s10-s251300.s1q2105.com/hls/GLlG8zLqDUv60BF3ghrTdio5W5TBNB9x/master.m3u8?token=9d288f4c628ba8b8e66bbbb4222da8c6-1798726661-2a01%3Acb11%3A902d%3Accff%3A4c82%3Adfff%3Afe27%3Aaaaf-c42b69ae62620ce77a08d82a99ff26a1de6ea4aad3b5417d11e85ddddbbb33f4",
-                    "poster": "https://www.flemmix.mobi/checkimg.php?urli=stream-vf-655e-0c6d-cde3-45b0.jpg",
-                    "source_name": "FNL TV VOD",
-                    "season": 0,
-                    "episode": 0,
-                    "position_ms": 708101,
-                    "duration_ms": 7231708,
-                    "updated_at": 1798697865505,
                     "imdb_id": "",
                     "device_id": "dev_e99ef99c56",
                     "device_name": "Xiaomi 2308CPXD0C"
@@ -2953,22 +2974,6 @@
                     "position_ms": 5490968,
                     "duration_ms": 7458456,
                     "updated_at": 1798423884757,
-                    "imdb_id": "",
-                    "device_id": "",
-                    "device_name": ""
-                },
-                {
-                    "id": "wp_4122794170",
-                    "title": "Les Nouvelles Mésaventures de Cliff Booth",
-                    "type": "movie",
-                    "stream_url": "https://strm9.uqload.vc/hls2/01/06661/zr5a5fv8g34e_,l,n,h,.urlset/master.m3u8?t=Oz0ohxxq5cX_bslg4okSks0ZKLPjN1pqOXQkOTQF51Q&s=1798421276&e=14400&v=698368&i=82.66&sp=0&fr=zr5a5fv8g34e",
-                    "poster": "https://images.metahub.space/poster/small/tt36408401/img",
-                    "source_name": "FNL TV VOD",
-                    "season": 0,
-                    "episode": 0,
-                    "position_ms": 11006,
-                    "duration_ms": 8736291,
-                    "updated_at": 1798421290728,
                     "imdb_id": "",
                     "device_id": "",
                     "device_name": ""
@@ -3286,9 +3291,22 @@
                 }
             ],
             "cine_watchlist": [
-                "iptvm_vod_xt_1798394164508_1490667"
+                "iptvm_vod_xt_1798394164508_1490667",
+                "cm_movie_tt22084616"
             ],
             "iptv_favorites": [
+                {
+                    "id": "cm_movie_tt22084616",
+                    "title": "Spider-Man: Brand New Day",
+                    "type": "movie",
+                    "poster_url": "https://images.metahub.space/poster/small/tt22084616/img",
+                    "year": "2026",
+                    "rating": "8.0",
+                    "stream_url": "",
+                    "category": "Action · Adventure",
+                    "source_name": "Tendances",
+                    "added_at": 1798744980881
+                },
                 {
                     "id": "iptvm_vod_xt_1798394164508_1490667",
                     "title": "|FR| Mon beau-père, ma belle-fille et moi (2026)",
