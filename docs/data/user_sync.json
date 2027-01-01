@@ -1,6 +1,6 @@
 {
     "version": 2,
-    "updated_at": "2026-12-31T21:41:23Z",
+    "updated_at": "2027-01-01T00:03:05Z",
     "custom_channels": [],
     "channel_overrides": {},
     "custom_order": [],
@@ -3308,7 +3308,7 @@
             "device_name": "Hisense HiSmart 2K ATV4",
             "profile_name": "Principal",
             "device_type": "Android TV",
-            "last_seen_at": "2026-12-31T19:23:04Z",
+            "last_seen_at": "2027-01-01T00:03:05Z",
             "custom_channels": [],
             "channel_overrides": {},
             "custom_order": [
@@ -6084,20 +6084,36 @@
             },
             "watch_progress": [
                 {
-                    "id": "wp_2202265370",
-                    "title": "Mon beau-père ma belle-fille et moi",
+                    "id": "wp_2165110423",
+                    "title": "Avengers Doomsday",
                     "type": "movie",
-                    "stream_url": "https://s7-0-s501690.s1q2105.com/hls/gT6gWtp4YOtT9V18rqjkiFaYpB0McTCw/master.m3u8?token=d9bb9c42131a51ec7dfe928e9d7923e0-1798773358-82.66.108.115-e039bed1dd938fdf47e9898c93fdefb7bf62f67e74eaa01598d2b89b5a804e2b",
-                    "poster": "https://flemmix.mobi/checkimg.php?urli=stream-vf-2254-c035-4a26-4f7b.jpg",
+                    "stream_url": "https://s8-0-s501740.s1q2105.com/hls/I6BFsBlj2YWYrHIlbIW3Yze1TqrTLcTM/master.m3u8?token=fb1690e5ad5f1c6d0f5ef228791db233-1798778383-82.66.108.115-fe058a09933a1bde0c6a26be04a49832e947282ed9b57b7933dca465e2720826",
+                    "poster": "https://www.flemmix.mobi/checkimg.php?urli=stream-vf-903c-4833-9255-45a3.jpg",
                     "source_name": "FNL TV VOD",
                     "season": 0,
                     "episode": 0,
-                    "position_ms": 175714,
-                    "duration_ms": 6335333,
-                    "updated_at": 1798744737956,
+                    "position_ms": 1438130,
+                    "duration_ms": 8516833,
+                    "updated_at": 1798749613014,
                     "imdb_id": "",
-                    "device_id": "dev_cbe112c79c",
-                    "device_name": "Hisense HiSmart 2K ATV4"
+                    "device_id": "dev_e99ef99c56",
+                    "device_name": "Xiaomi 2308CPXD0C"
+                },
+                {
+                    "id": "wp_3801454483",
+                    "title": "Ghost Soldier",
+                    "type": "movie",
+                    "stream_url": "http://608608.biz/movie/zkGtfXdnHygpNzu/sVRy21bW5pDEdVk/1490513.mkv",
+                    "poster": "https://image.tmdb.org/t/p/w500/cKN3Dhlp6GY2VppTUJ5mUX6vSsS.jpg",
+                    "source_name": "FNL TV VOD",
+                    "season": 0,
+                    "episode": 0,
+                    "position_ms": 99754,
+                    "duration_ms": 5378496,
+                    "updated_at": 1798749146036,
+                    "imdb_id": "",
+                    "device_id": "dev_e99ef99c56",
+                    "device_name": "Xiaomi 2308CPXD0C"
                 },
                 {
                     "id": "wp_2128099754",
@@ -6111,22 +6127,6 @@
                     "position_ms": 727061,
                     "duration_ms": 7231708,
                     "updated_at": 1798744455215,
-                    "imdb_id": "",
-                    "device_id": "dev_cbe112c79c",
-                    "device_name": "Hisense HiSmart 2K ATV4"
-                },
-                {
-                    "id": "wp_3801454483",
-                    "title": "Ghost Soldier",
-                    "type": "movie",
-                    "stream_url": "http://608608.biz/movie/zkGtfXdnHygpNzu/sVRy21bW5pDEdVk/1490513.mkv",
-                    "poster": "https://image.tmdb.org/t/p/w500/cKN3Dhlp6GY2VppTUJ5mUX6vSsS.jpg",
-                    "source_name": "FNL TV VOD",
-                    "season": 0,
-                    "episode": 0,
-                    "position_ms": 184247,
-                    "duration_ms": 5378496,
-                    "updated_at": 1798743968020,
                     "imdb_id": "",
                     "device_id": "dev_cbe112c79c",
                     "device_name": "Hisense HiSmart 2K ATV4"
@@ -6292,22 +6292,6 @@
                     "device_name": "Xiaomi 2308CPXD0C"
                 },
                 {
-                    "id": "wp_2165110423",
-                    "title": "Avengers Doomsday",
-                    "type": "movie",
-                    "stream_url": "https://coflix.red/wp-json/coflix/v1/hls?u=https%3A%2F%2Fu14.vidzy.org%2Fhls%2F472f64fc8ce8%2Fmaster.m3u8%3Fs%3D8tr5ncWNDQ23KkjfGDUWOA%26e%3D1798423437&r=https%3A%2F%2Fvidzy.org%2Fembed-472f64fc8ce8.html",
-                    "poster": "https://images.metahub.space/poster/small/tt21357150/img",
-                    "source_name": "FNL TV VOD",
-                    "season": 0,
-                    "episode": 0,
-                    "position_ms": 1432773,
-                    "duration_ms": 8531000,
-                    "updated_at": 1798417938098,
-                    "imdb_id": "",
-                    "device_id": "dev_e99ef99c56",
-                    "device_name": "Xiaomi 2308CPXD0C"
-                },
-                {
                     "id": "wp_2583942549",
                     "title": "Salut Betty",
                     "type": "movie",
@@ -6437,6 +6421,17 @@
                 }
             ],
             "vstream_favorites": [
+                {
+                    "id": "vs_1391202378",
+                    "title": "Digger",
+                    "page_url": "https://flemmix.mobi/film-en-streaming/37124-digger.html",
+                    "poster_url": "https://www.flemmix.mobi/checkimg.php?urli=stream-vf-af8f-17b0-d7a6-4b54.jpg",
+                    "site_name": "WiFlix",
+                    "site_base_url": "https://www.flemmix.mobi/",
+                    "badge": "3 sources",
+                    "year": "2026",
+                    "added_at": 1798749160835
+                },
                 {
                     "id": "vs_3224337848",
                     "title": "Avengers Doomsday",
