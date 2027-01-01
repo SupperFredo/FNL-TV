@@ -1,6 +1,6 @@
 {
     "version": 2,
-    "updated_at": "2027-01-01T07:33:18Z",
+    "updated_at": "2027-01-01T08:25:26Z",
     "custom_channels": [],
     "channel_overrides": {},
     "custom_order": [],
@@ -3310,7 +3310,7 @@
             "device_name": "Hisense HiSmart 2K ATV4",
             "profile_name": "Principal",
             "device_type": "Android TV",
-            "last_seen_at": "2027-01-01T07:33:18Z",
+            "last_seen_at": "2027-01-01T08:25:26Z",
             "custom_channels": [],
             "channel_overrides": {},
             "custom_order": [
@@ -6090,6 +6090,22 @@
             },
             "watch_progress": [
                 {
+                    "id": "wp_4013630069",
+                    "title": "Missions Croisées 2",
+                    "type": "movie",
+                    "stream_url": "https://strm7.uqload.vc/hls2/01/06672/qtc232r9mfwq_,l,n,h,.urlset/master.m3u8?t=ljTidEgo75KRP3v1mIoQJVIBi8jLzNhEDgolZdU1usM&s=1798789831&e=14400&v=2569072&i=82.66&sp=0&fr=qtc232r9mfwq",
+                    "poster": "https://image.tmdb.org/t/p/w500/yoj3gPWWJGEYhOLwSUigjNJniPw.jpg",
+                    "source_name": "FNL TV VOD",
+                    "season": 0,
+                    "episode": 0,
+                    "position_ms": 3430648,
+                    "duration_ms": 6811308,
+                    "updated_at": 1798791922846,
+                    "imdb_id": "",
+                    "device_id": "dev_cbe112c79c",
+                    "device_name": "Hisense HiSmart 2K ATV4"
+                },
+                {
                     "id": "wp_4122794170",
                     "title": "Les Nouvelles Mésaventures de Cliff Booth",
                     "type": "movie",
@@ -6213,22 +6229,6 @@
                     "position_ms": 2349915,
                     "duration_ms": 8106040,
                     "updated_at": 1798545133028,
-                    "imdb_id": "",
-                    "device_id": "dev_e99ef99c56",
-                    "device_name": "Xiaomi 2308CPXD0C"
-                },
-                {
-                    "id": "wp_3900278106",
-                    "title": "Missions Croisées 2",
-                    "type": "movie",
-                    "stream_url": "http://608608.biz/movie/zkGtfXdnHygpNzu/sVRy21bW5pDEdVk/1490225.mkv",
-                    "poster": "https://image.tmdb.org/t/p/w500/yoj3gPWWJGEYhOLwSUigjNJniPw.jpg",
-                    "source_name": "FNL TV VOD",
-                    "season": 0,
-                    "episode": 0,
-                    "position_ms": 1345680,
-                    "duration_ms": 6811328,
-                    "updated_at": 1798426832917,
                     "imdb_id": "",
                     "device_id": "dev_e99ef99c56",
                     "device_name": "Xiaomi 2308CPXD0C"
