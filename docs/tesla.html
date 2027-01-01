@@ -9,6 +9,7 @@
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
   <script src="./fnl_sync.js"></script>
   <script src="./fnl_ai_web.js"></script>
+  <script src="./fnl_pro_web.js"></script>
   <style>
     :root {
       --bg: #050508;
@@ -231,6 +232,7 @@
 
       <div class="search-box">
         <input id="searchEl" type="search" placeholder="Rechercher chaîne, film, série, année..." />
+        <button class="btn" style="background:#0E7A45;color:#fff;border-color:#16A34A;padding:0 10px;font-weight:900;" onclick="if(window.FnlProHub)FnlProHub.open('CUSTOM_WEB')" title="Plugins Sites Web Personnalisés (isolés de vStream)">Mes Sites</button>
         <button class="btn red" id="addBtn" title="Ajouter chaîne / IPTV">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
         </button>

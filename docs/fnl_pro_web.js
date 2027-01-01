@@ -215,14 +215,14 @@
   }
 
   function getHostVideoEl() {
-    return document.getElementById("videoA") || document.getElementById("hlsVideo");
+    return document.getElementById("videoA") || document.getElementById("hlsVideo") || document.getElementById("vidA");
   }
 
   function playOnHostPlayer(title, rawUrl, subLabel, resumeKey, poster, forceProxy) {
     const v = getHostVideoEl();
     if (!v) return;
     const finalUrl = getProxyUrl(rawUrl, Boolean(forceProxy));
-    const isFile = /\.(mp4|mkv|webm|mov)(\?|$)/i.test(rawUrl) && !rawUrl.includes(".m3u8");
+    const isFile = (/\.(mp4|mkv|webm|mov)(\/|\?|$)/i.test(rawUrl) || rawUrl.includes("/get_file/")) && !rawUrl.includes(".m3u8");
     const prevSec = resumeKey ? ((loadResumeMap()[resumeKey] || {}).posSec || 0) : 0;
 
     st.activeVod = resumeKey ? { key: resumeKey, title, url: rawUrl, poster: poster || "" } : null;
@@ -230,8 +230,10 @@
     // Make host player visible on iOS/Web
     const pSec = document.getElementById("playerSection");
     if (pSec) pSec.style.display = "block";
-    const ytF = document.getElementById("ytFrame");
+    const ytF = document.getElementById("ytFrame") || document.getElementById("ytA");
     if (ytF) { ytF.src = "about:blank"; ytF.style.display = "none"; }
+    const webFbA = document.getElementById("webFbA");
+    if (webFbA) webFbA.style.display = "none";
     v.style.display = "block";
 
     const nt = document.getElementById("nowTitle") || document.getElementById("playerTitle");
@@ -666,6 +668,340 @@
     };
   }
 
+
+  // =========================================================================
+  // PLUGINS SITES WEB PERSONNALISÉS (PWA Web · iPhone/iPad · Tesla 15")
+  // 100 % ISOLÉS de vStream et IPTV · Mot de passe optionnel · Lecture directe
+  // =========================================================================
+  const LS_CW_PLUGINS = "fnltv_web_custom_sites_v1";
+  const cwState = {
+    activeId: "",
+    unlockedIds: new Set(),
+    activeCatUrl: "",
+    activeCatName: "",
+    videos: [],
+    nextPageUrl: "",
+    page: 1,
+    loading: false,
+    status: "",
+    showCreator: false,
+    showAddCat: false,
+    showSec: false
+  };
+
+  function cwEsc(s) {
+    return String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
+  }
+  function cwLoadPlugins() {
+    try { const arr = JSON.parse(localStorage.getItem(LS_CW_PLUGINS) || "[]"); return Array.isArray(arr) ? arr : []; }
+    catch (_) { return []; }
+  }
+  function cwSavePlugins(list) {
+    try { localStorage.setItem(LS_CW_PLUGINS, JSON.stringify(list)); } catch (_) {}
+  }
+  function cwActivePlugin() {
+    const list = cwLoadPlugins();
+    return list.find(p => p.id === cwState.activeId) || list[0] || null;
+  }
+  function cwIsLocked(pl) {
+    return Boolean(pl && pl.passwordHash && !cwState.unlockedIds.has(pl.id));
+  }
+  async function cwHashPassword(plain) {
+    const clean = String(plain || "").trim();
+    if (!clean) return "";
+    const txt = "fnltv_cw_v1:" + clean;
+    try {
+      if (window.crypto && crypto.subtle) {
+        const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(txt));
+        return "sha256:" + Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+      }
+    } catch (_) {}
+    let h = 2166136261;
+    for (let i = 0; i < txt.length; i++) { h ^= txt.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return "fnv1a:" + (h >>> 0).toString(16);
+  }
+  function cwResolveUrl(base, href) {
+    try {
+      const clean = String(href || "").trim().replace(/&amp;/g, "&");
+      if (!clean || /^(?:javascript:|mailto:|data:|#)/i.test(clean)) return "";
+      if (clean.startsWith("//")) return "https:" + clean;
+      return new URL(clean, base).href;
+    } catch (_) { return ""; }
+  }
+  function cwHostOf(u) {
+    try { return new URL(u).hostname.toLowerCase().replace(/^www\./, ""); } catch (_) { return ""; }
+  }
+  async function cwFetchHtmlWeb(targetUrl) {
+    const urls = [];
+    if (window.FnlWebPro && FnlWebPro.hasProxy && FnlWebPro.hasProxy()) {
+      urls.push(FnlWebPro.wrapUrl(targetUrl, true));
+    }
+    urls.push("https://corsproxy.io/?" + encodeURIComponent(targetUrl));
+    urls.push("https://api.allorigins.win/raw?url=" + encodeURIComponent(targetUrl));
+    urls.push(targetUrl);
+    for (const u of urls) {
+      try {
+        const ctrl = new AbortController();
+        const tid = setTimeout(() => ctrl.abort(), 11000);
+        const r = await fetch(u, { signal: ctrl.signal });
+        clearTimeout(tid);
+        if (r.ok) {
+          const txt = await r.text();
+          if (txt && txt.length > 1500 && !/just a moment|checking your browser/i.test(txt.slice(0, 3000))) {
+            return txt;
+          }
+        }
+      } catch (_) {}
+    }
+    return null;
+  }
+  function cwParseCatsFromHtml(html, baseUrl, customCats) {
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const host = cwHostOf(baseUrl);
+    const out = [{ id: "home_" + Date.now(), name: "Accueil / Récents", url: baseUrl.replace(/\/+$/, "") + "/", isCustom: false }];
+    const seenU = new Set([baseUrl.replace(/\/+$/, "").toLowerCase()]);
+    const seenN = new Set(["accueil / récents"]);
+    const skipNames = new Set(["accueil", "home", "menu", "login", "sign in", "sign up", "register", "connexion", "contact", "dmca", "privacy", "terms", "next", "prev", "search"]);
+    const add = (name, url, isCustom) => {
+      const n = String(name || "").replace(/\s+/g, " ").trim();
+      const key = String(url || "").replace(/\/+$/, "").toLowerCase();
+      if (!url || n.length < 2 || n.length > 32) return;
+      if (!isCustom && skipNames.has(n.toLowerCase())) return;
+      if (seenU.has(key) || seenN.has(n.toLowerCase())) return;
+      seenU.add(key); seenN.add(n.toLowerCase());
+      out.push({ id: "c_" + out.length + "_" + Math.abs(key.length * 31), name: n, url, isCustom: Boolean(isCustom) });
+    };
+    (customCats || []).forEach(c => add(c.name, c.url, true));
+    const catHint = /\/(category|categorie|categories|cat|genre|tag|channel|top|popular|best|rated|viewed|new|latest|videos|movies|films|series|hd|4k)/i;
+    const links = Array.from(doc.querySelectorAll("nav a[href], header a[href], ul a[href], a[href]"));
+    for (const a of links) {
+      if (out.length >= 24) break;
+      const full = cwResolveUrl(baseUrl + "/", a.getAttribute("href"));
+      if (!full || (host && cwHostOf(full) !== host)) continue;
+      if (/login|register|privacy|terms|dmca|contact|cookie|account/i.test(full)) continue;
+      const inNav = Boolean(a.closest("nav, header"));
+      if (!inNav && !catHint.test(full)) continue;
+      const lbl = (a.textContent || a.getAttribute("title") || "").replace(/\s+/g, " ").trim();
+      add(lbl, full, false);
+    }
+    return out;
+  }
+  function cwParseVideosFromHtml(html, pageUrl, plugin) {
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const host = cwHostOf(plugin.baseUrl);
+    const catSet = new Set((plugin.categories || []).map(c => c.url.replace(/\/+$/, "").toLowerCase()));
+    catSet.add(plugin.baseUrl.replace(/\/+$/, "").toLowerCase());
+    const out = [];
+    const seen = new Set();
+    const cards = Array.from(doc.querySelectorAll("article, [class*='video'], [class*='thumb'], [class*='item'], [class*='card'], [class*='movie'], li"));
+    const scanNodes = cards.length >= 4 ? cards : Array.from(doc.querySelectorAll("a[href]"));
+    for (const node of scanNodes) {
+      if (out.length >= 60) break;
+      const a = node.tagName === "A" ? node : node.querySelector("a[href]");
+      if (!a) continue;
+      const full = cwResolveUrl(pageUrl, a.getAttribute("href"));
+      if (!full || (host && cwHostOf(full) !== host)) continue;
+      const key = full.replace(/\/+$/, "").toLowerCase();
+      if (catSet.has(key) || seen.has(full)) continue;
+      if (/login|register|privacy|terms|dmca|contact|cookie|account|\/tag\/|\/category\//i.test(full)) continue;
+      const img = node.querySelector("img");
+      const rawImg = img ? (img.getAttribute("data-src") || img.getAttribute("data-original") || img.getAttribute("data-lazy-src") || img.getAttribute("data-thumb") || img.getAttribute("src") || "") : "";
+      const poster = rawImg && !/data:image\/(svg|gif)|blank\.|spacer\.|logo|avatar|favicon/i.test(rawImg) ? cwResolveUrl(pageUrl, rawImg) : "";
+      if (!poster) continue;
+      const title = (a.getAttribute("title") || (img && img.getAttribute("alt")) || (node.querySelector("h1,h2,h3,h4,.title") && node.querySelector("h1,h2,h3,h4,.title").textContent) || a.textContent || "").replace(/\s+/g, " ").trim();
+      if (title.length < 2) continue;
+      const txtAll = (node.textContent || "");
+      const durM = txtAll.match(/\b(\d{1,2}:\d{2}(?::\d{2})?)\b/);
+      const qualM = txtAll.match(/\b(4K|2160p|1080p|720p|FHD|HD|VF)\b/i);
+      seen.add(full);
+      out.push({ id: "cwv_" + out.length, title: title.slice(0, 110), pageUrl: full, poster, duration: durM ? durM[1] : "", badge: qualM ? qualM[1].toUpperCase() : "" });
+    }
+    let nextUrl = "";
+    const nextEl = doc.querySelector("link[rel='next'], a[rel='next'], a.next, a[class*='next']");
+    if (nextEl) {
+      const cand = cwResolveUrl(pageUrl, nextEl.getAttribute("href"));
+      if (cand && cand !== pageUrl && (!host || cwHostOf(cand) === host)) nextUrl = cand;
+    }
+    return { videos: out, nextUrl };
+  }
+  function cwExtractDirectMediaWeb(html, pageUrl) {
+    const norm = String(html || "")
+      .replace(/\\\//g, "/")
+      .replace(/\\u002f/gi, "/")
+      .replace(/\\u0026/gi, "&")
+      .replace(/&amp;/g, "&");
+    const cands = new Set();
+    const add = (raw) => {
+      const u = cwResolveUrl(pageUrl, String(raw || "").replace(/[,;)'"\\]+$/, ""));
+      if (/^https?:\/\//i.test(u) && !/preview|trailer|thumb|sprite|teaser|sample|blank\.mp4|\/ads\/|doubleclick|\.jpg|\.png|\.webp|\.js|\.css/i.test(u)) {
+        cands.add(u);
+      }
+    };
+    const varRe = /(?:setVideoUrlHigh|setVideoUrlLow|setVideoUrlHLS|setVideoHLS|hlsManifestUrl|hlsUrl|mp4Url|videoUrl|video_url|video_alt_url\d?|stream_url|contentUrl|file|src)\s*(?:\(|[:=])\s*["'](https?:\/\/[^"'\s<>\\]+|\/\/[^"'\s<>\\]+|\/get_file\/[^"'\s<>\\]+)["']/gi;
+    let m;
+    while ((m = varRe.exec(norm)) !== null) {
+      if (/\.(m3u8|mp4|mpd|webm)(\/|\?|$)|\/get_file\/|\/hls\//i.test(m[1])) add(m[1]);
+    }
+    const dirRe = /https?:\/\/[^"'\s<>\\]+(?:\.(?:m3u8|mp4|mpd|webm)(?:\/|\?[^"'\s<>\\]*)?|\/get_file\/[^"'\s<>\\]+)/gi;
+    while ((m = dirRe.exec(norm)) !== null) add(m[0]);
+    const list = Array.from(cands);
+    if (!list.length) return "";
+    list.sort((a, b) => {
+      const sc = u => (/\.m3u8/i.test(u) ? 45 : 0) + (/1080|high|hd|master/i.test(u) ? 25 : 0) + (/720/i.test(u) ? 15 : 0) - (/360|240|low/i.test(u) ? 20 : 0);
+      return sc(b) - sc(a);
+    });
+    return list[0];
+  }
+  async function cwOpenCategoryWeb(pluginId, catUrl, catName) {
+    const pl = cwLoadPlugins().find(p => p.id === pluginId);
+    if (!pl) return;
+    cwState.activeId = pl.id;
+    if (cwIsLocked(pl)) { cwState.videos = []; cwState.status = ""; renderBody(); return; }
+    const targetUrl = catUrl || (pl.categories[0] && pl.categories[0].url) || (pl.baseUrl + "/");
+    const targetName = catName || (pl.categories[0] && pl.categories[0].name) || "Accueil / Récents";
+    cwState.activeCatUrl = targetUrl;
+    cwState.activeCatName = targetName;
+    cwState.loading = true;
+    cwState.page = 1;
+    cwState.nextPageUrl = "";
+    cwState.status = `Chargement de ${pl.name} · ${targetName}...`;
+    renderBody();
+    const html = await cwFetchHtmlWeb(targetUrl);
+    cwState.loading = false;
+    if (!html) {
+      cwState.videos = [];
+      cwState.status = "Site bloqué par CORS/anti-bot — configure ton Proxy Cloudflare (onglet Sync · Proxy) pour débloquer 100 % des sites !";
+      renderBody();
+      return;
+    }
+    const { videos, nextUrl } = cwParseVideosFromHtml(html, targetUrl, pl);
+    cwState.videos = videos;
+    cwState.nextPageUrl = nextUrl;
+    cwState.status = videos.length ? `${videos.length} vidéos · ${pl.name} (${targetName})` : "Aucune vidéo détectée sur cette catégorie.";
+    renderBody();
+  }
+  function renderCustomWebTab(body) {
+    const plugins = cwLoadPlugins();
+    const active = cwActivePlugin();
+    const locked = cwIsLocked(active);
+    let html = `
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+        <button class="fph-btn red" onclick="FnlProHub.cwToggleCreator()">+ Créer un site</button>
+        ${plugins.map(pl => {
+          const isAct = active && pl.id === active.id;
+          const isLk = cwIsLocked(pl);
+          return `<button class="fph-pill ${isAct ? "active" : ""}" style="${isAct ? "background:#0E7A45;border-color:#16A34A;" : ""}" onclick="FnlProHub.cwSelectPlugin('${pl.id}')">${pl.passwordHash ? (isLk ? "🔒 " : "🔓 ") : ""}${cwEsc(pl.name)}</button>`;
+        }).join("")}
+      </div>
+    `;
+
+    if (cwState.showCreator) {
+      html += `
+        <div style="background:#131520;border:1px solid #16A34A;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;">
+          <div style="font-weight:900;font-size:0.9rem;">Créer un plugin Site Web perso (100 % isolé de vStream · Web/iOS/Tesla)</div>
+          <input id="fphCwName" class="fph-in" placeholder="Nom du site (ex: Mon Site Vidéo)" />
+          <input id="fphCwUrl" class="fph-in" placeholder="URL du site (ex: https://monsite.com)" />
+          <label style="display:flex;align-items:center;gap:8px;font-size:0.78rem;cursor:pointer;">
+            <input id="fphCwUsePass" type="checkbox" onchange="document.getElementById('fphCwPassRow').style.display=this.checked?'block':'none'" />
+            <span>Protéger ce plugin par mot de passe (optionnel)</span>
+          </label>
+          <div id="fphCwPassRow" style="display:none;">
+            <input id="fphCwPass" class="fph-in" type="password" placeholder="Mot de passe du plugin" />
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="fph-btn red" style="flex:1;" onclick="FnlProHub.cwCreatePlugin()">Analyser & Créer</button>
+            <button class="fph-btn" onclick="FnlProHub.cwToggleCreator()">Annuler</button>
+          </div>
+        </div>
+      `;
+    }
+
+    if (!plugins.length) {
+      html += `<div style="padding:22px;text-align:center;background:#131520;border:1px solid rgba(255,255,255,0.08);border-radius:14px;color:#9898AE;font-size:0.82rem;">Ajoute un site vidéo perso via <b>+ Créer un site</b> : catégories automatiques, mot de passe optionnel, lecture directe dans le lecteur Web/iOS/Tesla (jamais dans vStream).</div>`;
+      body.innerHTML = html;
+      return;
+    }
+
+    if (active && locked) {
+      html += `
+        <div style="background:#151218;border:1.5px solid #F59E0B;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px;max-width:420px;margin:10px auto;">
+          <div style="font-weight:900;font-size:0.95rem;color:#FDE68A;">🔒 Plugin « ${cwEsc(active.name)} » verrouillé</div>
+          <input id="fphCwUnlockPass" class="fph-in" type="password" placeholder="Entre le mot de passe du plugin" onkeydown="if(event.key==='Enter')FnlProHub.cwUnlockActive()" />
+          <button class="fph-btn red" onclick="FnlProHub.cwUnlockActive()">Déverrouiller</button>
+        </div>
+      `;
+      body.innerHTML = html;
+      return;
+    }
+
+    if (active) {
+      html += `
+        <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;">
+          ${(active.categories || []).map(c => {
+            const sel = c.url.replace(/\/+$/, "").toLowerCase() === (cwState.activeCatUrl || "").replace(/\/+$/, "").toLowerCase();
+            return `<button class="fph-pill ${sel ? "active" : ""}" style="${sel ? "background:#1E4E8C;border-color:#3B82F6;" : ""}" onclick="FnlProHub.cwOpenCat('${active.id}','${cwEsc(c.url).replace(/'/g, "\\'")}','${cwEsc(c.name).replace(/'/g, "\\'")}')">${cwEsc(c.name)}</button>`;
+          }).join("")}
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <button class="fph-btn" onclick="FnlProHub.cwToggleAddCat()">+ Catégorie</button>
+          <button class="fph-btn" onclick="FnlProHub.cwRescanActive()">Ré-analyser</button>
+          <button class="fph-btn" onclick="FnlProHub.cwToggleSec()">${active.passwordHash ? "🔒 Mot de passe ✓" : "Mot de passe"}</button>
+          ${active.passwordHash ? `<button class="fph-btn" style="background:#422006;border:1px solid #F59E0B;" onclick="FnlProHub.cwLockActive()">Verrouiller</button>` : ""}
+          <button class="fph-btn" style="background:#3A1A22;" onclick="FnlProHub.cwDeleteActive()">Supprimer</button>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <input id="fphCwSearch" class="fph-in" style="flex:1;" placeholder="Rechercher sur ${cwEsc(active.name)}..." onkeydown="if(event.key==='Enter')FnlProHub.cwSearchActive()" />
+          <button class="fph-btn red" onclick="FnlProHub.cwSearchActive()">Chercher</button>
+        </div>
+      `;
+
+      if (cwState.showAddCat) {
+        html += `
+          <div style="background:#131520;border:1px solid rgba(255,255,255,0.12);border-radius:12px;padding:10px;display:flex;gap:6px;flex-wrap:wrap;">
+            <input id="fphCwCatName" class="fph-in" style="flex:1;min-width:120px;" placeholder="Nom catégorie" />
+            <input id="fphCwCatUrl" class="fph-in" style="flex:2;min-width:180px;" placeholder="${cwEsc(active.baseUrl)}/categorie/..." value="${cwEsc(active.baseUrl)}/" />
+            <button class="fph-btn" style="background:#0E7A45;" onclick="FnlProHub.cwAddCatNow()">Ajouter</button>
+          </div>
+        `;
+      }
+      if (cwState.showSec) {
+        html += `
+          <div style="background:#131520;border:1px solid #F59E0B;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;">
+            <div style="font-weight:800;font-size:0.82rem;">Sécurité · ${cwEsc(active.name)}</div>
+            <input id="fphCwNewPass" class="fph-in" type="password" placeholder="Nouveau mot de passe (vide pour retirer)" />
+            <div style="display:flex;gap:8px;">
+              <button class="fph-btn" style="background:#0E7A45;flex:1;" onclick="FnlProHub.cwSaveSec(true)">Activer / Changer</button>
+              <button class="fph-btn" onclick="FnlProHub.cwSaveSec(false)">Retirer mot de passe</button>
+            </div>
+          </div>
+        `;
+      }
+      if (cwState.status) {
+        html += `<div style="font-size:0.75rem;color:#F59E0B;font-weight:800;">${cwEsc(cwState.status)}</div>`;
+      }
+      if (cwState.loading) {
+        html += `<div style="padding:20px;text-align:center;color:#fff;font-weight:800;">Chargement...</div>`;
+      } else if (cwState.videos.length) {
+        html += `<div class="fph-grid">${cwState.videos.map((v, idx) => `
+          <div class="fph-card" onclick="FnlProHub.cwPlayVideoIdx(${idx})">
+            <div class="fph-poster" style="aspect-ratio:1.45/1;">
+              <img src="${cwEsc(v.poster)}" loading="lazy" alt="" onerror="this.style.display='none'" />
+              ${v.badge ? `<span class="fph-b">${cwEsc(v.badge)}</span>` : ""}
+              ${v.duration ? `<span class="fph-r" style="color:#fff;">${cwEsc(v.duration)}</span>` : ""}
+            </div>
+            <div style="padding:7px 8px;">
+              <div style="font-weight:800;font-size:0.76rem;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${cwEsc(v.title)}</div>
+            </div>
+          </div>
+        `).join("")}</div>`;
+        if (cwState.nextPageUrl) {
+          html += `<button class="fph-btn" style="width:100%;margin-top:6px;" onclick="FnlProHub.cwNextPage()">+ Charger la page ${cwState.page + 1}</button>`;
+        }
+      }
+    }
+    body.innerHTML = html;
+  }
+
   function renderTabs() {
     const bar = document.getElementById("fphMainTabs");
     if (!bar) return;
@@ -675,6 +1011,7 @@
       ["IPTV_LIVE", `Direct IPTV (${st.xtLive.length})`],
       ["CATCHUP", "Catch-Up TV Natif"],
       ["MATCHES", `Matchs Sports (${st.matches.length})`],
+      ["CUSTOM_WEB", `Mes Sites (${cwLoadPlugins().length})`],
       ["SYNC", "Xtream · Sync · Proxy"]
     ];
     bar.innerHTML = tabs.map(([id, lbl]) =>
@@ -690,6 +1027,12 @@
 
     if (st.loadingMsg) {
       body.innerHTML = `<div style="padding:24px;text-align:center;color:#F59E0B;font-weight:800;">${st.loadingMsg}</div>`;
+      return;
+    }
+
+    // --- 0. PLUGINS SITES WEB PERSO (100 % ISOLÉS) ---
+    if (st.tab === "CUSTOM_WEB") {
+      renderCustomWebTab(body);
       return;
     }
 
@@ -1116,6 +1459,174 @@
         const sc = BurraStore.getSyncCfg(); sc.token = pat; BurraStore.saveSyncCfg(sc);
       }
       notify("Proxy Cloudflare & Token enregistrés !");
+    },
+    cwToggleCreator() { cwState.showCreator = !cwState.showCreator; renderBody(); },
+    cwToggleAddCat() { cwState.showAddCat = !cwState.showAddCat; renderBody(); },
+    cwToggleSec() { cwState.showSec = !cwState.showSec; renderBody(); },
+    async cwCreatePlugin() {
+      const rawName = (document.getElementById("fphCwName")?.value || "").trim();
+      let rawUrl = (document.getElementById("fphCwUrl")?.value || "").trim();
+      if (!rawUrl) return notify("Entre une URL de site");
+      if (!/^https?:\/\//i.test(rawUrl)) rawUrl = "https://" + rawUrl;
+      rawUrl = rawUrl.replace(/\/+$/, "");
+      const usePass = Boolean(document.getElementById("fphCwUsePass")?.checked);
+      const passPlain = (document.getElementById("fphCwPass")?.value || "").trim();
+      if (usePass && !passPlain) return notify("Saisis un mot de passe");
+      const name = rawName || cwHostOf(rawUrl).split(".")[0] || "Mon Site";
+      const passHash = usePass ? await cwHashPassword(passPlain) : "";
+      cwState.loading = true;
+      cwState.status = `Analyse de ${name}...`;
+      cwState.showCreator = false;
+      renderBody();
+      const html = await cwFetchHtmlWeb(rawUrl + "/");
+      const id = "cw_" + Date.now();
+      const cats = html ? cwParseCatsFromHtml(html, rawUrl, []) : [{ id: "home_" + id, name: "Accueil / Récents", url: rawUrl + "/", isCustom: false }];
+      const plugin = { id, name, baseUrl: rawUrl, categories: cats, passwordHash: passHash };
+      const list = [...cwLoadPlugins(), plugin];
+      cwSavePlugins(list);
+      cwState.activeId = id;
+      cwState.unlockedIds.add(id);
+      cwState.loading = false;
+      if (html) {
+        const { videos, nextUrl } = cwParseVideosFromHtml(html, rawUrl + "/", plugin);
+        cwState.videos = videos;
+        cwState.nextPageUrl = nextUrl;
+        cwState.activeCatUrl = cats[0].url;
+        cwState.activeCatName = cats[0].name;
+        cwState.status = `Plugin « ${name} » prêt : ${cats.length} catégories · ${videos.length} vidéos !`;
+      } else {
+        cwState.videos = [];
+        cwState.status = `Plugin « ${name} » créé (configure ton Proxy Cloudflare dans Sync si bloqué CORS).`;
+      }
+      renderBody();
+    },
+    cwSelectPlugin(id) {
+      const pl = cwLoadPlugins().find(p => p.id === id);
+      if (!pl) return;
+      cwState.activeId = id;
+      cwState.showAddCat = false;
+      cwState.showSec = false;
+      if (cwIsLocked(pl)) { cwState.videos = []; renderBody(); }
+      else cwOpenCategoryWeb(id);
+    },
+    cwOpenCat(pid, url, name) { cwOpenCategoryWeb(pid, url, name); },
+    async cwUnlockActive() {
+      const pl = cwActivePlugin();
+      if (!pl) return;
+      const inp = (document.getElementById("fphCwUnlockPass")?.value || "").trim();
+      const h = await cwHashPassword(inp);
+      if (h && h === pl.passwordHash) {
+        cwState.unlockedIds.add(pl.id);
+        notify("Plugin déverrouillé !");
+        cwOpenCategoryWeb(pl.id);
+      } else {
+        notify("Mot de passe incorrect");
+      }
+    },
+    cwLockActive() {
+      const pl = cwActivePlugin();
+      if (!pl) return;
+      cwState.unlockedIds.delete(pl.id);
+      cwState.videos = [];
+      cwState.status = "";
+      renderBody();
+    },
+    async cwSaveSec(enable) {
+      const pl = cwActivePlugin();
+      if (!pl) return;
+      const np = (document.getElementById("fphCwNewPass")?.value || "").trim();
+      if (enable && !np && !pl.passwordHash) return notify("Saisis un mot de passe");
+      const nextHash = enable ? (np ? await cwHashPassword(np) : pl.passwordHash) : "";
+      const list = cwLoadPlugins().map(p => p.id === pl.id ? { ...p, passwordHash: nextHash } : p);
+      cwSavePlugins(list);
+      cwState.showSec = false;
+      notify(enable ? "Mot de passe enregistré !" : "Mot de passe retiré");
+      renderBody();
+    },
+    cwAddCatNow() {
+      const pl = cwActivePlugin();
+      if (!pl) return;
+      const n = (document.getElementById("fphCwCatName")?.value || "").trim();
+      const rawU = (document.getElementById("fphCwCatUrl")?.value || "").trim();
+      const full = cwResolveUrl(pl.baseUrl + "/", rawU);
+      if (!full) return notify("URL catégorie invalide");
+      const label = n || full.replace(/\/+$/, "").split("/").pop() || "Catégorie";
+      const list = cwLoadPlugins().map(p => p.id === pl.id ? { ...p, categories: [...(p.categories || []), { id: "mc_" + Date.now(), name: label, url: full, isCustom: true }] } : p);
+      cwSavePlugins(list);
+      cwState.showAddCat = false;
+      notify("Catégorie ajoutée !");
+      renderBody();
+    },
+    async cwRescanActive() {
+      const pl = cwActivePlugin();
+      if (!pl) return;
+      cwState.loading = true;
+      cwState.status = `Ré-analyse de ${pl.name}...`;
+      renderBody();
+      const html = await cwFetchHtmlWeb(pl.baseUrl + "/");
+      cwState.loading = false;
+      if (html) {
+        const cats = cwParseCatsFromHtml(html, pl.baseUrl, (pl.categories || []).filter(c => c.isCustom));
+        const list = cwLoadPlugins().map(p => p.id === pl.id ? { ...p, categories: cats } : p);
+        cwSavePlugins(list);
+        const { videos, nextUrl } = cwParseVideosFromHtml(html, pl.baseUrl + "/", { ...pl, categories: cats });
+        cwState.videos = videos; cwState.nextPageUrl = nextUrl;
+        cwState.status = `${cats.length} catégories · ${videos.length} vidéos`;
+      } else {
+        cwState.status = "Impossible de ré-analyser (vérifie le Proxy Cloudflare)";
+      }
+      renderBody();
+    },
+    cwSearchActive() {
+      const pl = cwActivePlugin();
+      if (!pl) return;
+      const q = (document.getElementById("fphCwSearch")?.value || "").trim();
+      if (!q) return cwOpenCategoryWeb(pl.id);
+      cwOpenCategoryWeb(pl.id, pl.baseUrl + "/?s=" + encodeURIComponent(q), "Recherche : " + q);
+    },
+    async cwNextPage() {
+      const pl = cwActivePlugin();
+      if (!pl || !cwState.nextPageUrl) return;
+      const html = await cwFetchHtmlWeb(cwState.nextPageUrl);
+      if (!html) return notify("Page suivante inaccessible");
+      const { videos, nextUrl } = cwParseVideosFromHtml(html, cwState.nextPageUrl, pl);
+      const seen = new Set(cwState.videos.map(v => v.pageUrl));
+      const fresh = videos.filter(v => !seen.has(v.pageUrl));
+      cwState.videos = [...cwState.videos, ...fresh];
+      cwState.nextPageUrl = fresh.length && nextUrl !== cwState.nextPageUrl ? nextUrl : "";
+      cwState.page += 1;
+      renderBody();
+    },
+    cwDeleteActive() {
+      const pl = cwActivePlugin();
+      if (!pl) return;
+      const rem = cwLoadPlugins().filter(p => p.id !== pl.id);
+      cwSavePlugins(rem);
+      cwState.unlockedIds.delete(pl.id);
+      cwState.activeId = rem[0] ? rem[0].id : "";
+      cwState.videos = [];
+      cwState.status = "Plugin supprimé";
+      renderBody();
+    },
+    async cwPlayVideoIdx(idx) {
+      const vid = cwState.videos[idx];
+      const pl = cwActivePlugin();
+      if (!vid || !pl) return;
+      notify("Extraction du flux vidéo direct...");
+      const html = await cwFetchHtmlWeb(vid.pageUrl);
+      let direct = html ? cwExtractDirectMediaWeb(html, vid.pageUrl) : "";
+      if (!direct && html) {
+        const ifrM = html.match(/<iframe[^>]+(?:src|data-src)=["'](https?:\/\/[^"']+)["']/i);
+        if (ifrM && ifrM[1]) {
+          const iHtml = await cwFetchHtmlWeb(ifrM[1]);
+          if (iHtml) direct = cwExtractDirectMediaWeb(iHtml, ifrM[1]);
+        }
+      }
+      if (direct) {
+        playOnHostPlayer(vid.title, direct, pl.name + " · Direct", "cw_" + vid.id, vid.poster, false);
+      } else {
+        notify("Flux protégé anti-bot — configure ton Proxy Cloudflare (Sync) ou utilise FNL TV Android pour le Sniffer DoH !");
+      }
     },
     async pullCloudSync() {
       if (!window.BurraStore) return notify("Module Sync non chargé");
