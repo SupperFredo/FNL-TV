@@ -1,6 +1,6 @@
 {
     "version": 2,
-    "updated_at": "2027-01-01T13:14:38Z",
+    "updated_at": "2027-01-01T13:15:10Z",
     "custom_channels": [],
     "channel_overrides": {},
     "custom_order": [],
@@ -3329,7 +3329,7 @@
             "device_name": "Hisense HiSmart 2K ATV4",
             "profile_name": "Principal",
             "device_type": "Android TV",
-            "last_seen_at": "2027-01-01T13:14:38Z",
+            "last_seen_at": "2027-01-01T13:15:10Z",
             "custom_channels": [],
             "channel_overrides": {},
             "custom_order": [
@@ -6112,6 +6112,22 @@
             },
             "watch_progress": [
                 {
+                    "id": "wp_102506906",
+                    "title": "TVI",
+                    "type": "movie",
+                    "stream_url": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/M3U/TVI.m3u8",
+                    "poster": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/portugal/tvi-pt.png",
+                    "source_name": "FNL TV VOD",
+                    "season": 0,
+                    "episode": 0,
+                    "position_ms": 36155,
+                    "duration_ms": 59985,
+                    "updated_at": 1798809307864,
+                    "imdb_id": "",
+                    "device_id": "dev_cbe112c79c",
+                    "device_name": "Hisense HiSmart 2K ATV4"
+                },
+                {
                     "id": "wp_3845751277",
                     "title": "SIC / TVI Sport",
                     "type": "movie",
@@ -6123,22 +6139,6 @@
                     "position_ms": 30742,
                     "duration_ms": 60000,
                     "updated_at": 1798809274414,
-                    "imdb_id": "",
-                    "device_id": "dev_cbe112c79c",
-                    "device_name": "Hisense HiSmart 2K ATV4"
-                },
-                {
-                    "id": "wp_102506906",
-                    "title": "TVI",
-                    "type": "movie",
-                    "stream_url": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/M3U/TVI.m3u8",
-                    "poster": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/portugal/tvi-pt.png",
-                    "source_name": "FNL TV VOD",
-                    "season": 0,
-                    "episode": 0,
-                    "position_ms": 62026,
-                    "duration_ms": 80000,
-                    "updated_at": 1798809252147,
                     "imdb_id": "",
                     "device_id": "dev_cbe112c79c",
                     "device_name": "Hisense HiSmart 2K ATV4"
