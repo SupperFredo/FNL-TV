@@ -1,6 +1,6 @@
 {
     "version": 2,
-    "updated_at": "2027-01-01T09:43:01Z",
+    "updated_at": "2027-01-01T12:18:18Z",
     "custom_channels": [],
     "channel_overrides": {},
     "custom_order": [],
@@ -3329,10 +3329,13 @@
             "device_name": "Hisense HiSmart 2K ATV4",
             "profile_name": "Principal",
             "device_type": "Android TV",
-            "last_seen_at": "2027-01-01T08:25:26Z",
+            "last_seen_at": "2027-01-01T12:18:18Z",
             "custom_channels": [],
             "channel_overrides": {},
             "custom_order": [
+                "pt_sic_alta_definicao",
+                "sic_noticias",
+                "sic_pt",
                 "foot_canal_foot",
                 "foot_canal_yt",
                 "sport_inter_tv_italy",
@@ -3353,8 +3356,6 @@
                 "rtp_internacional",
                 "rtp_1",
                 "rtp_3",
-                "sic_pt",
-                "sic_noticias",
                 "tvi_pt",
                 "cnn_portugal",
                 "porto_canal",
@@ -4297,7 +4298,6 @@
                 "pt_sao_pedro_do_estoril_bico_estatica",
                 "pt_sao_torpes",
                 "pt_sao_torpes_estatica",
-                "pt_sic_alta_definicao",
                 "pt_sic_replay",
                 "pt_ski_clube_quinta_grande",
                 "pt_sol_musica",
@@ -6088,6 +6088,7 @@
                 "sport__alerte_cobra_1330285925"
             ],
             "favorites": [
+                "pt_sic_alta_definicao",
                 "foot_canal_foot",
                 "foot_canal_yt",
                 "sport_inter_tv_italy",
@@ -6101,7 +6102,9 @@
                 "xt_iptv_723579",
                 "sport_fr_canal_foot_1080p_4050216218",
                 "fr_canal",
-                "rtp_2"
+                "rtp_2",
+                "sic_noticias",
+                "sic_pt"
             ],
             "hidden_ids": [],
             "preferred_sources": {
@@ -6248,6 +6251,22 @@
                     "position_ms": 2349915,
                     "duration_ms": 8106040,
                     "updated_at": 1798545133028,
+                    "imdb_id": "",
+                    "device_id": "dev_e99ef99c56",
+                    "device_name": "Xiaomi 2308CPXD0C"
+                },
+                {
+                    "id": "wp_3900278106",
+                    "title": "Missions Croisées 2",
+                    "type": "movie",
+                    "stream_url": "http://608608.biz/movie/zkGtfXdnHygpNzu/sVRy21bW5pDEdVk/1490225.mkv",
+                    "poster": "https://image.tmdb.org/t/p/w500/yoj3gPWWJGEYhOLwSUigjNJniPw.jpg",
+                    "source_name": "FNL TV VOD",
+                    "season": 0,
+                    "episode": 0,
+                    "position_ms": 1345680,
+                    "duration_ms": 6811328,
+                    "updated_at": 1798426832917,
                     "imdb_id": "",
                     "device_id": "dev_e99ef99c56",
                     "device_name": "Xiaomi 2308CPXD0C"
@@ -6612,8 +6631,8 @@
                     "added_at": 1798546729208
                 }
             ],
-            "last_channel_id": "",
-            "last_channel_name": ""
+            "last_channel_id": "pt_sic_alta_definicao",
+            "last_channel_name": "SIC Alta Definição"
         }
     }
 }
