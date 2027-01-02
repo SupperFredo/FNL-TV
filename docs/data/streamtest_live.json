@@ -1,39 +1,119 @@
 {
   "source": "https://streamtest.in/logs",
-  "updated_at": "2027-01-02T04:39:11.667106+00:00",
-  "count": 44,
+  "updated_at": "2027-01-02T12:59:53.545076+00:00",
+  "count": 36,
   "channels": [
     {
-      "name": "eyJpIjoiYTRfMzA0MTY3IiwidCI6 (pengu)",
-      "url": "https://pengu.uk/hls/pengutv/eyJpIjoiYTRfMzA0MTY3IiwidCI6IlVLOiBWSVAgRElTTkVZIENIQU5ORUwiLCJmIjpbImExXzgyMzc2NiIsImEzXzI5ODQ2IiwiYTZfNzA5NjcyIiwiYTZfNzA5NjczIl19/index.m3u8?psig=1798892680.HwYAfJDBlo1jyDk0M2F0Ii86xXGMBEJrdF68CZaKHRY%3A4c0t-SwEMfx3aIeWZ8dSuzavML8Tyae_NQTlJ5e3Q2o",
+      "name": "1169095.ts (acaidopt)",
+      "url": "http://acaidopt.org:80/3llohwk4g9/kwf099q30o/1169095.ts",
       "resolution": "",
       "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=pengu.uk",
-      "last_seen_ts": 1798864751
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=acaidopt.org:80",
+      "last_seen_ts": 1798894793
     },
     {
-      "name": "a045 (190)",
-      "url": "http://190.14.10.19:16000/play/a045/index.m3u8",
+      "name": "388459.ts (opplex)",
+      "url": "http://opplex.tv:8080/live/323232/323232/388459.ts",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=opplex.tv:8080",
+      "last_seen_ts": 1798894793
+    },
+    {
+      "name": "TVC HD (62)",
+      "url": "http://62.204.50.6/TVC_HD/mono.m3u8",
       "resolution": "",
       "category": "INT",
       "logo": "",
-      "last_seen_ts": 1798864751
+      "last_seen_ts": 1798894793
     },
     {
-      "name": "6169 (evzmum03)",
-      "url": "http://evzmum03.russtv.net/iptv/ESMHU7B3S7N5NW/6169/index.m3u8",
+      "name": "67.215.237.218:5002 (67)",
+      "url": "http://67.215.237.218:5002/hdgd01.m3u8?gid=hdgd01&token=guoziyun&channel=zhongying&uin=159413&ts=0&sign=&playseek=0",
       "resolution": "",
       "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=evzmum03.russtv.net",
-      "last_seen_ts": 1798864751
+      "logo": "",
+      "last_seen_ts": 1798894793
     },
     {
-      "name": "12105 (evzmum03)",
-      "url": "http://evzmum03.russtv.net/iptv/ESMHU7B3S7N5NW/12105/index.m3u8",
+      "name": "vglive sk 791258 (d1rc86nwwc9fag)",
+      "url": "https://d1rc86nwwc9fag.cloudfront.net/vglive-sk-791258/master.m3u8?Billybob.is.shemale!",
       "resolution": "",
       "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=evzmum03.russtv.net",
-      "last_seen_ts": 1798864751
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=d1rc86nwwc9fag.cloudfront.net",
+      "last_seen_ts": 1798894793
+    },
+    {
+      "name": "cufo (edge02)",
+      "url": "http://edge02.cdn.huhu.to/live/al/al/unit/cufo/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=edge02.cdn.huhu.to",
+      "last_seen_ts": 1798894793
+    },
+    {
+      "name": "live (sxcce)",
+      "url": "https://sxcce.dpdns.org/live/4136.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=sxcce.dpdns.org",
+      "last_seen_ts": 1798894793
+    },
+    {
+      "name": "cufo (edge02)",
+      "url": "http://edge02.cdn.omxx.net/live/al/al/unit/cufo/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=edge02.cdn.omxx.net",
+      "last_seen_ts": 1798894793
+    },
+    {
+      "name": "alarabiya.smil (live)",
+      "url": "https://live.alarabiya.net/alarabiapublish/alarabiya.smil/playlist.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=live.alarabiya.net",
+      "last_seen_ts": 1798894793
+    },
+    {
+      "name": "803 (15)",
+      "url": "http://15.204.22.117/stream/803/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "",
+      "last_seen_ts": 1798894793
+    },
+    {
+      "name": "802 (15)",
+      "url": "http://15.204.22.117/stream/802/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "",
+      "last_seen_ts": 1798894793
+    },
+    {
+      "name": "801 (15)",
+      "url": "http://15.204.22.117/stream/801/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "",
+      "last_seen_ts": 1798894793
+    },
+    {
+      "name": "1721 (15)",
+      "url": "http://15.204.22.117/stream/1721/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "",
+      "last_seen_ts": 1798894793
+    },
+    {
+      "name": "tracks v1a1 (194)",
+      "url": "http://194.26.229.213/zastavka/tracks-v1a1/mono.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "",
+      "last_seen_ts": 1798894793
     },
     {
       "name": "90.ts (15)",
@@ -41,7 +121,111 @@
       "resolution": "",
       "category": "INT",
       "logo": "",
-      "last_seen_ts": 1798864751
+      "last_seen_ts": 1798894793
+    },
+    {
+      "name": "6bf09ce5 366b 463c b67e c4b7 (twcprod-li",
+      "url": "https://twcprod-live.twc-tv.com/v1/manifest/b4d4d63a49309cc5140171fb2e92485c31be1e9e/DSP_6228e4760505741a116f1ba2_twcprod-live/6bf09ce5-366b-463c-b67e-c4b799f73c3f/3.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=twcprod-live.twc-tv.com",
+      "last_seen_ts": 1798894793
+    },
+    {
+      "name": "test discovery hd hevc (88)",
+      "url": "http://88.212.7.11/live/test_discovery_hd_hevc/playlist.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "",
+      "last_seen_ts": 1798894793
+    },
+    {
+      "name": "cgtn es rakuten (amg01314-cgtn-amg01314c",
+      "url": "https://amg01314-cgtn-amg01314c3-rakuten-uk-1318.playouts.now.amagi.tv/cgtn-es-rakuten/playlist720p.m3u8",
+      "resolution": "720p",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=amg01314-cgtn-amg01314c3-rakuten-uk-1318.playouts.now.amagi.tv",
+      "last_seen_ts": 1798894793
+    },
+    {
+      "name": "livestream1 (jireh-3-hls-video-us-isp)",
+      "url": "https://jireh-3-hls-video-us-isp.dps.live/hls-video/c54ac2799874375c81c1672abb700870537c5223/ecuavisa/ecuavisa.smil/ecuavisa/livestream1/chunks.m3u8?dpssid=63cd0d5d52d459817be396a2&sid=9d1ef56256e0792a945ea701&ndvc=1",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=jireh-3-hls-video-us-isp.dps.live",
+      "last_seen_ts": 1798894793
+    },
+    {
+      "name": "GLOBO HD (streamer)",
+      "url": "https://streamer.sattvacabo.com.br/GLOBO_HD/index.m3u8?token=Mw3YKkujzIi9hYQJ6kAQjQvly2VdBNuGPjHOq",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=streamer.sattvacabo.com.br",
+      "last_seen_ts": 1798894793
+    },
+    {
+      "name": "1168982.ts (encontreaquix)",
+      "url": "http://encontreaquix.org:80/3llohwk4g9/kwf099q30o/1168982.ts",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=encontreaquix.org:80",
+      "last_seen_ts": 1798894793
+    },
+    {
+      "name": "33453.ts (governosptx)",
+      "url": "http://governosptx.org:80/3llohwk4g9/kwf099q30o/33453.ts",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=governosptx.org:80",
+      "last_seen_ts": 1798894793
+    },
+    {
+      "name": "GLOBO HD (streaming)",
+      "url": "https://streaming.sattvgo.com.br/GLOBO_HD/playlist.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=streaming.sattvgo.com.br",
+      "last_seen_ts": 1798894793
+    },
+    {
+      "name": "10 (stream)",
+      "url": "http://stream.server.com/channel/10/playlist.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=stream.server.com",
+      "last_seen_ts": 1798894793
+    },
+    {
+      "name": "eyJpIjoiYTRfMzA0MTY3IiwidCI6 (pengu)",
+      "url": "https://pengu.uk/hls/pengutv/eyJpIjoiYTRfMzA0MTY3IiwidCI6IlVLOiBWSVAgRElTTkVZIENIQU5ORUwiLCJmIjpbImExXzgyMzc2NiIsImEzXzI5ODQ2IiwiYTZfNzA5NjcyIiwiYTZfNzA5NjczIl19/index.m3u8?psig=1798892680.HwYAfJDBlo1jyDk0M2F0Ii86xXGMBEJrdF68CZaKHRY%3A4c0t-SwEMfx3aIeWZ8dSuzavML8Tyae_NQTlJ5e3Q2o",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=pengu.uk",
+      "last_seen_ts": 1798894793
+    },
+    {
+      "name": "a045 (190)",
+      "url": "http://190.14.10.19:16000/play/a045/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "",
+      "last_seen_ts": 1798894793
+    },
+    {
+      "name": "6169 (evzmum03)",
+      "url": "http://evzmum03.russtv.net/iptv/ESMHU7B3S7N5NW/6169/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=evzmum03.russtv.net",
+      "last_seen_ts": 1798894793
+    },
+    {
+      "name": "12105 (evzmum03)",
+      "url": "http://evzmum03.russtv.net/iptv/ESMHU7B3S7N5NW/12105/index.m3u8",
+      "resolution": "",
+      "category": "INT",
+      "logo": "https://www.google.com/s2/favicons?sz=128&domain=evzmum03.russtv.net",
+      "last_seen_ts": 1798894793
     },
     {
       "name": "89.ts (15)",
@@ -49,7 +233,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "",
-      "last_seen_ts": 1798864751
+      "last_seen_ts": 1798894793
     },
     {
       "name": "cdn.redtraffic.net (cdn)",
@@ -57,7 +241,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "https://www.google.com/s2/favicons?sz=128&domain=cdn.redtraffic.net",
-      "last_seen_ts": 1798864751
+      "last_seen_ts": 1798894793
     },
     {
       "name": "live.mycamtv.com (live)",
@@ -65,7 +249,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "https://www.google.com/s2/favicons?sz=128&domain=live.mycamtv.com",
-      "last_seen_ts": 1798864751
+      "last_seen_ts": 1798894793
     },
     {
       "name": "FUTURAHD (170)",
@@ -73,7 +257,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "",
-      "last_seen_ts": 1798864751
+      "last_seen_ts": 1798894793
     },
     {
       "name": "AMCHD (170)",
@@ -81,7 +265,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "",
-      "last_seen_ts": 1798864751
+      "last_seen_ts": 1798894793
     },
     {
       "name": "BANDNEWSHD (170)",
@@ -89,255 +273,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "",
-      "last_seen_ts": 1798864751
-    },
-    {
-      "name": "BAND NEWS (45)",
-      "url": "http://45.162.64.114/BAND_NEWS/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "",
-      "last_seen_ts": 1798864751
-    },
-    {
-      "name": "ANIMAL PLANET (45)",
-      "url": "http://45.162.64.114/ANIMAL_PLANET/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "",
-      "last_seen_ts": 1798864751
-    },
-    {
-      "name": "FISH TV (45)",
-      "url": "http://45.162.64.114/FISH_TV/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "",
-      "last_seen_ts": 1798864751
-    },
-    {
-      "name": "a03q (170)",
-      "url": "http://170.244.209.30:8000/play/a03q/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "",
-      "last_seen_ts": 1798864751
-    },
-    {
-      "name": "a02w (170)",
-      "url": "http://170.244.209.30:8000/play/a02w/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "",
-      "last_seen_ts": 1798864751
-    },
-    {
-      "name": "WOOHOO (170)",
-      "url": "http://170.83.16.50/WOOHOO/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "",
-      "last_seen_ts": 1798864751
-    },
-    {
-      "name": "a022 (45)",
-      "url": "http://45.186.106.147:8880/play/a022/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "",
-      "last_seen_ts": 1798864751
-    },
-    {
-      "name": "a010 (45)",
-      "url": "http://45.186.106.147:8880/play/a010/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "",
-      "last_seen_ts": 1798864751
-    },
-    {
-      "name": "a01z (45)",
-      "url": "http://45.186.106.147:8880/play/a01z/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "",
-      "last_seen_ts": 1798864751
-    },
-    {
-      "name": "a013 (45)",
-      "url": "http://45.186.106.147:8880/play/a013/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "",
-      "last_seen_ts": 1798864751
-    },
-    {
-      "name": "tv134381 (victus)",
-      "url": "http://victus.top/user838136/tv134381/152469.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=victus.top",
-      "last_seen_ts": 1798864751
-    },
-    {
-      "name": "a01y (45)",
-      "url": "http://45.186.106.147:8880/play/a01y/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "",
-      "last_seen_ts": 1798864751
-    },
-    {
-      "name": "a00z (45)",
-      "url": "http://45.186.106.147:8880/play/a00z/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "",
-      "last_seen_ts": 1798864751
-    },
-    {
-      "name": "a099 (45)",
-      "url": "http://45.186.106.207:8000/play/a099/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "",
-      "last_seen_ts": 1798864751
-    },
-    {
-      "name": "a03g (45)",
-      "url": "http://45.186.106.207:8000/play/a03g/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "",
-      "last_seen_ts": 1798864751
-    },
-    {
-      "name": "a09c (45)",
-      "url": "http://45.186.106.207:8000/play/a09c/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "",
-      "last_seen_ts": 1798864751
-    },
-    {
-      "name": "a098 (45)",
-      "url": "http://45.186.106.207:8000/play/a098/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "",
-      "last_seen_ts": 1798864751
-    },
-    {
-      "name": "a09l (45)",
-      "url": "http://45.186.106.207:8000/play/a09l/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "",
-      "last_seen_ts": 1798864751
-    },
-    {
-      "name": "844149914 (erohisan12)",
-      "url": "http://erohisan12.online/live/886764160/844149914/c3ef4e1a-690b-4e8c-98f6-8d68707d6027.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=erohisan12.online",
-      "last_seen_ts": 1798864751
-    },
-    {
-      "name": "844149914 (erohisan12)",
-      "url": "http://erohisan12.online/live/886764160/844149914/cef2ce77-9ac3-47ba-8d00-064fecfcc470.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=erohisan12.online",
-      "last_seen_ts": 1798864751
-    },
-    {
-      "name": "amazonprimevideo02 (d1-ywppjexvlyulasvmg",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth2311oq80soveui6lkbi2iza2zf.cdn12embed.xyz/amazonprimevideo02/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=d1-ywppjexvlyulasvmgzjdftfjikth2311oq80soveui6lkbi2iza2zf.cdn12embed.xyz",
-      "last_seen_ts": 1798864751
-    },
-    {
-      "name": "amazonprimevideo (d1-ywppjexvlyulasvmgzj",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth2311oq80soveui6lkbi2iza2zf.cdn12embed.xyz/amazonprimevideo/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=d1-ywppjexvlyulasvmgzjdftfjikth2311oq80soveui6lkbi2iza2zf.cdn12embed.xyz",
-      "last_seen_ts": 1798864751
-    },
-    {
-      "name": "46 (45)",
-      "url": "http://45.185.15.154:9080/cloud/stream/46/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "",
-      "last_seen_ts": 1798864751
-    },
-    {
-      "name": "nexthd (edge)",
-      "url": "https://edge.enhdtv.com/nexthd/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=edge.enhdtv.com",
-      "last_seen_ts": 1798864751
-    },
-    {
-      "name": "a02p (178)",
-      "url": "http://178.83.168.219:9000/play/a02p/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "",
-      "last_seen_ts": 1798864751
-    },
-    {
-      "name": "a02v (178)",
-      "url": "http://178.83.168.219:9000/play/a02v/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "",
-      "last_seen_ts": 1798864751
-    },
-    {
-      "name": "a02n (178)",
-      "url": "http://178.83.168.219:9000/play/a02n/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "",
-      "last_seen_ts": 1798864751
-    },
-    {
-      "name": "a00r (178)",
-      "url": "http://178.83.168.219:9000/play/a00r/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "",
-      "last_seen_ts": 1798864751
-    },
-    {
-      "name": "live (hls)",
-      "url": "http://hls.simon.ua/live-HD/live/chunks.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "https://www.google.com/s2/favicons?sz=128&domain=hls.simon.ua",
-      "last_seen_ts": 1798864751
-    },
-    {
-      "name": "hls sec (85)",
-      "url": "http://85.238.112.40:8810/hls_sec/239.33.16.32-.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "",
-      "last_seen_ts": 1798864751
-    },
-    {
-      "name": "USA BTN (23)",
-      "url": "http://23.237.104.106:8080/USA_BTN/index.m3u8",
-      "resolution": "",
-      "category": "INT",
-      "logo": "",
-      "last_seen_ts": 1798864751
+      "last_seen_ts": 1798894793
     },
     {
       "name": "example.com (example)",
@@ -345,7 +281,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "https://www.google.com/s2/favicons?sz=128&domain=example.com",
-      "last_seen_ts": 1798864751
+      "last_seen_ts": 1798894793
     },
     {
       "name": "[10 20] (stream)",
@@ -353,7 +289,7 @@
       "resolution": "",
       "category": "INT",
       "logo": "https://www.google.com/s2/favicons?sz=128&domain=stream.server.com",
-      "last_seen_ts": 1798864751
+      "last_seen_ts": 1798894793
     }
   ]
 }
